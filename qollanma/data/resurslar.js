@@ -40,6 +40,20 @@ window.QOLLANMA.resources = {
       btnText: "Maker PDF yuklab olish ↗"
     },
     {
+      id: "wedo-introduction",
+      cat: "guides",
+      title: "LEGO Education WeDo 2.0 Introduction",
+      author: "LEGO Education",
+      type: "Rasmiy PDF qo'llanma",
+      grade: "2–3-sinf",
+      lang: "Inglizcha",
+      badge: "Boshlovchi mentor uchun",
+      icon: "🚀",
+      desc: "WeDo 2.0 bilan ishlashni boshlayotgan o'qituvchi uchun 29 betlik kirish qo'llanmasi: loyiha turlari (boshlang'ich, yo'naltirilgan va ochiq loyihalar), loyihaning bosqichlari va 45 daqiqalik darslar ketma-ketligini rejalashtirish, o'quvchilarni baholash usullari hamda to'plamlarni tayyorlash va sinfni boshqarish bo'yicha amaliy tavsiyalar (25–28-betlar).",
+      link: "https://le-www-live-s.legocdn.com/wedo/pdfs/introduction/introduction-en-us-v1.pdf",
+      btnText: "PDF ni ochish (29 bet) ↗"
+    },
+    {
       id: "tinkercad-teachers",
       cat: "guides",
       title: "Autodesk Tinkercad for Teachers & Lesson Plans",

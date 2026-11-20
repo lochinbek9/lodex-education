@@ -372,3 +372,7 @@ a.tool.link em { display: block; margin-top: 6px; font-style: normal; font-size:
 @media print { .wd-faq { break-inside: avoid; } .wd-faq > ul { display: block; } }
 /* Tor ekranda sarlavhadagi havolalar faqat belgi bilan ko'rinadi */
 @media (max-width: 720px) { .top .navlink span { display: none; } .top .navlink { padding: 5px 10px; } }
+.wd-link { display: block; text-decoration: none; color: inherit; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 8px 0; transition: border-color .15s; }
+.wd-link:hover { border-color: var(--m2); }
+.wd-link b { color: var(--m2); }
+.wd-link > span:last-child { display: block; margin-top: 6px; color: var(--muted); font-size: 14.5px; }

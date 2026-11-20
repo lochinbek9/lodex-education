@@ -8,6 +8,7 @@
 //              rang kodi: y — boshlash, o — kutish/takrorlash/datchik, g — motor va chiroq, r — ekran va tovush
 //     faq   — muammo → yechim      { h, items: [{ q, a: [...] }] }
 //     check — belgilanadigan ro'yxat { h, id, list: [...] }  (belgilar brauzerda saqlanadi)
+//     links — tashqi hujjatlar     { h, items: [{ t: nomi, d: tavsif, url, note? }] }
 //   Matnda `blok nomi` yozilsa, blok ko'rinishida chiqadi.
 window.QOLLANMA.wedo = {
   title: "LEGO WeDo 2.0 spravochnigi",
@@ -151,6 +152,11 @@ window.QOLLANMA.wedo = {
     {
       id: "dars", icon: "🧑‍🏫", title: "Darsni tashkil etish",
       parts: [
+        {
+          k: "links", h: "Rasmiy hujjat (inglizcha)", items: [
+            { t: "LEGO Education WeDo 2.0 Introduction", note: "PDF · 29 bet", url: "https://le-www-live-s.legocdn.com/wedo/pdfs/introduction/introduction-en-us-v1.pdf", d: "LEGO'ning o'qituvchilar uchun kirish qo'llanmasi. Sinfni boshqarish — 25–28-betlarda: to'plamlarni tayyorlash, darsdan oldin o'qituvchi tayyorgarligi va guruhdagi rollar. Loyiha bosqichlari va 45 daqiqalik darslarni rejalashtirish — 6–8-betlarda." },
+          ],
+        },
         {
           k: "box", h: "Guruhlar", list: [
             "Bir to'plamga 2 nafar o'quvchi — eng qulay variant: biri yig'adi, ikkinchisi yo'riqnomani o'qiydi, keyingi darsda almashadi.",

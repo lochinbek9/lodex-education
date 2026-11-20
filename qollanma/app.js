@@ -393,6 +393,7 @@
       if (p.k === "steps") return `<div class="box"><h3>${esc(p.h)}</h3><ol class="steps">${p.steps.map((x) => `<li>${rich(x)}</li>`).join("")}</ol></div>`;
       if (p.k === "blocks") return `<div class="box"><h3>${esc(p.h)}</h3><div class="wd-blocks">${p.rows.map((r) => `<div class="wd-row"><span class="pb pb-${r.b[0]}">${esc(r.b.slice(2))}</span><span>${rich(r.d)}</span></div>`).join("")}</div></div>`;
       if (p.k === "faq") return `<div class="box"><h3>${esc(p.h)}</h3>${p.items.map((it) => `<details class="qa wd-faq"><summary>${esc(it.q)}</summary><ul>${it.a.map((x) => `<li>${rich(x)}</li>`).join("")}</ul></details>`).join("")}</div>`;
+      if (p.k === "links") return `<div class="box"><h3>${esc(p.h)}</h3>${p.items.map((it) => `<a class="wd-link" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer"><b>📄 ${esc(it.t)}</b>${it.note ? ` <span class="pill">${esc(it.note)}</span>` : ""}<span>${rich(it.d)}</span></a>`).join("")}</div>`;
       if (p.k === "check") return `<div class="box"><h3>${esc(p.h)}</h3><div class="wd-check">${p.list.map((x, i) => {
         const key = `${p.id}:${i}`;
         return `<label><input type="checkbox" data-key="${esc(key)}"${checked[key] ? " checked" : ""}> <span>${esc(x)}</span></label>`;
