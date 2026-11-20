@@ -102,7 +102,7 @@
       <div class="sec">Yo'nalishlar</div>
       <div class="tools">
         <div class="tool"><b>🤖 Robototexnika fani</b><span>Robot nima, qismlari, algoritm tushunchasi</span></div>
-        <div class="tool"><b>🧱 LEGO WeDo 2.0</b><span>Yig'ish, motor va datchiklar, birinchi dasturlar</span></div>
+        <a class="tool link" href="#/wedo"><b>🧱 LEGO WeDo 2.0</b><span>Yig'ish, motor va datchiklar, birinchi dasturlar</span><em>Spravochnikni ochish →</em></a>
         <div class="tool"><b>🐱 Scratch</b><span>Blokli dasturlash, animatsiya va o'yinlar</span></div>
         <div class="tool"><b>📐 Tinkercad</b><span>3D modellash va sxemalar — yuqori sinflarda</span></div>
         <div class="tool"><b>⚡ Arduino</b><span>Elektronika va kod — yuqori sinflarda</span></div>
@@ -379,16 +379,54 @@
     renderList();
   }
 
+  // LEGO WeDo 2.0 spravochnigi (#/wedo, #/wedo/<bo'lim>) — ma'lumot: data/wedo.js
+  function wedo(tabId) {
+    const W = Q.wedo;
+    if (!W) return home();
+    const tab = W.tabs.find((t) => t.id === tabId) || W.tabs[0];
+    crumbs.innerHTML = `<a href="#/">Sinflar</a> › WeDo 2.0 spravochnigi`;
+    document.title = `${tab.title} — WeDo 2.0 spravochnigi — Roboqo'llanma`;
+    const checked = store.get("wedo:check", {});
+    const part = (p) => {
+      if (p.k === "cards") return p.cards.map((c) => topicHtml(c)).join("");
+      if (p.k === "box") return `<div class="box"><h3>${esc(p.h)}</h3><ul>${p.list.map((x) => `<li>${rich(x)}</li>`).join("")}</ul></div>`;
+      if (p.k === "steps") return `<div class="box"><h3>${esc(p.h)}</h3><ol class="steps">${p.steps.map((x) => `<li>${rich(x)}</li>`).join("")}</ol></div>`;
+      if (p.k === "blocks") return `<div class="box"><h3>${esc(p.h)}</h3><div class="wd-blocks">${p.rows.map((r) => `<div class="wd-row"><span class="pb pb-${r.b[0]}">${esc(r.b.slice(2))}</span><span>${rich(r.d)}</span></div>`).join("")}</div></div>`;
+      if (p.k === "faq") return `<div class="box"><h3>${esc(p.h)}</h3>${p.items.map((it) => `<details class="qa wd-faq"><summary>${esc(it.q)}</summary><ul>${it.a.map((x) => `<li>${rich(x)}</li>`).join("")}</ul></details>`).join("")}</div>`;
+      if (p.k === "check") return `<div class="box"><h3>${esc(p.h)}</h3><div class="wd-check">${p.list.map((x, i) => {
+        const key = `${p.id}:${i}`;
+        return `<label><input type="checkbox" data-key="${esc(key)}"${checked[key] ? " checked" : ""}> <span>${esc(x)}</span></label>`;
+      }).join("")}</div><button class="btn wd-reset" data-group="${esc(p.id)}">Belgilarni tozalash</button></div>`;
+      return "";
+    };
+    app.innerHTML = `
+      <div class="lhead" style="--mc:var(--m2)"><div class="over">Mentorlar uchun · LEGO WeDo 2.0</div><h1>${esc(W.title)}</h1><p class="goal">${esc(W.intro)}</p></div>
+      <nav class="tabs" style="--mc:var(--m2)">${W.tabs.map((t) => `<a class="tab${t === tab ? " active" : ""}" href="#/wedo/${t.id}">${t.icon} ${esc(t.title)}</a>`).join("")}</nav>
+      <section class="wd-pane" style="--mc:var(--m2)">${tab.parts.map(part).join("")}</section>
+      <p class="note">Rasmiy LEGO Education hujjatlari (inglizcha) — <a href="#/resurslar">Resurslar &amp; Kitoblar</a> bo'limida.</p>`;
+    app.querySelectorAll(".wd-check input").forEach((cb) => cb.onchange = () => {
+      const c = store.get("wedo:check", {}); if (cb.checked) c[cb.dataset.key] = 1; else delete c[cb.dataset.key]; store.set("wedo:check", c);
+    });
+    app.querySelectorAll(".wd-reset").forEach((b) => b.onclick = () => {
+      const c = store.get("wedo:check", {}); Object.keys(c).forEach((k) => { if (k.startsWith(b.dataset.group + ":")) delete c[k]; }); store.set("wedo:check", c);
+      b.closest(".box").querySelectorAll("input").forEach((x) => { x.checked = false; });
+    });
+  }
+
   function route() {
     const hash = location.hash.replace(/^#\/?/, "");
     const parts = hash.split("/").filter(Boolean);
-    const navlink = document.querySelector(".navlink");
+    const navlink = document.querySelector(".navlink:not(.wedolink)");
     if (navlink) navlink.classList.toggle("active", parts[0] === "resurslar");
+    const wedolink = document.querySelector(".wedolink");
+    if (wedolink) wedolink.classList.toggle("active", parts[0] === "wedo");
 
     if (parts.length === 0) {
       home();
     } else if (parts[0] === "resurslar") {
       resources(parts[1]);
+    } else if (parts[0] === "wedo") {
+      wedo(parts[1]);
     } else if (parts.length === 1 && !isNaN(Number(parts[0]))) {
       grade(Number(parts[0]));
     } else if (parts.length >= 2 && !isNaN(Number(parts[0])) && !isNaN(Number(parts[1]))) {

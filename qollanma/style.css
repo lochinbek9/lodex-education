@@ -351,3 +351,24 @@ code, .blk { font: 600 13.5px ui-monospace, Menlo, Consolas, monospace; backgrou
 }
 .res-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
 .res-empty { text-align: center; padding: 48px 20px; color: var(--muted); font-size: 16px; grid-column: 1 / -1; }
+
+/* WeDo 2.0 spravochnigi (#/wedo) */
+a.tool.link { text-decoration: none; color: inherit; transition: border-color .15s; }
+a.tool.link:hover { border-color: var(--m2); }
+a.tool.link em { display: block; margin-top: 6px; font-style: normal; font-size: 13px; font-weight: 700; color: var(--m2); }
+.tabs a.tab { text-decoration: none; }
+.wd-blocks { display: grid; gap: 10px; }
+.wd-row { display: grid; grid-template-columns: minmax(180px, 240px) 1fr; gap: 14px; align-items: center; }
+.wd-row .pb { white-space: normal; text-align: center; }
+.wd-faq { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 8px 0; }
+.wd-faq summary { cursor: pointer; font-weight: 650; }
+.wd-faq ul { margin-top: 8px; }
+.wd-check { display: grid; gap: 8px; margin-bottom: 12px; }
+.wd-check label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.wd-check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--m2); }
+.wd-check input:checked + span { color: var(--muted); text-decoration: line-through; }
+.note { color: var(--muted); font-size: 14px; }
+@media (max-width: 720px) { .wd-row { grid-template-columns: 1fr; gap: 6px; } .wd-row .pb { justify-self: start; } }
+@media print { .wd-faq { break-inside: avoid; } .wd-faq > ul { display: block; } }
+/* Tor ekranda sarlavhadagi havolalar faqat belgi bilan ko'rinadi */
+@media (max-width: 720px) { .top .navlink span { display: none; } .top .navlink { padding: 5px 10px; } }
