@@ -66,7 +66,7 @@ export class Sim {
     this.listeners = [];
     this.paused = false;                // qadam rejimida fizika to'xtatiladi
     // Qaysi portga qaysi sensor ulangan (EV3 odatiy sozlamasi)
-    this.ports = { 1: null, 2: 'gyro', 3: 'color', 4: 'distance' };
+    this.ports = { 1: 'touch', 2: 'gyro', 3: 'color', 4: 'distance' };
     this.fieldBodies = [];
     this.fieldMeshes = [];
     this.boxes = [];
@@ -152,6 +152,7 @@ export class Sim {
     for (const s of [-1, 1]) { const w = add(wheelGeo, tyre, 0.01, WHEEL_D / 2 - 0.002, s * WHEEL_BASE / 2); w.rotation.x = Math.PI / 2; }
     add(new THREE.SphereGeometry(0.01, 16, 12), std(0x888888), -0.06, 0.01, 0);
     add(new THREE.BoxGeometry(0.02, 0.02, 0.02), std(0xcf222e), COLOR_OFFSET, 0.018, 0);
+    add(new THREE.BoxGeometry(0.008, 0.012, 0.072), std(0xd1242f), BODY.hx + 0.005, 0.026, 0);
     add(new THREE.BoxGeometry(0.015, 0.025, 0.05), std(0x1f2937), BODY.hx + 0.006, 0.05, 0);
     for (const s of [-1, 1]) { const e = add(new THREE.CylinderGeometry(0.008, 0.008, 0.004, 16), std(0x3b82f6), BODY.hx + 0.014, 0.05, s * 0.013); e.rotation.z = Math.PI / 2; }
     return g;
@@ -328,7 +329,17 @@ export class Sim {
       new THREE.Vector3(origin.x + fx * end, origin.y, origin.z + fz * end),
     ]);
 
+    // Tegish sensori (old bamper): 3 nuqtadan yaqin kontakt tekshiruvi
+    const rx = -fz, rz = fx;
+    let touch = false;
+    for (const lat of [-0.032, 0, 0.032]) {
+      const bOrig = { x: p.x + fx * (BODY.hx - 0.004) + rx * lat, y: 0.028, z: p.z + fz * (BODY.hx - 0.004) + rz * lat };
+      const bHit = this.world.castRay(new RAPIER.Ray(bOrig, { x: fx, y: 0, z: fz }), 0.022, true, undefined, undefined, undefined, this.robot);
+      if (bHit && (bHit.timeOfImpact ?? bHit.toi) <= 0.022) { touch = true; break; }
+    }
+
     this.sensors = {
+      touch,
       reflected,
       color: classify(r, g, b),
       distance,

@@ -7,7 +7,7 @@ const $ = id => document.getElementById(id);
 const PROGRAM_KEY = id => `robot-sim-program-v3:${id}`;   // v3: sensor bloklarida port bor
 const FIELD_KEY = 'robot-sim-field';
 const PORTS_KEY = 'robot-sim-ports';
-const SENSOR_NAME = { color: 'rang sensori', gyro: 'giroskop', distance: 'masofa sensori' };
+const SENSOR_NAME = { touch: 'tegish sensori', color: 'rang sensori', gyro: 'giroskop', distance: 'masofa sensori' };
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -163,7 +163,10 @@ loadProgramFor(field);
 // ---------- Ulanishlar (qaysi portga qaysi sensor) ----------
 try {
   const saved = JSON.parse(store.get(PORTS_KEY) || 'null');
-  if (saved) sim.ports = { 1: null, 2: null, 3: null, 4: null, ...saved };
+  if (saved) {
+    sim.ports = { 1: null, 2: null, 3: null, 4: null, ...saved };
+    if (!Object.values(sim.ports).includes('touch') && !sim.ports[1]) sim.ports[1] = 'touch';
+  }
 } catch (e) { /* odatiy sozlama */ }
 
 const wiringSelects = [...document.querySelectorAll('.wiring select')];
@@ -240,10 +243,10 @@ function showTask() {
   $('tTitle').textContent = t ? 'Topshiriq: ' + t.title : 'Erkin rejim';
   $('tText').textContent = t ? t.text : 'Bu maydonda topshiriq yo\'q: robotni bloklar yoki W A S D bilan sinab ko\'ring.';
   $('tProgWrap').style.display = t && t.type !== 'stopInZone' ? '' : 'none';
-  $('tProgLabel').textContent = t && t.type === 'boxes' ? 'Yuklar' : 'Nuqtalar';
+  $('tProgLabel').textContent = t && t.type === 'boxes' ? 'Yuklar' : t && t.type === 'sumo' ? 'Raqiblar' : 'Nuqtalar';
 }
 
-function totalFor(t) { return t.type === 'checkpoints' ? t.points.length : t.type === 'boxes' ? t.count : 1; }
+function totalFor(t) { return t.type === 'checkpoints' ? t.points.length : (t.type === 'boxes' || t.type === 'sumo') ? t.count : 1; }
 
 function resetTask() {
   Object.assign(task, { active: false, start: 0, progress: 0, done: false, stillSince: null });
@@ -290,6 +293,13 @@ sim.listeners.push(() => {
     if (!still) task.stillSince = null;
     else if (task.stillSince == null) task.stillSince = sim.time;
     else if (sim.time - task.stillSince >= 1) return finish(true, `Qizil rangda to'xtadi! Vaqt: ${elapsed.toFixed(1)} s`);
+  } else if (t.type === 'sumo') {
+    const rp = sim.position();
+    if (Math.hypot(rp.x, rp.z) > t.radius + 0.06) {
+      return finish(false, 'Robot ringdan chiqib ketdi! Oq chiziqda orqaga qaytish shartini tekshiring.');
+    }
+    task.progress = sim.boxPositions().filter(p => Math.hypot(p.x, p.z) > t.radius).length;
+    if (task.progress >= t.count) return finish(true, `G'alaba! Barcha raqiblar ringdan chiqarildi! Vaqt: ${elapsed.toFixed(1)} s`);
   }
 
   if (elapsed > t.limit) {
@@ -469,6 +479,7 @@ const pyBridge = {
   moveFor: wrapStop((s, p, t) => A().moveFor(s, p, t)),
   turn: wrapStop(d => A().turn(d)),
   wait: wrapStop(s => A().wait(s)),
+  touch: () => sim.sensors.touch,
   reflected: () => sim.sensors.reflected,
   colorName: () => sim.sensors.color,
   distance: () => sim.sensors.distance,
@@ -597,6 +608,7 @@ sim.listeners.push(() => {
 // ---------- Panel yangilanishi ----------
 function updatePanel() {
   const s = sim.sensors;
+  $('sTouch').textContent = s.touch ? 'bosilgan' : 'ochiq';
   $('sRefl').textContent = s.reflected;
   $('sColor').textContent = s.color;
   $('sDist').textContent = s.distance >= 255 ? '255' : s.distance.toFixed(1);

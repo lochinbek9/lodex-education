@@ -6,6 +6,7 @@
   const F = gen.forBlock;
 
   const SENSOR = {
+    touch: { cls: 'TouchSensor', name: 'touch' },
     color: { cls: 'ColorSensor', name: 'color' },
     gyro: { cls: 'GyroSensor', name: 'gyro' },
     distance: { cls: 'DistanceSensor', name: 'distance' },
@@ -35,6 +36,7 @@
   F.robot_forever = b => `while True:\n${gen.statementToCode(b, 'DO') || gen.INDENT + 'pass\n'}`;
   F.robot_wait_until = b => `while not (${gen.valueToCode(b, 'COND', O.NONE) || 'False'}):\n${gen.INDENT}wait(0.01)\n`;
 
+  F.sensor_touch = b => [`${sensorVar(b, 'touch')}.pressed()`, O.FUNCTION_CALL];
   F.sensor_reflected = b => [`${sensorVar(b, 'color')}.reflection()`, O.FUNCTION_CALL];
   F.sensor_color = b => [`${sensorVar(b, 'color')}.color()`, O.FUNCTION_CALL];
   F.sensor_color_is = b => [`${sensorVar(b, 'color')}.color() == Color.${COLORS[b.getFieldValue('COLOR')] || 'NONE'}`, O.RELATIONAL];

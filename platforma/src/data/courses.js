@@ -512,6 +512,15 @@ while True:
           ],
         },
         {
+          id: 'p11b', type: 'sim', mode: 'pyedit', title: 'Mini-Sumo turniri (Python): dohyo ustasi', minutes: 20, field: 'sumo',
+          task: "Tegish (1-port), rang (3-port) va masofa (4-port) sensorlaridan foydalanib, 90 soniya ichida 3 ta raqib kubni dohyo halqasidan tashqariga itarib chiqaring — o'zingiz oq chegaradan chiqib ketmang!",
+          hints: [
+            "Eng birinchi ustuvorlik — oq chegara himoyasi: if rang.reflection() > 55: bo'lsa darhol robot.move_for(0, -60, 0.7) bilan orqaga qayting va robot.turn(130) bilan buriling.",
+            "Agar oldingi bamper bosilsa (elif bamper.pressed():) yoki raqib juda yaqin bo'lsa (masofa.distance() < 55), robot.drive(85, 85) bilan to'liq quvvatda hujum qiling!",
+            "Aks holda else: robot.drive(35, -35) yozib, joyida aylanib ultratovush radari bilan keyingi raqibni qidiring.",
+          ],
+        },
+        {
           id: 'p12', type: 'quiz', title: 'Yakuniy MINDSTORMS EV3 va Python imtihoni', minutes: 6, passPercent: 60,
           questions: [
             { q: 'PD-regulyatordagi kd * (xato - eski_xato) hadining asosiy vazifasi nima?', options: ['Tebranish va chayqalishni so\'ndirish', 'Batareya kuchlanishini oshirish', 'Rang sensorini o\'chirish', 'Robotni to\'xtatib qo\'yish'], answer: 0 },
@@ -526,14 +535,282 @@ while True:
   ],
 };
 
+const ARDUINO = {
+  slug: 'arduino-asoslari',
+  title: 'Arduino va Elektronika asoslari',
+  subtitle: 'Elektr zanjiri, Om qonuni, datchiklar, servomotor va L298N mobil robotlarni C++ tilida dasturlash',
+  level: "Boshlang'ich – O'rta",
+  grade: '5–8 sinf',
+  free: true,
+  status: 'open',
+  color: 'from-amber-500 to-orange-500',
+  icon: 'chip',
+  modules: [
+    {
+      id: 'am1', title: 'Elektr zanjiri, Om qonuni va Breadboard',
+      lessons: [
+        {
+          id: 'a1', type: 'text', title: 'Elektr toki, Om qonuni va Breadboard sirlari', minutes: 8,
+          body: `Har qanday haqiqiy robotning yuragi — **elektronika** va **mikrokontroller**. Arduino platasiga birinchi detalni ulashdan oldin uchta asosiy fizik kattalikni suv quvuri misolida tushunib olaylik.
+
+## 1. Kuchlanish, Tok kuchi va Qarshilik
+
+| Kattalik | Belgisi | O'lchov birligi | Suv quvuri o'xshashi |
+|---|---|---|---|
+| **Kuchlanish** | \`U\` | Volt (\`V\`) | Suv minorasidagi bosim (Arduino pinida \`5V\`) |
+| **Tok kuchi** | \`I\` | Amper (\`A\`, \`mA\`) | Quvurdan oqib o'tayotgan suv miqdori |
+| **Qarshilik** | \`R\` | Om (\`Ω\`, \`kΩ\`) | Quvurning tor joyi — oqimni cheklovchi **rezistor** |
+
+Ushbu uch kattalik **Om qonuni** bilan bog'langan: \`I = U / R\` (yoki \`R = U / I\`).
+
+## 2. Nima uchun LED chiroqqa albatta rezistor kerak?
+
+Oddiy qizil svetodiod (**LED**) taxminan \`2 V\` kuchlanish va \`15 mA\` (\`0.015 A\`) tokda yorqin yonadi. Arduino raqamli pini esa \`5 V\` beradi! Agar LEDni to'g'ridan-to'g'ri ulasangiz, ortiqcha tok kristallni bir lahzada kuydiradi.
+
+Kerakli rezistorni Om qonuni bilan hisoblaymiz:
+- Ortiqcha kuchlanish: \`5 V - 2 V = 3 V\`
+- Qarshilik: \`R = 3 V / 0.015 A = 200 Ω\` → eng yaqin standart nominal **\`220 Ω\`** (qizil-qizil-jigarrang halqalar)!
+
+## 3. LED qutblari va Breadboard (Maket platasi)
+
+- **LED qutblari:** Uzun oyog'i — **Anod (\`+\`)** signal piniga rezistor orqali ulanadi; kalta oyog'i — **Katod (\`-\`)** doim **\`GND\`** (umumiy minus) ga ulanadi.
+- **Breadboard qoidasi:** Plataning chetidagi uzun \`+\` va \`-\` yo'laklar (shinalar) **bo'ylama** ulangan, o'rtadagi \`a–e\` va \`f–j\` kataklar esa har bir raqamli qatorda **5 tadan ko'ndalang** ulangan. O'rtadagi ariqcha mikrosxema va tugmalarni qisqa tutashuvsiz o'rnatish uchun ajratilgan.`,
+        },
+        {
+          id: 'a2', type: 'match', title: "Elektronika kattaliklari va qismlarini moslang", minutes: 5,
+          intro: "Chap ustundagi elektronika tushunchasini bosing, so'ng o'ng ustundan uning aniq ta'rifini tanlang.",
+          pairs: [
+            { left: 'Kuchlanish (U)', right: 'Volt (V) da o\'lchanadigan elektr bosimi' },
+            { left: 'Tok kuchi (I)', right: 'Amper (A) da o\'lchanadigan zaryadlar oqimi' },
+            { left: '220 Ω rezistor', right: '5V pinda LED kuyib qolmasligi uchun tokni cheklaydi' },
+            { left: 'Anod (+)', right: 'Svetodiodning uzun (musbat) oyog\'i' },
+            { left: 'GND (Ground)', right: 'Sxemadagi barcha qismlar ulanadigan 0V umumiy minus' },
+          ],
+        },
+        {
+          id: 'a3', type: 'quiz', title: 'Sinov: Elektr zanjiri va xavfsizlik', minutes: 5, passPercent: 60,
+          questions: [
+            { q: 'Om qonunining to\'g\'ri formulasi qaysi?', options: ['I = U / R', 'I = U + R', 'R = U * I', 'U = I / R'], answer: 0 },
+            { q: 'LEDning qaysi oyog\'i GND (minus) shinasiga ulanadi?', options: ['Uzun oyog\'i (Anod)', 'Kalta oyog\'i (Katod)', 'Ikkalasi ham 5V ga ulanadi', 'Farqi yo\'q'], answer: 1 },
+            { q: 'Arduino 5V piniga qizil LED ulaganda qanday rezistor eng mos keladi?', options: ['0 Ω (to\'g\'ridan-to\'g\'ri sim)', '220 Ω – 330 Ω', '10 MegaOm', 'Rezistor faqat motor uchun kerak'], answer: 1 },
+            { q: 'Manbaning +5V va GND simlari hech qanday yuklamasiz bir-biriga tegib ketsa nima yuz beradi?', options: ['Qisqa tutashuv (Short Circuit) — plata qiziydi va o\'chadi', 'LED yashil yonadi', 'Batareya quvvati ikki barobar oshadi', 'Hech narsa bo\'lmaydi'], answer: 0 },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'am2', title: 'Arduino Uno va Raqamli (Digital) boshqaruv',
+      lessons: [
+        {
+          id: 'a4', type: 'text', title: 'Arduino Uno portlari, C++ tuzilmasi va Aqlli Svetofor', minutes: 10,
+          body: `**Arduino Uno** — ATmega328P mikrokontrolleriga asoslangan ochiq muhandislik platasi. Uni **Tinkercad Circuits** yoki **Wokwi** virtual laboratoriyasida bepul sinashingiz ham, real to'plamda dasturlashingiz ham mumkin.
+
+## 1. Plataning 3 ta asosiy portlar guruhi
+
+- **Power (Quvvat):** \`5V\`, \`3.3V\`, \`GND\` (3 ta port) va tashqi akkumulyator uchun \`Vin\` (\`7–12V\`).
+- **Digital (\`0–13\`):** Raqamli kirish/chiqish pinlari. Faqat ikki holatni biladi: **\`HIGH\` (\`5V\`, mantiqiy \`1\`)** va **\`LOW\` (\`0V\`, mantiqiy \`0\`)**. \`0 (RX)\` va \`1 (TX)\` kompyuter bilan aloqa uchun band bo'lgani sababli ularga LED/tugma ulamang!
+- **Analog In (\`A0–A5\`):** O'zgaruvchan kuchlanishli sensorlarni o'qish portlari.
+
+## 2. Har bir Arduino (C++) dasturining 2 ta yuragi
+
+\`\`\`cpp
+const int QIZIL = 10;
+const int SARIQ = 9;
+const int YASHIL = 8;
+const int TUGMA = 2;
+
+void setup() {
+  // Plata yonganda FAQAT 1 MARTA bajariladi
+  pinMode(QIZIL, OUTPUT);
+  pinMode(SARIQ, OUTPUT);
+  pinMode(YASHIL, OUTPUT);
+  pinMode(TUGMA, INPUT_PULLUP); // ichki 20 kΩ rezistor bilan tugma!
+}
+
+void loop() {
+  // Plata o'chguncha CHEKSIZ TAKRORLANADI
+  if (digitalRead(TUGMA) == LOW) { // INPUT_PULLUP da bosilganda LOW bo'ladi!
+    digitalWrite(YASHIL, LOW);
+    digitalWrite(SARIQ, HIGH);
+    delay(1000);
+    digitalWrite(SARIQ, LOW);
+    digitalWrite(QIZIL, HIGH);     // Piyoda o'tishi uchun qizil chiroq
+    delay(4000);
+    digitalWrite(QIZIL, LOW);
+  } else {
+    digitalWrite(YASHIL, HIGH);    // Odatiy holatda yashil chiroq
+  }
+}
+\`\`\`
+
+> **Muhim sir:** \`INPUT_PULLUP\` rejimida tugmaning bir oyog'i pinga (\`2\`), ikkinchi oyog'i to'g'ridan-to'g'ri \`GND\` ga ulanadi — tashqi rezistor ham kerak bo'lmaydi!`,
+        },
+        {
+          id: 'a5', type: 'match', title: 'Arduino C++ buyruqlarini vazifasi bilan juftlang', minutes: 5,
+          intro: 'Har bir C++ funksiyasi va rejimini uning bajaradigan ishi bilan bog\'lang.',
+          pairs: [
+            { left: 'void setup()', right: 'Plata yonganda faqat bir marta ishga tushuvchi sozlash bloki' },
+            { left: 'pinMode(8, OUTPUT)', right: '8-raqamli pinni signal chiqaruvchi rejimga o\'tkazadi' },
+            { left: 'digitalWrite(8, HIGH)', right: '8-pinga +5V kuchlanish berib chiroqni yoqadi' },
+            { left: 'digitalRead(2)', right: '2-pindagi tugma bosilgan yoki yo\'qligini (0/1) o\'qiydi' },
+            { left: 'delay(1000)', right: 'Mikrokontrollerni 1000 millisekund (1 s) kutdiradi' },
+          ],
+        },
+        {
+          id: 'a6', type: 'quiz', title: 'Sinov: Raqamli portlar va C++ sintaksisi', minutes: 5, passPercent: 60,
+          questions: [
+            { q: 'Arduino C++ tilida deyarli har bir buyruq qatori qanday belgi bilan tugaydi?', options: ['Nuqtali vergul ; bilan', 'Ikki nuqta : bilan', 'Undov belgisi ! bilan', 'Hech qanday belgi qo\'yilmaydi'], answer: 0 },
+            { q: 'Nima uchun 0 (RX) va 1 (TX) pinlariga odatda LED yoki tugma ulanmaydi?', options: ['Ular kuydirib yuboradi', 'Ular USB orqali kompyuter bilan dastur yuklash va Serial aloqa uchun band', 'Ular faqat 12V beradi', 'Ularda tok yo\'q'], answer: 1 },
+            { q: 'pinMode(2, INPUT_PULLUP) rejimida ulangan tugma BOSILGANDA digitalRead(2) qanday qiymat qaytaradi?', options: ['LOW (0)', 'HIGH (1)', '1023', '255'], answer: 0 },
+            { q: 'delay(2500); buyrug\'i dasturni necha soniyaga to\'xtatib turadi?', options: ['25 soniya', '2.5 soniya', '0.25 soniya', '250 soniya'], answer: 1 },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'am3', title: 'Analog signallar, PWM va Aqlli Sensorlar',
+      lessons: [
+        {
+          id: 'a7', type: 'text', title: 'ADC (0–1023), PWM (~0–255) va HC-SR04 Ultratovush radari', minutes: 12,
+          body: `Tabiatdagi yorug'lik, harorat va masofa faqat «bor/yo'q» emas, balki uzluksiz o'zgaruvchan (**analog**) miqdorlardir.
+
+## 1. Analog kirish (ADC) va ShIM chiqish (PWM) farqi
+
+| Yo'nalish | Pinlar | Funksiya | Diapazon | Izoh |
+|---|---|---|---|---|
+| **Analog kirish (ADC)** | \`A0 – A5\` | \`analogRead(A0)\` | **\`0 .. 1023\`** (10-bit) | \`0V → 0\`, \`2.5V → 512\`, \`5V → 1023\` |
+| **PWM chiqish (ShIM)** | \`~3, ~5, ~6, ~9, ~10, ~11\` | \`analogWrite(9, x)\` | **\`0 .. 255\`** (8-bit) | LED yorqinligi va motor tezligini silliq o'zgartiradi! |
+
+\`0..1023\` ni \`0..255\` ga o'tkazish uchun tayyor proporsiya funksiyasi bor: \`int yorqinlik = map(analogRead(A0), 0, 1023, 0, 255);\`.
+
+## 2. HC-SR04 Ultratovush masofa sensori (Avtomobil parktronigi)
+
+Datchik ko'rshapalak exolokatsiyasidek ishlaydi: **\`TRIG\`** oyog'i \`10 mks\` ultratovush yuboradi, to'siqdan qaytgan aks-sadoni **\`ECHO\`** oyog'i ushlaydi. Tovush tezligi \`0.034 sm/mks\` bo'lgani va tovush **borib-qaytgani** uchun masofa 2 ga bo'linadi:
+
+\`\`\`cpp
+const int TRIG = 9;
+const int ECHO = 10;
+const int BUZZER = 6;
+
+void setup() {
+  pinMode(TRIG, OUTPUT);
+  pinMode(ECHO, INPUT);
+  pinMode(BUZZER, OUTPUT);
+  Serial.begin(9600); // Kompyuter ekraniga ma'lumot uzatishni yoqish
+}
+
+long masofaSm() {
+  digitalWrite(TRIG, LOW);  delayMicroseconds(2);
+  digitalWrite(TRIG, HIGH); delayMicroseconds(10);
+  digitalWrite(TRIG, LOW);
+  long vaqt = pulseIn(ECHO, HIGH, 30000); // mks
+  if (vaqt == 0) return 400;
+  return vaqt * 0.034 / 2;
+}
+
+void loop() {
+  long sm = masofaSm();
+  Serial.print("Masofa: "); Serial.print(sm); Serial.println(" sm");
+  if (sm < 15) tone(BUZZER, 1200, 100); // Yaqinlashsa signal chalish!
+  delay(120);
+}
+\`\`\``,
+        },
+        {
+          id: 'a8', type: 'match', title: 'Analog, PWM va Sensor funksiyalarini moslang', minutes: 5,
+          intro: 'Funksiyalar va diapazonlarni ularning aniq texnik ma\'nosi bilan birlashtiring.',
+          pairs: [
+            { left: 'analogRead(A0)', right: '0V..5V kuchlanishni 0 dan 1023 gacha songa aylantiradi' },
+            { left: 'analogWrite(6, 128)', right: '~6 PWM pinida 50% quvvat (yarim yorqinlik/tezlik) beradi' },
+            { left: 'pulseIn(ECHO, HIGH)', right: 'Ultratovush aks-sadosi qaytgan vaqtni mikrosekundda o\'lchaydi' },
+            { left: 'Serial.begin(9600)', right: 'Kompyuter Serial Monitori bilan 9600 bod tezlikda aloqa ochadi' },
+            { left: 'tone(6, 1000)', right: 'Pyezo-buzzerga 1000 Gers chastotali tovush chiqaradi' },
+          ],
+        },
+        {
+          id: 'a9', type: 'quiz', title: 'Sinov: ADC, PWM va Ultratovush hisoblari', minutes: 6, passPercent: 60,
+          questions: [
+            { q: 'Arduino Uno\'da analogRead(A0) funksiyasi qaytaradigan eng katta son nechaga teng?', options: ['255', '1023', '5', '180'], answer: 1 },
+            { q: 'Qaysi pinlarda analogWrite() (PWM) ishlaydi?', options: ['Oldida tilda (~) belgisi bor 3, 5, 6, 9, 10, 11 pinlarda', 'Faqat 0 va 1 pinlarda', 'Faqat GND portida', 'Faqat 13-pinda'], answer: 0 },
+            { q: 'HC-SR04 formulasidagi vaqt * 0.034 / 2 ifodasida nima uchun natija 2 ga bo\'linadi?', options: ['Chunki 2 ta ko\'zchasi bor', 'Tovush to\'siqqacha borib va orqaga qaytib 2 marta yo\'l bosgani uchun', '5V ni 2.5V qilish uchun', 'Tezlikni sekinlashtirish uchun'], answer: 1 },
+            { q: 'Fotorezistor (LDR) ustiga qorong\'ilik tushganda uning elektr qarshiligi qanday o\'zgaradi?', options: ['Keskin ortadi', 'Nolga tushadi', 'O\'zgarmaydi', 'Manfiy bo\'ladi'], answer: 0 },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'am4', title: 'Motor drayverlar, Mobil Robotlar va Yakuniy Imtihon',
+      lessons: [
+        {
+          id: 'a10', type: 'text', title: 'SG90 Servomotor, L298N H-ko\'prik va Avtonom Arduino roboti', minutes: 12,
+          body: `Arduino raqamli pini eng ko'pi bilan **\`20–40 mA\`** tok bera oladi, g'ildirakli **TT-motor** esa yurishi uchun **\`250–800 mA\`** tok so'raydi! Demak, motorni pinga to'g'ridan-to'g'ri ulash platani kuydiradi. Buning yechimi — **Servomotor** va **H-ko'prik motor drayveri (L298N / L293D)**.
+
+## 1. SG90 Servomotor — aniq burchak ustasi (\`0° .. 180°\`)
+
+Servomotor ichida tishli reduktor va burchak sensori bor. Uni \`<Servo.h>\` kutubxonasi bilan boshqaramiz (\`Jigarrang → GND\`, \`Qizil → 5V\`, \`To'q sariq → 3-pin\`):
+\`\`\`cpp
+#include <Servo.h>
+Servo radar;
+// setup ichida: radar.attach(3);
+// loop ichida:  radar.write(90); // to'g'riga qaraydi!
+\`\`\`
+
+## 2. L298N H-ko'prik va «Common GND» oltin qoidasi
+
+**L298N** drayveri kichik Arduino buyruqlarini olib, \`2 × 18650\` (\`7.4 V\`) akkumulyatorning katta kuchini ikkita motorga uzatadi va qutbni teskari almashtirib orqaga ham yurgizadi!
+
+> **Oltin qoida (Common GND):** Akkumulyatorning \`-\` simi L298N \`GND\` siga VA u yerdan bitta sim **Arduino \`GND\`** portiga **shartli ravishda** ulanishi kerak! Umumiy minussiz drayver Arduino signallarini sezmaydi.
+
+## 3. Avtonom robot uchun universal \`tank()\` funksiyasi
+
+\`\`\`cpp
+const int ENA = 5, IN1 = 7, IN2 = 8;   // Chap motor (ENA — PWM!)
+const int ENB = 6, IN3 = 11, IN4 = 12; // O'ng motor (ENB — PWM!)
+
+void tank(int chap, int ong) {
+  chap = constrain(chap, -255, 255);
+  ong  = constrain(ong,  -255, 255);
+  digitalWrite(IN1, chap >= 0 ? HIGH : LOW);
+  digitalWrite(IN2, chap >= 0 ? LOW  : HIGH);
+  analogWrite(ENA, abs(chap));
+
+  digitalWrite(IN3, ong >= 0 ? HIGH : LOW);
+  digitalWrite(IN4, ong >= 0 ? LOW  : HIGH);
+  analogWrite(ENB, abs(ong));
+}
+// Endi tank(200, 200) — oldinga, tank(-180, 180) — joyida chapga burilish!
+\`\`\``,
+        },
+        {
+          id: 'a11', type: 'match', title: 'Mobil robot modullarini vazifasi bilan moslang', minutes: 5,
+          intro: 'Haqiqiy Arduino g\'ildirakli robotining har bir qismini o\'z vazifasi bilan bog\'lang.',
+          pairs: [
+            { left: 'L298N H-ko\'prik drayveri', right: 'Arduino signali asosida 2 ta DC motor yo\'nalishi va PWM tezligini boshqaradi' },
+            { left: 'SG90 Servomotor', right: '0° dan 180° gacha buyurilgan aniq burchakka buriladi' },
+            { left: 'TCRT5000 IQ datchik', right: 'Infraqizil nur yordamida pol ustidagi qora chiziqni sezadi' },
+            { left: '2 × 18650 akkumulyator', right: 'Motorlar uchun zarur 7.4V kuchlanish va yuqori tok yetkazib beradi' },
+            { left: 'Common GND ulanishi', right: 'Batareya minusi va Arduino GND portini yagona 0V nuqtaga birlashtiradi' },
+          ],
+        },
+        {
+          id: 'a12', type: 'quiz', title: 'Yakuniy Arduino va Elektronika imtihoni', minutes: 7, passPercent: 60,
+          questions: [
+            { q: 'Nima uchun DC kollektorli motorni Arduino raqamli piniga to\'g\'ridan-to\'g\'ri ulab bo\'lmaydi?', options: ['Motor 250–800 mA tok tortadi va 40 mA chegarali Arduino pinini kuydiradi', 'Arduino faqat o\'zgaruvchan 220V beradi', 'Motor faqat Wi-Fi orqali ishlaydi', 'DC motorda sim bo\'lmaydi'], answer: 0 },
+            { q: 'Akkumulyator, L298N drayveri va Arduino Uno birgalikda ishlashi uchun qaysi ulanish SHART?', options: ['Common GND — batareya minusi, L298N GND va Arduino GND bitta nuqtada birlashtiriladi', '5V va GND qisqa tutashtiriladi', 'RX va TX bir-biriga ulanadi', 'Barcha analog pinlar 5V ga ulanadi'], answer: 0 },
+            { q: 'Yuqoridagi tank(chap, ong) funksiyasida robotni joyida o\'ngga (soat strelkasi bo\'ylab) aylantirish uchun qanday chaqiriladi?', options: ['tank(180, -180)', 'tank(0, 0)', 'tank(200, 200)', 'tank(-200, -200)'], answer: 0 },
+            { q: 'SG90 servomotorini o\'rta (to\'g\'ri) holatga keltirish uchun Servo kutubxonasida qaysi burchak yoziladi?', options: ['radar.write(90);', 'radar.write(1023);', 'radar.write(500);', 'digitalWrite(3, HIGH);'], answer: 0 },
+            { q: '5V zanjirda 2V tushuvchi LED orqali 15 mA (0.015 A) tok o\'tishi uchun R = (5 - 2) / 0.015 nechaga teng?', options: ['200 Ω (standart 220 Ω)', '20 Ω', '2000 Ω', '5 Ω'], answer: 0 },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
 export const COURSES = [
   VR,
   EV3_PY,
-  {
-    slug: 'arduino-asoslari', title: 'Arduino asoslari',
-    subtitle: 'Elektronika va mikrokontrollerlar: LED, tugma, sensorlar va servo motor',
-    level: "Boshlang'ich", status: 'soon', color: 'from-amber-500 to-orange-500', icon: 'chip', modules: [],
-  },
+  ARDUINO,
 ];
 
 // Tarjima: tuzilma (id, tur, javob indekslari, simulyator maydoni) shu fayldan, matnlar tarjima faylidan

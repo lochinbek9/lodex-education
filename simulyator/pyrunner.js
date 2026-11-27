@@ -57,6 +57,16 @@ class Robot:
         await _sim.turn(degrees)
 
 
+class TouchSensor:
+    def __init__(self, port):
+        _check('touch', port)
+        self.port = str(port)
+
+    def pressed(self):
+        _check('touch', self.port)
+        return bool(_sim.touch())
+
+
 class ColorSensor:
     def __init__(self, port):
         _check('color', port)

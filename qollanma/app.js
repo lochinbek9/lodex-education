@@ -145,8 +145,11 @@
     crumbs.innerHTML = `<a href="#/">Sinflar</a> › <a href="#/${gid}">${gid}-sinf</a> › ${n}-dars`;
     document.title = `${n}-dars: ${l.t} — ${gid}-sinf`;
     const tabs = [["reja", "📋 Dars rejasi"], ...(l.topic ? [["mavzu", "📖 Mavzu"]] : []), ["amaliy", "🛠 Amaliy qo'llanma"], ["savol", "💬 Savollar"], ["test", "✅ Test"], ["oyin", "🎮 O'yin"], ["video", "▶ Video"], ["uy", "🏠 Uy vazifasi"]];
-    const simFields = { 8: "square", 12: "maze", 14: "oval", 15: "oval", 16: "oval", 19: "complex", 20: "color", 21: "cargo", 22: "oval&mode=pyedit", 24: "complex" };
-    const simHref = gid === 7 ? `../simulyator/index.html${simFields[n] ? "?field=" + simFields[n] : ""}` : null;
+    const simFields7 = { 8: "square", 9: "free", 12: "maze", 14: "oval", 15: "oval", 16: "oval", 19: "complex", 20: "color", 21: "cargo", 22: "oval&mode=pyedit", 23: "sumo", 24: "complex" };
+    const simFields8 = { 1: "free", 2: "square", 3: "oval", 4: "complex", 5: "cargo", 6: "sumo", 7: "cargo", 8: "complex" };
+    const simHref = gid === 7
+      ? `../simulyator/index.html${simFields7[n] ? "?field=" + simFields7[n] : ""}`
+      : (gid === 8 && simFields8[n] ? `../simulyator/index.html?field=${simFields8[n]}&mode=pyedit` : null);
     app.innerHTML = `
       <div style="--mc:var(--${m.color})">
       <div class="lhead"><div class="over">${esc(m.title)} · ${Math.ceil(n / 2)}-hafta · ${n}-dars · ${l.min || 45} daqiqa</div>
@@ -253,10 +256,10 @@
 
     const gradeList = [
       { id: "all", label: "Barcha yoshlar" },
-      { id: "2–3-sinf", label: "2–3-sinf (WeDo / Scratch)" },
+      { id: "2–3-sinf", label: "1–3-sinf (WeDo / Scratch)" },
       { id: "4–5-sinf", label: "4–5-sinf (Tinkercad / Bloklar)" },
-      { id: "6–7-sinf", label: "6-sinf (Arduino C++)" },
-      { id: "7-sinf", label: "7-sinf (MINDSTORMS EV3)" },
+      { id: "6–7-sinf", label: "6–8-sinf (Arduino / ESP32)" },
+      { id: "7-sinf", label: "7–8-sinf (MINDSTORMS EV3 / Python)" },
       { id: "Barcha sinflar", label: "Umumiy / Mentorlar uchun" }
     ];
 

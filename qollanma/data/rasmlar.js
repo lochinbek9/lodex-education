@@ -3,6 +3,16 @@
 // Rasmni almashtirish: commons.wikimedia.org dan fayl topib, nomini f ga yozing va muallif bilan litsenziyani yangilang.
 (function () {
   const R = {
+    "1.1": { f: "Honda ASIMO (ver. 2011) 2011 Tokyo Motor Show.jpg", a: "Morio", lic: "CC BY-SA 3.0", c: "ASIMO — inson kabi qadam tashlaydigan do'stona robot" },
+    "1.2": { f: "Robot Vacuum - Charging (50841204983).jpg", a: "ajay_suresh", lic: "CC BY 2.0", c: "Uy yordamchisi: robot-changyutgich xonani o'zi tozalaydi" },
+    "1.10": { f: "Taipei 101 Tuned Mass Damper 2010.jpg", a: "Armand du Plessis", lic: "CC BY 3.0", c: "Mustahkam minoralar tebranish va zilzilaga bardosh beradi" },
+    "1.12": { f: "Formel3 racing car amk.jpg", a: "AngMoKio", lic: "CC BY-SA 2.5", c: "G'ildirak va o'q mexanizmi — poyga mashinasining asosi" },
+    "1.15": { f: "Lego technic gears.jpg", a: "Oz1sej", lic: "Public domain", c: "Tishli g'ildiraklar: bittasi aylansa, ikkinchisini ham aylantiradi" },
+    "1.16": { f: "Tower crane, close-up.jpg", a: "High Contrast", lic: "CC BY 3.0 DE", c: "Minora krani g'altak va arqon yordamida og'ir yuk ko'taradi" },
+    "1.17": { f: "Lego WeDo 2.0 Motor and Sensors.jpg", a: "Klaus-Dieter Keller", lic: "CC0", c: "LEGO WeDo 2.0 to'plami: Smarthub, motor va datchiklar" },
+    "1.18": { f: "Traffic Light, Vienna.jpg", a: "John Samuel", lic: "CC BY-SA 4.0", c: "Aqlli svetofor: ranglar ketma-ket va kutish bloki bilan almashadi" },
+    "1.21": { f: "Lego WeDo 2.0 Milo part C.jpg", a: "Klaus-Dieter Keller", lic: "CC0", c: "Milo tadqiqotchi roveri — bolajonlarning ilk yuruvchi roboti" },
+    "1.24": { f: "Сhildren's robotics 3.jpg", a: "Alena Nesterova", lic: "CC BY 4.0", c: "1-sinf kichik muhandislari ilk robototexnika festivalida" },
     "2.1": { f: "Honda ASIMO (ver. 2011) 2011 Tokyo Motor Show.jpg", a: "Morio", lic: "CC BY-SA 3.0", c: "ASIMO — yura oladigan, zinadan chiqadigan odamsimon robot" },
     "2.2": { f: "Factory Automation Robotics Palettizing Bread.jpg", a: "KUKA Roboter GmbH, Bachmann", lic: "Public domain", c: "Zavod robotlari mahsulotni taxlamoqda" },
     "2.3": { f: "Robot Vacuum - Charging (50841204983).jpg", a: "ajay_suresh", lic: "CC BY 2.0", c: "Robot changyutgich: datchigi, motori, batareyasi va dasturi bor" },
@@ -78,7 +88,15 @@
     "7.12": { f: "Hedge maze in Parque São Roque da Lameira 4.jpg", a: "Joseolgon", lic: "CC0", c: "Labirint yo'laklari — ultratovush va giroskop uchun sinov maydoni" },
     "7.15": { f: "Formel3 racing car amk.jpg", a: "AngMoKio", lic: "CC BY-SA 2.5", c: "Proporsional boshqaruv robotga trassada poyga mashinasidek silliq yurish beradi" },
     "7.20": { f: "Сhildren's robotics 3.jpg", a: "Alena Nesterova", lic: "CC BY 4.0", c: "WRO uslubidagi musobaqa maydonida avtonom robot sinovi" },
-    "7.24": { f: "Lego Mindstorms EV3 Robot.jpg", a: "Javier Leiva", lic: "CC BY-SA 4.0", c: "7-sinf MINDSTORMS Chempionati: yakuniy turnirga shay robot" }
+    "7.24": { f: "Lego Mindstorms EV3 Robot.jpg", a: "Javier Leiva", lic: "CC BY-SA 4.0", c: "7-sinf MINDSTORMS Chempionati: yakuniy turnirga shay robot" },
+    "8.1": { f: "Lego Mindstorms EV3 brick.jpg", a: "Klaus-Dieter Keller", lic: "CC BY-SA 3.0", c: "EV3 Intelligent Brick: MicroPython va obyektga yo'naltirilgan dasturlash" },
+    "8.4": { f: "Formel3 racing car amk.jpg", a: "AngMoKio", lic: "CC BY-SA 2.5", c: "To'liq PID-regulyator robotga poyga trassasida maksimal aniqlik beradi" },
+    "8.6": { f: "Lego Mindstorms EV3 Robot.jpg", a: "Javier Leiva", lic: "CC BY-SA 4.0", c: "Mini-Sumo jangovar roboti: holatlar mashinasi (FSM) va sensorlar" },
+    "8.11": { f: "Robot chassis model.jpg", a: "Creative Tools", lic: "CC BY 2.0", c: "Differensial yuritmali Arduino g'ildirakli robot platformasi" },
+    "8.13": { f: "HC-SR04 ultrasonic sensor.jpg", a: "Wikimedia Commons", lic: "CC BY-SA 4.0", c: "SG90 servomotor ustiga o'rnatiladigan HC-SR04 ultratovush radari" },
+    "8.16": { f: "NASA Mars Rover.jpg", a: "NASA/JPL/Cornell University", lic: "Public domain", c: "Avtonom qutqaruvchi rover — to'siqlarni aylanib o'tuvchi murakkab tizim" },
+    "8.19": { f: "Arduino Uno - R3.jpg", a: "Arduino LLC", lic: "CC BY-SA 3.0", c: "Mikrokontrollerlar evolyutsiyasi: Arduino Uno'dan ikki yadroli Wi-Fi ESP32'gacha" },
+    "8.24": { f: "Сhildren's robotics 3.jpg", a: "Alena Nesterova", lic: "CC BY 4.0", c: "8-sinf «RoboFest Expo»: muhandislik loyihalari va bitiruv himoyasi" }
   };
   Object.keys(R).forEach((k) => {
     const [g, n] = k.split(".").map(Number);

@@ -77,6 +77,8 @@ wait(soniya)
 rang = ColorSensor(Port.S3)
 rang.reflection()              # 0…100
 rang.color() == Color.RED      # BLACK WHITE RED YELLOW GREEN BLUE
+tegish = TouchSensor(Port.S1)
+tegish.pressed()               # True / False
 masofa = DistanceSensor(Port.S4)
 masofa.distance()              # sm, hech narsa yo'q bo'lsa 255
 giro = GyroSensor(Port.S2)
@@ -117,6 +119,7 @@ print(...) yoki screen.print(...)  # robot ekraniga</pre>
         <div class="panel sensors">
           <h3>Sensorlar va portlar</h3>
           <table>
+            <tr><td class="port" data-port-of="touch">1</td><td>Tegish sensori</td><td><b id="sTouch">–</b></td></tr>
             <tr><td class="port" data-port-of="color">3</td><td>Rang sensori — yorug'lik</td><td><b id="sRefl">–</b> %</td></tr>
             <tr><td class="port" data-port-of="color">3</td><td>Rang sensori — rang</td><td><b id="sColor">–</b></td></tr>
             <tr><td class="port" data-port-of="distance">4</td><td>Masofa sensori</td><td><b id="sDist">–</b> sm</td></tr>
@@ -126,6 +129,7 @@ print(...) yoki screen.print(...)  # robot ekraniga</pre>
           </table>
           <div class="wiring" title="Sensor qaysi portga ulanganini o'zgartirish">
             <span class="wl">Ulanishlar:</span>
+            <label>tegish <select data-sensor="touch"></select></label>
             <label>rang <select data-sensor="color"></select></label>
             <label>giroskop <select data-sensor="gyro"></select></label>
             <label>masofa <select data-sensor="distance"></select></label>

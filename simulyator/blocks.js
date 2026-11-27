@@ -86,6 +86,9 @@
     { type: 'robot_wait_until', message0: '%1 bo\'lguncha kutish', args0: [{ type: 'input_value', name: 'COND', check: 'Boolean' }],
       inputsInline: true, previousStatement: null, nextStatement: null, colour: C_CTRL },
 
+    { type: 'sensor_touch', message0: 'tegish sensori %1 bosilgan', args0: [PORT_ARG], output: 'Boolean', colour: C_SENSOR,
+      tooltip: 'Old bamper devor yoki yukka tekkanda "rost" qaytaradi (1-port)' },
+
     { type: 'sensor_reflected', message0: 'rang sensori %1 : yorug\'lik %%', args0: [PORT_ARG], output: 'Number', colour: C_SENSOR,
       tooltip: 'Qaytgan yorug\'lik: qora ≈ 5, oq ≈ 100' },
 
@@ -137,6 +140,7 @@
   F.robot_wait_until = b => `while (!(${gen.valueToCode(b, 'COND', O.NONE) || 'false'})) { await api.tick(); }\n`;
   // api.read port to'g'riligini tekshiradi va xato bo'lsa shu blokni ko'rsatadi
   const rd = (b, type) => `api.read('${type}', ${gen.quote_(b.getFieldValue('PORT'))}, ${gen.quote_(b.id)})`;
+  F.sensor_touch = b => [`${rd(b, 'touch')}.touch`, O.MEMBER];
   F.sensor_reflected = b => [`${rd(b, 'color')}.reflected`, O.MEMBER];
   F.sensor_color = b => [`${rd(b, 'color')}.color`, O.MEMBER];
   F.sensor_color_is = b => [`(${rd(b, 'color')}.color === ${gen.quote_(b.getFieldValue('COLOR'))})`, O.EQUALITY];
@@ -161,6 +165,7 @@
         { kind: 'block', type: 'robot_stop' },
       ] },
       { kind: 'category', name: 'Sensorlar', colour: C_SENSOR, contents: [
+        { kind: 'block', type: 'sensor_touch', fields: { PORT: '1' } },
         { kind: 'block', type: 'sensor_reflected', fields: { PORT: '3' } },
         { kind: 'block', type: 'sensor_color', fields: { PORT: '3' } },
         { kind: 'block', type: 'sensor_color_is', fields: { PORT: '3' } },

@@ -216,4 +216,43 @@ export const FIELDS = [
       } }),
       stop(), print('Qizil topildi!')),
   },
+  {
+    id: 'sumo', name: 'Musobaqa: Mini-Sumo',
+    start: { x: -0.22, z: 0, yaw: 0 },
+    boxes: [{ x: 0.22, z: 0 }, { x: 0.04, z: -0.26 }, { x: 0.04, z: 0.26 }],
+    draw(g, X, Z) {
+      g.fillStyle = '#dfe5ec';
+      g.fillRect(0, 0, g.canvas.width, g.canvas.height);
+      // Qora Sumo dohyosi va oq chegara halqasi (tashqi radius = 54 sm)
+      g.fillStyle = '#161b22';
+      g.beginPath(); g.arc(X(0), Z(0), 0.54 * PX, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = '#ffffff'; g.lineWidth = 36;
+      g.beginPath(); g.arc(X(0), Z(0), 0.522 * PX, 0, Math.PI * 2); g.stroke();
+      // Markaziy shikiri chiziqlari
+      g.strokeStyle = '#d1242f'; g.lineWidth = 10;
+      for (const sx of [-0.08, 0.08]) {
+        g.beginPath(); g.moveTo(X(sx), Z(-0.12)); g.lineTo(X(sx), Z(0.12)); g.stroke();
+      }
+    },
+    task: {
+      type: 'sumo', limit: 90, count: 3, radius: 0.54,
+      title: 'Mini-Sumo: 3 ta raqibni ringdan chiqarish',
+      text: 'Robot o\'zi oq chegaradan tashqariga chiqib ketmasdan, 3 ta to\'q sariq blokni ringdan tashqariga 90 soniyada surib chiqarishi kerak.',
+    },
+    example: program(
+      print('Mini-Sumo!'),
+      forever(
+        blk('controls_if', {
+          extraState: { elseIfCount: 1, hasElse: true },
+          inputs: {
+            IF0: { block: blk('logic_compare', { fields: { OP: 'GT' }, inputs: { A: { block: blk('sensor_reflected', { fields: { PORT: '3' } }) }, B: num(65) } }) },
+            DO0: { block: chain([moveFor(0, -55, 1.1), turn(125)]) },
+            IF1: { block: blk('logic_compare', { fields: { OP: 'LT' }, inputs: { A: { block: blk('sensor_distance', { fields: { PORT: '4' } }) }, B: num(42) } }) },
+            DO1: { block: steer(0, 75) },
+            ELSE: { block: steer(100, 28) },
+          },
+        })
+      )
+    ),
+  },
 ];
