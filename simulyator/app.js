@@ -151,7 +151,8 @@ $('btnCopyPy').addEventListener('click', async () => {
   setTimeout(() => { b.textContent = 'Nusxa olish'; }, 1500);
 });
 loadPyFor(field);
-setEditorMode(['blocks', 'split', 'python', 'pyedit'].includes(store.get(EDITOR_MODE_KEY)) ? store.get(EDITOR_MODE_KEY) : 'blocks');
+const modeFromUrl = ['blocks', 'split', 'python', 'pyedit'].includes(params.get('mode')) ? params.get('mode') : null;
+setEditorMode(modeFromUrl || (['blocks', 'split', 'python', 'pyedit'].includes(store.get(EDITOR_MODE_KEY)) ? store.get(EDITOR_MODE_KEY) : 'blocks'));
 
 // ---------- Simulyator ----------
 const sim = new Sim($('three'));

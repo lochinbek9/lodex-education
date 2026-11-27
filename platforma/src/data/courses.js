@@ -287,13 +287,248 @@ Mashq uchun: oddiy aylana topshirig'ini Pythonda bajaring, keyin koeffitsientni 
   ],
 };
 
+const EV3_PY = {
+  slug: 'python-robototexnika',
+  title: 'MINDSTORMS EV3 va Python',
+  subtitle: "LEGO MINDSTORMS EV3 arxitekturasi, Python (Pybricks) tilida dasturlash, PD-regulyator va WRO/FLL musobaqa algoritmlari",
+  level: "O'rta",
+  status: 'open',
+  free: true,
+  color: 'from-emerald-500 to-teal-500',
+  icon: 'code',
+  description: `Ushbu kursda siz jahon maktab olimpiadalari (WRO va FLL) standarti bo'lgan **LEGO MINDSTORMS EV3** arxitekturasi hamda robotni matnli **Python** tilida dasturlashni o'rganasiz.
+
+Har bir amaliy topshiriqda 3D simulyator bevosita **✎ Python muharriri** rejimida ochiladi: siz funksiyalar (\`def\`), sikllar, motor enkoderlari, giroskop va PD-regulyator kodini o'zingiz yozib, WRO hamda FLL uslubidagi musobaqa vazifalarini yechasiz.`,
+  outcomes: [
+    "LEGO MINDSTORMS EV3 port tizimi (A–D motorlar va 1–4 sensorlar) va Pybricks API da ishlash",
+    "Python funksiyalari (def), sikllari va shart operatorlari orqali toza robot kodi yozish",
+    "Proporsional-Differensial (PD) regulyator va dinamik tezlik bilan murakkab trassadan o'tish",
+    "WRO va FLL uslubidagi avtonom musobaqa topshiriqlarini Python tilida yechish",
+  ],
+  modules: [
+    {
+      id: 'pm1', title: 'MINDSTORMS EV3 va Python asoslari',
+      lessons: [
+        {
+          id: 'p1', type: 'text', title: 'LEGO MINDSTORMS EV3 arxitekturasi va Python API', minutes: 8,
+          body: `**LEGO MINDSTORMS Education EV3** — avtonom musobaqa robotlarini qurish uchun dunyodagi eng ommabop muhandislik platformasi. Bizning 3D simulyatorimiz aynan EV3 standartiga asoslangan.
+
+## EV3 oltin port qoidasi
+
+EV3 kompyuter blokida (Intelligent Brick) ikki xil port qatori bor:
+
+| Portlar | Turi | Ulanadigan jihozlar | Python nomi |
+| --- | --- | --- | --- |
+| **A, B, C, D** | Chiqish (motorlar) | Chap g'ildirak (**B**), O'ng g'ildirak (**C**) | \`Port.B\`, \`Port.C\` |
+| **1, 2, 3, 4** | Kirish (datchiklar) | **2** — Giroskop, **3** — Rang, **4** — Masofa | \`Port.S2\`, \`Port.S3\`, \`Port.S4\` |
+
+## Birinchi Python robot dasturi
+
+Simulyatorning **✎ Python muharriri** yorlig'ida har bir dastur \`robot\` modulini chaqirishdan boshlanadi:
+
+\`\`\`python
+from robot import *
+
+robot = Robot(left=Port.B, right=Port.C)
+screen.print("EV3 ishga tayyor!")
+
+# 50% quvvat bilan 2 soniya to'g'ri yurish
+robot.move_for(0, 50, 2)
+# Giroskop yordamida 90 gradus o'ngga burilish
+robot.turn(90)
+robot.stop()
+\`\`\`
+
+## Asosiy harakat metodlari
+
+- \`robot.steer(rul, quvvat)\` — uzluksiz yurish (\`rul\`: \`-100\` chapdan \`+100\` o'nggacha, \`0\` — to'g'ri)
+- \`robot.tank(chap, ong)\` — har bir g'ildirakka alohida quvvat berish (\`-100…100\`)
+- \`robot.move_for(rul, quvvat, soniya)\` — belgilangan soniya yurib, so'ng to'xtash
+- \`robot.turn(gradus)\` — giroskop yordamida aniq burchakka burilish (musbat — o'ngga, manfiy — chapga)
+- \`wait(soniya)\` — belgilangan soniya kutish (masalan, \`wait(0.5)\`)`,
+        },
+        {
+          id: 'p2', type: 'match', title: 'EV3 buyruqlari Python tilida', minutes: 5,
+          intro: 'Python qatorini u bajaradigan harakat bilan juftlang:',
+          pairs: [
+            { left: 'robot.move_for(0, 40, 3)', right: '3 soniya to\'g\'ri oldinga yurib to\'xtaydi' },
+            { left: 'robot.turn(-90)', right: 'Giroskop bilan chapga 90° buriladi' },
+            { left: 'robot.tank(35, -35)', right: 'G\'ildiraklarni qarama-qarshi aylantirib o\'ngga buriladi' },
+            { left: 'rang = ColorSensor(Port.S3)', right: '3-portdagi rang datchigini ulaydi' },
+            { left: 'wait(1.5)', right: 'Dasturni 1,5 soniya kutib turadi' },
+          ],
+        },
+        {
+          id: 'p3', type: 'sim', mode: 'pyedit', title: 'Amaliyot (Python): funksiya bilan kvadrat', minutes: 15, field: 'square',
+          task: "Python muharririda for sikli va def funksiya yordamida 50 sm kvadratning 1 → 2 → 3 → 4 burchaklaridan o'tib, startga 60 soniya ichida qayting.",
+          hints: [
+            "Avval funksiyani e'lon qiling: def tomon(): va uning ichida 4 probel chekinish bilan robot.move_for(0, 45, 2.8) hamda robot.turn(-90) yozing.",
+            "So'ng for i in range(4): sikli ichida tomon() funksiyasini chaqiring.",
+            "Python muharririda ▶ Ishga tushirish (yoki Ctrl+Enter) tugmasini bosing.",
+          ],
+        },
+      ],
+    },
+    {
+      id: 'pm2', title: 'Enkoder, Giroskop va Labirint',
+      lessons: [
+        {
+          id: 'p4', type: 'text', title: 'Enkoder, Masofa datchigi va Giroskop', minutes: 10,
+          body: `Haqiqiy MINDSTORMS EV3 robotida vaqtga qarab yurish batareya zaryadiga qarab o'zgarib qoladi. Shuning uchun muhandislar **motor enkoderi**, **masofa sensori** va **giroskop**dan foydalanadi.
+
+## Sensor obyektlarini e'lon qilish
+
+\`\`\`python
+from robot import *
+
+robot = Robot(left=Port.B, right=Port.C)
+gyro = GyroSensor(Port.S2)
+masofa = DistanceSensor(Port.S4)
+chap_motor = Motor(Port.B)
+\`\`\`
+
+## Devorgacha yurish shabloni
+
+\`while\` sikli yordamida devorga \`12 sm\` qolguncha to'g'ri yurish:
+
+\`\`\`python
+def devorgacha_yur(chegara=12, quvvat=45):
+    while masofa.distance() > chegara:
+        robot.steer(0, quvvat)
+    robot.stop()
+\`\`\`
+
+## Gyro Straight — lazerdek to'g'ri yurish
+
+Uzoq yo'lakda robot chetga og'ib ketmasligi uchun giroskop burchagini nishon burchak bilan solishtiramiz:
+
+\`\`\`python
+gyro.reset_angle()
+while masofa.distance() > 12:
+    xato = 0 - gyro.angle()
+    robot.steer(xato * 2, 45)
+robot.stop()
+\`\`\`
+
+> **Eslab qoling:** Agar datchik portini adashtirsangiz (masalan, \`DistanceSensor(Port.S3)\`), simulyator \`PortError\` chiqarib, sensor aslida qaysi portda ulanganini aytadi.`,
+        },
+        {
+          id: 'p5', type: 'sim', mode: 'pyedit', title: 'Amaliyot (Python): labirint navigatsiyasi', minutes: 20, field: 'maze',
+          task: "Python tilida devorgacha_yur() funksiyasini yozib, masofa sensori (S4) va giroskop (S2) yordamida yashil MARRA zonasiga 120 soniya ichida yeting.",
+          hints: [
+            "masofa = DistanceSensor(Port.S4) hamda robot = Robot(left=Port.B, right=Port.C) obyektlarini yarating.",
+            "def koridor(burchak): funksiyasida while masofa.distance() > 12: robot.steer(0, 45), keyin robot.stop() va robot.turn(burchak) yozsangiz kod juda qisqa chiqadi!",
+            "Burilish burchaklari ro'yxati: for b in [-90, -90, 90, 90]: koridor(b) va oxirida MARRAga kirish!",
+          ],
+        },
+        {
+          id: 'p6', type: 'quiz', title: 'EV3 arxitekturasi va Python testi', minutes: 6, passPercent: 60,
+          questions: [
+            { q: 'LEGO MINDSTORMS EV3 da datchiklar (kirish) qaysi portlarga ulanadi?', options: ['A, B, C, D', '1, 2, 3, 4 (S1–S4)', 'Faqat USB portga', 'Batareya uyasiga'], answer: 1 },
+            { q: 'Python tilida funksiya qaysi kalit so\'z bilan e\'lon qilinadi?', options: ['function', 'void', 'def', 'block'], answer: 2 },
+            { q: 'while masofa.distance() > 12: sikli qachon tugaydi?', options: ['Masofa 12 sm yoki undan kichik bo\'lganda', 'Masofa 255 sm bo\'lganda', '12 soniya o\'tganda', 'Hech qachon tugamaydi'], answer: 0 },
+            { q: 'Gyro Straight formulasida gyro.angle() +5° ga og\'ib ketsa, xato = 0 - gyro.angle() nechaga teng?', options: ['+5', '−5 (rulni chapga to\'g\'rilaydi)', '0', '+90'], answer: 1 },
+            { q: 'Python da sikl va funksiya tanasi qanday ajratiladi?', options: ['Jingalak qavslar { } bilan', 'Qator boshida 4 ta bo\'sh joy (chekinish) bilan', 'Nuqtali vergul ; bilan', 'Qavs ichiga olib'], answer: 1 },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'pm3', title: 'PD-regulyator va yuqori tezlik',
+      lessons: [
+        {
+          id: 'p7', type: 'text', title: 'Proporsionaldan PD-regulyatorga va dinamik tezlikka', minutes: 12,
+          body: `Oddiy Proporsional (**P**) regulyator \`rul = kp * xato\` formulasida ishlaydi. Lekin tezlik oshirilganda robot qora chiziq atrofida chapga-o'ngga chayqala boshlaydi.
+
+## Differensial («D») tormozlovchi qism
+
+Chayqalishni so'ndirish uchun **xatoning o'zgarish tezligini** (\`xato - eski_xato\`) hisobga olamiz. Bu **PD-regulyator** deb ataladi:
+
+\`\`\`python
+from robot import *
+
+robot = Robot(left=Port.B, right=Port.C)
+rang = ColorSensor(Port.S3)
+
+kp = 1.35
+kd = 3.2
+eski_xato = 0
+
+while True:
+    xato = 50 - rang.reflection()
+    diff = xato - eski_xato
+    rul = kp * xato + kd * diff
+
+    # Dinamik quvvat: to'g'ri yo'lda tez, keskin burilishda ehtiyotkor!
+    quvvat = 44 - abs(xato) * 0.35
+    robot.steer(rul, quvvat)
+    eski_xato = xato
+\`\`\`
+
+## Bu nega bunchalik samarali?
+
+1. **\`kp * xato\`** — chiziqdan qancha uzoqlashsa, shuncha kuchli qaytaradi.
+2. **\`kd * (xato - eski_xato)\`** — robot chiziqqa juda tez yaqinlashayotgan bo'lsa, narigi tomonga o'tib ketmasligi uchun rulni oldindan yumshatadi!
+3. **\`44 - abs(xato) * 0.35\`** — Formula-1 poygachisi kabi to'g'ri uchastkada (\`xato ≈ 0\`) 44% tezlikda uchadi, o'tkir burilishda (\`abs(xato) ≈ 45\`) esa tezlikni avtomatik ~28% ga tushiradi!`,
+        },
+        {
+          id: 'p8', type: 'sim', mode: 'pyedit', title: 'Amaliyot (Python): tezkor PD-aylana', minutes: 15, field: 'oval',
+          task: "Python muharririda PD-regulyator va dinamik tezlik yordamida oddiy aylana trassasini to'liq bosib o'ting.",
+          hints: [
+            "rang = ColorSensor(Port.S3) va eski_xato = 0 dan boshlang.",
+            "while True: ichida xato = 50 - rang.reflection(), rul = 1.3 * xato + 3.0 * (xato - eski_xato) hisoblang.",
+            "Siklning eng oxirgi qatorida eski_xato = xato deb yangilashni unutmang!",
+          ],
+        },
+        {
+          id: 'p9', type: 'sim', mode: 'pyedit', title: 'Amaliyot (Python): murakkab trassa', minutes: 20, field: 'complex',
+          task: "Keskin burilishli murakkab trassada 4 ta nazorat nuqtasidan o'tib, 120 soniya ichida STARTga Python PD-regulyatori bilan qayting.",
+          hints: [
+            "Keskin o'ng va chap burilishlardan chiqib ketmaslik uchun bazaviy tezlikni 34–38% atrofida oling: quvvat = 36 - abs(xato) * 0.25.",
+            "kp = 1.45 va kd = 3.5 qiymatlarini sinab ko'ring.",
+          ],
+        },
+      ],
+    },
+    {
+      id: 'pm4', title: 'WRO va FLL musobaqa algoritmlari',
+      lessons: [
+        {
+          id: 'p10', type: 'sim', mode: 'pyedit', title: 'WRO missiyasi (Python): rangli markerni topish', minutes: 15, field: 'color',
+          task: "Python tilida chiziq bo'ylab yurib, 3-portdagi rang sensori qizil belgini (Color.RED) ko'rganda to'xtang va kamida 1 soniya turing.",
+          hints: [
+            "while rang.color() != Color.RED: sikli qizil rang ko'ringuncha chiziq bo'ylab yurishni davom ettiradi!",
+            "Sikl ichida mo'tadil quvvat (30%) bilan proporsional chiziq kuzatishni ishlating.",
+            "Sikldan chiqqach robot.stop() va wait(1.2) yozing.",
+          ],
+        },
+        {
+          id: 'p11', type: 'sim', mode: 'pyedit', title: 'FLL missiyasi (Python): 3 ta yukni BAZAga yig\'ish', minutes: 25, field: 'cargo',
+          task: "Python funksiyalari yordamida maydondagi 3 ta to'q sariq yukni ko'k BAZA zonasiga 120 soniya ichida itarib kiriting.",
+          hints: [
+            "Namuna kodni ko'rish uchun Python muharririda «Namuna dastur» tugmasini bosib 1-yuk qanday olib borilganini tahlil qiling.",
+            "Har yukni BAZAga kiritgach robot.move_for(0, -45, 1.5) bilan orqaga chekining, aks holda burilganda yukni bazadan chiqarib yuborasiz.",
+            "robot.turn(gradus) va robot.move_for(0, quvvat, soniya) juftliklaridan foydalanib qolgan 2 ta yukni ham BAZAga yo'naltiring.",
+          ],
+        },
+        {
+          id: 'p12', type: 'quiz', title: 'Yakuniy MINDSTORMS EV3 va Python imtihoni', minutes: 6, passPercent: 60,
+          questions: [
+            { q: 'PD-regulyatordagi kd * (xato - eski_xato) hadining asosiy vazifasi nima?', options: ['Tebranish va chayqalishni so\'ndirish', 'Batareya kuchlanishini oshirish', 'Rang sensorini o\'chirish', 'Robotni to\'xtatib qo\'yish'], answer: 0 },
+            { q: 'Rang sensori qizil rangni ko\'rguncha ishlovchi to\'g\'ri Python sharti qaysi?', options: ['while rang.color() == Color.RED:', 'while rang.color() != Color.RED:', 'if Color.RED:', 'for rang in Color.RED:'], answer: 1 },
+            { q: 'quvvat = 42 - abs(xato) * 0.4 formulasida xato = -30 bo\'lsa, quvvat nechaga teng?', options: ['54', '30', '12', '-30'], answer: 1 },
+            { q: 'WRO musobaqasi qoidasiga ko\'ra start oldidan EV3 roboti qanday o\'lchamga sig\'ishi shart?', options: ['250 × 250 × 250 mm (25×25×25 sm)', '500 × 500 × 500 mm', '100 × 100 × 100 mm', 'Cheklov yo\'q'], answer: 0 },
+            { q: 'FLL da yukni BAZAga itarib kiritgandan keyin nima uchun avval orqaga chekinish kerak?', options: ['Burilayotganda kiritilgan yukni turtib chiqarib yubormaslik uchun', 'Giroskop ishlashi uchun', 'Motor sovishi uchun', 'Ekran tozalanishi uchun'], answer: 0 },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
 export const COURSES = [
   VR,
-  {
-    slug: 'python-robototexnika', title: 'Python bilan robototexnika',
-    subtitle: 'Simulyatordagi robotni Python tilida dasturlash: funksiyalar, ro\'yxatlar va PID boshqaruv',
-    level: "O'rta", status: 'soon', color: 'from-emerald-500 to-teal-500', icon: 'code', modules: [],
-  },
+  EV3_PY,
   {
     slug: 'arduino-asoslari', title: 'Arduino asoslari',
     subtitle: 'Elektronika va mikrokontrollerlar: LED, tugma, sensorlar va servo motor',

@@ -56,7 +56,7 @@
   ENG.sort = function (body, g, onDone) {
     const items = shuffle(g.items);
     let i = 0, score = 0;
-    body.innerHTML = `<div class="sortitem"></div><div class="cats"><button>${esc(g.cats[0])}</button><button>${esc(g.cats[1])}</button></div><div class="gstat"></div>`;
+    body.innerHTML = `<div class="sortitem"></div><div class="cats">${g.cats.map((c) => `<button>${esc(c)}</button>`).join("")}</div><div class="gstat"></div>`;
     const it = body.querySelector(".sortitem"), st = body.querySelector(".gstat");
     const show = () => {
       if (i >= items.length) return win(body, `${items.length} tadan ${score} tasini birinchi urinishda to'g'ri topdingiz.`, () => ENG.sort(body, g, onDone), onDone, { score, total: items.length });

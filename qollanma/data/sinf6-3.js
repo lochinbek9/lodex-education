@@ -427,7 +427,7 @@ window.QOLLANMA.grades[6].lessons.push(
       "6-sinf «Arduino · Sxemotexnika» kursini muvaffaqiyatli tamomlaganlik sertifikatini qabul qilib oling!",
       "Ustozlar va jamoa bilan birgalikda esdalik fotosuratiga tushing!"
     ],
-    extra: ["Loyihangizning Tinkercad havolasini ota-onangiz va yaqinlaringiz bilan ulashing.", "7-sinfda bizni kutayotgan murakkab «Arduino loyihalar va robotlar» kursiga tayyorlaning!"],
+    extra: ["Loyihangizning Tinkercad havolasini ota-onangiz va yaqinlaringiz bilan ulashing.", "7-sinfda bizni kutayotgan «LEGO MINDSTORMS EV3 va musobaqa robotlari» kursiga tayyorlaning!"],
     ask: [
       ["6-sinf davomida o'rgangan eng asosiy 3 ta bilimingiz nima bo'ldi?", "Elektronika asoslari (Om qonuni, tok, kuchlanish), datchiklar va motorlar bilan ishlash, C++ dasturlash va muhandislik fikrlashi."],
       ["Haqiqiy muhandis bilan oddiy odamning farqi nimada?", "Muhandis muammodan nolimaydi, balki unga texnologik va aqlli yechim ixtiro qiladi."],
@@ -439,7 +439,7 @@ window.QOLLANMA.grades[6].lessons.push(
       ["Raqamli signal nechta holatga ega?", "2 ta (HIGH va LOW)", "1024 ta", "Cheksiz"],
       ["Analog o'qish (`analogRead`) maksimal necha bo'ladi?", "1023", "255", "100"],
       ["6-sinf davomida qaysi virtual simulyatorda sxemalar qurdik?", "Tinkercad Circuits", "Scratch", "Paint"],
-      ["Kelgusi 7-sinfda bizni nima kutmoqda?", "Haqiqiy mobil robotlar, Bluetooth, Wi-Fi va yirik loyihalar", "Hech narsa", "Faqat kitob o'qish"]
+      ["Kelgusi 7-sinfda bizni nima kutmoqda?", "LEGO MINDSTORMS EV3, avtonom musobaqa robotlari, 3D simulyator va Python", "Hech narsa", "Faqat kitob o'qish"]
     ],
     game: {
       type: "quiz",
@@ -454,7 +454,7 @@ window.QOLLANMA.grades[6].lessons.push(
     topic: [
       { e: "🎓", h: "Ulkan marra zabt etildi!", p: "Bir yil oldin siz oddiy batareya va chiroqni ulashdan boshlagan edingiz. Bugun esa siz datchiklar, servomotorlar, LCD displeylar va C++ kodlari bilan ishlaydigan haqiqiy yosh muhandis va ixtirochisiz!", q: "O'zingiz bilan faxrlanasizmi?", a: "Albatta, bu katta mehnat va bilim natijasi!" },
       { e: "🤝", h: "Muhandislik birodarligi", p: "Siz bu yo'lni yolg'iz bosib o'tmadingiz: sinfdoshlaringiz va ustozingiz bilan birga o'rgandingiz, xatolarni birga tuzatdingiz va birga kashf qildingiz. Eng katta yutuq — bu do'stlik va jamoa!", q: "Jamoa bilan ishlash nimani o'rgatdi?", a: "Bir-birini qo'llab-quvvatlash va birga g'alaba qozonishni." },
-      { e: "⚡", h: "Oldinda 7-sinf va haqiqiy mobil robotlar!", p: "Keyingi sinfda biz shlagbaum va chiroqlar bilan cheklanmaymiz: g'ildirakli mustaqil harakatlanuvchi robotlar, chiziqdan yuruvchi robotlar, Bluetooth orqali telefondan boshqariladigan mashinalar va sun'iy intellekt elementlari kutmoqda!", q: "Kelajak sari tayyormisiz?", a: "Ha, tayyormiz, olg'a!" }
+      { e: "⚡", h: "Oldinda 7-sinf va LEGO MINDSTORMS EV3!", p: "Keyingi sinfda biz haqiqiy avtonom mobil robotlar olamiga sho'ng'iymiz: LEGO MINDSTORMS EV3 konstruktori, giroskop va rang datchiklari, proporsional chiziq poygasi, WRO/FLL xalqaro musobaqa topshiriqlari hamda Python dasturlash tili kutmoqda!", q: "Kelajak sari tayyormisiz?", a: "Ha, tayyormiz, olg'a!" }
     ],
     prog: [{ t: "Muhandislik yutug'i", b: ["y:💡 Fikr va qoralama", "b:🔌 Sxemotexnika va datchiklar", "o:💻 C++ dasturlash kodi", "g:🧪 Debugging va xatolarni yengish", "p:🏆 Muvaffaqiyatli namoyish va sertifikat!"] }],
     video: [["wY9kQz1B-lM", "Kids Arduino project exhibition Demo Day"], ["a68_g2IpepU", "Yosh robototexniklar loyihalar ko'rgazmasi"]],

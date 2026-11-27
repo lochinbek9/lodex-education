@@ -95,6 +95,34 @@ window.QOLLANMA.resources = {
       link: "https://buxdu.uz",
       btnText: "BuxDU kutubxonasi ↗"
     },
+    {
+      id: "ev3-lessons-portal",
+      cat: "guides",
+      title: "EV3Lessons.com — Boshlang'ichdan FLL/WRO Chempionligigacha",
+      author: "Seshan Brothers (FLL World Champions)",
+      type: "Ochiq o'quv dasturi & Slaydlar",
+      grade: "7-sinf",
+      lang: "Inglizcha / Ruscha",
+      badge: "WRO & FLL standarti",
+      icon: "🦾",
+      desc: "LEGO MINDSTORMS EV3 bo'yicha dunyodagi eng mashhur bepul darslar portali: Driving Base qurish, 4 ta datchikni kalibrlash, Gyro Straight, My Blocks va proporsional/PID chiziq kuzatish algoritmlari qadam-baqadam slaydlar bilan.",
+      link: "https://ev3lessons.com/",
+      btnText: "EV3Lessons portaliga o'tish ↗"
+    },
+    {
+      id: "ev3-lego-education-support",
+      cat: "guides",
+      title: "LEGO MINDSTORMS Education EV3 Rasmiy Qo'llanmalar va Sxemalar",
+      author: "LEGO Education",
+      type: "Rasmiy yig'ish sxemalari & Rejalar",
+      grade: "7-sinf",
+      lang: "Inglizcha",
+      badge: "Rasmiy LEGO Education",
+      icon: "🧱",
+      desc: "45544 Core Set va 45560 Expansion Set uchun rasmiy yig'ish yo'riqnomalari (Educator Vehicle, Robot Arm, Color Sorter, Gyro Boy, Puppy), o'qituvchi metodikasi va EV3 Classroom loyihalari.",
+      link: "https://education.lego.com/en-us/support/mindstorms-ev3/",
+      btnText: "Rasmiy EV3 resurslari ↗"
+    },
 
     // 2. Tavsiya etilgan kitoblar
     {
@@ -195,6 +223,34 @@ window.QOLLANMA.resources = {
       link: "https://alexgyver.ru/lessons/",
       btnText: "AlexGyver darslariga o'tish ↗"
     },
+    {
+      id: "book-ev3-discovery",
+      cat: "books",
+      title: "The LEGO MINDSTORMS EV3 Discovery Book",
+      author: "Laurens Valk (No Starch Press)",
+      type: "Fundamental EV3 kitobi",
+      grade: "7-sinf & Mentorlar",
+      lang: "Inglizcha / Ruscha tarjimasi bor",
+      badge: "EV3 Oltin standarti",
+      icon: "🦾",
+      desc: "LEGO MINDSTORMS EV3 ni noldan mukammal o'rgatuvchi rangli tasvirli kitob: g'ildirakli va yuruvchi robotlar, tishli uzatmalar, barcha datchiklar, ma'lumot simlari, o'zgaruvchilar va murakkab avtonom loyihalar.",
+      link: "https://nostarch.com/ev3",
+      btnText: "Kitob sahifasiga o'tish ↗"
+    },
+    {
+      id: "book-ev3-idea-isogawa",
+      cat: "books",
+      title: "The LEGO MINDSTORMS EV3 Idea Book (181 Simple Machines)",
+      author: "Yoshihito Isogawa",
+      type: "Mexanizmlar entsiklopediyasi",
+      grade: "5–7-sinf",
+      lang: "Matnsiz (100% fotosuratli)",
+      badge: "181 ta mexanizm",
+      icon: "⚙️",
+      desc: "Yaponiyalik afsonaviy LEGO ustasidan matnsiz, faqat aniq burchak ostidagi fotosuratlardan iborat 181 xil mexanizm: reduktorlar, qisqichlar, differensiallar, shassi va nasadkalar — har qanday tildagi o'quvchi tushunadi!",
+      link: "https://nostarch.com/ev3ideabook",
+      btnText: "Mexanizmlar kitobini ko'rish ↗"
+    },
 
     // 3. Video darslar va kanallar
     {
@@ -280,6 +336,20 @@ window.QOLLANMA.resources = {
       desc: "WeDo 2.0 to'plamidan standart va nostandart robotlarni (yuk ko'targich, charxpalak, poyga mashinasi, tozalovchi mashina) bosqichma-bosqich yig'ish sxemalari.",
       link: "https://www.youtube.com/@Travelazzi",
       btnText: "WeDo yig'ish videolarini ko'rish ↗"
+    },
+    {
+      id: "yt-builderdude35-ev3",
+      cat: "videos",
+      title: "Builderdude35 — MINDSTORMS EV3, PID va WRO/FLL Darslari",
+      author: "Kyle Markland (Builderdude35)",
+      type: "Musobaqa robototexnikasi kanali",
+      grade: "7-sinf & Mentorlar",
+      lang: "Inglizcha",
+      badge: "WRO / FLL / Sumo",
+      icon: "🏆",
+      desc: "MINDSTORMS EV3 uchun eng boy muhandislik video-kutubxonasi: PID chiziq kuzatuvchi, Gyro navigatsiya, Sumo robotlari dizayni, uzatmalar nisbati va FLL/WRO chempionlik sirlari.",
+      link: "https://www.youtube.com/@Builderdude35",
+      btnText: "Builderdude35 kanaliga o'tish ↗"
     },
 
     // 4. Simulyatorlar & dasturlar
@@ -368,6 +438,20 @@ window.QOLLANMA.resources = {
       desc: "Rezistordagi rangli chiziqlar (masalan: qizil-qizil-jigarrang = 220Ω) orqali qarshilik qiymatini soniyalar ichida aniqlab beruvchi qulay interaktiv vosita.",
       link: "https://www.digikey.com/en/resources/conversion-calculators/conversion-calculator-4-band-resistor-color-code",
       btnText: "Kalkulyatorni ochish ↗"
+    },
+    {
+      id: "ref-pybricks-docs",
+      cat: "reference",
+      title: "Pybricks Documentation (LEGO EV3 MicroPython API)",
+      author: "Pybricks / LEGO Education",
+      type: "Rasmiy Python spravochnigi",
+      grade: "7-sinf & Mentorlar",
+      lang: "Inglizcha",
+      badge: "EV3 Python API",
+      icon: "🐍",
+      desc: "LEGO MINDSTORMS EV3 ni Python (MicroPython) tilida dasturlash bo'yicha rasmiy qo'llanma: EV3Brick, Motor, DriveBase, TouchSensor, ColorSensor, UltrasonicSensor va GyroSensor misollar bilan.",
+      link: "https://docs.pybricks.com/",
+      btnText: "Pybricks hujjatlarini ochish ↗"
     }
   ]
 };

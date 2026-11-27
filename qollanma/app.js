@@ -104,8 +104,9 @@
         <div class="tool"><b>🤖 Robototexnika fani</b><span>Robot nima, qismlari, algoritm tushunchasi</span></div>
         <a class="tool link" href="#/wedo"><b>🧱 LEGO WeDo 2.0</b><span>Yig'ish, motor va datchiklar, birinchi dasturlar</span><em>Spravochnikni ochish →</em></a>
         <div class="tool"><b>🐱 Scratch</b><span>Blokli dasturlash, animatsiya va o'yinlar</span></div>
-        <div class="tool"><b>📐 Tinkercad</b><span>3D modellash va sxemalar — yuqori sinflarda</span></div>
-        <div class="tool"><b>⚡ Arduino</b><span>Elektronika va kod — yuqori sinflarda</span></div>
+        <div class="tool"><b>📐 Tinkercad</b><span>3D modellash va sxemalar — o'rta sinflarda</span></div>
+        <div class="tool"><b>⚡ Arduino</b><span>Elektronika va C++ kod — o'rta va yuqori sinflarda</span></div>
+        <a class="tool link ev3" href="#/ev3"><b>🦾 MINDSTORMS EV3</b><span>Avtonom robotlar, 4 datchik, WRO/FLL va Python</span><em>Spravochnikni ochish →</em></a>
       </div>`;
   }
 
@@ -144,11 +145,13 @@
     crumbs.innerHTML = `<a href="#/">Sinflar</a> › <a href="#/${gid}">${gid}-sinf</a> › ${n}-dars`;
     document.title = `${n}-dars: ${l.t} — ${gid}-sinf`;
     const tabs = [["reja", "📋 Dars rejasi"], ...(l.topic ? [["mavzu", "📖 Mavzu"]] : []), ["amaliy", "🛠 Amaliy qo'llanma"], ["savol", "💬 Savollar"], ["test", "✅ Test"], ["oyin", "🎮 O'yin"], ["video", "▶ Video"], ["uy", "🏠 Uy vazifasi"]];
+    const simFields = { 8: "square", 12: "maze", 14: "oval", 15: "oval", 16: "oval", 19: "complex", 20: "color", 21: "cargo", 22: "oval&mode=pyedit", 24: "complex" };
+    const simHref = gid === 7 ? `../simulyator/index.html${simFields[n] ? "?field=" + simFields[n] : ""}` : null;
     app.innerHTML = `
       <div style="--mc:var(--${m.color})">
       <div class="lhead"><div class="over">${esc(m.title)} · ${Math.ceil(n / 2)}-hafta · ${n}-dars · ${l.min || 45} daqiqa</div>
         <h1>${esc(l.t)}</h1><p class="goal"><b>Maqsad:</b> ${esc(l.goal)}</p>
-        <p class="noprint" style="margin:14px 0 0"><button class="btn primary" id="present">🖥 Taqdimotni boshlash</button> <button class="btn" onclick="window.print()">🖨 Dars rejasini chop etish</button></p></div>
+        <p class="noprint" style="margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px"><button class="btn primary" id="present">🖥 Taqdimotni boshlash</button>${simHref ? ` <a class="btn" target="_blank" rel="noopener" href="${simHref}">🤖 3D Simulyatorda sinash ↗</a>` : ""} <button class="btn" onclick="window.print()">🖨 Dars rejasini chop etish</button></p></div>
       <div class="tabs" role="tablist">${tabs.map((t, i) => `<button class="tab${i ? "" : " active"}" role="tab" data-tab="${t[0]}">${t[1]}</button>`).join("")}</div>
 
       <div class="pane active" data-pane="reja">
@@ -252,7 +255,8 @@
       { id: "all", label: "Barcha yoshlar" },
       { id: "2–3-sinf", label: "2–3-sinf (WeDo / Scratch)" },
       { id: "4–5-sinf", label: "4–5-sinf (Tinkercad / Bloklar)" },
-      { id: "6–7-sinf", label: "6–7-sinf (Arduino C++)" },
+      { id: "6–7-sinf", label: "6-sinf (Arduino C++)" },
+      { id: "7-sinf", label: "7-sinf (MINDSTORMS EV3)" },
       { id: "Barcha sinflar", label: "Umumiy / Mentorlar uchun" }
     ];
 
@@ -379,14 +383,17 @@
     renderList();
   }
 
-  // LEGO WeDo 2.0 spravochnigi (#/wedo, #/wedo/<bo'lim>) — ma'lumot: data/wedo.js
-  function wedo(tabId) {
-    const W = Q.wedo;
+  // Mentor spravochniklari (#/wedo va #/ev3) — ma'lumot: data/wedo.js va data/ev3.js
+  function refGuide(kind, tabId) {
+    const cfg = kind === "ev3"
+      ? { data: Q.ev3, crumb: "MINDSTORMS EV3 spravochnigi", over: "Mentorlar uchun · LEGO MINDSTORMS EV3", color: "m1", storeKey: "ev3:check" }
+      : { data: Q.wedo, crumb: "WeDo 2.0 spravochnigi", over: "Mentorlar uchun · LEGO WeDo 2.0", color: "m2", storeKey: "wedo:check" };
+    const W = cfg.data;
     if (!W) return home();
     const tab = W.tabs.find((t) => t.id === tabId) || W.tabs[0];
-    crumbs.innerHTML = `<a href="#/">Sinflar</a> › WeDo 2.0 spravochnigi`;
-    document.title = `${tab.title} — WeDo 2.0 spravochnigi — Roboqo'llanma`;
-    const checked = store.get("wedo:check", {});
+    crumbs.innerHTML = `<a href="#/">Sinflar</a> › ${esc(cfg.crumb)}`;
+    document.title = `${tab.title} — ${cfg.crumb} — Roboqo'llanma`;
+    const checked = store.get(cfg.storeKey, {});
     const part = (p) => {
       if (p.k === "cards") return p.cards.map((c) => topicHtml(c)).join("");
       if (p.k === "box") return `<div class="box"><h3>${esc(p.h)}</h3><ul>${p.list.map((x) => `<li>${rich(x)}</li>`).join("")}</ul></div>`;
@@ -401,15 +408,15 @@
       return "";
     };
     app.innerHTML = `
-      <div class="lhead" style="--mc:var(--m2)"><div class="over">Mentorlar uchun · LEGO WeDo 2.0</div><h1>${esc(W.title)}</h1><p class="goal">${esc(W.intro)}</p></div>
-      <nav class="tabs" style="--mc:var(--m2)">${W.tabs.map((t) => `<a class="tab${t === tab ? " active" : ""}" href="#/wedo/${t.id}">${t.icon} ${esc(t.title)}</a>`).join("")}</nav>
-      <section class="wd-pane" style="--mc:var(--m2)">${tab.parts.map(part).join("")}</section>
-      <p class="note">Rasmiy LEGO Education hujjatlari (inglizcha) — <a href="#/resurslar">Resurslar &amp; Kitoblar</a> bo'limida.</p>`;
+      <div class="lhead" style="--mc:var(--${cfg.color})"><div class="over">${esc(cfg.over)}</div><h1>${esc(W.title)}</h1><p class="goal">${esc(W.intro)}</p></div>
+      <nav class="tabs" style="--mc:var(--${cfg.color})">${W.tabs.map((t) => `<a class="tab${t === tab ? " active" : ""}" href="#/${kind}/${t.id}">${t.icon} ${esc(t.title)}</a>`).join("")}</nav>
+      <section class="wd-pane" style="--mc:var(--${cfg.color})">${tab.parts.map(part).join("")}</section>
+      <p class="note">Qo'shimcha darsliklar, kitoblar va video kurslar — <a href="#/resurslar">Resurslar &amp; Kitoblar</a> bo'limida.</p>`;
     app.querySelectorAll(".wd-check input").forEach((cb) => cb.onchange = () => {
-      const c = store.get("wedo:check", {}); if (cb.checked) c[cb.dataset.key] = 1; else delete c[cb.dataset.key]; store.set("wedo:check", c);
+      const c = store.get(cfg.storeKey, {}); if (cb.checked) c[cb.dataset.key] = 1; else delete c[cb.dataset.key]; store.set(cfg.storeKey, c);
     });
     app.querySelectorAll(".wd-reset").forEach((b) => b.onclick = () => {
-      const c = store.get("wedo:check", {}); Object.keys(c).forEach((k) => { if (k.startsWith(b.dataset.group + ":")) delete c[k]; }); store.set("wedo:check", c);
+      const c = store.get(cfg.storeKey, {}); Object.keys(c).forEach((k) => { if (k.startsWith(b.dataset.group + ":")) delete c[k]; }); store.set(cfg.storeKey, c);
       b.closest(".box").querySelectorAll("input").forEach((x) => { x.checked = false; });
     });
   }
@@ -417,17 +424,19 @@
   function route() {
     const hash = location.hash.replace(/^#\/?/, "");
     const parts = hash.split("/").filter(Boolean);
-    const navlink = document.querySelector(".navlink:not(.wedolink)");
-    if (navlink) navlink.classList.toggle("active", parts[0] === "resurslar");
+    const reslink = document.querySelector(".reslink");
+    if (reslink) reslink.classList.toggle("active", parts[0] === "resurslar");
     const wedolink = document.querySelector(".wedolink");
     if (wedolink) wedolink.classList.toggle("active", parts[0] === "wedo");
+    const ev3link = document.querySelector(".ev3link");
+    if (ev3link) ev3link.classList.toggle("active", parts[0] === "ev3");
 
     if (parts.length === 0) {
       home();
     } else if (parts[0] === "resurslar") {
       resources(parts[1]);
-    } else if (parts[0] === "wedo") {
-      wedo(parts[1]);
+    } else if (parts[0] === "wedo" || parts[0] === "ev3") {
+      refGuide(parts[0], parts[1]);
     } else if (parts.length === 1 && !isNaN(Number(parts[0]))) {
       grade(Number(parts[0]));
     } else if (parts.length >= 2 && !isNaN(Number(parts[0])) && !isNaN(Number(parts[1]))) {

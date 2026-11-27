@@ -70,7 +70,15 @@
     "6.17": { f: "LED RGB 5mm.jpg", a: "Mister rf", lic: "CC BY-SA 4.0", c: "RGB LED diodi: 4 oyoqli ko'p rangli chiroq" },
     "6.18": { f: "PIR motion sensor.jpg", a: "Wikimedia Commons", lic: "CC BY-SA 3.0", c: "PIR harakat sensori va Frenel linzasi" },
     "6.19": { f: "16x2 Character LCD Display.jpg", a: "Wikimedia Commons", lic: "CC BY-SA 4.0", c: "16x2 suyuq kristall LCD displey" },
-    "6.24": { f: "Сhildren's robotics 3.jpg", a: "Alena Nesterova", lic: "CC BY 4.0", c: "Yosh muhandislar Arduino loyihalari ko'rgazmasida" }
+    "6.24": { f: "Сhildren's robotics 3.jpg", a: "Alena Nesterova", lic: "CC BY 4.0", c: "Yosh muhandislar Arduino loyihalari ko'rgazmasida" },
+    "7.1": { f: "Lego Mindstorms EV3 brick.jpg", a: "Klaus-Dieter Keller", lic: "CC BY-SA 3.0", c: "LEGO MINDSTORMS EV3 Intelligent Brick dasturlanuvchi kompyuter bloki" },
+    "7.2": { f: "Lego-mindstorms-ev3.jpg", a: "Vetalru", lic: "CC BY-SA 3.0", c: "LEGO MINDSTORMS EV3 g'ildirakli shassisi va datchiklari" },
+    "7.5": { f: "Lego technic gears.jpg", a: "Oz1sej", lic: "Public domain", c: "LEGO Technic tishli uzatmalari va reduktor mexanizmi" },
+    "7.10": { f: "Lego Mindstorms EV3 Robot.jpg", a: "Javier Leiva", lic: "CC BY-SA 4.0", c: "Ultratovush va rang datchiklari o'rnatilgan avtonom EV3 roboti" },
+    "7.12": { f: "Hedge maze in Parque São Roque da Lameira 4.jpg", a: "Joseolgon", lic: "CC0", c: "Labirint yo'laklari — ultratovush va giroskop uchun sinov maydoni" },
+    "7.15": { f: "Formel3 racing car amk.jpg", a: "AngMoKio", lic: "CC BY-SA 2.5", c: "Proporsional boshqaruv robotga trassada poyga mashinasidek silliq yurish beradi" },
+    "7.20": { f: "Сhildren's robotics 3.jpg", a: "Alena Nesterova", lic: "CC BY 4.0", c: "WRO uslubidagi musobaqa maydonida avtonom robot sinovi" },
+    "7.24": { f: "Lego Mindstorms EV3 Robot.jpg", a: "Javier Leiva", lic: "CC BY-SA 4.0", c: "7-sinf MINDSTORMS Chempionati: yakuniy turnirga shay robot" }
   };
   Object.keys(R).forEach((k) => {
     const [g, n] = k.split(".").map(Number);

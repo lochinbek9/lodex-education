@@ -38,7 +38,7 @@ export default {
       { t: 'Bilimingizni tekshiring', d: "Test va interaktiv topshiriqlar asosiy g'oyani o'zlashtirganingizni ko'rsatadi." },
       { t: 'Simulyatorda bajaring', d: 'Robotni dasturlab, topshiriqni bajaring — natija avtomatik hisobga olinadi va keyingi dars ochiladi.' },
     ],
-    coursesTitle: 'Kurslar', coursesSub: 'Birinchi kurs ochiq va bepul. Keyingilari tayyorlanmoqda.', allCourses: 'Barcha kurslar',
+    coursesTitle: 'Kurslar', coursesSub: "Ochiq kurslar bepul va to'g'ridan-to'g'ri brauzerda ishlaydi.", allCourses: 'Barcha kurslar',
     featuresTitle: 'Platforma imkoniyatlari',
     features: [
       { title: '3D robot simulyatori', text: "Fizikali maydon, motorlar, rang va masofa sensorlari, giroskop. Hech narsa o'rnatish shart emas — hammasi brauzerda." },

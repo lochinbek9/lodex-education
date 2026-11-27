@@ -11,7 +11,8 @@ export default function SimLesson({ lesson, done, best, onComplete }) {
   const frame = useRef(null);
   const [last, setLast] = useState(null);
   const [hints, setHints] = useState(0);
-  const src = `${LINKS.simulator}?field=${encodeURIComponent(lesson.field)}&embed=1`;
+  const modeParam = lesson.mode ? `&mode=${encodeURIComponent(lesson.mode)}` : '';
+  const src = `${LINKS.simulator}?field=${encodeURIComponent(lesson.field)}${modeParam}&embed=1`;
 
   useEffect(() => {
     const onMsg = e => {
@@ -25,7 +26,7 @@ export default function SimLesson({ lesson, done, best, onComplete }) {
     return () => window.removeEventListener('message', onMsg);
   }, [lesson.field, onComplete]);
 
-  const openFull = () => window.open(`${LINKS.simulator}?field=${encodeURIComponent(lesson.field)}`, '_blank');
+  const openFull = () => window.open(`${LINKS.simulator}?field=${encodeURIComponent(lesson.field)}${modeParam}`, '_blank');
 
   return (
     <div>

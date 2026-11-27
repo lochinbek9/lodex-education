@@ -8,6 +8,7 @@ window.QOLLANMA = {
     { id: 4, tools: "Scratch · Tinkercad" },
     { id: 5, tools: "Tinkercad · Arduino" },
     { id: 6, tools: "Arduino · Tinkercad sxemalar" },
-    { id: 7, tools: "Arduino loyihalar" }
+    { id: 7, tools: "LEGO MINDSTORMS EV3 · Simulyator" },
+    { id: 8, tools: "EV3 Python · Arduino loyihalar" }
   ]
 };

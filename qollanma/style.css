@@ -152,10 +152,11 @@ code, .blk { font: 600 13.5px ui-monospace, Menlo, Consolas, monospace; backgrou
 .opt.wrong { border-color: var(--bad); background: var(--badbg); }
 
 .sortitem { font-size: 26px; font-weight: 700; text-align: center; padding: 26px 10px; border: 2px dashed var(--line); border-radius: var(--r); margin-bottom: 14px; }
-.cats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
 .cats button { padding: 18px; font-size: 19px; font-weight: 700; border-radius: var(--r); border: 2px solid var(--line); background: var(--panel); color: var(--text); }
-.cats button:first-child { border-color: var(--ok); color: var(--ok); }
-.cats button:last-child { border-color: var(--m1); color: var(--m1); }
+.cats button:nth-child(1) { border-color: var(--ok); color: var(--ok); }
+.cats button:nth-child(2) { border-color: var(--m1); color: var(--m1); }
+.cats button:nth-child(3) { border-color: var(--m3); color: var(--m3); }
 
 .mem { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .mcard { aspect-ratio: 4/3; border-radius: 12px; border: 2px solid var(--line); background: #2e3a4d; color: transparent; font-size: clamp(13px, 1.9vw, 17px); font-weight: 700; padding: 6px; display: grid; place-items: center; text-align: center; line-height: 1.2; }
@@ -352,10 +353,12 @@ code, .blk { font: 600 13.5px ui-monospace, Menlo, Consolas, monospace; backgrou
 .res-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
 .res-empty { text-align: center; padding: 48px 20px; color: var(--muted); font-size: 16px; grid-column: 1 / -1; }
 
-/* WeDo 2.0 spravochnigi (#/wedo) */
+/* WeDo 2.0 va EV3 spravochniklari (#/wedo, #/ev3) */
 a.tool.link { text-decoration: none; color: inherit; transition: border-color .15s; }
 a.tool.link:hover { border-color: var(--m2); }
 a.tool.link em { display: block; margin-top: 6px; font-style: normal; font-size: 13px; font-weight: 700; color: var(--m2); }
+a.tool.link.ev3:hover { border-color: var(--m1); }
+a.tool.link.ev3 em { color: var(--m1); }
 .tabs a.tab { text-decoration: none; }
 .wd-blocks { display: grid; gap: 10px; }
 .wd-row { display: grid; grid-template-columns: minmax(180px, 240px) 1fr; gap: 14px; align-items: center; }
@@ -365,7 +368,7 @@ a.tool.link em { display: block; margin-top: 6px; font-style: normal; font-size:
 .wd-faq ul { margin-top: 8px; }
 .wd-check { display: grid; gap: 8px; margin-bottom: 12px; }
 .wd-check label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
-.wd-check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--m2); }
+.wd-check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--mc, var(--m2)); }
 .wd-check input:checked + span { color: var(--muted); text-decoration: line-through; }
 .note { color: var(--muted); font-size: 14px; }
 @media (max-width: 720px) { .wd-row { grid-template-columns: 1fr; gap: 6px; } .wd-row .pb { justify-self: start; } }
@@ -373,6 +376,6 @@ a.tool.link em { display: block; margin-top: 6px; font-style: normal; font-size:
 /* Tor ekranda sarlavhadagi havolalar faqat belgi bilan ko'rinadi */
 @media (max-width: 720px) { .top .navlink span { display: none; } .top .navlink { padding: 5px 10px; } }
 .wd-link { display: block; text-decoration: none; color: inherit; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 8px 0; transition: border-color .15s; }
-.wd-link:hover { border-color: var(--m2); }
-.wd-link b { color: var(--m2); }
+.wd-link:hover { border-color: var(--mc, var(--m2)); }
+.wd-link b { color: var(--mc, var(--m2)); }
 .wd-link > span:last-child { display: block; margin-top: 6px; color: var(--muted); font-size: 14.5px; }
