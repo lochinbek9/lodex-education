@@ -545,6 +545,17 @@ const ARDUINO = {
   status: 'open',
   color: 'from-amber-500 to-orange-500',
   icon: 'chip',
+  description: `Kurs elektronikaning eng asosiy tushunchalaridan boshlanadi: elektr toki, kuchlanish, qarshilik va Om qonuni, breadboard'da zanjir yig'ish va xavfsizlik qoidalari.
+
+Keyin Arduino Uno platasi bilan tanishasiz: raqamli portlar, C++ dasturining tuzilishi va «aqlli svetofor» loyihasi. Uchinchi modulda analog signallar (ADC, 0–1023), PWM (0–255) va HC-SR04 ultratovush datchigi o'rganiladi. Oxirida SG90 servomotor va L298N drayveri yordamida avtonom mobil robot yig'iladi.
+
+Har bir modul nazariy dars, moslashtirish topshirig'i va testdan iborat. Amaliy qismni haqiqiy Arduino to'plamida yoki Tinkercad Circuits / Wokwi kabi onlayn simulyatorlarda bajarish mumkin.`,
+  outcomes: [
+    "Om qonuni bilan hisoblash va breadboard'da xavfsiz elektr zanjiri yig'ish",
+    "Arduino Uno raqamli portlarini C++ tilida boshqarish (LED, tugma, svetofor)",
+    "Analog datchiklarni o'qish, PWM bilan yorug'lik va tezlikni boshqarish, HC-SR04 bilan masofa o'lchash",
+    "Servomotor va L298N drayveri bilan avtonom mobil robot yasash",
+  ],
   modules: [
     {
       id: 'am1', title: 'Elektr zanjiri, Om qonuni va Breadboard',

@@ -44,7 +44,7 @@ export default function Course() {
               <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-soft">
                 <span className="flex items-center gap-1.5"><Icon name="layers" className="h-4 w-4 text-ink-mute" />{course.level}</span>
                 <span className="flex items-center gap-1.5"><Icon name="book" className="h-4 w-4 text-ink-mute" />{t('units.modulesLessons', { m: course.modules.length, l: lessons.length })}</span>
-                <span className="flex items-center gap-1.5"><Icon name="robot" className="h-4 w-4 text-ink-mute" />{t('units.simTasks', { n: sims })}</span>
+                {sims > 0 && <span className="flex items-center gap-1.5"><Icon name="robot" className="h-4 w-4 text-ink-mute" />{t('units.simTasks', { n: sims })}</span>}
                 <span className="flex items-center gap-1.5"><Icon name="clock" className="h-4 w-4 text-ink-mute" />{t('units.hours', { n: hours })}</span>
               </div>
             </div>
@@ -66,17 +66,26 @@ export default function Course() {
 
       <div className="container-lx grid gap-10 py-10 lg:grid-cols-[1fr_340px]">
         <div>
-          <h2 className="text-xl font-bold">{t('course.about')}</h2>
-          <div className="mt-3 space-y-3 leading-7 text-ink-soft">{course.description.split('\n\n').map((t, i) => <p key={i}>{t}</p>)}</div>
+          {/* Tavsif va natijalar ixtiyoriy: kursda bo'lmasa, bo'lim ko'rsatilmaydi */}
+          {course.description && (
+            <div className="mb-10">
+              <h2 className="text-xl font-bold">{t('course.about')}</h2>
+              <div className="mt-3 space-y-3 leading-7 text-ink-soft">{String(course.description).split('\n\n').map((p, i) => <p key={i}>{p}</p>)}</div>
+            </div>
+          )}
 
-          <h2 className="mt-10 text-xl font-bold">{t('course.outcomes')}</h2>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-            {course.outcomes.map(o => (
-              <li key={o} className="flex gap-2.5 rounded-xl border border-slate-200 p-3.5 text-sm text-ink-soft"><Icon name="checkCircle" className="h-5 w-5 shrink-0 text-brand-600" />{o}</li>
-            ))}
-          </ul>
+          {course.outcomes?.length > 0 && (
+            <div className="mb-10">
+              <h2 className="text-xl font-bold">{t('course.outcomes')}</h2>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                {course.outcomes.map(o => (
+                  <li key={o} className="flex gap-2.5 rounded-xl border border-slate-200 p-3.5 text-sm text-ink-soft"><Icon name="checkCircle" className="h-5 w-5 shrink-0 text-brand-600" />{o}</li>
+                ))}
+              </ul>
+            </div>
+          )}
 
-          <h2 className="mt-10 text-xl font-bold">{t('course.program')}</h2>
+          <h2 className="text-xl font-bold">{t('course.program')}</h2>
           <div className="mt-4 space-y-4">
             {course.modules.map((m, mi) => {
               const ml = lessons.filter(l => l.moduleId === m.id);

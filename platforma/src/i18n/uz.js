@@ -16,7 +16,7 @@ export default {
     logout: 'Chiqish', menu: 'Menyu', language: 'Til',
   },
   footer: {
-    about: "Robototexnika va dasturlashni o'zbek tilida, brauzerning o'zida o'rganish uchun onlayn platforma.",
+    desc: "Robototexnika va dasturlashni o'zbek tilida, brauzerning o'zida o'rganish uchun onlayn platforma.",
     platform: 'Platforma', info: "Ma'lumot", courses: 'Kurslar', simulator: 'Robot simulyatori',
     mentorGuide: "Mentorlar uchun qo'llanma", about: 'Biz haqimizda', cabinet: 'Shaxsiy kabinet',
     demo: 'Demo versiya: hisoblar va natijalar shu brauzerda saqlanadi',
@@ -142,6 +142,11 @@ export default {
   },
   nf: {
     title: 'Sahifa topilmadi', text: "Siz qidirgan sahifa mavjud emas yoki ko'chirilgan. Bosh sahifadan davom eting.", home: 'Bosh sahifa',
+  },
+  crash: {
+    title: 'Sahifani ochib bo\'lmadi',
+    text: "Bu sahifada kutilmagan xato yuz berdi. Sahifani yangilab ko'ring yoki bosh sahifaga qayting — saytning qolgan qismi ishlayapti.",
+    reload: 'Sahifani yangilash', home: 'Bosh sahifa',
   },
   titles: {
     courses: 'Kurslar', login: 'Kirish', register: "Ro'yxatdan o'tish", cabinet: 'Shaxsiy kabinet',

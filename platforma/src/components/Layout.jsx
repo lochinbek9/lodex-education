@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { LANGS, useI18n } from '../i18n/index.jsx';
 import Icon from './Icon.jsx';
 import { Logo } from './ui.jsx';
+import ErrorBoundary from './ErrorBoundary.jsx';
 
 const navClass = ({ isActive }) =>
   `rounded-lg px-3 py-2 text-sm font-medium transition ${isActive ? 'text-brand-700 bg-brand-50' : 'text-ink-soft hover:text-ink hover:bg-slate-100'}`;
@@ -111,7 +112,7 @@ function Footer() {
       <div className="container-lx grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div className="lg:col-span-2">
           <Logo />
-          <p className="mt-3 max-w-sm text-sm text-ink-mute">{t('footer.about')}</p>
+          <p className="mt-3 max-w-sm text-sm text-ink-mute">{t('footer.desc')}</p>
         </div>
         <div>
           <h4 className="text-sm font-semibold">{t('footer.platform')}</h4>
@@ -146,7 +147,7 @@ export default function Layout() {
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
-      <main className="flex-1"><Outlet /></main>
+      <main className="flex-1"><ErrorBoundary key={pathname}><Outlet /></ErrorBoundary></main>
       <Footer />
     </div>
   );
