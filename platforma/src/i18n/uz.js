@@ -206,6 +206,18 @@ export default {
   about: {
     title: 'Biz haqimizda',
     intro: ({ brand }) => `${brand} — sun'iy intellekt, dasturlash va robototexnikani o'zbek tilida o'rgatadigan onlayn platforma. Maqsadimiz — zamonaviy texnologiyalarni chuqur va amaliy o'rganish uchun til ham, qimmat jihoz ham to'siq bo'lmasligi.`,
+    founderRole: 'Loyiha asoschisi',
+    founderJob: 'Mahsulot menejeri, AI mahsulotlari va veb dasturchi',
+    founderText: "Veb va AI mahsulotlarini g'oyadan ishga tushirishgacha olib boradi. 2022–2025-yillarda BPO School va Andijon yoshlar texnoparkida frontend dasturlashdan mentorlik qilgan. Hozir AI yordamida video tahlil, dublyaj va ta'lim platformalari ustida ishlaydi.",
+    founderExpTitle: 'Tajriba',
+    founderExp: [
+      ['GapirAI.uz', "AI mahsulot menejeri: videolarni o'zbek tiliga dublyaj va tahlil qiladigan platforma", '2026 – hozir'],
+      ['book.uz', 'Veb dasturchi, jamoa yetakchisi: onlayn savdo platformasi'],
+      ['Soff / Soffia', 'Veb dasturchi: React asosidagi interfeyslar'],
+      ['Andijon yoshlar texnoparki', 'Veb dasturlash mentori', '2024 – 2025'],
+      ['BPO School by IT Park', 'Frontend mentori: JavaScript, React, Redux', '2022 – 2024'],
+    ],
+    founderEduTitle: "Ta'lim", founderEdu: 'Andijon davlat pedagogika instituti, pedagogika, bakalavriat (2024 – 2029).',
     whyTitle: 'Nima uchun hammasi brauzerda?',
     why: "Dasturlash muhitini o'rnatish yangi boshlovchini ko'pincha birinchi kunidayoq to'xtatib qo'yadi, robot to'plami esa har kimga yetmaydi. Shuning uchun Python kodi, AI mashqlari va 3D robot simulyatori sahifaning o'zida ishlaydi: kompyuter yoki planshet va internet yetarli. O'rganilgan narsa haqiqiy ishga to'g'ridan-to'g'ri o'tadi: kod o'sha Python tilida, boshqaruv tamoyillari esa haqiqiy robotdagidek.",
     whatTitle: 'Platformada nimalar bor',
