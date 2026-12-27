@@ -28,6 +28,7 @@ function page(load, name = 'default') {
 }
 
 const PAGES = [
+  ['qayerdan-boshlayman', page(() => import('./pages/Start.jsx'))],
   ['python', page(() => import('./pages/PyDocs.jsx'))],
   ['python/test/:section', page(() => import('./pages/PyQuiz.jsx'))],
   ['python/:slug', page(() => import('./pages/PyDoc.jsx'))],

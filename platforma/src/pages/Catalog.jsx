@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import CourseCard from '../components/CourseCard.jsx';
 import Icon from '../components/Icon.jsx';
 import TrackExtra from '../components/TrackExtra.jsx';
@@ -21,7 +21,7 @@ export default function Catalog() {
   return (
     <div className="container-lx py-12">
       <h1 className="text-3xl font-bold tracking-tight">{t('catalog.title')}</h1>
-      <p className="mt-2 max-w-2xl text-ink-mute">{t('catalog.sub')}</p>
+      <p className="mt-2 max-w-2xl text-ink-mute">{t('catalog.sub')} <Link to="/qayerdan-boshlayman" className="link">{t('path.title')}</Link></p>
       {TRACKS.map(tr => (
         <section key={tr.id} id={tr.id} className="scroll-mt-20 pt-12" aria-labelledby={`h-${tr.id}`}>
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-5">

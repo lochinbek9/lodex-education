@@ -24,7 +24,7 @@ export default {
     demo: 'Demo versiya: hisoblar va natijalar shu brauzerda saqlanadi',
   },
   tracks: {
-    heading: "Yo'nalishlar", sub: "Qaysi biridan boshlashni o'zingiz tanlaysiz. Dasturlash asoslari AI uchun ham, robototexnika uchun ham kerak bo'ladi.",
+    heading: "Yo'nalishlar", sub: "Istagan yo'nalishdan boshlasangiz bo'ladi. Dasturlash asoslari AI uchun ham, robototexnika uchun ham kerak bo'ladi.",
     open: "Yo'nalishni ochish",
     ai: { title: "Sun'iy intellekt", text: "Ma'lumot bilan ishlash, model o'qitish va baholash, keyin neyron tarmoqlar va til modellari." },
     bolalar: { title: "Bolalar uchun sun'iy intellekt darslari", text: "7 yoshdan 18 yoshgacha hikoya, o'yin, tajriba va loyihalar. O'qituvchi qo'llanmasi bilan.", extra: "Kitoblar va qo'llanmalar" },
@@ -70,7 +70,7 @@ export default {
     badge: "O'zbek tilida, brauzerda",
     titleA: '', titleB: 'AI, dasturlash va robototexnikani', titleC: " o'zbek tilida o'rganing",
     subtitle: "Model o'qiting, dastur yozing, robotni boshqaring. Kod ham, 3D simulyator ham brauzerning o'zida ishlaydi, har bir topshiriq avtomatik tekshiriladi.",
-    ctaStart: 'Bepul boshlash', ctaContinue: "O'qishni davom ettirish", ctaCourses: "Kurslarni ko'rish",
+    ctaContinue: "O'qishni davom ettirish", ctaCourses: "Kurslarni ko'rish", ctaPath: "Yo'limni topish", ctaRobot: "Robotni sinab ko'rish",
     perks: ["O'rnatish kerak emas", 'Kompyuter va planshetda', 'Natija avtomatik tekshiriladi'],
     visual: {
       title: "narx.py", model: 'Model: narx va maydon', robot: "Robot: chiziq bo'ylab yurish", done: '✓ Topshiriq bajarildi', points: "MAE: 1,7 ming $",
@@ -94,6 +94,60 @@ export default {
     mentorTitle: "Mentor yoki o'qituvchimisiz?",
     mentorText: "AI, dasturlash, robototexnika va bolalar kurslari uchun mashg'ulot rejalari, ko'p uchraydigan xatolar va baholash mezonlari.",
     mentorCta: "Qo'llanmalarni ko'rish",
+  },
+  path: {
+    title: 'Qayerdan boshlayman?',
+    intro: "O'zingizga yoki farzandingizga mosini tanlang: kurslarni tartibi bilan, vaqti va natijasi bilan ko'rsatamiz.",
+    choose: "Yuqoridan bittasini tanlang yoki", all: "hamma kurslarni ko'ring",
+    open: 'Ochish', review: "Yana ko'rish", needAccount: 'Bepul hisob kerak', nextTitle: 'Undan keyin:',
+    time: ({ h, p, w }) => `Kurslar jami ≈ ${h} soat: haftasiga ${p} soatdan o'qilsa, taxminan ${w} hafta.`,
+    pages: { projects: '12 ta loyiha kitobi', docs: 'Python darslik', mentors: "Kurslar bo'yicha qo'llanmalar", kids: "Bolalar kurslari qo'llanmalari va kitoblari", robotGuide: "Robototexnika: metodik qo'llanma" },
+    items: {
+      '7-10': {
+        who: '7–10 yoshli bola', want: "Hikoya va o'yinlar bilan tanishish", heading: "7–10 yosh: hikoyadan birinchi modelgacha",
+        goal: "Oxirida bola sun'iy intellekt nima ekanini o'z so'zi bilan aytadi, rasm chizib kichik modelni o'rgatadi va internetda nimani yozmaslikni biladi.",
+        steps: ["Hikoyalar, o'yinlar va birinchi o'rgatilgan model. Kattalar yonida bo'lsa, yaxshiroq o'tadi.", "11 yoshga yaqinlashganda: modelning xatosini topish, chatbot javobini tekshirish va o'z loyihasi."],
+      },
+      '11-13': {
+        who: '11–13 yoshli o\'quvchi', want: "AI, robot va o'z loyihasi", heading: "11–13 yosh: modeldan robotgacha",
+        goal: "Oxirida o'quvchi modelni o'rgatib, xatosining sababini topadi, robotni chiziq bo'ylab yurgizadi va o'z loyihasini himoya qiladi.",
+        steps: ["Tajribalar bilan: ma'lumot, model, xato, deepfake va shaxsiy ma'lumot.", "3D robotni bloklar bilan dasturlash: harakat, sensorlar, labirint va musobaqa topshiriqlari.", "Tayyor loyihalarni o'zi yasaydi. Dastlabki beshtasi dasturlashsiz."],
+        next: "14–15 yosh kursi yoki EV3 robotini Python'da dasturlash.",
+      },
+      '14-15': {
+        who: '14–15 yoshli o\'quvchi', want: 'AI qanday qaror qilishini tushunish', heading: "14–15 yosh: neyrondan Python'gacha",
+        goal: "Oxirida o'quvchi neyron qanday o'rganishini ko'rsatadi, modelni dalil bilan baholaydi va Python'da mustaqil dastur yozadi.",
+        steps: ["Neyronni sozlash, robotga mukofot tuzish, xato narxini hisoblash va loyiha himoyasi.", "Dasturlash noldan: o'zgaruvchidan uchta yakuniy loyihagacha.", "Python'dagi olti loyiha: kodni o'zi yozadi, sinaydi va qayerda adashishini topadi."],
+        next: "16–18 yosh kursi, keyin «AI: noldan amaliyotgacha».",
+      },
+      '16-18': {
+        who: '16–18 yoshli o\'quvchi', want: 'AI va dasturlashga jiddiy kirish', heading: "16–18 yosh: tushunishdan kasbgacha",
+        goal: "Oxirida gradient tushish, tokenlar va adolat o'lchovlarini tushuntiradi, Python'da yozadi va modelni noldan quradi.",
+        steps: ["Tizimni ichidan tushunish: gradient tushish, tokenlar, adolat o'lchovlari va model kartasi.", "Python noldan: funksiya, class, algoritm va uchta loyiha. Bilsangiz, bu qadamni o'tkazib yuboring.", "Regressiyadan transformergacha algoritmlarni o'zi yozadi va ikki yakuniy loyiha qiladi."],
+        next: "Python darslikning ishga tayyorgarlik bo'limi.",
+      },
+      robot: {
+        who: 'Robototexnika', want: "Robotni dasturlash va yig'ish", heading: "Robototexnika: simulyatordan haqiqiy robotgacha",
+        goal: "Oxirida robotni bloklar va Python bilan boshqarasiz, musobaqa trassasidan o'tasiz va Arduino'da robot sxemasini tushunasiz.",
+        steps: ["To'plamsiz boshlanadi: 3D robotni bloklar bilan yurgizish, chiziq va labirint.", "Xuddi shu robotni Python'da dasturlash: funksiyalar, PD-regulyator, WRO va FLL uslubidagi topshiriqlar.", "Elektronika va C++: datchik, servomotor va mobil robot. Amaliyotga Arduino to'plami yoki Tinkercad / Wokwi kerak."],
+      },
+      python: {
+        who: "Python'ni o'rganmoqchiman", want: 'Noldan ishga tayyorgarlikkacha', heading: "Python: noldan ishga tayyorgarlikkacha",
+        goal: "Oxirida mustaqil dastur yozasiz, algoritm, SQL va API bilan ishlaysiz hamda ish suhbati savollariga tayyorlanasiz.",
+        steps: ["Bosqichma-bosqich: 33 ta tekshiriladigan topshiriq va uchta yakuniy loyiha.", "Chuqurlashtirish: algoritmlar, SQL, API, testlash va ishga tayyorgarlik. 56 mavzu, hisobsiz ochiladi."],
+        next: "Ma'lumot va modellar qiziqtirsa, «AI: noldan amaliyotgacha».",
+      },
+      ai: {
+        who: "AI bilan ishlamoqchiman", want: 'Modelni noldan qurish', heading: "Sun'iy intellekt: Python'dan modelgacha",
+        goal: "Oxirida ma'lumotni tozalaysiz, modelni qurib halol baholaysiz va uni ishlaydigan xizmatga aylantirasiz.",
+        steps: ["AI kursi uchun Python asoslari kerak. Ro'yxat, sikl va funksiyani bilsangiz, bu qadamni o'tkazib yuboring.", "Regressiyadan neyron tarmoq va til modellarigacha: algoritmni o'zingiz yozasiz, oxirida ikki loyiha va imtihon."],
+      },
+      mentor: {
+        who: "O'qituvchi yoki mentorman", want: 'Guruhda dars o\'tish', heading: "O'qituvchi va mentor uchun",
+        goal: "Dars rejasi, ko'p uchraydigan xatolar va baholash mezonlari tayyor. Mentor hisobi ochsangiz, kurslarning hamma darsi ochiladi.",
+        steps: ["Python va AI kurslari uchun mashg'ulot rejalari.", "Yoshga mos to'rtta kursning o'qituvchi qo'llanmasi va PDF kitoblar.", "1–8-sinflar uchun robototexnika dars rejalari."],
+      },
+    },
   },
   catalog: { title: 'Kurslar', sub: "Har bir kurs nazariy darslar, testlar va amaliy topshiriqlardan iborat: kod yoziladi yoki robot simulyatorda dasturlanadi." },
   course: {

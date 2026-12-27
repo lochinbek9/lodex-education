@@ -137,6 +137,7 @@ function Footer() {
         <div>
           <h4 className="text-sm font-semibold">{t('footer.platform')}</h4>
           <ul className="mt-3 space-y-2 text-sm text-ink-mute">
+            <li><Link to="/qayerdan-boshlayman" className="hover:text-ink">{t('path.title')}</Link></li>
             <li><Link to="/kurslar" className="hover:text-ink">{t('footer.courses')}</Link></li>
             <li><Link to="/python" className="hover:text-ink">{t('docs.title')}</Link></li>
             <li><a href={LINKS.simulator} className="hover:text-ink">{t('footer.simulator')}</a></li>

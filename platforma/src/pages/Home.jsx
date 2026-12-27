@@ -4,6 +4,8 @@ import TrackExtra from '../components/TrackExtra.jsx';
 import { useTitle } from '../components/ui.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { TRACKS } from '../data/tracks.js';
+import { extraLessons } from '../api/progress.js';
+import { LINKS } from '../config.js';
 import { courseLessons } from '../data/courses.js';
 import { useI18n } from '../i18n/index.jsx';
 
@@ -76,11 +78,14 @@ export default function Home() {
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-8 text-ink-soft">{t('home.subtitle')}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to={user ? '/kabinet' : '/royxatdan-otish'} className="btn-primary btn-lg">
-                {user ? t('home.ctaContinue') : t('home.ctaStart')}<Icon name="arrowRight" className="h-4 w-4" />
-              </Link>
-              <Link to="/kurslar" className="btn-secondary btn-lg">{t('home.ctaCourses')}</Link>
+              {user
+                ? <Link to="/kabinet" className="btn-primary btn-lg">{t('home.ctaContinue')}<Icon name="arrowRight" className="h-4 w-4" /></Link>
+                : <Link to="/qayerdan-boshlayman" className="btn-primary btn-lg">{t('home.ctaPath')}<Icon name="arrowRight" className="h-4 w-4" /></Link>}
+              {user
+                ? <Link to="/qayerdan-boshlayman" className="btn-secondary btn-lg">{t('home.ctaPath')}</Link>
+                : <a href={LINKS.simulator} className="btn-secondary btn-lg"><Icon name="play" className="h-4 w-4" />{t('home.ctaRobot')}</a>}
             </div>
+            <p className="mt-4 text-sm"><Link to="/kurslar" className="link">{t('home.ctaCourses')}</Link></p>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-mute">
               {t('home.perks').map(p => (
                 <li key={p} className="flex items-center gap-1.5"><Icon name="check" className="h-4 w-4 text-emerald-600" />{p}</li>
@@ -94,7 +99,7 @@ export default function Home() {
       <section className="pb-16" aria-labelledby="tracks">
         <div className="container-lx">
           <h2 id="tracks" className="text-3xl font-bold tracking-tight">{t('tracks.heading')}</h2>
-          <p className="mt-3 max-w-2xl text-ink-mute">{t('tracks.sub')}</p>
+          <p className="mt-3 max-w-2xl text-ink-mute">{t('tracks.sub')} <Link to="/qayerdan-boshlayman" className="link">{t('path.title')}</Link></p>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {TRACKS.map(tr => (
               <div key={tr.id} className="card flex flex-col p-6">
@@ -105,7 +110,7 @@ export default function Home() {
                   {courses.filter(c => c.track === tr.id).map(c => (
                     <li key={c.slug}>
                       <Link to={`/kurslar/${c.slug}`} className="flex items-baseline justify-between gap-3 py-2.5 font-medium hover:text-brand-700">
-                        {c.title}<span className="shrink-0 text-xs font-normal text-ink-mute">{t('units.lessons', { n: courseLessons(c).length })}</span>
+                        {c.title}<span className="shrink-0 text-xs font-normal text-ink-mute">{extraLessons(c) ? t('units.lessonsExtra', { n: courseLessons(c).length - extraLessons(c), x: extraLessons(c) }) : t('units.lessons', { n: courseLessons(c).length })}</span>
                       </Link>
                     </li>
                   ))}

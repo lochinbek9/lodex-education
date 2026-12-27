@@ -33,6 +33,7 @@ export function seo(root) {
         pages = [
           { url: '/', title: `${brand} — ${uz.meta.tagline}` },
           { url: '/kurslar', title: `${uz.titles.courses} — ${brand}`, text: uz.catalog.sub },
+          { url: '/qayerdan-boshlayman', title: `${uz.path.title} — ${brand}`, text: uz.path.intro },
           { url: '/biz-haqimizda', title: `${uz.titles.about} — ${brand}`, text: `${brand} haqida. ${uz.about.founderRole}: ${FOUNDER.name}. ${uz.about.founderJob}.` },
           ...COURSES.filter(c => c.status === 'open').map(c => ({ url: `/kurslar/${c.slug}`, title: `${c.title} — ${brand}`, text: c.subtitle, course: c.title })),
           { url: '/bolalar', title: `${uz.tracks.bolalar.title} — ${brand}`, text: uz.kids.intro },
