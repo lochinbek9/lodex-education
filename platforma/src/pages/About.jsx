@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { useTitle } from '../components/ui.jsx';
 import { BRAND, FOUNDER, LINKS } from '../config.js';
@@ -7,6 +8,9 @@ import { useI18n } from '../i18n/index.jsx';
 export default function About() {
   const { t } = useI18n();
   useTitle(t('titles.about'));
+  const { hash, key } = useLocation();
+  // Sayt pastidagi «Maxfiylik» havolasi shu bo'limga olib keladi
+  useEffect(() => { if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); }, [hash, key]);
   return (
     <div className="container-lx max-w-3xl py-12">
       <h1 className="text-3xl font-bold tracking-tight">{t('about.title')}</h1>
@@ -44,6 +48,8 @@ export default function About() {
         <ul>{t('about.what').map(x => <li key={x}>{x}</li>)}</ul>
         <h2>{t('about.statusTitle')}</h2>
         <p>{t('about.status')}</p>
+        <h2 id="maxfiylik" className="scroll-mt-20">{t('about.privacyTitle')}</h2>
+        {t('about.privacy').map(x => <p key={x}>{x}</p>)}
       </div>
       <div className="mt-8 flex flex-wrap gap-3">
         <Link to="/kurslar" className="btn-primary">{t('about.ctaCourses')}<Icon name="arrowRight" className="h-4 w-4" /></Link>

@@ -148,6 +148,7 @@ function Footer() {
           <h4 className="text-sm font-semibold">{t('footer.info')}</h4>
           <ul className="mt-3 space-y-2 text-sm text-ink-mute">
             <li><Link to="/biz-haqimizda" className="hover:text-ink">{t('nav.about')}</Link></li>
+            <li><Link to="/biz-haqimizda#maxfiylik" className="hover:text-ink">{t('about.privacyTitle')}</Link></li>
             <li><Link to="/kabinet" className="hover:text-ink">{t('footer.cabinet')}</Link></li>
             {BRAND.supportEmail && <li><a href={`mailto:${BRAND.supportEmail}`} className="hover:text-ink">{BRAND.supportEmail}</a></li>}
           </ul>

@@ -299,6 +299,12 @@ export default {
     ],
     statusTitle: 'Loyiha holati',
     status: "Hozirgi versiya — demo: hisoblar va natijalar foydalanuvchi brauzerida saqlanadi. Keyingi bosqichlarda server qismi, o'qituvchi va maktab paneli, to'lovlar va sertifikatni onlayn tekshirish qo'shiladi.",
+    privacyTitle: 'Maxfiylik',
+    privacy: [
+      "Ismingiz, emailingiz, test javoblaringiz va dars natijalaringiz faqat o'z brauzeringizda saqlanadi, bizga yuborilmaydi.",
+      "Qaysi sahifalar ko'proq ochilishini bilish uchun Vercel Web Analytics xizmatidan foydalanamiz. U cookie ishlatmaydi. Xizmatga ochilgan sahifa manzili, qaysi saytdan kelingani, taxminiy joylashuv (davlat, shahar), qurilma va brauzer turi boradi. Ochilgan sahifalar kim ekaningiz bilan bog'lanmaydi.",
+      "Sanalishni istamasangiz, brauzer sozlamalarida «Kuzatilmasin» (Do Not Track) yoki Global Privacy Control belgisini yoqing: unda statistika umuman yuklanmaydi.",
+    ],
     ctaCourses: "Kurslarni ko'rish", ctaSim: 'Simulyator',
   },
   nf: {
