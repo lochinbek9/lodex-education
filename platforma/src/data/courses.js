@@ -1,12 +1,15 @@
 import RU from './courses.ru.js';
 import { AI } from './ai/index.js';
 import { PYTHON } from './python/index.js';
+import { KIDS_7, KIDS_11 } from './kids/index.js';
 
 // Kurslar mazmuni. Dars turlari:
 //   text  — markdown matn
 //   quiz  — test (o'tish bali: passPercent)
 //   match — juftini topish (chap ↔ o'ng)
 //   code  — Python topshirig'i: brauzerda yoziladi va tekshiriladi (python/*.md, ai/*.md)
+//   story — bolalar uchun hikoya: matn, suhbat va chizma (kids/*/*.md)
+//   lab   — interaktiv mashq, turi `kind` (lessons/labs/, kids/*/*.md)
 //   sim   — simulyator topshirig'i (field = simulyator maydoni, natija avtomatik qaytadi)
 
 const VR = {
@@ -826,6 +829,8 @@ void tank(int chap, int ong) {
 
 export const COURSES = [
   AI,
+  KIDS_7,
+  KIDS_11,
   PYTHON,
   VR,
   EV3_PY,
@@ -860,4 +865,6 @@ export const LESSON_TYPE = {
   match: { icon: 'puzzle' },
   sim: { icon: 'robot' },
   code: { icon: 'code' },
+  story: { icon: 'book' },
+  lab: { icon: 'sparkle' },
 };

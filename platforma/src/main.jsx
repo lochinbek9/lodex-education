@@ -20,6 +20,8 @@ import NotFound from './pages/NotFound.jsx';
 const PyDocs = lazy(() => import('./pages/PyDocs.jsx'));
 const PyDoc = lazy(() => import('./pages/PyDoc.jsx'));
 const PyQuiz = lazy(() => import('./pages/PyQuiz.jsx'));
+const Kids = lazy(() => import('./pages/Kids.jsx'));
+const KidsGuide = lazy(() => import('./pages/Kids.jsx').then(m => ({ default: m.KidsGuide })));
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
@@ -39,6 +41,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             <Route path="python" element={<Suspense fallback={null}><PyDocs /></Suspense>} />
             <Route path="python/test/:section" element={<Suspense fallback={null}><PyQuiz /></Suspense>} />
             <Route path="python/:slug" element={<Suspense fallback={null}><PyDoc /></Suspense>} />
+            <Route path="bolalar" element={<Suspense fallback={null}><Kids /></Suspense>} />
+            <Route path="bolalar/qollanma/:slug" element={<Suspense fallback={null}><KidsGuide /></Suspense>} />
             <Route path="biz-haqimizda" element={<About />} />
             <Route path="*" element={<NotFound />} />
           </Route>

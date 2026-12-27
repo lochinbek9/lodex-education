@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { ProgressBar, Spinner, useTitle } from '../components/ui.jsx';
@@ -13,7 +13,10 @@ import SimLesson from '../lessons/SimLesson.jsx';
 import CodeLesson from '../lessons/CodeLesson.jsx';
 import NotFound from './NotFound.jsx';
 
-const VIEWS = { text: TextLesson, quiz: QuizLesson, match: MatchLesson, sim: SimLesson, code: CodeLesson };
+// Bolalar darslari mashqlari faqat kerak bo'lganda yuklanadi
+const StoryLesson = lazy(() => import('../lessons/StoryLesson.jsx'));
+const LabLesson = lazy(() => import('../lessons/LabLesson.jsx'));
+const VIEWS = { text: TextLesson, quiz: QuizLesson, match: MatchLesson, sim: SimLesson, code: CodeLesson, story: StoryLesson, lab: LabLesson };
 
 function Sidebar({ course, lessons, progress, current, onNavigate }) {
   return (
@@ -140,7 +143,7 @@ export default function Lesson() {
         )}
 
         <div className="mt-6">
-          {full && <View key={lesson.id} lesson={full} done={done} best={best} onComplete={onComplete} busy={busy} />}
+          {full && <Suspense fallback={<Spinner className="h-5 w-5" />}><View key={lesson.id} lesson={full} done={done} best={best} onComplete={onComplete} busy={busy} /></Suspense>}
           {!full && !loaded?.failed && <p className="flex items-center gap-2 text-sm text-ink-mute"><Spinner className="h-4 w-4" />{t('common.loading')}…</p>}
           {loaded?.failed && <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">{t('docs.loadError')} <button className="link" onClick={() => window.location.reload()}>{t('crash.reload')}</button></div>}
         </div>

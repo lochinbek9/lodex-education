@@ -46,6 +46,15 @@
 .prose-lx th { @apply bg-slate-50 px-3 py-2 text-left font-semibold text-ink; }
 .prose-lx td { @apply border-t border-slate-200 px-3 py-2; }
 
+/* Bolalar darslari: suhbat va chizmalar */
+.say { @apply flex items-start gap-3; }
+.say-face { @apply h-11 w-11 shrink-0; }
+.say b { @apply text-xs font-semibold text-ink-mute; }
+.say p { @apply rounded-2xl rounded-tl-sm bg-slate-100 px-4 py-2.5 leading-7 text-ink; }
+.say-bot p { @apply bg-violet-100; }
+.kid-fig { @apply my-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-3; }
+.kid-fig svg { @apply mx-auto block h-auto w-full max-w-xl; min-width: 420px; }
+
 @media print {
   .no-print { display: none !important; }
   body { background: #fff; }

@@ -61,6 +61,7 @@ export default function QuizLesson({ lesson, done, best, onComplete, busy }) {
                 );
               })}
             </div>
+            {result && q.why && (result.passed || answers[i] === q.answer) && <p className="mt-3 rounded-xl bg-slate-50 px-4 py-3 text-sm leading-6 text-ink-soft">{q.why}</p>}
           </li>
         ))}
       </ol>

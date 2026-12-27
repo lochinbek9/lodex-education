@@ -20,6 +20,7 @@ export function seo(root) {
         const { BRAND, SITE_URL } = await server.ssrLoadModule('/src/config.js');
         const { COURSES } = await server.ssrLoadModule('/src/data/courses.js');
         const { SECTIONS } = await server.ssrLoadModule('/src/data/pydocs/index.js');
+        const { GUIDES } = await server.ssrLoadModule('/src/data/kids/books.js');
         const { default: uz } = await server.ssrLoadModule('/src/i18n/uz.js');
         brand = `${BRAND.name} ${BRAND.suffix}`;
         site = SITE_URL;
@@ -28,6 +29,8 @@ export function seo(root) {
           { url: '/kurslar', title: `${uz.titles.courses} — ${brand}`, text: uz.catalog.sub },
           { url: '/biz-haqimizda', title: `${uz.titles.about} — ${brand}` },
           ...COURSES.filter(c => c.status === 'open').map(c => ({ url: `/kurslar/${c.slug}`, title: `${c.title} — ${brand}`, text: c.subtitle })),
+          { url: '/bolalar', title: `${uz.tracks.bolalar.title} — ${brand}`, text: uz.kids.intro },
+          ...GUIDES.map(g => ({ url: `/bolalar/qollanma/${g}`, title: `${uz.kids.guidesTitle}: ${COURSES.find(c => c.slug === g).title} — ${brand}`, text: uz.kids.guidesText })),
           { url: '/python', title: `${uz.docs.title} — ${brand}`, text: uz.docs.intro },
           ...SECTIONS.flatMap(s => [
             ...s.topics.map(x => ({ url: `/python/${x.slug}`, title: `${x.title} — ${uz.docs.title} — ${brand}`, text: `${x.about}. O'zbekcha tushuntirish, brauzerda ishlaydigan misollar va mashqlar.` })),

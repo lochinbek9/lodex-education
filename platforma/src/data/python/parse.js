@@ -4,7 +4,9 @@
 //   text: faqat markdown matn
 //   code: markdown matn, keyin "--- bo'lim" qismlari:
 //     task, starter, checks (Python assert), solution, hints ("- " bilan), stdin, so ("id | izoh")
-//   quiz: "? savol", keyin "- noto'g'ri" va "* to'g'ri" javoblar
+//   quiz: "? savol", keyin "- noto'g'ri" va "* to'g'ri" javoblar, ixtiyoriy "! izoh"
+//   match: "chap | o'ng" qatorlari, birinchi qator topshiriq matni
+//   story: suhbatli matn (lessons/StoryLesson.jsx), lab: matn, "--- kind" va "--- config" (JSON; lessons/labs)
 import SO_TITLES from './so-titles.json';
 
 const rows = s => (s || '').split('\n').map(x => x.trim()).filter(Boolean);
@@ -15,6 +17,7 @@ function parseQuiz(text) {
     const value = line.slice(1).trim();
     if (line[0] === '?') { questions.push({ q: value, options: [], answer: -1 }); continue; }
     const q = questions[questions.length - 1];
+    if (line[0] === '!') { q.why = value; continue; }
     if (line[0] === '*') q.answer = q.options.length;
     q.options.push(value);
   }
@@ -43,6 +46,19 @@ function parseCode(text) {
   };
 }
 
+function parseMatch(text) {
+  const [intro, ...pairs] = rows(text);
+  return { intro, pairs: pairs.map(x => { const [left, right] = x.split('|').map(y => y.trim()); return { left, right }; }) };
+}
+
+function parseLab(text) {
+  const [body, kind, config] = text.split(/^--- (?:kind|config)$/m).map(x => x.trim());
+  return { body, kind, config: JSON.parse(config) };
+}
+
+const PARSERS = { quiz: parseQuiz, match: parseMatch, lab: parseLab, code: parseCode };
+const parseText = text => ({ body: text.trim() });
+
 export function parseModule(id, raw) {
   const [head, ...parts] = raw.split(/^=== /m);
   return {
@@ -52,7 +68,7 @@ export function parseModule(id, raw) {
       const nl = p.indexOf('\n');
       const [lid, type, title, minutes] = p.slice(0, nl).split('|').map(x => x.trim());
       const text = p.slice(nl + 1);
-      return { id: lid, type, title, minutes: Number(minutes), ...(type === 'quiz' ? parseQuiz(text) : type === 'text' ? { body: text.trim() } : parseCode(text)) };
+      return { id: lid, type, title, minutes: Number(minutes), ...(PARSERS[type] || parseText)(text) };
     }),
   };
 }

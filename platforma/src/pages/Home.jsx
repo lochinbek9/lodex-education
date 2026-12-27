@@ -96,7 +96,7 @@ export default function Home() {
         <div className="container-lx">
           <h2 id="tracks" className="text-3xl font-bold tracking-tight">{t('tracks.heading')}</h2>
           <p className="mt-3 max-w-2xl text-ink-mute">{t('tracks.sub')}</p>
-          <div className="mt-8 grid gap-6 lg:grid-cols-3">
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
             {TRACKS.map(tr => (
               <div key={tr.id} className="card flex flex-col p-6">
                 <span className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${tr.color} text-white`}><Icon name={tr.icon} className="h-6 w-6" /></span>
