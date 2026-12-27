@@ -27,13 +27,27 @@ const STARTER_PY = "# Topshiriqni bajaradigan dasturni shu yerga yozing.\nfrom r
 const startProgram = f => (EMBED && f.task ? STARTER_BLOCKS : f.example);
 
 // ---------- Blockly ----------
+const DARK = Blockly.Theme.defineTheme('tungi', {
+  base: Blockly.Themes.Classic,
+  componentStyles: {
+    workspaceBackgroundColour: '#0f172a', toolboxBackgroundColour: '#131c2e', toolboxForegroundColour: '#e8edf5',
+    flyoutBackgroundColour: '#1b2740', flyoutForegroundColour: '#e8edf5', flyoutOpacity: 1,
+    scrollbarColour: '#4a5b7a', insertionMarkerColour: '#ffffff', insertionMarkerOpacity: 0.3,
+  },
+});
+const isDark = () => document.documentElement.classList.contains('dark');
+const blocklyTheme = () => (isDark() ? DARK : Blockly.Themes.Classic);
 const workspace = Blockly.inject('blockly', {
+  theme: blocklyTheme(),
+  media: 'https://unpkg.com/blockly@10.4.3/media/',   // odatiy manzil (Blockly demo serveri) ishlamay qolgan
   toolbox: window.ROBOT_TOOLBOX,
   trashcan: true,
   zoom: { controls: true, wheel: true, startScale: 0.9 },
   grid: { spacing: 24, length: 2, colour: '#e3e7ec', snap: true },
   move: { scrollbars: true, drag: true, wheel: false },
 });
+
+window.addEventListener('themechange', () => workspace.setTheme(blocklyTheme()));
 
 let loading = false;
 function loadState(state) {

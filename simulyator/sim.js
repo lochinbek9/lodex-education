@@ -95,7 +95,10 @@ export class Sim {
     this.container.appendChild(this.renderer.domElement);
 
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(0xe9edf2);
+    // Faqat stol atrofidagi fon: maydon tasviri rejimga bog'liq emas
+    const backdrop = () => { this.scene.background = new THREE.Color(document.documentElement.classList.contains('dark') ? 0x1b2740 : 0xe9edf2); };
+    backdrop();
+    window.addEventListener('themechange', backdrop);
     this.camera = new THREE.PerspectiveCamera(45, w / h, 0.01, 50);
     this.camera.position.set(0, 1.6, 1.7);
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);

@@ -7,6 +7,45 @@
   --accent: #1f6feb;
   --ok: #1a7f37;
   --bad: #cf222e;
+  --on: #ffffff;
+  --hover: #b7c2cf;
+  --code: #f6f8fa;
+  --edit: #ffffff;
+  --view: #e9edf2;
+  --glass: rgba(255,255,255,.9);
+  --row: #f0f2f5;
+  --okbg: #dafbe1;
+  --badbg: #ffebe9;
+  --runbg: #fff8c5;
+  --run: #7d4e00;
+  color-scheme: light;
+}
+/* Tungi rejim. Maydonning o'zi o'zgarmaydi: rang sensori uning ranglarini o'qiydi */
+@media screen {
+  .dark {
+    --bg: #0b1220; --panel: #131c2e; --line: #2a3852; --text: #e8edf5; --muted: #9aa8bd; --accent: #7fa6ff;
+    --ok: #63d79c; --bad: #ff8f85; --on: #0b1220; --hover: #4a5b7a; --code: #0f172a; --edit: #0f172a; --view: #1b2740;
+    --glass: rgba(19,28,46,.9); --row: #1f2b42; --okbg: #14382c; --badbg: #44211f; --runbg: #3f3413; --run: #f5cf6b;
+    color-scheme: dark;
+  }
+  .dark .blocklySvg { background-color: var(--edit); }
+  .dark [id^="blocklyGridPattern"] line { stroke: #2a3852; }
+  /* Blok ustidagi maydonlar va menyular Blockly'ning o'z yorug' ranglarida qoladi */
+  .dark .blocklyWidgetDiv, .dark .blocklyDropDownDiv { color-scheme: light; }
+  .dark .CodeMirror { background: var(--edit); color: #e2e8f0; }
+  .dark .CodeMirror-gutters { background: var(--edit); border-color: var(--line); }
+  .dark .CodeMirror-linenumber { color: #7c8aa0; }
+  .dark .CodeMirror-cursor { border-left-color: #e2e8f0; }
+  .dark .CodeMirror .CodeMirror-selected { background: #2f4270; }
+  .dark #pycode.hljs { color: #e2e8f0; }
+  .dark .cm-s-default .cm-keyword, .dark #pycode .hljs-keyword { color: #d8b4fe; }
+  .dark .cm-s-default .cm-string, .dark #pycode .hljs-string { color: #86efac; }
+  .dark .cm-s-default .cm-number, .dark .cm-s-default .cm-atom, .dark #pycode .hljs-number, .dark #pycode .hljs-literal { color: #fcd34d; }
+  .dark .cm-s-default .cm-comment, .dark #pycode .hljs-comment { color: #94a3b8; }
+  .dark .cm-s-default .cm-builtin, .dark .cm-s-default .cm-def, .dark #pycode .hljs-built_in, .dark #pycode .hljs-title { color: #7dd3fc; }
+  .dark .cm-s-default .cm-meta, .dark #pycode .hljs-meta { color: #f0abfc; }
+  .dark .cm-s-default .cm-variable-2, .dark .cm-s-default .cm-variable-3, .dark .cm-s-default .cm-error, .dark #pycode .hljs-subst, .dark #pycode .hljs-params { color: #e2e8f0; }
+  .dark .CodeMirror .CodeMirror-matchingbracket { color: #86efac; }
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
@@ -27,8 +66,14 @@ body {
   text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 500;
   border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; white-space: nowrap;
 }
-.backlink:hover { color: var(--accent); border-color: #b7c2cf; }
+.backlink:hover { color: var(--accent); border-color: var(--hover); }
 .tag { font-size: 11px; font-weight: 500; color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 1px 8px; margin-left: 6px; }
+/* Tungi rejim tugmasi (theme.js) */
+.theme { display: inline-grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 99px; background: none; color: var(--muted); cursor: pointer; }
+.theme:hover { color: var(--text); border-color: var(--hover); }
+.theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme .sun, .dark .theme .moon { display: none; }
+.dark .theme .sun { display: block; }
 .controls { display: flex; gap: 8px; }
 .fieldpick { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-right: auto; margin-left: 16px; }
 .fieldpick select {
@@ -39,9 +84,9 @@ body {
   border: 1px solid var(--line); background: var(--panel); color: var(--text);
   padding: 7px 14px; border-radius: 8px; font-size: 14px; cursor: pointer;
 }
-.btn:hover:not(:disabled) { border-color: #b7c2cf; }
+.btn:hover:not(:disabled) { border-color: var(--hover); }
 .btn:disabled { opacity: .45; cursor: default; }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on); }
 
 .layout { flex: 1; display: grid; grid-template-columns: minmax(360px, 44%) 1fr; min-height: 0; }
 .editor { position: relative; border-right: 1px solid var(--line); min-height: 0; display: flex; flex-direction: column; }
@@ -56,17 +101,17 @@ body {
 .editor:not(.mode-blocks) .tab.copy { display: block; }
 .editor-body { position: relative; flex: 1; min-height: 0; }
 #blockly { position: absolute; inset: 0; }
-#pyview { position: absolute; inset: 0; display: none; overflow: auto; background: #f6f8fa; }
+#pyview { position: absolute; inset: 0; display: none; overflow: auto; background: var(--code); }
 #pyview pre { margin: 0; padding: 4px 16px 16px; }
 #pyview code { font: 13px/1.55 ui-monospace, Menlo, Consolas, monospace; background: none; padding: 0; }
-.pynote { position: sticky; top: 0; font-size: 12px; color: var(--muted); padding: 8px 16px 6px; background: #f6f8fa; }
+.pynote { position: sticky; top: 0; font-size: 12px; color: var(--muted); padding: 8px 16px 6px; background: var(--code); }
 .mode-python #blockly { visibility: hidden; }
 .mode-python #pyview { display: block; }
 .mode-split #blockly { bottom: 42%; }
 .mode-split #pyview { display: block; top: 58%; border-top: 1px solid var(--line); }
 
 /* Python muharriri */
-#pyedit { position: absolute; inset: 0; display: none; flex-direction: column; background: #fff; }
+#pyedit { position: absolute; inset: 0; display: none; flex-direction: column; background: var(--edit); }
 .mode-pyedit #blockly { visibility: hidden; }
 .mode-pyedit #pyedit { display: flex; }
 .pyedit-bar { display: flex; align-items: flex-start; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--line); background: var(--bg); font-size: 12.5px; flex-wrap: wrap; }
@@ -76,24 +121,24 @@ body {
 .pystatus { margin-left: auto; color: var(--muted); padding: 3px 0; }
 #pyeditCm { flex: 1; min-height: 0; position: relative; }
 #pyeditCm .CodeMirror { position: absolute; inset: 0; height: auto; font: 13.5px/1.55 ui-monospace, Menlo, Consolas, monospace; }
-.cm-run-line { background: #fff8c5 !important; }
-.cm-err-line { background: #ffebe9 !important; }
+.cm-run-line { background: var(--runbg) !important; }
+.cm-err-line { background: var(--badbg) !important; }
 .tab.pyedit-tab { color: var(--accent); }
 .runsrc { font-size: 12px; color: var(--muted); align-self: center; padding: 0 4px; }
 .runsrc::before { content: "Ishga tushadi: "; }
 .runsrc.py { color: var(--accent); font-weight: 600; }
 
 .stage { display: flex; flex-direction: column; min-height: 0; }
-.viewport { position: relative; flex: 1; min-height: 260px; background: #e9edf2; }
+.viewport { position: relative; flex: 1; min-height: 260px; background: var(--view); }
 #three { position: absolute; inset: 0; }
 #three canvas { display: block; }
 .cam { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; }
 .chip {
-  border: 1px solid var(--line); background: rgba(255,255,255,.92); border-radius: 14px;
+  border: 1px solid var(--line); background: var(--glass); border-radius: 14px;
   padding: 4px 12px; font-size: 13px; cursor: pointer; color: var(--text);
 }
-.chip.active { background: var(--text); color: #fff; border-color: var(--text); }
-.hint { position: absolute; bottom: 8px; left: 10px; font-size: 12px; color: var(--muted); background: rgba(255,255,255,.85); padding: 3px 8px; border-radius: 6px; }
+.chip.active { background: var(--text); color: var(--on); border-color: var(--text); }
+.hint { position: absolute; bottom: 8px; left: 10px; font-size: 12px; color: var(--muted); background: var(--glass); padding: 3px 8px; border-radius: 6px; }
 .loading { position: absolute; inset: 0; display: grid; place-items: center; font-size: 15px; color: var(--muted); }
 
 .panels { display: grid; grid-template-columns: 1.2fr 1.2fr 1fr; gap: 10px; padding: 10px; border-top: 1px solid var(--line); }
@@ -102,10 +147,10 @@ body {
 .panel p { margin: 0 0 8px; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
 .taskrow { display: flex; gap: 16px; font-size: 13px; margin-bottom: 6px; }
 .status { font-size: 13px; padding: 5px 8px; border-radius: 6px; background: var(--bg); }
-.status.ok { background: #dafbe1; color: var(--ok); font-weight: 600; }
-.status.bad { background: #ffebe9; color: var(--bad); font-weight: 600; }
+.status.ok { background: var(--okbg); color: var(--ok); font-weight: 600; }
+.status.bad { background: var(--badbg); color: var(--bad); font-weight: 600; }
 .sensors table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-.sensors td { padding: 2px 4px; border-bottom: 1px solid #f0f2f5; }
+.sensors td { padding: 2px 4px; border-bottom: 1px solid var(--row); }
 .sensors td:last-child { text-align: right; white-space: nowrap; }
 .port { width: 22px; text-align: center; font-weight: 600; color: var(--accent); }
 .port.off { color: var(--bad); }
@@ -113,13 +158,14 @@ body {
 .wiring .wl { font-weight: 600; color: var(--text); }
 .wiring select { font-size: 12px; padding: 1px 2px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel); color: var(--text); }
 .toggle { display: flex; align-items: center; gap: 6px; font-size: 14px; padding: 0 6px; cursor: pointer; user-select: none; }
-.status.step { background: #fff8c5; color: #7d4e00; font-weight: 600; }
+.status.step { background: var(--runbg); color: var(--run); font-weight: 600; }
 .screen pre {
   margin: 0; height: 104px; overflow: auto; background: #1c2430; color: #b6f5c4;
   font: 12px/1.4 ui-monospace, Menlo, monospace; padding: 6px 8px; border-radius: 6px;
 }
 .blocklyHighlightedConnectionPath { stroke: var(--accent); }
 
+@media (max-width: 1000px) { .tag { display: none; } }
 @media (max-width: 900px) {
   .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: 45vh 1fr; }
   .editor { border-right: 0; border-bottom: 1px solid var(--line); }
@@ -129,6 +175,8 @@ body {
 /* Telefon: boshqaruv tugmalari qatorlarga bo'linadi, sahifa yon tomonga surilmaydi */
 @media (max-width: 640px) {
   .top { padding: 8px 10px; gap: 8px; }
+  .brand { font-size: 15px; }
+  .top .theme { margin-left: auto; }
   .fieldpick { width: 100%; margin: 0; }
   .fieldpick select { flex: 1; min-width: 0; max-width: none; }
   .fieldpick .btn { white-space: nowrap; }
@@ -141,7 +189,7 @@ body {
 }
 
 /* Platforma darsi ichida (iframe): maydon qat'iy, namuna yechim berilmaydi */
-body.embed .backlink, body.embed .brand, body.embed #fieldSelect, body.embed .fieldpick label, body.embed #btnExample { display: none; }
+body.embed .backlink, body.embed .brand, body.embed .theme, body.embed #fieldSelect, body.embed .fieldpick label, body.embed #btnExample { display: none; }
 body.embed .fieldpick { margin-left: 0; }
 body.embed .top { padding: 6px 10px; }
 @media (min-width: 640px) and (max-width: 900px) {
