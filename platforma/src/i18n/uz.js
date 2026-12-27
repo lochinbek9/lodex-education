@@ -12,7 +12,7 @@ export default {
   },
   common: { free: 'Bepul', soon: 'Tez kunda', progress: 'Jarayon', loading: 'Yuklanmoqda' },
   nav: {
-    courses: 'Kurslar', simulator: 'Simulyator', mentors: 'Mentorlar uchun', about: 'Biz haqimizda',
+    courses: 'Kurslar', python: 'Python darslik', simulator: 'Simulyator', mentors: 'Mentorlar uchun', about: 'Biz haqimizda',
     login: 'Kirish', signup: "Ro'yxatdan o'tish", signupShort: 'Boshlash', cabinet: 'Shaxsiy kabinet',
     logout: 'Chiqish', menu: 'Menyu', language: 'Til',
   },
@@ -101,6 +101,18 @@ export default {
     stopped: "Dastur to'xtatildi.", loadError: "Python yuklanmadi. Internetni tekshirib, qayta urinib ko'ring.",
     solutionShow: "Yechimni ko'rish", solutionHide: 'Yechimni yopish',
     soTitle: "Stack Overflow'da shu mavzu", soNote: "Asl savol va javoblar ingliz tilida. Mualliflari — Stack Overflow foydalanuvchilari (CC BY-SA).",
+  },
+  docs: {
+    title: 'Python darslik',
+    intro: "Python tilini noldan yuqori darajagacha o'rganing. Har bir misolni shu sahifaning o'zida ishga tushirasiz va o'zgartirasiz, dars oxirida esa avtomatik tekshiriladigan mashq bor. Ro'yxatdan o'tish shart emas.",
+    homeText: "Noldan yuqori darajagacha 30 ta mavzu: sodda tushuntirish, brauzerda ishlaydigan misollar va tekshiriladigan mashqlar. Hisob ochish shart emas.",
+    langNote: '', start: "O'rganishni boshlash", continue: 'Davom ettirish', progress: ({ d, n }) => `${d}/${n} mavzu bajarildi`, done: 'Bajarilgan',
+    search: 'Mavzu qidirish', nothing: "Bunday mavzu topilmadi. Boshqa so'z bilan qidirib ko'ring.",
+    listOpen: "Mavzular ro'yxati", listClose: "Ro'yxatni yopish",
+    exercise: 'Mashq', expected: 'Kutilgan natija', stdin: "Kirish ma'lumotlari", loadError: "Dars yuklanmadi. Internetni tekshiring.",
+    moreTitle: 'Yana mashq qilish', moreSim: 'Robot simulyatori', moreSimText: "Python kodi bilan 3D robotni boshqaring. Bolalar uchun ham qulay boshlanish.",
+    moreCourse: 'Python: noldan murakkabgacha kursi', moreCourseText: 'testlar, uchta yakuniy loyiha va sertifikat.',
+    credit: "Mavzular tartibi ochiq manbali saytdan olingan, matn va mashqlar o'zbek tilida qaytadan yozilgan. Manba:",
   },
   auth: {
     loginTitle: 'Hisobingizga kiring', loginSub: "O'qishni to'xtagan joyingizdan davom ettiring.",

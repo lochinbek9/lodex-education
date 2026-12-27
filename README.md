@@ -8,6 +8,8 @@ Robototexnika va dasturlashni o'zbek tilida, brauzerda o'rganish uchun loyiha.
 | [`simulyator/`](simulyator/) | 3D robot simulyatori: bloklar, Python, 4 ta datchik va 8 ta maydon | `python3 -m http.server 8765 --directory simulyator` |
 | [`qollanma/`](qollanma/) | Mentorlar uchun 1–8-sinflar bo'yicha metodik qo'llanma (204 dars) | `python3 -m http.server 8766` va `/qollanma/` |
 
+Platformadagi `/python` — "Python darslik": 30 ta mavzu, brauzerda ishlaydigan misollar va mashqlar. Darslar `platforma/src/data/pydocs/lessons/` da, tekshiruv: `npm run test:docs`. Mavzular tartibi [learnpython.org](https://www.learnpython.org/) (Apache 2.0) dan olingan, matn va mashqlar qaytadan yozilgan.
+
 Platforma dev rejimda va build'da simulyator hamda qo'llanmani o'z ichiga oladi: `http://localhost:5173/simulyator/` va `http://localhost:5173/qollanma/`.
 
 ## Deploy

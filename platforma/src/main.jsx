@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import './index.css';
@@ -16,6 +16,10 @@ import Certificate from './pages/Certificate.jsx';
 import About from './pages/About.jsx';
 import NotFound from './pages/NotFound.jsx';
 
+// Darslik alohida yuklanadi: boshqa sahifalar og'irlashmaydi
+const PyDocs = lazy(() => import('./pages/PyDocs.jsx'));
+const PyDoc = lazy(() => import('./pages/PyDoc.jsx'));
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <I18nProvider>
@@ -31,6 +35,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             <Route path="royxatdan-otish" element={<Register />} />
             <Route path="kabinet" element={<RequireAuth><Dashboard /></RequireAuth>} />
             <Route path="sertifikat/:slug" element={<RequireAuth><Certificate /></RequireAuth>} />
+            <Route path="python" element={<Suspense fallback={null}><PyDocs /></Suspense>} />
+            <Route path="python/:slug" element={<Suspense fallback={null}><PyDoc /></Suspense>} />
             <Route path="biz-haqimizda" element={<About />} />
             <Route path="*" element={<NotFound />} />
           </Route>

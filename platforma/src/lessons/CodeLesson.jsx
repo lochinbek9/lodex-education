@@ -4,6 +4,8 @@ import Icon from '../components/Icon.jsx';
 import { Spinner } from '../components/ui.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useI18n } from '../i18n/index.jsx';
+import PyEditor from './python/PyEditor.jsx';
+import RunResult from './python/RunResult.jsx';
 import { runPython, stopPython } from './python/runner.js';
 
 const inline = s => ({ __html: marked.parseInline(s) });
@@ -13,46 +15,6 @@ function loadDraft(key) {
 }
 function saveDraft(key, value) {
   try { value == null ? localStorage.removeItem(key) : localStorage.setItem(key, value); } catch { /* xotira yo'q */ }
-}
-
-// Tab — 4 bo'sh joy, Enter — oldingi satr surilishini davom ettiradi, Ctrl/Cmd+Enter — ishga tushirish
-function Editor({ value, onChange, onRun, label }) {
-  const area = useRef(null);
-  const gutter = useRef(null);
-  const lines = value.split('\n').length;
-
-  const insert = text => {
-    const el = area.current;
-    el.focus();
-    // execCommand brauzerning "bekor qilish" (Ctrl+Z) tarixini saqlaydi
-    if (!document.execCommand('insertText', false, text)) {
-      el.setRangeText(text, el.selectionStart, el.selectionEnd, 'end');
-      onChange(el.value);
-    }
-  };
-  const onKeyDown = e => {
-    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); onRun(); return; }
-    if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); insert('    '); return; }
-    if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
-      const before = value.slice(0, e.currentTarget.selectionStart);
-      const line = before.slice(before.lastIndexOf('\n') + 1);
-      const indent = line.match(/^ */)[0] + (/:\s*$/.test(line) ? '    ' : '');
-      if (indent) { e.preventDefault(); insert(`\n${indent}`); }
-    }
-  };
-
-  return (
-    <div className="flex h-80 bg-slate-900 font-mono text-[13.5px] leading-6 focus-within:ring-2 focus-within:ring-inset focus-within:ring-brand-500 sm:h-96">
-      <div ref={gutter} aria-hidden="true" className="w-11 shrink-0 select-none overflow-hidden py-3 pr-2 text-right text-slate-500">
-        {Array.from({ length: lines }, (_, i) => <div key={i}>{i + 1}</div>)}
-        <div className="h-8" />
-      </div>
-      <textarea ref={area} value={value} aria-label={label} spellCheck={false} autoCapitalize="off" autoCorrect="off" autoComplete="off" wrap="off"
-        onChange={e => onChange(e.target.value)} onKeyDown={onKeyDown}
-        onScroll={e => { gutter.current.scrollTop = e.currentTarget.scrollTop; }}
-        className="h-full min-w-0 flex-1 resize-none overflow-auto whitespace-pre bg-transparent py-3 pl-2 pr-4 text-slate-100 caret-white outline-none focus-visible:ring-0 focus-visible:ring-offset-0" />
-    </div>
-  );
 }
 
 export default function CodeLesson({ lesson, done, onComplete }) {
@@ -106,7 +68,7 @@ export default function CodeLesson({ lesson, done, onComplete }) {
         </div>
 
         <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200 shadow-card">
-          <Editor value={code} onChange={change} onRun={() => run(false)} label={t('code.editor')} />
+          <PyEditor className="h-80 sm:h-96" value={code} onChange={change} onRun={() => run(false)} label={t('code.editor')} />
           <div className="flex flex-wrap items-center gap-2 border-t border-slate-200 bg-white p-3">
             <button className="btn-secondary" onClick={() => run(false)} disabled={busy}><Icon name="play" className="h-4 w-4" />{t('code.run')}</button>
             <button className="btn-primary" onClick={() => run(true)} disabled={busy}><Icon name="check" className="h-4 w-4" />{t('code.check')}</button>
@@ -125,31 +87,7 @@ export default function CodeLesson({ lesson, done, onComplete }) {
         <div aria-live="polite">
           {busy && <p className="mt-4 flex items-center gap-2 text-sm text-ink-mute"><Spinner className="h-4 w-4" />{t(status === 'loading' ? 'code.loading' : 'code.running')}</p>}
 
-          {res && res.kind !== 'result' && (
-            <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">{t(`code.${res.kind}`)}</p>
-          )}
-
-          {res?.kind === 'result' && (
-            <div className="mt-4 space-y-3">
-              {res.check && !res.error && (
-                <div className={`flex items-start gap-3 rounded-xl border px-4 py-3 text-sm ${res.passed ? 'border-emerald-200 bg-emerald-50 text-emerald-900' : 'border-amber-200 bg-amber-50 text-amber-900'}`}>
-                  <Icon name={res.passed ? 'checkCircle' : 'refresh'} className="h-5 w-5 shrink-0" />
-                  <div><b>{t(res.passed ? 'code.passed' : 'code.failed')}</b>{!res.passed && <div className="mt-0.5">{res.message}</div>}</div>
-                </div>
-              )}
-              {res.error && (
-                <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900">
-                  <b>{res.error.line ? t('code.errorAt', { n: res.error.line }) : t('code.error')}</b>
-                  {res.error.hint && <div className="mt-0.5">{res.error.hint}</div>}
-                  <code className="mt-1.5 block break-words font-mono text-xs text-red-700">{res.error.name}: {res.error.msg}</code>
-                </div>
-              )}
-              <div>
-                <div className="label">{t('code.output')}</div>
-                <pre className="max-h-72 overflow-auto rounded-xl bg-slate-100 p-4 font-mono text-[13.5px] leading-6 text-ink">{res.out || <span className="text-ink-mute">{t('code.noOutput')}</span>}</pre>
-              </div>
-            </div>
-          )}
+          {res && <div className="mt-4"><RunResult res={res} /></div>}
         </div>
 
         <div className="mt-6 flex flex-wrap gap-2">

@@ -100,6 +100,18 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="pt-16">
+        <div className="container-lx">
+          <div className="flex flex-wrap items-center justify-between gap-6 rounded-2xl bg-slate-900 p-8 text-white">
+            <div className="max-w-xl">
+              <h2 className="text-2xl font-bold tracking-tight">{t('docs.title')}</h2>
+              <p className="mt-2 leading-7 text-slate-300">{t('docs.homeText')}</p>
+            </div>
+            <Link to="/python" className="btn btn-lg bg-white text-ink hover:bg-slate-100">{t('docs.start')}<Icon name="arrowRight" className="h-4 w-4" /></Link>
+          </div>
+        </div>
+      </section>
+
       <section className="py-16">
         <div className="container-lx">
           <div className="flex flex-wrap items-end justify-between gap-4">

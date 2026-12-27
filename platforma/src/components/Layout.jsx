@@ -66,6 +66,7 @@ function Header() {
   const links = (
     <>
       <NavLink to="/kurslar" className={navClass}>{t('nav.courses')}</NavLink>
+      <NavLink to="/python" className={navClass}>{t('nav.python')}</NavLink>
       <a href={LINKS.simulator} className={navClass({ isActive: false })}>{t('nav.simulator')}</a>
       <a href={LINKS.mentorGuide} className={navClass({ isActive: false })}>{t('nav.mentors')}</a>
       <NavLink to="/biz-haqimizda" className={navClass}>{t('nav.about')}</NavLink>
@@ -118,6 +119,7 @@ function Footer() {
           <h4 className="text-sm font-semibold">{t('footer.platform')}</h4>
           <ul className="mt-3 space-y-2 text-sm text-ink-mute">
             <li><Link to="/kurslar" className="hover:text-ink">{t('footer.courses')}</Link></li>
+            <li><Link to="/python" className="hover:text-ink">{t('docs.title')}</Link></li>
             <li><a href={LINKS.simulator} className="hover:text-ink">{t('footer.simulator')}</a></li>
             <li><a href={LINKS.mentorGuide} className="hover:text-ink">{t('footer.mentorGuide')}</a></li>
           </ul>

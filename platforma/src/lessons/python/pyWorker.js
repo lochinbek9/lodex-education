@@ -17,6 +17,8 @@ self.onmessage = async e => {
   let py;
   try {
     py = await load(harness);
+    // numpy, pandas kabi kutubxonalar kod import qilsagina yuklanadi (vaqt chegarasiga kirmaydi)
+    await py.loadPackagesFromImports(src, { messageCallback: () => {} });
   } catch {
     ready = null;
     self.postMessage({ type: 'loadError' });

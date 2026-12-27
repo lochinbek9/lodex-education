@@ -40,4 +40,5 @@ export function runPython({ src, checks = '', stdin = '', onStart }) {
   });
 }
 
-export const stopPython = () => stop({ kind: 'stopped' });
+// Hech narsa ishlamayotgan bo'lsa, tayyor oqim saqlanadi: keyingi darsda Python qayta yuklanmaydi
+export const stopPython = () => { if (pending) stop({ kind: 'stopped' }); };

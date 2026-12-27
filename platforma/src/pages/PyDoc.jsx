@@ -1,0 +1,214 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { Marked } from 'marked';
+import Icon from '../components/Icon.jsx';
+import { Spinner, useTitle } from '../components/ui.jsx';
+import { SECTIONS, TOPICS, loadTopic } from '../data/pydocs/index.js';
+import { parseTopic } from '../data/pydocs/parse.js';
+import { doneTopics, markTopicDone } from '../api/docs.js';
+import { read, remove, write } from '../api/client.js';
+import { useI18n } from '../i18n/index.jsx';
+import PyEditor from '../lessons/python/PyEditor.jsx';
+import RunResult from '../lessons/python/RunResult.jsx';
+import { highlightPython } from '../lessons/python/highlight.js';
+import { runPython, stopPython } from '../lessons/python/runner.js';
+import NotFound from './NotFound.jsx';
+
+// Matn o'zimizniki (data/pydocs/lessons), tashqi foydalanuvchi kiritmasi emas
+const md = new Marked({
+  gfm: true,
+  renderer: { code: ({ text, lang }) => (lang === 'python' ? `<pre><code>${highlightPython(text)}</code></pre>` : false) },
+});
+
+function Sidebar({ current, done }) {
+  const { t } = useI18n();
+  const [q, setQ] = useState('');
+  const active = useRef(null);
+  // Sahifa almashganda ro'yxat joriy mavzu ko'rinadigan joyga suriladi (sahifaning o'zi emas)
+  useEffect(() => {
+    const box = active.current?.closest('aside');
+    if (box) box.scrollTop = active.current.offsetTop - box.clientHeight / 2;
+  }, []);
+  const hit = x => `${x.title} ${x.about} ${x.slug}`.toLowerCase().includes(q.trim().toLowerCase());
+  const groups = SECTIONS.map(s => ({ ...s, topics: s.topics.filter(hit) })).filter(s => s.topics.length);
+  return (
+    <nav aria-label={t('docs.title')}>
+      <input type="search" className="input" value={q} onChange={e => setQ(e.target.value)} placeholder={t('docs.search')} aria-label={t('docs.search')} />
+      {!groups.length && <p className="mt-4 text-sm text-ink-mute">{t('docs.nothing')}</p>}
+      {groups.map(s => (
+        <div key={s.id} className="mt-5">
+          <div className="px-3 text-sm font-semibold text-ink">{s.title}</div>
+          <ul className="mt-1.5">
+            {s.topics.map(x => (
+              <li key={x.slug}>
+                <Link ref={x.slug === current ? active : undefined} to={`/python/${x.slug}`} aria-current={x.slug === current ? 'page' : undefined}
+                  className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm ${x.slug === current ? 'bg-brand-50 font-semibold text-brand-800' : 'text-ink-soft hover:bg-slate-100'}`}>
+                  <span className="min-w-0 flex-1">{x.title}</span>
+                  {done.includes(x.slug) && <Icon name="check" className="h-4 w-4 shrink-0 text-emerald-600" />}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+  );
+}
+
+// Python bitta oqimda ishlaydi, shuning uchun bir vaqtda sahifada faqat bitta oyna ishga tushadi
+function useRunner(id, active, setActive) {
+  const [status, setStatus] = useState('idle');   // idle | loading | running
+  const [res, setRes] = useState(null);
+  const alive = useRef(true);
+  useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
+  const run = async ({ src, checks = '', stdin = '' }) => {
+    if (active) return null;
+    setActive(id); setStatus('loading'); setRes(null);
+    const r = await runPython({ src, checks, stdin, onStart: () => alive.current && setStatus('running') });
+    if (!alive.current) return null;
+    setActive(null); setStatus('idle'); setRes({ ...r, check: !!checks });
+    return r;
+  };
+  return { status, res, setRes, run, mine: status !== 'idle', blocked: !!active };
+}
+
+function Busy({ status }) {
+  const { t } = useI18n();
+  return <p className="flex items-center gap-2 text-sm text-ink-mute"><Spinner className="h-4 w-4" />{t(status === 'loading' ? 'code.loading' : 'code.running')}</p>;
+}
+
+function Example({ part, id, active, setActive }) {
+  const { t } = useI18n();
+  const [code, setCode] = useState(part.code);
+  const r = useRunner(id, active, setActive);
+  const go = () => r.run({ src: code, stdin: part.stdin ?? '' });
+  return (
+    <div className="my-5">
+      <div className="overflow-hidden rounded-xl border border-slate-200">
+        <PyEditor value={code} onChange={setCode} onRun={go} label={t('code.editor')} />
+        <div className="flex flex-wrap items-center gap-1 border-t border-slate-200 bg-slate-50 p-2">
+          <button className="btn-secondary !py-1.5" onClick={go} disabled={r.blocked}><Icon name="play" className="h-4 w-4" />{t('code.run')}</button>
+          {r.mine && <button className="btn-ghost !py-1.5" onClick={stopPython}>{t('code.stop')}</button>}
+          {code !== part.code && !r.mine && <button className="btn-ghost !py-1.5" onClick={() => { setCode(part.code); r.setRes(null); }}><Icon name="refresh" className="h-4 w-4" />{t('code.reset')}</button>}
+          {part.stdin != null && <span className="ml-auto px-2 text-xs text-ink-mute">{t('docs.stdin')}: <code className="font-mono">{part.stdin.split('\n').join(' ⏎ ')}</code></span>}
+        </div>
+      </div>
+      <div aria-live="polite">{(r.mine || r.res) && <div className="mt-3">{r.mine ? <Busy status={r.status} /> : <RunResult res={r.res} />}</div>}</div>
+    </div>
+  );
+}
+
+function Exercise({ topic, slug, active, setActive, onDone }) {
+  const { t } = useI18n();
+  const key = `docs:code:${slug}`;
+  const [code, setCode] = useState(() => read(key, null) ?? topic.starter);
+  const [hints, setHints] = useState(0);
+  const [solution, setSolution] = useState(false);
+  const r = useRunner('mashq', active, setActive);
+  const change = v => { setCode(v); write(key, v); };
+  const reset = () => { setCode(topic.starter); remove(key); r.setRes(null); };
+  const go = async check => {
+    const out = await r.run({ src: code, checks: check ? topic.checks : '', stdin: topic.stdin ?? '' });
+    if (check && out?.passed) onDone();
+  };
+  return (
+    <section className="mt-12" aria-labelledby="mashq">
+      <h2 id="mashq" className="text-xl font-bold text-ink">{t('docs.exercise')}</h2>
+      <div className="prose-lx mt-3" dangerouslySetInnerHTML={{ __html: md.parse(topic.task) }} />
+      <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 shadow-card">
+        <PyEditor className="h-72 sm:h-80" value={code} onChange={change} onRun={() => go(false)} label={t('code.editor')} />
+        <div className="flex flex-wrap items-center gap-2 border-t border-slate-200 bg-slate-50 p-3">
+          <button className="btn-secondary" onClick={() => go(false)} disabled={r.blocked}><Icon name="play" className="h-4 w-4" />{t('code.run')}</button>
+          <button className="btn-primary" onClick={() => go(true)} disabled={r.blocked}><Icon name="check" className="h-4 w-4" />{t('code.check')}</button>
+          {r.mine && <button className="btn-ghost" onClick={stopPython}>{t('code.stop')}</button>}
+          <button className="btn-ghost sm:ml-auto" onClick={reset} disabled={r.mine}><Icon name="refresh" className="h-4 w-4" />{t('code.reset')}</button>
+        </div>
+      </div>
+      <div aria-live="polite">{(r.mine || r.res) && <div className="mt-4">{r.mine ? <Busy status={r.status} /> : <RunResult res={r.res} />}</div>}</div>
+
+      {topic.stdin != null && <div className="mt-4"><div className="label">{t('docs.stdin')}</div><pre className="overflow-auto rounded-xl bg-slate-100 p-4 font-mono text-[13.5px] leading-6 text-ink">{topic.stdin}</pre></div>}
+      <div className="mt-4">
+        <div className="label">{t('docs.expected')}</div>
+        <pre className="max-h-72 overflow-auto rounded-xl border border-dashed border-slate-300 p-4 font-mono text-[13.5px] leading-6 text-ink">{topic.expected}</pre>
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <button className="btn-secondary" onClick={() => setHints(h => h + 1)} disabled={hints >= topic.hints.length}>
+          <Icon name="bulb" className="h-4 w-4" />{hints === 0 ? t('sim.hintFirst') : hints < topic.hints.length ? t('sim.hintMore') : t('sim.hintNone')}
+        </button>
+        <button className="btn-ghost" onClick={() => setSolution(s => !s)} aria-expanded={solution}>{t(solution ? 'code.solutionHide' : 'code.solutionShow')}</button>
+      </div>
+      {hints > 0 && (
+        <ol className="mt-4 space-y-2">
+          {topic.hints.slice(0, hints).map((h, i) => <li key={i} className="flex gap-3 rounded-xl bg-amber-50 px-4 py-2.5 text-sm text-amber-900"><span className="font-bold">{i + 1}.</span><span>{h}</span></li>)}
+        </ol>
+      )}
+      {solution && <div className="prose-lx mt-4"><pre><code dangerouslySetInnerHTML={{ __html: highlightPython(topic.solution) }} /></pre></div>}
+    </section>
+  );
+}
+
+function Body({ topic, slug, onDone }) {
+  const [active, setActive] = useState(null);
+  const parts = useMemo(() => topic.parts.map(p => (p.type === 'md' ? { ...p, html: md.parse(p.text) } : p)), [topic]);
+  return (
+    <>
+      {parts.map((p, i) => (p.type === 'md'
+        ? <div key={i} className="prose-lx" dangerouslySetInnerHTML={{ __html: p.html }} />
+        : <Example key={i} id={i} part={p} active={active} setActive={setActive} />))}
+      <Exercise topic={topic} slug={slug} active={active} setActive={setActive} onDone={onDone} />
+    </>
+  );
+}
+
+export default function PyDoc() {
+  const { slug } = useParams();
+  const { t } = useI18n();
+  const idx = TOPICS.findIndex(x => x.slug === slug);
+  const meta = TOPICS[idx];
+  const [topic, setTopic] = useState(null);
+  const [failed, setFailed] = useState(false);
+  const [done, setDone] = useState(doneTopics);
+  const [menu, setMenu] = useState(false);
+  useTitle(meta ? `${meta.title} — ${t('docs.title')}` : t('titles.notFound'));
+
+  useEffect(() => {
+    if (!meta) return undefined;
+    let on = true;
+    setTopic(null); setFailed(false);
+    loadTopic(slug).then(raw => on && setTopic(parseTopic(raw))).catch(() => on && setFailed(true));
+    return () => { on = false; stopPython(); };
+  }, [slug, meta]);
+  const onDone = useCallback(() => setDone(markTopicDone(slug)), [slug]);
+
+  if (!meta) return <NotFound />;
+  const prev = TOPICS[idx - 1], next = TOPICS[idx + 1];
+
+  return (
+    <div className="container-lx grid gap-6 py-6 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-10 lg:py-8">
+      <div>
+        <button className="btn-secondary w-full lg:hidden" onClick={() => setMenu(m => !m)} aria-expanded={menu}><Icon name="menu" className="h-4 w-4" />{menu ? t('docs.listClose') : t('docs.listOpen')}</button>
+        <aside className={`${menu ? 'mt-4 block' : 'hidden'} p-1 lg:sticky lg:top-20 lg:block lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto`}>
+          <Sidebar current={slug} done={done} />
+        </aside>
+      </div>
+
+      <article className="min-w-0 max-w-3xl">
+        <nav className="text-sm text-ink-mute"><Link to="/python" className="hover:text-ink">{t('docs.title')}</Link> <span className="mx-1">/</span> {meta.section}</nav>
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          <h1 className="text-3xl font-bold tracking-tight">{meta.title}</h1>
+          {done.includes(slug) && <span className="badge bg-emerald-50 text-emerald-700"><Icon name="check" className="h-3.5 w-3.5" />{t('docs.done')}</span>}
+        </div>
+        <div className="mt-6">
+          {failed && <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">{t('docs.loadError')} <button className="link" onClick={() => window.location.reload()}>{t('crash.reload')}</button></div>}
+          {!topic && !failed && <Spinner />}
+          {topic && <Body key={slug} topic={topic} slug={slug} onDone={onDone} />}
+        </div>
+        <div className="mt-12 flex items-center justify-between gap-4 border-t border-slate-200 pt-6">
+          {prev ? <Link to={`/python/${prev.slug}`} className="btn-ghost"><Icon name="arrowLeft" className="h-4 w-4" />{prev.title}</Link> : <span />}
+          {next ? <Link to={`/python/${next.slug}`} className="btn-primary">{next.title}<Icon name="arrowRight" className="h-4 w-4" /></Link>
+            : <Link to="/kurslar/python-noldan" className="btn-primary">{t('docs.moreCourse')}<Icon name="arrowRight" className="h-4 w-4" /></Link>}
+        </div>
+      </article>
+    </div>
+  );
+}
