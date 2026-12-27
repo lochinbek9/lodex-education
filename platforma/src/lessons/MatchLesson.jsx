@@ -48,7 +48,7 @@ export default function MatchLesson({ lesson, done, onComplete, busy }) {
       <p className="text-ink-soft">{lesson.intro}</p>
       <div className="mt-6 grid gap-6 sm:grid-cols-2">
         <div className="space-y-2.5">
-          <div className="text-xs font-semibold uppercase tracking-wide text-ink-mute">{t('match.left')}</div>
+          <div className="text-xs font-semibold uppercase tracking-wide text-ink-mute">{lesson.leftLabel || t('match.left')}</div>
           {pairs.map((p, i) => {
             const linked = links[i] != null;
             const wrong = checked && linked && links[i] !== i;
@@ -64,7 +64,7 @@ export default function MatchLesson({ lesson, done, onComplete, busy }) {
           })}
         </div>
         <div className="space-y-2.5">
-          <div className="text-xs font-semibold uppercase tracking-wide text-ink-mute">{t('match.right')}</div>
+          <div className="text-xs font-semibold uppercase tracking-wide text-ink-mute">{lesson.rightLabel || t('match.right')}</div>
           {right.map(([text, ri]) => {
             const owner = rightOwner(ri);
             return (

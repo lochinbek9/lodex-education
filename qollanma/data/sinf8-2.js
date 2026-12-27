@@ -48,7 +48,7 @@ window.QOLLANMA.grades[8].lessons.push(
       { e: "🌍", h: "Nega «Umumiy Yer» (Common GND) shunchalik muhim?", p: "Balandlik har doim dengiz sathidan (0 metrdan) o'lchanganidek, elektr kuchlanishi ham `GND` (0 Volt) ga nisbatan o'lchanadi. Ikki qurilmaning «nol nuqtasi» birlashtirilmasa, ular bir-birining signalini tushunmaydi!", q: "5V pin bilan 12V simni adashib birlashtirib yuborsa nima bo'ladi?", a: "Arduino bir lahzada kuyadi — faqat `GND` lar birlashtiriladi, musbatlar emas!" }
     ],
     prog: [{ t: "Xavfsiz Quvvat Sxemasi", b: ["y:🔋 7.4V (2×18650)", "g:🔘 Kalit (Switch)", "b:⚡ Drayver VCC + Arduino Vin", "s:⚫ Umumiy GND!"] }],
-    video: [["Transformers-Circuit", "Arduino va tashqi quvvat manbaini xavfsiz ulash"]],
+    video: [["fJWR7dBuc18", "Paul McWhorter: Arduino Uno va elektr zanjirlarini xavfsiz ulash"]],
     yq: "Arduino robot power supply 18650 common ground tutorial",
     hw: ["Ish daftaringizga 2×18650 batareya, kalit, Arduino Uno va umumiy GND chizmasini qizil (`+`) va qora (`-`) ranglarda chizib keling."]
   },
@@ -100,7 +100,7 @@ window.QOLLANMA.grades[8].lessons.push(
       { e: "〰️", h: "PWM (Kenglik-impuls modulyatsiyasi) qanday ishlaydi?", p: "Arduino kuchlanishni 2.5V qilib pasaytirmaydi: u sekundiga ~500 marta quvvatni juda tez yoqib-o'chiradi! Yarim vaqt yoqig'liq bo'lsa (`128`), motor inersiya bilan 50% tezlikda silliq aylanadi.", q: "`analogWrite(ENA, 40)` kabi juda kichik son berilsa nega motor g'uvillab joyidan aylanmay qolishi mumkin?", a: "Ichki tishli reduktor ishqalanishini yengish uchun kamida `70–90` boshlang'ich PWM kerak bo'ladi!" }
     ],
     prog: [{ t: "C++ Motor Drayveri Boshqaruvi", b: ["y:pinMode(ENA, OUTPUT);", "b:digitalWrite(IN1, HIGH);", "b:digitalWrite(IN2, LOW);", "g:analogWrite(ENA, 200);", "o:delay(2000);"] }],
-    video: [["Roboshop-L298N", "L298N motor drayverini Arduino ga ulash va C++ kodi"]],
+    video: [["dyjo_ggEtVU", "DroneBot Workshop: L298N motor drayverini Arduino ga ulash va C++ kodi"]],
     yq: "Arduino L298N L293D motor driver tutorial Tinkercad",
     hw: ["Chap motor oldinga, o'ng motor esa teskari aylanishi uchun `IN1, IN2, IN3, IN4` pinlariga qanday `HIGH/LOW` qiymatlar berilishini jadval qilib yozing."]
   },
@@ -150,7 +150,7 @@ window.QOLLANMA.grades[8].lessons.push(
       { e: "🔧", h: "Dasturiy tuzatish > Mexanik qayta yig'ish", p: "Tajribali robototexnik har bir teskari ulangan motor uchun shassini buzib o'tirmaydi: kod boshidagi konfiguratsiyada ishorani o'zgartirib, 10 daqiqa vaqtni yutadi.", q: "`const int` bilan oddiy `int` ning farqi nima?", a: "`const` qiymati tasodifan dastur o'rtasida o'zgarib ketmaydi va xotirani tejaydi." }
     ],
     prog: [{ t: "Universal C++ Harakat Funksiyasi", b: ["v:void tank(int chap, int ong) {", "b:  chapMotor(chap);", "b:  ongMotor(ong);", "v:}"] }],
-    video: [["Roboshop-2WD", "2WD Arduino mashina yig'ish va harakat funksiyalari"]],
+    video: [["dyjo_ggEtVU", "2WD Arduino shassisi va L298N harakat funksiyalari"]],
     yq: "Arduino 2WD robot car L298N C++ functions tutorial",
     hw: ["`tank()` funksiyasidan foydalanib, mashina yulduzcha yoki sakkizlik traektoriya chizadigan `loop()` dasturini daftarda yozing."]
   },
@@ -201,7 +201,7 @@ window.QOLLANMA.grades[8].lessons.push(
       { e: "🏎", h: "5 ta yoki 8 ta datchikli poyga line-followerlari", p: "Respublika Robocontest va RoboRace musobaqalarida maktab va talaba jamoalari oldiga 8 ta IR datchikli massiv (QTR-8A) o'rnatilgan mitti mashinalarda sekundiga 2–3 metr tezlikda poyga qiladi!", q: "Ko'p datchik nimaga yordam beradi?", a: "Robot chiziqdan necha millimetr uzoqlashganini juda keng diapazonda aniq o'lchab, PID-regulyatorga uzatadi!" }
     ],
     prog: [{ t: "C++ Ikki Datchikli Kuzatuvchi", b: ["s:int L = digitalRead(2), R = digitalRead(3);", "o:if (!L && !R) tank(150, 150);", "o:else if (L && !R) tank(-80, 160);", "o:else if (!L && R) tank(160, -80);", "o:else tank(0, 0);"] }],
-    video: [["Roboshop-Line", "Arduino Chiziq bo'ylab yuruvchi mashina (TCRT5000)"]],
+    video: [["dyjo_ggEtVU", "Differensial yuritmali Arduino mashinani dasturlash"], ["fJWR7dBuc18", "Arduino datchiklar va C++ shartlari"]],
     yq: "Arduino line follower robot TCRT5000 L298N tutorial",
     hw: ["Agar datchik qorada `0`, oqda `1` beradigan teskari mantiqli modul bo'lsa, koddagi 4 ta `if` sharti qanday o'zgarishini yozib keling."]
   },
@@ -253,7 +253,7 @@ window.QOLLANMA.grades[8].lessons.push(
       { e: "⚠️", h: "Mikrokontroller resurslari — Taymerlar", p: "Arduino Uno protsessori (ATmega328P) ichida atigi 3 ta apparat taymeri bor (`Timer0`, `Timer1`, `Timer2`). Qaysi kutubxona qaysi taymerni ishlatishini bilish — havaskor bilan haqiqiy injenerning farqidir!", q: "`Timer0` nimaga javob beradi?", a: "`delay()` va `millis()` vaqt funksiyalariga hamda 5 va 6-pinlar PWM iga!" }
     ],
     prog: [{ t: "Servo-radar qaror qabul qilishi", b: ["g:bo_yin.write(20); delay(400); ong = masofa();", "g:bo_yin.write(160); delay(450); chap = masofa();", "g:bo_yin.write(90);", "o:if (chap > ong) chapgaBuril(); else onggaBuril();"] }],
-    video: [["Roboshop-Obstacle", "Arduino To'siqlardan qochuvchi servo-radarli mashina"]],
+    video: [["ZejQOX69K5M", "How To Mechatronics: HC-SR04 ultratovush sensori va Arduino"], ["kUHmYKWwuWs", "DroneBot Workshop: SG90 Servomotorni Arduino bilan boshqarish"]],
     yq: "Arduino obstacle avoiding robot L298N servo HC-SR04 tutorial",
     hw: ["Tinkercad Circuits da sxemangizni sinab, ikkala yo'l ham `< 20 sm` yopiq bo'lganda 180° orqaga qayrilish (`else if`) tarmog'ini qo'shing."]
   },
@@ -304,7 +304,7 @@ window.QOLLANMA.grades[8].lessons.push(
       { e: "⏱", h: "`millis()` va `Interrupt` — professional Arduino ustunlari", p: "Boshlovchilar hamma narsani `delay()` bilan yozadi va robot «kar-soqov» bo'lib qoladi. `millis()` va `attachInterrupt()` esa bir vaqtda ham enkoder sanash, ham masofa o'lchash, ham chiroq miltillatish imkonini beradi!", q: "`millis()` Arduino yoqilgandan beri vaqtni qaysi birlikda qaytaradi?", a: "Millisoniyada (`1 soniya = 1000 ms`)." }
     ],
     prog: [{ t: "C++ Apparat Uzilishi (Interrupt)", b: ["v:volatile long sanoq = 0;", "v:void isr() { sanoq++; }", "y:attachInterrupt(digitalPinToInterrupt(2), isr, RISING);", "o:while (sanoq < 100) tank(160, 160);", "b:toxta();"] }],
-    video: [["Arduino-Encoder", "LM393 Speed Sensor va attachInterrupt bilan ishlash"]],
+    video: [["dyjo_ggEtVU", "DC motor tezligi, PWM va g'ildirak aylanishini nazorat qilish"]],
     yq: "Arduino motor encoder LM393 attachInterrupt robot distance",
     hw: ["Agar enkoder diski 20 emas, 40 ta tirqishga ega bo'lsa, g'ildirak 2.5 marta aylanganda nechta impuls hosil bo'lishini va aniqlik qanday oshishini hisoblang."]
   },
@@ -355,7 +355,7 @@ window.QOLLANMA.grades[8].lessons.push(
       { e: "⏱", h: "`millis()` shabloni", p: "`if (millis() - oxirgiVaqt >= 300) { oxirgiVaqt = millis(); ledHolat = !ledHolat; digitalWrite(LED, ledHolat); }` — bu 4 qator har bir Arduino dasturchisi yoddan bilishi shart bo'lgan oltin shablondir!", q: "`!ledHolat` ifodasi nima qiladi?", a: "`HIGH` bo'lsa `LOW` ga, `LOW` bo'lsa `HIGH` ga teskari almashtiradi!" }
     ],
     prog: [{ t: "Jarlik + To'siq Himoyasi", b: ["o:if (chapIR || ongIR) { tank(-160,-160); delay(350); buril(); }", "o:else if (masofaSm() < 18) { radarBilanBuril(); }", "o:else { tank(125, 125); chiroqMillis(); }"] }],
-    video: [["Arduino-Edge", "Stol chetidan tushib ketmaydigan Arduino robot (Anti-drop)"]],
+    video: [["ZejQOX69K5M", "How To Mechatronics: HC-SR04 ultratovush sensori va Arduino"]],
     yq: "Arduino edge avoiding cliff sensor robot tutorial",
     hw: ["Ertangi 16-dars 2-modul yakuniy loyihasi («Avtonom Qutqaruvchi Rover») uchun chiziq va servo-radarni qanday birlashtirish rejasini tuzib keling."]
   },
@@ -405,7 +405,7 @@ window.QOLLANMA.grades[8].lessons.push(
       { e: "🚗", h: "Avtopilot mashinalarda «Lane Change» (Polosa almashtirish)", p: "Zamonaviy Tesla va Waymo avtopilotlari yo'lda to'xtab qolgan yuk mashinasini ko'rganda yon bo'lak bo'shligini radar bilan tekshiradi, silliq yoy chizib quvib o'tadi va kamera yordamida yana o'z yo'l chizig'iga qaytadi — xuddi bugungi roveringiz kabi!", q: "Haqiqiy yo'lda burilishdan oldin mashina yana qanday chiroqni yoqadi?", a: "Burilish ko'rsatkichi («povorotnik») miltillovchi chirog'ini!" }
     ],
     prog: [{ t: "Gibrid Chiziq + Detur", b: ["o:if (masofa < 16) aylanibOt();", "o:else chiziqBoylabYur();"] }],
-    video: [["Roboshop-Line", "Chiziq bo'ylab yurish va to'siqni aylanib o'tish"]],
+    video: [["ZejQOX69K5M", "How To Mechatronics: HC-SR04 ultratovush sensori va Arduino"], ["dyjo_ggEtVU", "L298N orqali avtonom aylanib o'tish manevri"]],
     yq: "Arduino line follower with obstacle avoidance detour",
     hw: ["Smartfoningizga keyingi dars uchun bepul «Serial Bluetooth Terminal» yoki «Arduino Bluetooth Car» ilovasini (ustoz tavsiyasi bilan) o'rnatib tayyorlang."]
   }

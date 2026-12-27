@@ -50,7 +50,7 @@ window.QOLLANMA.grades[7].lessons.push(
       { e: "🎲", h: "Nega changyutgich robot tasodifiy burchakka buriladi?", p: "Agar u har safar aniq 90° burilsa, bitta to'rtburchak bo'ylab yuraveradi va xonaning o'rtasi tozalanmay qoladi. 90°–150° oralig'ida tasodifiy burilish esa butun xona yuzasini qoplash imkonini beradi.", q: "EV3 Classroom da tasodifiy son qaysi bo'limda turadi?", a: "Yashil «Operators» bo'limidagi `pick random … to …` blokida." }
     ],
     prog: [{ t: "Bamperli avtonom changyutgich", b: ["y:▶ Boshlanganda", "o:⏳ Kutish: 1-port Bumped", "o:♾ Doimo takrorlash", "b:↑ Yurishni boshlash 40%", "o:⏳ Kutish: 1-port Pressed", "b:↓ Orqaga 15 sm", "b:↻ O'ngga tasodifiy burilish"] }],
-    video: [["8Q7w9E5r4T3", "EV3 Classroom: Tegish datchigi (Touch Sensor)"], ["Pj-m21C0t1Y", "EV3 Datchiklari qanday ishlaydi?"]],
+    video: [["U2hHISfNBWY", "LEGO MINDSTORMS EV3: robotni yig'ish darsi (Dr. E's Lab)"], ["2xDx-PfcVto", "Bamper va sensorlarning amaliy qo'llanishi"]],
     yq: "EV3 Classroom Touch Sensor tutorial bumper robot",
     hw: ["Lift eshigi yopilayotganda o'rtaga odam kirib qolsa eshik qayta ochiladigan algoritmni Tegish datchigi yordamida daftariga blok-sxema qilib chizing."]
   },
@@ -107,7 +107,7 @@ window.QOLLANMA.grades[7].lessons.push(
     prog: [
       { t: "Masofa saqlovchi kruiz-kontrol", b: ["y:▶ Boshlanganda", "o:♾ Doimo takrorlash", "o:❓ Agar (4-port < 15 sm)", "b:↓ Orqaga -25%", "o:❓ Aks holda agar (4-port > 22 sm)", "b:↑ Oldinga 30%", "o:Aks holda", "b:■ To'xtash"] }
     ],
-    video: [["5Z6x7C8v9B0", "EV3 Classroom: Ultratovush datchigi (Ultrasonic Sensor)"], ["8Q7w9E5r4T3", "To'siqdan qochuvchi EV3 robot"]],
+    video: [["2xDx-PfcVto", "EV3 Ultratovush datchigi bilan obyektni aniqlash"], ["iPkRTvaDkQs", "Avtonom robotlar qanday ishlaydi? (o'zbek tilida)"]],
     yq: "EV3 Classroom Ultrasonic Sensor tutorial obstacle avoidance",
     hw: ["3D Simulyatorning «Bo'sh maydon»ida robot qutiga 12 sm qolganda to'xtab, 90° burilib ikkinchi qutiga boradigan dastur tuzib ko'ring."]
   },
@@ -162,7 +162,7 @@ window.QOLLANMA.grades[7].lessons.push(
     prog: [
       { t: "Gyro Straight (Turtkiga chidamli tekis yurish)", b: ["y:▶ Boshlanganda", "s:2-port Gyro = 0°", "o:♾ Doimo takrorlash", "r:xato = 0 − Gyro", "b:↑ Rul (xato × 2) · Quvvat 35%"] }
     ],
-    video: [["3X4c5V6b7N8", "EV3 Giroskop datchigi: aniq burilish va drift muammosi"], ["m498yX8d3lE", "Gyro Straight: giroskop bilan tekis yurish"]],
+    video: [["qPE4YNsTad4", "Builderdude35: EV3 Giroskop datchigi va Gyro Straight"]],
     yq: "EV3 Classroom Gyro sensor turn gyro drift gyro straight tutorial",
     hw: ["Giroskop yordamida beshburchak (`72°` dan 5 marta burilish) dasturini qog'ozda tuzib keling."]
   },
@@ -213,7 +213,7 @@ window.QOLLANMA.grades[7].lessons.push(
     prog: [
       { t: "Universal labirint qadami", b: ["y:▶ Boshlanganda", "o:♾ Doimo takrorlash", "b:↑ Rul 0 · 40%", "o:⏳ Kutish: 4-port < 14 sm", "b:■ To'xtash", "b:↻ Gyro +90°", "o:❓ Agar (4-port < 20 sm)", "b:↺ Gyro −180°"] }
     ],
-    video: [["5Z6x7C8v9B0", "EV3 Labirintdan chiqish algoritmi (Ultrasonic + Gyro)"], ["3X4c5V6b7N8", "EV3 Navigatsiya asoslari"]],
+    video: [["qPE4YNsTad4", "EV3 Giroskop bilan aniq koridor navigatsiyasi"], ["RrgmcE8mX0Q", "Labirint va qidiruv algoritmlari (o'zbek tilida)"]],
     yq: "EV3 maze solver ultrasonic gyro sensor tutorial",
     hw: ["3D Simulyatorning «Labirint» maydonida o'z shaxsiy rekordingizni yangilang (40 soniyadan kam vaqtga harakat qiling!)."]
   },
@@ -269,7 +269,7 @@ window.QOLLANMA.grades[7].lessons.push(
     prog: [
       { t: "3 ta qora chiziqni sanab to'xtash", b: ["y:▶ Boshlanganda", "b:↑ Yurishni boshlash 35%", "o:🔁 3 marta takrorlash", "o:⏳ Kutish: 3-port < 45%", "p:🔊 Bip!", "o:⏳ Kutish: 3-port > 55%", "b:■ To'xtash"] }
     ],
-    video: [["7M8n9B0v1C2", "EV3 Rang va yorug'lik datchigi: 3 ta rejim va kalibrlash"], ["vv5X3zzkBk4", "Qora chiziqda to'xtash va chiziq sanash"]],
+    video: [["AMBWV_HGYj4", "Builderdude35: EV3 Rang sensori va yorug'likni o'lchash"]],
     yq: "EV3 Classroom Color Sensor reflected light intensity threshold tutorial",
     hw: ["Uyda turli rangdagi buyumlar (qora daftar, oq varaq, ko'k jild, kulrang stol) qizil nurni ko'p yoki kam qaytarishini taxminiy tartibda (0% dan 100% gacha) joylashtiring."]
   },
@@ -324,7 +324,7 @@ window.QOLLANMA.grades[7].lessons.push(
     prog: [
       { t: "Releli (Zig-zag) chiziq bo'ylab yurish", b: ["y:▶ Boshlanganda", "o:♾ Doimo takrorlash", "o:❓ Agar (3-port < 50%)", "b:↻ Rul +35 · Quvvat 25%", "o:Aks holda", "b:↺ Rul −35 · Quvvat 25%"] }
     ],
-    video: [["9B8v7C6x5Z4", "EV3 Qora chiziq bo'ylab yurish: 1-qism (Zig-zag usuli)"], ["7M8n9B0v1C2", "Nega datchik chiziq chetida yuradi?"]],
+    video: [["AMBWV_HGYj4", "EV3 Qora chiziq chetini kuzatish tamoyili"]],
     yq: "EV3 Classroom line follower two state switch tutorial",
     hw: ["3D Simulyatorning «Chiziq: oddiy aylana» maydonida releli dasturingizning vaqt natijasini yozib oling — keyingi darsda uni proporsional algoritm bilan bellashtiramiz!"]
   },
@@ -380,7 +380,7 @@ window.QOLLANMA.grades[7].lessons.push(
     prog: [
       { t: "Proporsional chiziq kuzatuvchi (1 qatorli mantiq)", b: ["y:▶ Boshlanganda", "o:♾ Doimo takrorlash", "r:xato = 50 − (3-port nur)", "b:↑ Rul (xato × 1.2) · Quvvat 40%"] }
     ],
-    video: [["1Z2x3C4v5B6", "EV3 Proporsional chiziq bo'ylab yurish (Proportional Line Follower)"], ["9B8v7C6x5Z4", "Kp koeffitsientini to'g'ri sozlash"]],
+    video: [["AMBWV_HGYj4", "Builderdude35: EV3 Proporsional va PID chiziq bo'ylab yurish"]],
     yq: "EV3 proportional line follower tutorial Kp",
     hw: ["Formulani tekshiring: agar `nishon = 45`, `Kp = 1.5` bo'lsa, datchik `15%`, `45%` va `75%` ko'rsatganda `Rul` nechaga teng bo'lishini daftarda hisoblang."]
   },
@@ -436,7 +436,7 @@ window.QOLLANMA.grades[7].lessons.push(
     prog: [
       { t: "Xavfsiz AGV Ombor Kuryeri", b: ["y:▶ Boshlanganda", "o:⏳ 1-port Bumped", "o:🔁 B motor < 8 ayl. gacha", "o:❓ Agar (4-port < 15 sm)", "b:■ To'xtash + 🔴", "o:Aks holda", "b:↑ P-Chiziq (3-port)", "g:A motor ↑ Yukni topshir"] }
     ],
-    video: [["1Z2x3C4v5B6", "EV3 Chiziq + Ultratovush: Aqlli kuryer roboti"], ["5Z6x7C8v9B0", "AGV sanoat robotlari qanday ishlaydi?"]],
+    video: [["AMBWV_HGYj4", "EV3 Chiziq kuzatish algoritmi"], ["iPkRTvaDkQs", "Zamonaviy ombor va kuryer robotlari (o'zbek tilida)"]],
     yq: "EV3 line follower with obstacle detection ultrasonic tutorial",
     hw: ["Kelgusi modul uchun WRO (World Robot Olympiad) va FLL (FIRST LEGO League) musobaqalari haqida qisqacha o'qib, qaysi yo'nalish sizga ko'proq yoqishini tanlab keling."]
   }

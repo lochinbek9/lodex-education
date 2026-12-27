@@ -44,6 +44,9 @@ class Robot:
     def tank(self, left, right):
         _sim.tank(left, right)
 
+    def drive(self, left, right):
+        _sim.tank(left, right)
+
     def stop(self):
         _sim.stop()
 
@@ -144,7 +147,7 @@ async def wait(seconds):
     await _sim.wait(seconds)
 
 
-__all__ = ['Robot', 'Port', 'Color', 'ColorSensor', 'DistanceSensor', 'GyroSensor',
+__all__ = ['Robot', 'Port', 'Color', 'TouchSensor', 'ColorSensor', 'DistanceSensor', 'GyroSensor',
            'Motor', 'Timer', 'screen', 'wait', 'PortError']
 `;
 

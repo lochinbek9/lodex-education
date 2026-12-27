@@ -5,8 +5,8 @@ Robototexnika va dasturlashni o'zbek tilida, brauzerda o'rganish uchun loyiha.
 | Papka | Nima | Ishga tushirish |
 | --- | --- | --- |
 | [`platforma/`](platforma/) | Veb-platforma: kurslar, darslar, kabinet, sertifikat (Vite + React) | `cd platforma && npm install && npm run dev` |
-| [`simulyator/`](simulyator/) | 3D robot simulyatori: bloklar, Python, 7 ta maydon | `python3 -m http.server 8765 --directory simulyator` |
-| [`qollanma/`](qollanma/) | Mentorlar uchun sinflar bo'yicha metodik qo'llanma | `python3 -m http.server 8766` va `/qollanma/` |
+| [`simulyator/`](simulyator/) | 3D robot simulyatori: bloklar, Python, 4 ta datchik va 8 ta maydon | `python3 -m http.server 8765 --directory simulyator` |
+| [`qollanma/`](qollanma/) | Mentorlar uchun 1–8-sinflar bo'yicha metodik qo'llanma (204 dars) | `python3 -m http.server 8766` va `/qollanma/` |
 
 Platforma dev rejimda va build'da simulyator hamda qo'llanmani o'z ichiga oladi: `http://localhost:5173/simulyator/` va `http://localhost:5173/qollanma/`.
 

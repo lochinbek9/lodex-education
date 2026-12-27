@@ -3,7 +3,7 @@ window.QOLLANMA = {
   grades: {},
   list: [
     { id: 1, tools: "Robototexnika asoslari · WeDo" },
-    { id: 2, tools: "Robototexnika asoslari · WeDo 2.0 · Scratch" },
+    { id: 2, tools: "Robototexnika asoslari · WeDo 2.0 · Scratch · Tudao" },
     { id: 3, tools: "WeDo 2.0 · Scratch" },
     { id: 4, tools: "Scratch · Tinkercad" },
     { id: 5, tools: "Tinkercad · Arduino" },

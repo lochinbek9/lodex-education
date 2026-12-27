@@ -87,7 +87,7 @@ window.QOLLANMA.grades[7] = {
         { e: "🔩", h: "G'ishtsiz mustahkamlik: Technic qonuni", p: "Bitta shtift bilan ulangan balka sharnir kabi aylanib ketadi. Konstruksiya qattiq turishi uchun kamida 2 ta nuqtadan qora shtift bilan mahkamlash yoki to'g'ri burchakli ramka (frame) ishlatish shart.", q: "Erkin aylanuvchi g'ildirak uchun qaysi shtift tanlanadi?", a: "Ishqalanishsiz och kulrang (yoki ko'k silliq) shtift." }
       ],
       prog: [{ t: "EV3 robotining axborot oqimi", b: ["s:1–4 Port: Datchiklar", "y:🧠 EV3 Brick (Dastur)", "b:B+C Port: Yurish motorlari", "g:A/D Port: Manipulyator"] }],
-      video: [["Pj-m21C0t1Y", "LEGO MINDSTORMS Education EV3 bilan tanishuv"], ["CsWSDOoxouM", "LEGO Education robototexnika tizimi"]],
+      video: [["U2hHISfNBWY", "LEGO MINDSTORMS EV3: robotni yig'ish darsi (Dr. E's Lab)"], ["CsWSDOoxouM", "LEGO Education robototexnika tizimi"]],
       yq: "LEGO Mindstorms Education EV3 45544 introduction overview",
       hw: ["Standart EV3 port jadvalini (`B, C` — g'ildiraklar, `1` — Tegish, `2` — Giroskop, `3` — Rang, `4` — Ultratovush) ish daftariga chizib yod oling."]
     },
@@ -141,7 +141,7 @@ window.QOLLANMA.grades[7] = {
         { e: "🧶", h: "Kabel-menejment madaniyati", p: "Haqiqiy musobaqalarda tartibsiz chiqib turgan sim tufayli ko'plab jamoalar 25×25 sm o'lcham tekshiruvidan o'tolmaydi yoki sim maydon elementiga ilinib qoladi.", q: "Sim ortiqchasini qanday yig'ishtirish to'g'ri?", a: "Keskin bukmasdan, yumshoq halqa qilib Technic ramka yoki shtiftlar orasidan o'tkazish." }
       ],
       prog: [{ t: "Differensial shassi sxemasi", b: ["b:Chap motor (B port)", "y:🧠 EV3 Brick (Markazda)", "b:O'ng motor (C port)", "s:Orqa tayanch: Po'lat sharcha"] }],
-      video: [["6uR6K7M_l3w", "LEGO EV3 Driving Base (Educator Vehicle) yig'ish"], ["Pj-m21C0t1Y", "EV3 konstruksiya asoslari"]],
+      video: [["U2hHISfNBWY", "LEGO MINDSTORMS EV3: robotni yig'ish darsi (Dr. E's Lab)"], ["a68_g2IpepU", "Tishli uzatmalar va shassi mexanikasi (o'zbek tilida)"]],
       yq: "LEGO Mindstorms EV3 Educator Vehicle Driving Base building instructions",
       hw: ["3D Robot Simulyatorini ochib, «Bo'sh maydon»da klaviaturadagi `W, A, S, D` tugmalari yordamida robot qanday differensial burilishini kuzating."]
     },
@@ -195,7 +195,7 @@ window.QOLLANMA.grades[7] = {
         { e: "🛑", h: "Inersiya va tormozlash", p: "Tez yugurib kelayotgan odam bir zumda to'xtay olmaganidek, og'ir EV3 roboti ham 100% tezlikda sirpanadi. Aniq manevrlar uchun 30–50% o'rtacha tezlik va `Brake` rejimi eng yaxshi natija beradi.", q: "100% tezlikda start olganda yana qanday xato chiqadi?", a: "G'ildiraklar joyida sirpanib (buksuvat qilib), enkoder yolg'on masofani sanab qo'yadi." }
       ],
       prog: [{ t: "50 sm oldinga borib, startga qaytish", b: ["y:▶ Boshlanganda", "b:Motorlar B+C", "b:Tezlik 40%", "b:↑ Oldinga 2.84 ayl.", "o:⏳ Kutish 1 soniya", "b:↓ Orqaga 2.84 ayl."] }],
-      video: [["vv5X3zzkBk4", "EV3 Classroom: Harakat asoslari (Move Straight)"], ["Pj-m21C0t1Y", "EV3 Motorlar va Enkoder"]],
+      video: [["U2hHISfNBWY", "LEGO MINDSTORMS EV3: robotni yig'ish darsi (Dr. E's Lab)"], ["RrgmcE8mX0Q", "Algoritm o'zi nima? (Khan Academy O'zbek)"]],
       yq: "EV3 Classroom tutorial move straight rotations degrees",
       hw: ["Hisoblang: agar robot g'ildiragi 1 aylanishda 17.6 sm yursa, 88 sm masofani bosib o'tish uchun necha aylanish va necha gradus kerak?"]
     },
@@ -251,7 +251,7 @@ window.QOLLANMA.grades[7] = {
       prog: [
         { t: "To'siqni o'ngdan chetlab o'tish", b: ["y:▶ Boshlanganda", "b:↑ Rul 0 · 2 ayl.", "b:↻ Rul 100 · 0.52 ayl.", "b:↑ Rul 0 · 1.5 ayl.", "b:↺ Rul -100 · 0.52 ayl."] }
       ],
-      video: [["m498yX8d3lE", "EV3 Classroom: Burilishlar (Move Steering & Tank)"], ["vv5X3zzkBk4", "Pivot va Spin burilish farqi"]],
+      video: [["qPE4YNsTad4", "EV3 Burilishlar va Tekis yurish mexanikasi"], ["U2hHISfNBWY", "LEGO MINDSTORMS EV3: robotni yig'ish darsi (Dr. E's Lab)"]],
       yq: "EV3 Classroom turns pivot vs spin move steering tank",
       hw: ["Qog'ozda «П» harfi shaklidagi yo'lak chizib, robot u bo'ylab yurishi uchun kerakli `Rul` va `Aylanish` qadamlarini ketma-ket yozib keling."]
     },
@@ -304,7 +304,7 @@ window.QOLLANMA.grades[7] = {
         { e: "🔩", h: "Tishli g'ildiraklar qoidasi: O'qlar masofasi", p: "Ikkita LEGO tishli g'ildiragi tishlari bir-biriga silliq tushishi uchun ularning radiuslari yig'indisi balka teshiklari soniga to'g'ri kelishi kerak (masalan: 8 va 24 tishli g'ildiraklar yonma-yon 2 modul masofada ideal tishlashadi).", q: "Tishlar uchi arang tegib tursa nima bo'ladi?", a: "Yuk tushganda «qirs-qirs» etib sirpanib ketadi va tishlarni yeydi." }
       ],
       prog: [{ t: "Aniq santimetrli harakat", b: ["y:▶ Boshlanganda", "b:Motorlar B+C", "b:1 ayl. = 17.6 sm", "b:↑ Oldinga 70.4 sm", "b:■ Tormoz (Brake)"] }],
-      video: [["Y9tB2wN4b1k", "EV3 G'ildirak matematikasi va masofani hisoblash"], ["vv5X3zzkBk4", "LEGO Technic tishli uzatmalar siri"]],
+      video: [["a68_g2IpepU", "Tishli uzatmalar haqida umumiy ma'lumot (o'zbek tilida)"], ["R7CZjpKr7EQ", "Aylanma harakatni uzatish usullari (o'zbek tilida)"]],
       yq: "EV3 wheel circumference distance calculation gears tutorial",
       hw: ["Maydonda START dan 1.05 metr (105 sm) uzoqlikdagi yukka borish uchun 56 mm g'ildirak necha aylanish va necha gradus aylanishi kerakligini hisoblab keling."]
     },
@@ -357,7 +357,7 @@ window.QOLLANMA.grades[7] = {
         { e: "🧩", h: "Tez almashtiriladigan nasadkalar (Modular attachments)", p: "FLL musobaqalarida jamoalar 2.5 daqiqa ichida 10 xil topshiriq bajaradi! Ular bolt va shtiftlarni birma-bir yechib o'tirmaydi: butun manipulyatorni 2 soniyada ustidan kiygizib-yechiladigan modul qilib yasaydi.", q: "Bunday modul nimaga ulanadi?", a: "O'rta motor o'qidan chiqarib qo'yilgan tishli muftaga (dog gear)." }
       ],
       prog: [{ t: "Yukni olib kelish dasturi", b: ["y:▶ Boshlanganda", "b:↑ Oldinga 40 sm", "g:A motor ↓ 0.6 soniya", "b:↓ Orqaga 40 sm", "g:A motor ↑ 0.6 soniya", "b:↓ Orqaga 10 sm"] }],
-      video: [["I1F2N3M4k5L", "EV3 O'rta motor va sodda manipulyator yasash"], ["6uR6K7M_l3w", "FLL uchun passiv va aktiv nasadkalar"]],
+      video: [["sFhFB7Gv_hg", "FLL RePlay (2020): musobaqa maydonini yig'ish"], ["a68_g2IpepU", "Tishli uzatma va richag mexanikasi (o'zbek tilida)"]],
       yq: "EV3 Medium motor attachment grabber lift tutorial",
       hw: ["Uyda qisqich (ikki yondan qisuvchi) va sanchqi-forklift (tagidan ko'taruvchi) mexanizmlarini solishtirib, qaysi yukka qaysi biri qulayligini 2 tadan misol bilan yozing."]
     },
@@ -410,7 +410,7 @@ window.QOLLANMA.grades[7] = {
         { e: "🎵", h: "Gerts (Hz) va notalar", p: "EV3 da tayyor ovoz fayllaridan tashqari aniq chastotali tovush (masalan, 440 Gerts — birinchi oktava «Lya» notasi) chalish mumkin.", q: "Chastota soni kattalashsa ovoz qanday o'zgaradi?", a: "Ovoz ingichka va baland tonli bo'lib boradi." }
       ],
       prog: [{ t: "Patrul indikatsiyasi zanjiri", b: ["y:▶ Boshlanganda", "p:💡 Yashil chiroq", "p:🖥 Ekran: OLG'A", "p:🔊 Tovushni boshla", "b:↑ Oldinga 35 sm", "p:💡 Qizil chiroq", "p:🖥 Ekran: STOP", "o:⏳ Kutish 2 s"] }],
-      video: [["k9L8m7N6b5V", "EV3 Classroom: Ekran, Tovush va Chiroq bloklari"], ["Pj-m21C0t1Y", "EV3 Brick interfeysi bilan ishlash"]],
+      video: [["U2hHISfNBWY", "LEGO MINDSTORMS EV3: robotni yig'ish darsi (Dr. E's Lab)"], ["CsWSDOoxouM", "LEGO Education boshqaruv bloklari"]],
       yq: "EV3 Classroom display sound brick status light tutorial",
       hw: ["Robot uyg'onib ko'zini ochadigan, atrofga qaraydigan va salomlashadigan 5 qadamli ssenariy tuzib keling."]
     },
@@ -459,7 +459,7 @@ window.QOLLANMA.grades[7] = {
         { e: "🅿️", h: "Nega haqiqiy mashinalar tor joyga orqa bilan parkovka qiladi?", p: "Orqa bilan kirayotganda boshqariluvchi burilish nuqtasi tashqarida qoladi va mashina ancha kichik radiusda tor joyga sig'a oladi.", q: "Zamonaviy avtomobillarda avtoparkovkada qanday datchiklar yordam beradi?", a: "Bamperdagi ultratovush datchiklari (parktronik) va kameralar." }
       ],
       prog: [{ t: "50 sm Kvadrat chizish (Sikl bilan)", b: ["y:▶ Boshlanganda", "b:1 ayl. = 17.6 sm", "o:🔁 4 marta takrorlash", "b:↑ Oldinga 50 sm", "b:↺ Chapga 90° burilish", "p:🔊 G'alaba signali"] }],
-      video: [["m498yX8d3lE", "EV3 Kvadrat bo'ylab yurish va sikllar"], ["vv5X3zzkBk4", "EV3 1-modul amaliy topshiriqlari"]],
+      video: [["bbq-mVgeUS0", "Takrorlash (Sikl) va algoritm (o'zbek tilida)"], ["qPE4YNsTad4", "EV3 aniq burchak va kvadrat bo'ylab yurish"]],
       yq: "EV3 Classroom square loop challenge tutorial",
       hw: ["1-modul yakuni bo'yicha takrorlash: 3D Robot Simulyatoridagi «Kvadrat chizish» maydonini 20 soniyadan tezroq bajaradigan optimal quvvatni toping."]
     }

@@ -54,6 +54,20 @@ window.QOLLANMA.resources = {
       btnText: "PDF ni ochish (29 bet) ↗"
     },
     {
+      id: "tudao-makerzoid-portal",
+      cat: "guides",
+      title: "Tudao / Makerzoid Robot Master & Coding Master 3D Yo'riqnomalari",
+      author: "Tudao Information Technology / Makerzoid",
+      type: "3D Yig'ish ilovasi & Darslar",
+      grade: "2–3-sinf",
+      lang: "Ko'p tilli (vizual 3D)",
+      badge: "Boshlang'ich sinf amaliyoti",
+      icon: "🧩",
+      desc: "Maktab va to'garaklarda keng qo'llaniladigan Tudao (Robot Master / Coding Master) konstruktorlari uchun rasmiy ekotizim: 100+ modelning 360° aylanuvchi 3D yig'ish chizmalari, Bluetooth ulanish va Scratch uslubidagi grafik dasturlash muhiti.",
+      link: "https://www.makerzoid.com/",
+      btnText: "Rasmiy portal va ilovaga o'tish ↗"
+    },
+    {
       id: "tinkercad-teachers",
       cat: "guides",
       title: "Autodesk Tinkercad for Teachers & Lesson Plans",

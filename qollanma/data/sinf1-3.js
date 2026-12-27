@@ -97,7 +97,7 @@ window.QOLLANMA.grades[1].lessons.push(
       { e: "⏳", h: "Vaqt robot uchun qanchalik tez o'tadi?", p: "Biz «bir» degunimizcha (1 soniyada) kompyuter minglab amalni bajara oladi! Shuning uchun inson ko'zi ko'ra oladigan harakatlarda `Kutish` bloklari juda muhim.", q: "5 soniya kutish ko'proqmi yoki 2 soniyami?", a: "5 soniya ko'proq!" }
     ],
     prog: [{ t: "To'xtovsiz Svetofor", b: ["y:▶ Boshlash", "o:🔁 Takrorlash", "g:🔴 Qizil", "o:⏳ 2 s", "g:🟡 Sariq", "o:⏳ 1 s", "g:🟢 Yashil", "o:⏳ 2 s"] }],
-    video: [["Traffic-WeDo", "WeDo 2.0 chiroq va kutish bloklari"]],
+    video: [["JQ6loTuY03Q", "WeDo 2.0 ilovasi: chiroq va kutish bloklari"]],
     yq: "LEGO WeDo 2.0 glowing snail light wait loop",
     hw: ["Maktabdan uyga qaytayotganda chorrahadagi svetofor yashil chirog'i necha soniya yonib turishini sanab ko'ring!"]
   },
@@ -150,7 +150,7 @@ window.QOLLANMA.grades[1].lessons.push(
       { e: "🚁", h: "Vertolyot nega osmonga ko'tariladi?", p: "Vertolyot parragi qiya burchak ostida juda tez aylanib havoni pastga itaradi — havo esa vertolyotni yuqoriga ko'taradi!", q: "Vertolyotning dumidagi kichkina ikkinchi parrak nima uchun kerak?", a: "Vertolyotning o'zi chirpirak bo'lib aylanib ketmasligi uchun!" }
     ],
     prog: [{ t: "Ikki bosqichli ventilyator", b: ["y:▶ Boshlash", "g:🟢 Ko'k chiroq", "g:⚙️ Quvvat 3", "g:⏱ 3 s", "g:🔴 Qizil chiroq", "g:⚙️ Quvvat 9", "g:⏱ 3 s", "g:✕ To'xta"] }],
-    video: [["CsWSDOoxouM", "WeDo 2.0 Sovutish ventilyatori modeli"]],
+    video: [["KhKbOYPYCbc", "WeDo 2.0: Sovutuvchi ventilyator modeli"]],
     yq: "LEGO WeDo 2.0 cooling fan motor tutorial",
     hw: ["Uyda ventilyator, fen yoki changyutgichda necha bosqichli tezlik tugmasi borligini kattalar bilan birga ko'ring."]
   },
@@ -249,7 +249,7 @@ window.QOLLANMA.grades[1].lessons.push(
       { e: "📏", h: "Vaqt va Yo'l", p: "Milo 1 soniyada 1 qadamcha yursa, 3 soniyada 3 qadamcha yuradi. Keyingi darsda esa Miloga «ko'z» taqamiz — shunda u devorni o'zi ko'rib to'xtaydi!", q: "Miloga qaysi datchik ko'z bo'ladi?", a: "Ikki ko'zli Harakat datchigi!" }
     ],
     prog: [{ t: "Milo borib-qaytishi", b: ["y:▶ Boshlash", "g:⚙️ Quvvat 8", "g:↻ 3 s", "g:🟢 Chiroq", "r:🔊 Signal", "g:↺ 3 s", "g:✕ To'xta"] }],
-    video: [["CsWSDOoxouM", "LEGO WeDo 2.0 Milo ilmiy roveri"]],
+    video: [["rHfq2q96mxw", "LEGO WeDo 2.0: Milo ilmiy roveri"]],
     yq: "LEGO WeDo 2.0 Milo science rover build and code",
     hw: ["Daftaringizga Milo Marsda qanday sirli o'simlik yoki kristall topib olgani haqida kichik rasm chizing."]
   },
@@ -303,7 +303,7 @@ window.QOLLANMA.grades[1].lessons.push(
       { e: "🌱", h: "Tabiatni asrovchi robotlar", p: "Dala robotlari datchiklari yordamida foydali ekinni va begona o'tni bir-biridan ajratib, gul va sabzavotlarga zarar yetkazmasdan harakatlanadi.", q: "Datchik oynasi chang bo'lib qolsa uni nima bilan artamiz?", a: "Quruq va yumshoq mato bilan ehtiyotlab artamiz!" }
     ],
     prog: [{ t: "Gul oldida o'zi to'xtovchi Milo", b: ["y:▶ Boshlash", "g:⚙️ Quvvat 6", "g:↻ Motor yoqish", "o:⏳ Kutish 👀", "g:✕ To'xtash", "g:🟢 Chiroq", "r:🔊 Tovush!"] }],
-    video: [["CsWSDOoxouM", "Milo va Harakat datchigi qanday ishlaydi?"]],
+    video: [["WMp1anrA5x4", "WeDo 2.0: Milo va harakat datchigi"]],
     yq: "LEGO WeDo 2.0 Milo motion sensor tutorial",
     hw: ["Ertangi darsda o'rganadigan ikkinchi datchigimiz — Egilish datchigi telefoningizda qayerda ishlashini o'ylab ko'ring (telefonni yonboshga bursangiz ekran nima qiladi?)."]
   },
@@ -357,7 +357,7 @@ window.QOLLANMA.grades[1].lessons.push(
       { t: "1-zanjir: Oldinga haydash", b: ["y:▶ Boshlash", "o:🔁 Takrorlash", "o:⏳ Egilish ↗", "g:↻ Motor 1 s"] },
       { t: "2-zanjir: Orqaga qaytarish", b: ["y:▶ Boshlash", "o:🔁 Takrorlash", "o:⏳ Egilish ↙", "g:↺ Motor 1 s"] }
     ],
-    video: [["CsWSDOoxouM", "WeDo 2.0 Egilish datchigi bilan Milo boshqaruvi"]],
+    video: [["nF_ZRHCPFNg", "WeDo 2.0: Milo va egilish datchigi"]],
     yq: "LEGO WeDo 2.0 Milo tilt sensor tutorial",
     hw: ["Ertaga bo'lib o'tadigan 1-sinf «Mening birinchi jonli robotim!» bayram ko'rgazmasida qaysi loyihani yasashni partadoshingiz bilan kelishib oling!"]
   },

@@ -178,11 +178,11 @@ window.QOLLANMA.grades[2].lessons.push(
     hw: ["Yakuniy loyihaga tayyorgarlik: o'z o'yiningiz yoki multfilmingiz g'oyasini daftarga chizing — qahramon, fon, qoida."]
   },
   {
-    n: 24, mod: 3, t: "Yakuniy loyiha, taqdimot va 3 oylik test",
-    goal: "O'quvchilar o'z loyihasini (o'yin yoki animatsiya) tugatadi, taqdim etadi va 3 oyda o'rganganlarini yakuniy testda ko'rsatadi.",
+    n: 24, mod: 3, t: "Scratch yakuniy loyihasi, taqdimot va modul testi",
+    goal: "O'quvchilar o'z Scratch loyihasini (o'yin yoki animatsiya) tugatadi, sinfdoshlariga taqdim etadi va 1–3-modullarda o'rganganlarini testda mustahkamlaydi.",
     out: ["O'z g'oyasi bo'yicha ishlaydigan Scratch loyihasini yaratadi", "Loyihasini sinfdoshlariga taqdim etadi", "Robot, algoritm, WeDo va Scratch bo'yicha asosiy tushunchalarni biladi"],
-    need: ["Kompyuterlar, Scratch 3, proyektor", "Sertifikatlar", "1-darsda chizilgan «Mening robotim» rasmlari"],
-    plan: [["15", "Loyihani tugatish va sinash."], ["12", "Taqdimot: har o'quvchi 1 daqiqa (nomi, qanday ishlaydi, nimasi bilan faxrlanadi)."], ["10", "3 oylik yakuniy test (Test bo'limi, 12 savol)."], ["5", "1-darsdagi rasmlarga qaytish: «O'shanda nimani bilmasdik?»"], ["3", "Sertifikat topshirish, umumiy surat."]],
+    need: ["Kompyuterlar, Scratch 3, proyektor", "Rag'bat stikerlari yoki yorliqlar", "1-darsda chizilgan «Mening robotim» rasmlari"],
+    plan: [["15", "Loyihani tugatish va sinash."], ["12", "Taqdimot: har o'quvchi 1 daqiqa (nomi, qanday ishlaydi, nimasi bilan faxrlanadi)."], ["10", "Modul bo'yicha umumlashtiruvchi test (Test bo'limi, 12 savol)."], ["5", "1-darsdagi rasmlarga nazar va keyingi bosqich — Tudao robotlari moduliga kirish suhbati."], ["3", "Rag'batlantirish va umumiy surat."]],
     tips: ["Imkon bo'lsa ota-onalarni taklif qiling — taqdimot bayramga aylanadi.", "Testni baho uchun emas, tashxis uchun o'tkazing. Ko'p xato qilingan savollarni keyingi chorak boshida takrorlang.", "Loyihasi tugamagan o'quvchi ham bor ishini ko'rsatsin va «keyin nima qo'shardim» deb aytsin."],
     pt: "Loyiha uchun tekshiruv ro'yxati",
     steps: ["Loyihada kamida 2 ta sprayt va fon bor.", "Dastur `when green flag clicked` bilan boshlanadi.", "Kamida bitta sikl (`repeat` yoki `forever`) ishlatilgan.", "Kamida bitta hodisa (tugma yoki sprayt bosilishi) bor.", "Tovush yoki gap (`say`) qo'shilgan.", "Loyiha nom berib saqlangan.", "Taqdimotga tayyorlaning: 3 ta gap — nomi, qanday o'ynaladi, eng qiyin joyi."],

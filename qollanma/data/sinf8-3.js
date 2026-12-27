@@ -48,7 +48,7 @@ window.QOLLANMA.grades[8].lessons.push(
       { e: "🛡", h: "3.3V va 5V kuchlanish bo'lgichi", p: "Arduino `5V` signal chiqaradi, ko'p simsiz chiplar (HC-05, ESP8266/ESP32) esa `3.3V` mantiqda ishlaydi. Ikki dona rezistor (`1 kΩ` va `2 kΩ`) `5V` ni aniq `3.33V` ga tushirib beradi: $5\text{V} \times \frac{2}{1+2} = 3.33\text{V}$!", q: "Modulning `TX` oyog'idan Arduinoning `RX` iga bo'lgich kerakmi?", a: "Yo'q, chunki Arduino 3.3V kirish signalini bemalol `HIGH` deb tushunadi!" }
     ],
     prog: [{ t: "Bluetooth Buyruq Dekoderi", b: ["s:if (bt.available()) {", "v:  char c = bt.read();", "o:  if (c == 'F') tank(v, v);", "o:  else if (c == 'S') toxta();", "s:}"] }],
-    video: [["Roboshop-BT", "Arduino Bluetooth mashina yasash (HC-05 + L298N)"]],
+    video: [["fJWR7dBuc18", "Arduino Serial aloqa va masofadan boshqaruv asoslari"], ["dyjo_ggEtVU", "L298N orqali mashina harakatini boshqarish"]],
     yq: "Arduino Bluetooth RC car HC-05 L298N smartphone tutorial",
     hw: ["`'0'` dan `'9'` gacha kelgan belgini C++ da songa aylantirish formulasini (`int daraja = c - '0'; tezlik = map(daraja, 0, 9, 0, 255);`) tahlil qilib keling!"]
   },
@@ -100,7 +100,7 @@ window.QOLLANMA.grades[8].lessons.push(
       { e: "🛰", h: "Kosmik Telemetriya", p: "Raketa uchayotganda Yerdagi parvoz markazi ekranlarida tezlik, harorat va burchak sonlari oqib turadi — bu telemetriya oqimidir.", q: "Telemetriyani har 1 ms da tinmay yuborsa nima bo'ladi?", a: "Bluetooth kanali to'lib qolib buyruqlar kechikadi — har 300–500 ms da yuborish optimal!" }
     ],
     prog: [{ t: "ADAS AEB Himoya Qatlami", b: ["o:if (avtopilot) { avtonomYur(); }", "o:else if (buyruq == 'F' && masofaSm() < 18) {", "b:  toxta();", "p:  bt.println(\"TO'SIQ!\");", "o:}"] }],
-    video: [["Roboshop-BT", "Bluetooth + Ultratovush gibrid aqlli mashina"]],
+    video: [["ZejQOX69K5M", "How To Mechatronics: HC-SR04 ultratovush sensori va Arduino"]],
     yq: "Arduino bluetooth car with automatic obstacle stop ADAS",
     hw: ["Telemetriya qatoriga chap va o'ng chiziq datchiklari holatini ham qo'shib (`D=24sm | L=0 | R=1`) formatlash kodini yozib keling."]
   },
@@ -152,7 +152,7 @@ window.QOLLANMA.grades[8].lessons.push(
       { e: "⚡", h: "Ikki yadro (Dual-Core) kuchi", p: "ESP32 ning 1-yadrosi Wi-Fi va veb-sahifani uzluksiz yuritib tursa, 2-yadrosi bir vaqtning o'zida hech qanday tutilishsiz motor PID-regulyatorini boshqara oladi!", q: "Wokwi simulyatori haqiqiy ESP32 kodini o'zgartirmay ishlatadimi?", a: "Ha, Wokwi da yozilgan kod haqiqiy ESP32 platasiga to'g'ridan-to'g'ri yuklanadi!" }
     ],
     prog: [{ t: "ESP32 Wi-Fi Ulanish", b: ["y:#include <WiFi.h>", "s:WiFi.begin(ssid, pass);", "o:while (WiFi.status() != WL_CONNECTED) delay(200);", "p:Serial.println(WiFi.localIP());"] }],
-    video: [["ESP32-Intro", "ESP32 bilan tanishuv va Wokwi simulyatori"]],
+    video: [["xPlN_Tk3VLQ", "DroneBot Workshop: ESP32 bilan tanishuv"]],
     yq: "ESP32 tutorial for beginners Arduino Wokwi WiFi",
     hw: ["Uyingizda yoki maktabda ESP32 va Wi-Fi yordamida qanday foydali IoT qurilma qilish mumkinligi haqida 1 ta g'oya yozib keling (masalan: tuproq namligini Telegramga yuboruvchi guldon!)."]
   },
@@ -202,7 +202,7 @@ window.QOLLANMA.grades[8].lessons.push(
       { e: "🛰", h: "Full-Stack Robototexnika!", p: "E'tibor bering: siz bitta kichkina loyihada ham **Elektronika** (motor drayveri), ham **Backend** (C++ veb-server), ham **Frontend** (HTML tugmalar), ham **Tarmoq** (`IP / HTTP`) bilimlarini birlashtirdingiz! Zamonaviy IT va muhandislik aynan shu chorrahada tutashadi.", q: "Agar ESP32-CAM ishlatsak veb-sahifa o'rtasiga nimani joylash mumkin?", a: "Robotning «ko'zi»dan kelayotgan jonli video oqimni (FPV kamera)!" }
     ],
     prog: [{ t: "ESP32 Veb-Server Marshruti", b: ["s:WiFi.softAP(\"Robo8\", \"robo2026\");", "p:server.on(\"/f\", [](){ tank(190,190); });", "p:server.on(\"/s\", [](){ toxta(); });", "o:server.handleClient();"] }],
-    video: [["ESP32-WebCar", "ESP32 Wi-Fi Veb-brauzerdan boshqariladigan mashina"]],
+    video: [["YWnTYl4Br-E", "ESP32: veb-sahifadan boshqariladigan robot mashina"]],
     yq: "ESP32 WiFi robot car web server softAP tutorial",
     hw: ["Veb-pult sahifangiz dizaynini qog'ozda chizing: qanday tugmalar va qanday datchik ko'rsatkichlari ekranda turgani qulay?"]
   },
@@ -254,7 +254,7 @@ window.QOLLANMA.grades[8].lessons.push(
       { e: "👁‍🗨", h: "Piksel matritsasi va Sun'iy neyron tarmoqlar", p: "Kompyuter rasmga qaraganda «mushuk»ni emas, millionlab `0..255` sonlar jadvalini ko'radi. Sun'iy neyron tarmoqlar minglab misollarda o'qitilib, shu sonlar ichidan yuz, mashina, yo'l chizig'i yoki pishgan mevani millisoniyada ajratib oladi!", q: "O'zbekistonda kompyuter ko'rishi qayerlarda ishlatilmoqda?", a: "Yo'l harakati xavfsizligi radar-kameralarida, FaceID turniketlarda va saralash zavodlarida!" }
     ],
     prog: [{ t: "Visual Servoing (Kamera P-regulyatori)", b: ["r:rul = (obyekt.x − 160) * 0.45", "r:quvvat = (80 − obyekt.width) * 0.8", "b:robot.steer(rul, quvvat)"] }],
-    video: [["OpenCV-Robot", "Kompyuter ko'rishi va AI kamera bilan robot boshqarish"]],
+    video: [["iPkRTvaDkQs", "Zamonaviy robotlar va sun'iy intellekt texnologiyalari (o'zbek tilida)"]],
     yq: "HuskyLens OpenCV object tracking robot tutorial",
     hw: ["Jamoangiz bilan 8-sinf Bitiruv Loyihasi mavzusini tanlang va loyiha pasporti (nomi, qanday muammoni yechishi, kerakli qismlar ro'yxati) ni qoralama qilib keling!"]
   },
@@ -303,7 +303,7 @@ window.QOLLANMA.grades[8].lessons.push(
       { e: "📋", h: "Startap madaniyati maktab partasidan boshlanadi", p: "Boston Dynamics, DJI va Tesla muhandislari ham har yangi robotni aynan doskadagi talablar ro'yxati, vazn-quvvat balansi va MVP prototipidan boshlaydi.", q: "Agar rejadagi 5 ta funksiyadan 3 tasi a'lo ishlayotgan bo'lsa-yu, vaqt kam qolsa nima to'g'ri?", a: "Mavjud 3 ta funksiyani 100% bexato darajaga yetkazish — chala ishlaydigan 5 tadan ancha ustun!" }
     ],
     prog: [{ t: "22-dars Rejasi", b: ["y:📋 TZ va Pin xaritasi", "g:🔩 Shassi bazasi", "v:💻 Asosiy funksiyalar", "p:✅ 1-Prototip harakatda!"] }],
-    video: [["Engineering-Design", "Muhandislik loyihalash jarayoni (Engineering Design Process)"]],
+    video: [["97eQI2vxcYs", "Robototexnika va muhandislik loyihasini rejalashtirish (o'zbek tilida)"]],
     yq: "engineering design process robotics project middle school",
     hw: ["Taqdimot nutqingiz uchun 3 ta asosiy savolga javob tayyorlang: «Muammo nima?», «Robotimiz uni qanday yechadi?», «Ichida qanday texnologiya ishlatdik?»."]
   },
@@ -352,7 +352,7 @@ window.QOLLANMA.grades[8].lessons.push(
       { e: "🔍", h: "Tizimli Debugging — vahima qilmaslik san'ati", p: "Tajribali injener «Ishlamayapti!» demaydi — u zanjirni o'rtasidan ikkiga bo'lib tekshiradi: quvvat bormi? Datchik son ko'rsatyaptimi? Shart ichiga kiryaptimi? Motor piniga signal chiqyaptimi? Shu 4 savol 5 daqiqada har qanday nosozlikni fosh etadi!", q: "Multimetrning «uzluksizlik» (prozvonka / bip) rejimi nimani tekshiradi?", a: "Sim ichidan uzilib ketmaganini va kontakt borligini ovoz bilan bildiradi!" }
     ],
     prog: [{ t: "Debugging Tekshiruv Zanjiri", b: ["y:1. Quvvat va GND?", "s:2. Datchik qiymati?", "o:3. Algoritm sharti?", "b:4. Drayver va Motor!"] }],
-    video: [["Debugging-Robot", "Robototexnikada nosozliklarni tez topish sirlari"]],
+    video: [["RrgmcE8mX0Q", "Algoritm va tizimdagi xatolarni tahlil qilish (Khan Academy O'zbek)"]],
     yq: "robotics hardware software debugging tips arduino ev3",
     hw: ["Ertaga — katta bayram: **8-sinf «RoboFest Expo» Bitiruv Himoyasi!** Loyihangiz va nutqingizni shay holda keling!"]
   },
@@ -401,7 +401,7 @@ window.QOLLANMA.grades[8].lessons.push(
       { e: "🎓", h: "192 Darslik Buyuk Muhandislik Yo'li!", p: "Tasavvur qiling: oddiy g'ishtchalarni bog'lashdan boshlangan yo'l bugun PID-regulyatorlar, apparat uzilishlari, sun'iy ko'rish va o'z Wi-Fi serveriga ega avtonom robotlargacha yetib keldi! Siz endi shunchaki foydalanuvchi emas — yangi texnologiyalar yaratuvchisisiz!", q: "Keyingi qadam: ROS, STM32 va AI!", a: "Olg'a, O'zbekistonning kelajak muhandislari va ixtirochilari!" }
     ],
     prog: [{ t: "Kelajak Muhandisi Formulasi", b: ["y:🧱 Mexanika & 3D", "b:⚡ Elektronika & IoT", "v:🐍 Python & C++", "p:🚀 Kelajak Ixtirochisi!"] }],
-    video: [["WRO-Teknofest", "Xalqaro Robototexnika Olimpiadalari va Kelajak Texnologiyalari"]],
+    video: [["T-ck1XoxrtQ", "World Robot Olympiad (WRO): WRO Learn loyihasi e'loni"], ["iPkRTvaDkQs", "Zamonaviy robotlar ko'rgazmasi (o'zbek tilida)"]],
     yq: "Teknofest FIRST Robotics Competition autonomous robots showcase",
     hw: ["O'z Bitiruv loyihangiz kodi va fotosuratlarini shaxsiy portfoliongizga saqlab qo'ying — yangi ixtirolar sari oq yo'l!"]
   }

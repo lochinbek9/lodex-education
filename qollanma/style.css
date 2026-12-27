@@ -12,6 +12,7 @@
   --m1: #e8590c;  /* robototexnika asoslari */
   --m2: #0b7a75;  /* WeDo */
   --m3: #7048c6;  /* Scratch */
+  --m4: #1d6fe8;  /* Tudao */
   --r: 14px;
 }
 * { box-sizing: border-box; }
@@ -34,6 +35,7 @@ button { font: inherit; cursor: pointer; }
 .crumbs a { color: var(--muted); text-decoration: none; }
 .crumbs a:hover { color: var(--accent); }
 .simlink { font-size: 14px; text-decoration: none; border: 1px solid var(--line); padding: 5px 12px; border-radius: 99px; white-space: nowrap; }
+.simlink:hover { border-color: var(--accent); background: #eef1f6; }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 60px; }
 .foot { text-align: center; color: var(--muted); font-size: 13px; padding: 20px; }
 
@@ -359,6 +361,8 @@ a.tool.link:hover { border-color: var(--m2); }
 a.tool.link em { display: block; margin-top: 6px; font-style: normal; font-size: 13px; font-weight: 700; color: var(--m2); }
 a.tool.link.ev3:hover { border-color: var(--m1); }
 a.tool.link.ev3 em { color: var(--m1); }
+a.tool.link.tudao:hover { border-color: var(--m4); }
+a.tool.link.tudao em { color: var(--m4); }
 .tabs a.tab { text-decoration: none; }
 .wd-blocks { display: grid; gap: 10px; }
 .wd-row { display: grid; grid-template-columns: minmax(180px, 240px) 1fr; gap: 14px; align-items: center; }

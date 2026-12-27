@@ -42,7 +42,7 @@ export default {
     coursesTitle: 'Kurslar', coursesSub: "Ochiq kurslar bepul va to'g'ridan-to'g'ri brauzerda ishlaydi.", allCourses: 'Barcha kurslar',
     featuresTitle: 'Platforma imkoniyatlari',
     features: [
-      { title: '3D robot simulyatori', text: "Fizikali maydon, motorlar, rang va masofa sensorlari, giroskop. Hech narsa o'rnatish shart emas — hammasi brauzerda." },
+      { title: '3D robot simulyatori', text: "8 ta fizikali maydon (jumladan Mini-Sumo), motorlar hamda tegish, rang, masofa sensorlari va giroskop. Hech narsa o'rnatish shart emas — hammasi brauzerda." },
       { title: 'Bloklardan Pythonga', text: "Avval bloklar bilan boshlaysiz, keyin xuddi shu dasturni Python kodida ko'rasiz va o'zingiz yozasiz." },
       { title: 'Avtomatik tekshiruv', text: "Har bir amaliy topshiriq simulyatorda tekshiriladi: nazorat nuqtalari, vaqt limiti va natija darhol ko'rinadi." },
       { title: 'Tushunarli xatolar', text: "Port xatosi yoki Python sintaksis xatosi — xabar o'zbekcha va nima qilish kerakligini aytadi." },
@@ -80,7 +80,7 @@ export default {
     retry: 'Qayta urinish', answered: ({ a, n }) => `${a}/${n} javob berildi`, check: 'Javoblarni tekshirish',
   },
   match: {
-    left: 'Blok', right: 'Vazifa',
+    left: 'Atama / Blok', right: "Ta'rif va vazifa",
     wrong: ({ c, n }) => `${c}/${n} ta juftlik to'g'ri. Qizil bilan belgilanganlarini o'zgartirib, qayta tekshiring.`,
     allRight: "Barcha juftliklar to'g'ri!", reset: 'Boshidan', check: 'Tekshirish',
   },

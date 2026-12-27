@@ -52,7 +52,7 @@ window.QOLLANMA.grades[7].lessons.push(
       { t: "Define Gyro_Buril(burchak)", b: ["v:📋 Define Gyro_Buril (burchak)", "s:Gyro = 0°", "b:↻ Aylanish", "o:⏳ Kutish: |Gyro| >= |burchak|", "b:■ Brake"] },
       { t: "Asosiy dastur (toza va qisqa!)", b: ["y:▶ Boshlanganda", "v:Yurish_SM (40, 50)", "v:Gyro_Buril (90)", "v:Yurish_SM (30, 50)", "v:Gyro_Buril (−90)"] }
     ],
-    video: [["2X3c4V5b6N7", "EV3 Classroom: My Blocks (Shaxsiy bloklar yaratish)"], ["m498yX8d3lE", "Parametrli Gyro Turn My Block"]],
+    video: [["qPE4YNsTad4", "EV3 qayta ishlatiluvchi Gyro navigatsiya algoritmi"], ["RrgmcE8mX0Q", "Modulli algoritmlar (Khan Academy O'zbek)"]],
     yq: "EV3 Classroom My Blocks with inputs gyro turn tutorial",
     hw: ["`Kvadrat(tomon_sm)` nomli shaxsiy blok strukturasini daftaringizga chizing: u `Yurish_SM` va `Gyro_Buril` bloklaridan qanday foydalanadi?"]
   },
@@ -109,7 +109,7 @@ window.QOLLANMA.grades[7].lessons.push(
       { t: "1-oqim: 3-chorrahani topib burilish", b: ["y:▶ Boshlanganda", "v:chorraha = 0", "b:↑ Yurish 35%", "o:🔁 chorraha = 3 gacha", "o:⏳ 3-port < 35%", "v:chorraha + 1", "o:⏳ 3-port > 55%", "v:Yurish_SM(6, 30)", "v:Gyro_Buril(90)"] },
       { t: "2-oqim (Parallel): Manipulyatorni tayyorlash", b: ["y:▶ Boshlanganda", "g:A motor ↑ 90° (tayyorlash)", "p:💡 Yashil chiroq"] }
     ],
-    video: [["4V5b6N7m8K9", "EV3 O'zgaruvchilar va Chorrahalarni sanash"], ["2X3c4V5b6N7", "EV3 Parallel dasturlash (Multitasking)"]],
+    video: [["AMBWV_HGYj4", "EV3 datchiklari va o'zgaruvchilar bilan hisoblash"]],
     yq: "EV3 Classroom line counting intersections variables multitasking",
     hw: ["To'rsimon shahar xaritasida `(0,0)` nuqtadan **2-ko'cha, 3-uy** kesishmasiga borish algoritmini `chorraha` o'zgaruvchisi bilan yozib keling."]
   },
@@ -164,7 +164,7 @@ window.QOLLANMA.grades[7].lessons.push(
     prog: [
       { t: "PD chiziq regulyatori", b: ["y:▶ Boshlanganda", "v:eski = 0", "o:♾ Doimo takrorlash", "r:xato = 50 − nur", "r:rul = 1.4×xato + 3×(xato−eski)", "b:↑ Rul (rul) · 38%", "v:eski = xato"] }
     ],
-    video: [["6C7v8B9n0M1", "EV3 PD va PID chiziq bo'ylab yurish sirlari"], ["1Z2x3C4v5B6", "Murakkab trassada tezlikni oshirish"]],
+    video: [["AMBWV_HGYj4", "Builderdude35: EV3 PD va PID chiziq bo'ylab yurish sirlari"]],
     yq: "EV3 PD PID line follower tutorial tuning",
     hw: ["3D Simulyatorda «Chiziq: murakkab trassa» maydonida P va PD regulyatorlaringizning eng yaxshi vaqtlarini solishtirib yozib keling."]
   },
@@ -221,7 +221,7 @@ window.QOLLANMA.grades[7].lessons.push(
     prog: [
       { t: "WRO Rangni topish dasturi", b: ["y:▶ Boshlanganda", "o:🔁 (3-port rang = QIZIL) gacha", "r:xato = 50 − (3-port nur)", "b:↑ Rul (xato × 1.0) · 30%", "b:■ Motorlarni to'xtatish", "p:🖥 QIZIL TOPILDI!", "o:⏳ Kutish 1.5 s"] }
     ],
-    video: [["8N9b0V1c2X3", "WRO RoboMission musobaqasi va rang saralash strategiyasi"], ["7M8n9B0v1C2", "EV3 Color Sensor WRO sirlari"]],
+    video: [["T-ck1XoxrtQ", "World Robot Olympiad (WRO): WRO Learn loyihasi e'loni"], ["AMBWV_HGYj4", "WRO uchun aniq chiziq va rang nazorati"]],
     yq: "WRO World Robot Olympiad EV3 color sorting mission",
     hw: ["3D Simulyatorning «Rangni topish (WRO uslubida)» maydonini 13 soniyadan tezroq natija bilan yakunlang."]
   },
@@ -275,7 +275,7 @@ window.QOLLANMA.grades[7].lessons.push(
     prog: [
       { t: "Yukni BAZAga kiritish va keyingi yukka o'tish", b: ["y:▶ Boshlanganda", "v:Yukka_Bor (1-yuk)", "b:↑ BAZAga itarish", "b:↓ Orqaga chekinish", "v:Gyro_Buril (2-yukka)", "v:Yukka_Bor (2-yuk)"] }
     ],
-    video: [["0V1c2X3z4A5", "FLL Robot Game strategiyasi va nasadkalar"], ["8N9b0V1c2X3", "Maydon bo'ylab aniq navigatsiya usullari"]],
+    video: [["sFhFB7Gv_hg", "FLL RePlay (2020): musobaqa maydonini yig'ish"], ["qPE4YNsTad4", "Maydon bo'ylab Gyro navigatsiya"]],
     yq: "FIRST LEGO League EV3 robot game strategy attachments",
     hw: ["3D Simulyatorning «Yuk tashish (FLL uslubida)» maydonida 3 ta yukning barchasini ko'k BAZAga kiritib topshiriqni yakunlang."]
   },
@@ -330,7 +330,7 @@ window.QOLLANMA.grades[7].lessons.push(
     prog: [
       { t: "Python: P-chiziq bo'ylab yurish", b: ["y:from robot import *", "b:robot = Robot(Port.B, Port.C)", "s:rang = ColorSensor(Port.S3)", "o:while True:", "r:xato = 50 − rang.reflection()", "b:robot.steer(xato * 1.3, 38)"] }
     ],
-    video: [["9K0l1M2n3B4", "LEGO EV3 MicroPython (Pybricks) ga kirish"], ["1Z2x3C4v5B6", "Bloklardan Python kodiga o'tish"]],
+    video: [["JGnWAZdSO8Q", "CodeBilby: LEGO EV3 da Python muhitini sozlash"]],
     yq: "LEGO Mindstorms EV3 MicroPython Pybricks beginner tutorial",
     hw: ["Platformamizdagi «MINDSTORMS EV3 va Python» onlayn kursini ochib, uydan 3D Simulyatorning Python muharririda kamida 2 ta maydonni yechib ko'ring!"]
   },
@@ -387,7 +387,7 @@ window.QOLLANMA.grades[7].lessons.push(
     prog: [
       { t: "Sumo Holatlar Avtomati", b: ["y:▶ Boshlanganda", "o:⏳ Kutish 5 soniya", "o:♾ Doimo takrorlash", "o:❓ 3-port > 60% (Oq chiziq)", "b:↓ Orqaga 25 sm + Buril", "o:❓ Aks holda 4-port < 45 sm", "b:↑ Hujum 90%!", "o:Aks holda", "b:↻ Qidirish (Rul 100 · 35%)"] }
     ],
-    video: [["3B4n5M6k7L8", "LEGO MINDSTORMS EV3 Sumo Robot konstruksiyasi va dasturi"], ["8Q7w9E5r4T3", "Sumo taktikasi va fizika sirlari"]],
+    video: [["2xDx-PfcVto", "Builderdude35: LEGO MINDSTORMS EV3 Sumo-robot dasturi"]],
     yq: "LEGO Mindstorms EV3 Sumo robot building programming tutorial",
     hw: ["Ertangi 24-dars Yakuniy Chempionatga jamoangiz nomi, logotipi va tanlagan yo'nalishingiz (Triatlon: Trassa + Yuk tashish yoki Mini-Sumo) strategiyasini tayyorlab keling!"]
   },
@@ -441,7 +441,7 @@ window.QOLLANMA.grades[7].lessons.push(
     prog: [
       { t: "7-sinf Muhandislik Yo'li", b: ["y:🔩 Technic va Shassi", "b:🎯 Enkoder va Geometriya", "s:🧭 4 ta Datchik va P/PD", "v:🐍 My Blocks va Python", "p:🏆 WRO / FLL Chempioni!"] }
     ],
-    video: [["8N9b0V1c2X3", "World Robot Olympiad & FIRST LEGO League eng yorqin lahzalar"], ["0V1c2X3z4A5", "Chempion robotlar qanday ishlaydi?"]],
+    video: [["T-ck1XoxrtQ", "World Robot Olympiad (WRO): WRO Learn loyihasi e'loni"], ["sFhFB7Gv_hg", "FLL RePlay (2020): musobaqa maydonini yig'ish"]],
     yq: "WRO FLL LEGO Mindstorms EV3 world finals highlights",
     hw: ["3D Simulyatordagi barcha 6 ta topshiriqli maydonni o'z rekord vaqtingiz bilan yakunlab, Platformadagi raqamli Sertifikatni qo'lga kiriting!"]
   }

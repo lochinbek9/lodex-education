@@ -517,9 +517,9 @@ while True:
           id: 'p11b', type: 'sim', mode: 'pyedit', title: 'Mini-Sumo turniri (Python): dohyo ustasi', minutes: 20, field: 'sumo',
           task: "Tegish (1-port), rang (3-port) va masofa (4-port) sensorlaridan foydalanib, 90 soniya ichida 3 ta raqib kubni dohyo halqasidan tashqariga itarib chiqaring — o'zingiz oq chegaradan chiqib ketmang!",
           hints: [
-            "Eng birinchi ustuvorlik — oq chegara himoyasi: if rang.reflection() > 55: bo'lsa darhol robot.move_for(0, -60, 0.7) bilan orqaga qayting va robot.turn(130) bilan buriling.",
-            "Agar oldingi bamper bosilsa (elif bamper.pressed():) yoki raqib juda yaqin bo'lsa (masofa.distance() < 55), robot.drive(85, 85) bilan to'liq quvvatda hujum qiling!",
-            "Aks holda else: robot.drive(35, -35) yozib, joyida aylanib ultratovush radari bilan keyingi raqibni qidiring.",
+            "Obyektlarni e'lon qiling: tegish = TouchSensor(Port.S1), rang = ColorSensor(Port.S3), masofa = DistanceSensor(Port.S4). Eng birinchi ustuvorlik — oq chegara himoyasi: if rang.reflection() > 65: bo'lsa darhol robot.move_for(0, -55, 1.1) bilan orqaga qayting va robot.turn(125) bilan buriling.",
+            "Agar oldingi bamper bosilsa (elif tegish.pressed():) yoki raqib yaqin ko'rinsa (masofa.distance() < 42), robot.tank(75, 75) bilan katta quvvatda hujum qiling! Masofani 42 dan katta olmang: robot ringdan chiqib ketgan kublarni ham ko'rib qoladi.",
+            "Aks holda else: robot.tank(28, -28) yozib, joyida aylanib ultratovush radari bilan keyingi raqibni qidiring.",
           ],
         },
         {

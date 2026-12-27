@@ -82,7 +82,7 @@ window.QOLLANMA.grades[8] = {
         { e: "⚡", h: "Pybricks vs Standart bloklar", p: "Pybricks MicroPython to'g'ridan-to'g'ri EV3 Linux yadrosida C tezligiga yaqin ishlaydi: datchiklarni soniyasiga 500–1000 marta o'qiy oladi!", q: "Bu chiziq bo'ylab poygada nima beradi?", a: "Robot chiziq o'zgarishini kechikmasdan sezib, yuqori tezlikda ham izdan chiqmaydi!" }
       ],
       prog: [{ t: "Python Obyekt zanjiri", b: ["y:from robot import *", "v:tegish = TouchSensor(Port.S1)", "o:while not tegish.pressed():", "b:    robot.steer(0, 50)", "b:robot.stop()"] }],
-      video: [["9K0l1M2n3B4", "Pybricks EV3 MicroPython: Obyektlar va Sensorlar"]],
+      video: [["JGnWAZdSO8Q", "CodeBilby: LEGO EV3 da Python muhitini sozlash"], ["U2hHISfNBWY", "LEGO MINDSTORMS EV3: robotni yig'ish darsi (Dr. E's Lab)"]],
       yq: "Pybricks EV3 MicroPython TouchSensor GyroSensor tutorial",
       hw: ["3D Simulyatorda qutiga tegishi bilan uni 1 soniya oldinga itarib, so'ng boshlang'ich nuqtaga qaytib keladigan Python kodi yozing."]
     },
@@ -133,7 +133,7 @@ window.QOLLANMA.grades[8] = {
         { e: "📐", h: "Universal konvertatsiya formulasi", p: "Agar robotingizda kattaroq (masalan, 68.8 mm) FLL g'ildiragi tursa, koddagi bittagina `WHEEL_CM = 21.6` konstantasini o'zgartirasiz — barcha marshrutlaringiz avtomatik yangi g'ildirakka moslashadi!", q: "Konstantalar Python da qanday harflar bilan yoziladi?", a: "Katta bosh harflar bilan: `WHEEL_CM = 17.6`." }
       ],
       prog: [{ t: "Silliq Gyro-Ramp Funksiyasi", b: ["v:def gyro_yur_sm(sm, max_q=55):", "s:    motor_b.reset_angle(); gyro.reset_angle()", "o:    while abs(motor_b.angle()) < sm * 20.45:", "r:        rul = -gyro.angle() * 2", "b:        robot.steer(rul, silliq_q)", "b:    robot.stop()"] }],
-      video: [["9K0l1M2n3B4", "EV3 Python: Gyro Straight va Acceleration Ramp"]],
+      video: [["qPE4YNsTad4", "Builderdude35: EV3 Gyro Straight va tekis harakat algoritmi"]],
       yq: "FLL EV3 Python acceleration deceleration ramp gyro straight",
       hw: ["`gyro_yur_sm()` funksiyasiga `kurs=0` parametrini qo'shing, shunda robot giroskopni har safar nolga qaytarmasdan umumiy kompas kursi bo'yicha yura olsin!"]
     },
@@ -183,7 +183,7 @@ window.QOLLANMA.grades[8] = {
         { e: "🛡", h: "Himoyaviy dasturlash (Defensive Programming)", p: "`(nur - qora) / max(1, oq - qora)` deb yozish dasturni kutilmagan avariyadan saqlaydi: agar o'quvchi robotni oq qog'ozda qimirlatmay kalibrlab qo'ysa ham dastur nolga bo'lishdan qulab tushmaydi!", q: "Qiymat 0 dan kichik yoki 100 dan katta chiqmasligi uchun qanday cheklanadi?", a: "`max(0, min(100, norm))` ifodasi bilan." }
       ],
       prog: [{ t: "Avto-kalibrlash mantiqi", b: ["v:def kalibrla():", "r:    qora, oq = 100, 0", "b:    # Chap-o'ngga skanerlash", "r:    qora = min(qora, nur); oq = max(oq, nur)", "v:    return (qora + oq) / 2"] }],
-      video: [["6C7v8B9n0M1", "WRO/FLL: Rang datchiklarini avto-kalibrlash usuli"]],
+      video: [["AMBWV_HGYj4", "Builderdude35: Rang datchigini kalibrlash va nurni normallashtirish"]],
       yq: "EV3 color sensor calibration normalization python",
       hw: ["Normallashtirish funksiyasini (`def norm(v, qora, oq):`) daftarda yozib, `qora=20, oq=80` bo'lganda `v=35` necha foiz chiqishini hisoblang."]
     },
@@ -236,7 +236,7 @@ window.QOLLANMA.grades[8] = {
         { e: "🎛", h: "Ziegler-Nichols sozlash san'ati", p: "Tajribali muhandis uchala sonni taxminan o'zgartirmaydi: bittadan parametrni o'zgartirib robot xulqini kuzatadi. Bu tizimli eksperiment madaniyatidir.", q: "Batareya to'la (8.4V) va yarim bo'sh (7.2V) bo'lganda PID bir xil ishlaydimi?", a: "Biroz farq qiladi — shuning uchun musobaqa oldidan har doim bir xil to'liq quvvatda sinov o'tkaziladi!" }
       ],
       prog: [{ t: "To'liq PID + Dinamik Gaz", b: ["r:xato = 50 − rang.reflection()", "r:integral = integral * 0.85 + xato", "r:rul = kp*xato + ki*integral + kd*(xato−eski)", "b:robot.steer(rul, 42 − abs(xato)*0.32)", "v:eski = xato"] }],
-      video: [["6C7v8B9n0M1", "PID-regulyator qanday ishlaydi va qanday sozlanadi?"]],
+      video: [["AMBWV_HGYj4", "Builderdude35: PID-regulyator matematikasi va sozlash usuli"]],
       yq: "PID controller line follower python EV3 explained",
       hw: ["«Murakkab trassa» maydonida o'z eng yaxshi PID koeffitsientlaringiz va erishgan vaqt rekordingizni skrinshot/qayd qilib oling."]
     },
@@ -287,7 +287,7 @@ window.QOLLANMA.grades[8] = {
         { e: "📊", h: "Raqamli filtr — shovqinsiz datchik", p: "Real datchik ba'zan chang yoki aks-sado sabab `25, 25, 255, 24, 25` deb bitta yolg'on son berib yuborishi mumkin. Ro'yxatni tartiblab (`sorted(m)[2]`) o'rtadagi **mediana**ni olish yolg'on `255` ni butunlay yo'q qiladi!", q: "`sorted([25, 255, 24])[1]` nechaga teng?", a: "`25` ga — yolg'on 255 chetda qolib ketdi!" }
       ],
       prog: [{ t: "Ma'lumot bilan boshqariluvchi marshrut", b: ["v:yol = [('yur', 3.5), ('orqa', 1.5), ('buril', 60)]", "o:for amal, son in yol:", "o:    if amal == 'yur': robot.move_for(0, 50, son)", "o:    elif amal == 'buril': robot.turn(son)"] }],
-      video: [["9K0l1M2n3B4", "Python Lists va Robot marshrutlarini dasturlash"]],
+      video: [["PtQdUPRnl8A", "EV3 PyBricks darslari: o'zgaruvchilar"], ["sFhFB7Gv_hg", "FLL RePlay (2020): musobaqa maydonini yig'ish"]],
       yq: "Python lists for robotics waypoints EV3 tutorial",
       hw: ["3D Simulyatorning «Labirint» maydonini atigi 8 qatordan oshmaydigan Python kodi (`burchaklar = [-90, -90, 90, 90, 0]` ro'yxati) bilan yechib keling!"]
     },
@@ -338,7 +338,7 @@ window.QOLLANMA.grades[8] = {
         { e: "⚔️", h: "Hujum va Himoya muvozanati", p: "Haddan tashqari ehtiyotkor robot raqibni oxirigacha surmasdan erta qaytib oladi; haddan tashqari qiziqqon robot esa oq chiziqdan o'zi ham uchib chiqib ketadi. `reflected > 65` va orqaga chekinish vaqti shu muvozanatni belgilaydi!", q: "Nega aylanib qidirish tezligi pastroq (`25–30%`) tanlanadi?", a: "Tez aylansa ultratovush nuri kichik quti ustidan sezishga ulgurmay o'tib ketib qoladi!" }
       ],
       prog: [{ t: "Python Mini-Sumo FSM", b: ["o:while True:", "o:    if rang.reflection() > 65:  # Himoya", "b:        robot.move_for(0, −65, 1.0); robot.turn(125)", "o:    elif tegish.pressed():       # Turbo!", "b:        robot.steer(0, 100)", "o:    elif masofa.distance() < 44: # Hujum", "b:        robot.steer(0, 75)", "o:    else: robot.steer(100, 30)   # Qidiruv"] }],
-      video: [["3B4n5M6k7L8", "EV3 Python Sumo-bot va Holatlar Avtomati"]],
+      video: [["2xDx-PfcVto", "Builderdude35: EV3 Sumo-bot dasturi va holatlar mashinasi"]],
       yq: "EV3 MicroPython sumo robot state machine tutorial",
       hw: ["3D Simulyatorning «Musobaqa: Mini-Sumo» maydonida shaxsiy vaqt rekordingizni o'rnating!"]
     },
@@ -391,7 +391,7 @@ window.QOLLANMA.grades[8] = {
         { e: "🗂", h: "Toza arxitektura — jamoaviy kuch", p: "Kod modullarga bo'linganda 1-dasturchi `missiya_1()` ustida, 2-dasturchi `missiya_2()` ustida bir vaqtda ishlay oladi va keyin ularni 1 daqiqada bitta Master-faylga birlashtiradi!", q: "O'zgaruvchi nomlarida Python standarti (PEP 8) qanday yozishni tavsiya etadi?", a: "Kichik harflar va pastki chiziqcha bilan: `max_tezlik`, `eski_xato` (`snake_case`)." }
       ],
       prog: [{ t: "Timeout himoyali shablon", b: ["v:t = Timer()", "o:while masofa.distance() > 12 and t.time() < 4.0:", "b:    robot.steer(-gyro.angle() * 2, 45)", "b:robot.stop()"] }],
-      video: [["0V1c2X3z4A5", "FLL Master Program va ishonchli kod arxitekturasi"]],
+      video: [["sFhFB7Gv_hg", "FLL RePlay (2020): musobaqa maydonini yig'ish"]],
       yq: "FLL Pybricks master program menu timeout robotics",
       hw: ["Ertangi 8-dars 1-modul Python Olimpiadasi uchun 3D Simulyatordagi barcha Python yechimlaringizni ko'zdan kechirib keling!"]
     },
@@ -440,7 +440,7 @@ window.QOLLANMA.grades[8] = {
         { e: "🏅", h: "LEGO dan Ochiladigan Muhandislikkacha", p: "EV3 sizga murakkab algoritmlarni tayyor ishonchli mexanikada sinash imkonini berdi. Endi 2-modulda biz «kapotni ochamiz» — motor drayveri ichida tranzistorlar qanday ishlashini va C++ da o'z robot platformamizni noldan yaratishni boshlaymiz!", q: "Yaxshi robototexnik ham Python, ham C++ tilini bilishi kerakmi?", a: "Ha! Yuqori darajali mantiq va AI — Python da, mikrokontroller va motorlarning quyi darajasi esa C/C++ da yoziladi!" }
       ],
       prog: [{ t: "Pentatlon G'alaba Formulasi", b: ["y:🐍 Toza Python kodi", "r:📐 PID va Matematika", "v:🧠 FSM Arxitektura", "p:🏆 5/5 Maydon Zabt Etildi!"] }],
-      video: [["9K0l1M2n3B4", "Pybricks va Olimpiada Robototexnikasi"]],
+      video: [["T-ck1XoxrtQ", "World Robot Olympiad (WRO): WRO Learn loyihasi e'loni"]],
       yq: "EV3 Python robotics competition highlights",
       hw: ["6-sinfda o'rgangan Arduino Uno pinlari (`PWM ~`, `GND`, `5V`, `digitalWrite`, `analogWrite`) qoidalarini keyingi dars oldidan takrorlab keling!"]
     }

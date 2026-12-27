@@ -23,6 +23,11 @@ body {
   gap: 12px; flex-wrap: wrap;
 }
 .brand { font-weight: 600; font-size: 16px; }
+.backlink {
+  text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 500;
+  border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; white-space: nowrap;
+}
+.backlink:hover { color: var(--accent); border-color: #b7c2cf; }
 .tag { font-size: 11px; font-weight: 500; color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 1px 8px; margin-left: 6px; }
 .controls { display: flex; gap: 8px; }
 .fieldpick { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-right: auto; margin-left: 16px; }
@@ -122,7 +127,7 @@ body {
 }
 
 /* Platforma darsi ichida (iframe): maydon qat'iy, namuna yechim berilmaydi */
-body.embed .brand, body.embed #fieldSelect, body.embed .fieldpick label, body.embed #btnExample { display: none; }
+body.embed .backlink, body.embed .brand, body.embed #fieldSelect, body.embed .fieldpick label, body.embed #btnExample { display: none; }
 body.embed .fieldpick { margin-left: 0; }
 body.embed .top { padding: 6px 10px; }
 @media (min-width: 640px) and (max-width: 900px) {

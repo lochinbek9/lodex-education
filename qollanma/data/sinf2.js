@@ -1,14 +1,15 @@
-// 2-sinf · 3 oylik dastur · 12 hafta × 2 dars = 24 dars (har biri 45 daqiqa)
+// 2-sinf · Kengaytirilgan dastur · 18 hafta × 2 dars = 36 dars (har biri 45 daqiqa)
 // Matn ichida `...` belgisi bilan yozilgan so'zlar saytda blok ko'rinishida chiqadi.
 // Test savoli: [savol, TO'G'RI javob, xato javob, xato javob] — variantlar saytda o'zi aralashadi.
 window.QOLLANMA.grades[2] = {
-  title: "2-sinf · 3 oylik dastur",
-  desc: "7–8 yoshli o'quvchilar uchun: avval robot va algoritm tushunchasi, keyin LEGO WeDo 2.0 bilan yig'ish va dasturlash, oxirida Scratch'da birinchi animatsiya va o'yin.",
-  stats: [["12", "hafta"], ["24", "dars"], ["45", "daqiqa"], ["3", "modul"]],
+  title: "2-sinf · Kengaytirilgan o'quv reja (18 hafta · 36 dars)",
+  desc: "7–8 yoshli o'quvchilar uchun to'liq kurs: robot va algoritm asoslari, LEGO WeDo 2.0, Scratch dasturlash hamda Tudao (Robot / Coding Master) konstruktori bilan amaliy robotlar yasash. Maktabdagi jihozga qarab barcha 4 modulni ketma-ket o'tish yoki WeDo va Tudao modullarini o'zaro almashtirib o'tish ham mumkin.",
+  stats: [["18", "hafta"], ["36", "dars"], ["45", "daqiqa"], ["4", "modul"]],
   modules: [
     { id: 1, color: "m1", title: "1-modul. Robototexnikaga kirish", weeks: "1–2-hafta", desc: "Robot nima, qanday turlari bor, qismlari va algoritm tushunchasi. Kompyutersiz o'yinlar orqali." },
     { id: 2, color: "m2", title: "2-modul. LEGO WeDo 2.0", weeks: "3–8-hafta", desc: "To'plam bilan tanishuv, Smarthub, motor va datchiklar. Har darsda bitta model yig'iladi va dasturlanadi." },
-    { id: 3, color: "m3", title: "3-modul. Scratch", weeks: "9–12-hafta", desc: "Blokli dasturlash: harakat, ko'rinish, tovush, hodisalar va takrorlash. Yakunda mini o'yin va taqdimot." }
+    { id: 3, color: "m3", title: "3-modul. Scratch", weeks: "9–12-hafta", desc: "Blokli dasturlash: harakat, ko'rinish, tovush, hodisalar va takrorlash. Yakunda mini o'yin va taqdimot." },
+    { id: 4, color: "m4", title: "4-modul. Tudao Robototexnika (Robot & Coding Master)", weeks: "13–18-hafta", desc: "Tudao konstruktori, Smart Controller (boshqaruv bloki), motor, infraqizil va chiziq datchiklari hamda TDprogram / Scratch bloklarida aqlli robotlar yasash.", progNote: "Ranglar Tudao (TDprogram / Scratch) bloklariga mos: sariq — boshlash va hodisa, to'q sariq — kutish, sikl va shartlar, yashil — motor va chiroq, havorang — datchiklar, qizil — tovush." }
   ],
   lessons: [
     {
@@ -26,7 +27,7 @@ window.QOLLANMA.grades[2] = {
       ],
       tips: ["Ta'rifni yodlatmang. «Sezadi – o'ylaydi – harakat qiladi» uchligini qo'l harakati bilan ko'rsating: ko'z, bosh, qo'l.", "Qoidalarni birgalikda tuzing va devorga ilib qo'ying: detalni og'izga solmaymiz, to'plamni yig'ishtirib ketamiz, navbat bilan gapiramiz."],
       pt: "Amaliy ish: «Mening robotim»",
-      steps: ["Har bir o'quvchiga A4 qog'oz va qalam tarqating.", "Vazifani ayting: «Uyda yoki maktabda sizga yordam beradigan robot chizing».", "Robotda uchta narsa bo'lishi shart: sezadigan qismi (ko'z, quloq), miyasi va harakatlanadigan qismi (g'ildirak, qo'l).", "Robotga ism qo'yishsin va rasm tagiga yozishsin.", "3–4 nafar o'quvchi rasmini doskada ko'rsatib, robotining ishini aytib beradi.", "Rasmlarni xonaga ilib qo'ying — 3 oy oxirida qayta ko'rasiz."],
+      steps: ["Har bir o'quvchiga A4 qog'oz va qalam tarqating.", "Vazifani ayting: «Uyda yoki maktabda sizga yordam beradigan robot chizing».", "Robotda uchta narsa bo'lishi shart: sezadigan qismi (ko'z, quloq), miyasi va harakatlanadigan qismi (g'ildirak, qo'l).", "Robotga ism qo'yishsin va rasm tagiga yozishsin.", "3–4 nafar o'quvchi rasmini doskada ko'rsatib, robotining ishini aytib beradi.", "Rasmlarni xonaga ilib qo'ying — kurs yakunida qayta ko'rasiz."],
       extra: ["Robotingiz qanday buyruqlarni tushunadi? 3 ta buyruq yozing."],
       ask: [["Robot nima?", "Dastur bo'yicha o'zi ishlaydigan mashina."], ["Robot odamdan nimasi bilan farq qiladi?", "Robot charchamaydi, lekin faqat dasturda yozilgan ishni qiladi, o'zi o'ylab topmaydi."], ["Oddiy o'yinchoq mashina robotmi? Nega?", "Yo'q. Uni qo'l bilan suramiz, uning dasturi va datchigi yo'q."], ["Robotlar qayerlarda ishlaydi?", "Zavodda, kasalxonada, koinotda, uyda (robot changyutgich)."]],
       quiz: [["Robot nima?", "Dastur bo'yicha ishlaydigan mashina", "Har qanday o'yinchoq", "Odamga o'xshagan haykal"], ["Robotga nima qilishni kim aytadi?", "Odam yozgan dastur", "Hech kim", "Boshqa robot"], ["Qaysi biri robot?", "Robot changyutgich", "Velosiped", "Kitob"], ["Robot nima yordamida atrofni sezadi?", "Datchiklar yordamida", "G'ildirak yordamida", "Batareya yordamida"], ["Darsda detallarni nima qilmaymiz?", "Og'izga solmaymiz", "Qutiga solmaymiz", "Sanamaymiz"]],

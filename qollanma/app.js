@@ -103,6 +103,7 @@
       <div class="tools">
         <div class="tool"><b>🤖 Robototexnika fani</b><span>Robot nima, qismlari, algoritm tushunchasi</span></div>
         <a class="tool link" href="#/wedo"><b>🧱 LEGO WeDo 2.0</b><span>Yig'ish, motor va datchiklar, birinchi dasturlar</span><em>Spravochnikni ochish →</em></a>
+        <a class="tool link tudao" href="#/tudao"><b>🧩 Tudao Robototexnika</b><span>Teshikli to'sinlar, Smart Controller, IQ/chiziq datchiklari va TDprogram</span><em>Spravochnikni ochish →</em></a>
         <div class="tool"><b>🐱 Scratch</b><span>Blokli dasturlash, animatsiya va o'yinlar</span></div>
         <div class="tool"><b>📐 Tinkercad</b><span>3D modellash va sxemalar — o'rta sinflarda</span></div>
         <div class="tool"><b>⚡ Arduino</b><span>Elektronika va C++ kod — o'rta va yuqori sinflarda</span></div>
@@ -149,7 +150,9 @@
     const simFields8 = { 1: "free", 2: "square", 3: "oval", 4: "complex", 5: "cargo", 6: "sumo", 7: "cargo", 8: "complex" };
     const simHref = gid === 7
       ? `../simulyator/index.html${simFields7[n] ? "?field=" + simFields7[n] : ""}`
-      : (gid === 8 && simFields8[n] ? `../simulyator/index.html?field=${simFields8[n]}&mode=pyedit` : null);
+      : (gid === 8 && simFields8[n]
+        ? `../simulyator/index.html?field=${simFields8[n]}&mode=pyedit`
+        : (gid === 2 && n === 34 ? "../simulyator/index.html?field=oval" : null));
     app.innerHTML = `
       <div style="--mc:var(--${m.color})">
       <div class="lhead"><div class="over">${esc(m.title)} · ${Math.ceil(n / 2)}-hafta · ${n}-dars · ${l.min || 45} daqiqa</div>
@@ -256,7 +259,7 @@
 
     const gradeList = [
       { id: "all", label: "Barcha yoshlar" },
-      { id: "2–3-sinf", label: "1–3-sinf (WeDo / Scratch)" },
+      { id: "2–3-sinf", label: "1–3-sinf (WeDo / Tudao / Scratch)" },
       { id: "4–5-sinf", label: "4–5-sinf (Tinkercad / Bloklar)" },
       { id: "6–7-sinf", label: "6–8-sinf (Arduino / ESP32)" },
       { id: "7-sinf", label: "7–8-sinf (MINDSTORMS EV3 / Python)" },
@@ -386,10 +389,12 @@
     renderList();
   }
 
-  // Mentor spravochniklari (#/wedo va #/ev3) — ma'lumot: data/wedo.js va data/ev3.js
+  // Mentor spravochniklari (#/wedo, #/tudao va #/ev3) — ma'lumot: data/wedo.js, data/tudao.js va data/ev3.js
   function refGuide(kind, tabId) {
     const cfg = kind === "ev3"
       ? { data: Q.ev3, crumb: "MINDSTORMS EV3 spravochnigi", over: "Mentorlar uchun · LEGO MINDSTORMS EV3", color: "m1", storeKey: "ev3:check" }
+      : kind === "tudao"
+      ? { data: Q.tudao, crumb: "Tudao spravochnigi", over: "Mentorlar uchun · Tudao Robototexnika", color: "m4", storeKey: "tudao:check" }
       : { data: Q.wedo, crumb: "WeDo 2.0 spravochnigi", over: "Mentorlar uchun · LEGO WeDo 2.0", color: "m2", storeKey: "wedo:check" };
     const W = cfg.data;
     if (!W) return home();
@@ -431,6 +436,8 @@
     if (reslink) reslink.classList.toggle("active", parts[0] === "resurslar");
     const wedolink = document.querySelector(".wedolink");
     if (wedolink) wedolink.classList.toggle("active", parts[0] === "wedo");
+    const tudaolink = document.querySelector(".tudaolink");
+    if (tudaolink) tudaolink.classList.toggle("active", parts[0] === "tudao");
     const ev3link = document.querySelector(".ev3link");
     if (ev3link) ev3link.classList.toggle("active", parts[0] === "ev3");
 
@@ -438,7 +445,7 @@
       home();
     } else if (parts[0] === "resurslar") {
       resources(parts[1]);
-    } else if (parts[0] === "wedo" || parts[0] === "ev3") {
+    } else if (parts[0] === "wedo" || parts[0] === "tudao" || parts[0] === "ev3") {
       refGuide(parts[0], parts[1]);
     } else if (parts.length === 1 && !isNaN(Number(parts[0]))) {
       grade(Number(parts[0]));

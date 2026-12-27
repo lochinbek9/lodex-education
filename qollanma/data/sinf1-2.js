@@ -402,7 +402,7 @@ window.QOLLANMA.grades[1].lessons.push(
       { e: "🛗", h: "Uydagi lift ham kranning ukasi!", p: "Ko'p qavatli uylardagi lift kabinasi tepada po'lat arqon va g'altakka osilgan bo'lib, narigi uchida xuddi krandagidek og'ir qarshi yuk pastga-yuqoriga yuradi.", q: "Qarshi yuk lift motoriga qanday yordam beradi?", a: "Motor butun kabinani emas, faqat ichidagi odamlar og'irligini ko'taradi — elektr tejaladi!" }
     ],
     prog: [{ t: "Kran ishlash tartibi", b: ["y:⚖️ Qarshi yuk joyida", "b:🔄 Dastakni aylantirish", "g:🏗 Yuk yuqoriga chiqdi!"] }],
-    video: [["Air-sea-rescue", "Minora kran va g'altak qanday ishlaydi?"], ["VzGoCo9Af38", "LEGO kran yasash"]],
+    video: [["xkyYoaaOIJA", "WeDo 2.0: minora kran — yig'ish yo'riqnomasi"], ["VzGoCo9Af38", "LEGO to'plami bilan kran yasash"]],
     yq: "pulley crane simple machines for kids lego",
     hw: ["2-modul bo'yicha uyda ko'rgan eng qiziqarli mexanizmingiz rasmini chizib keling — keyingi darsda birinchi haqiqiy dasturlanuvchi robotni yoqamiz!"]
   }
