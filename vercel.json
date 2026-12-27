@@ -4,6 +4,10 @@
   "installCommand": "npm --prefix platforma ci",
   "buildCommand": "npm --prefix platforma run build",
   "outputDirectory": "platforma/dist",
+  "redirects": [
+    { "source": "/simulyator", "destination": "/simulyator/", "permanent": false },
+    { "source": "/qollanma", "destination": "/qollanma/", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/((?!simulyator/|qollanma/|assets/|favicon).*)", "destination": "/index.html" }
   ]

@@ -25,6 +25,7 @@
     <figcaption><span>${esc(im.c)}</span> <a class="credit" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(im.f)}">Rasm: ${esc(im.a)} · ${esc(im.lic)} · Wikimedia Commons</a></figcaption></figure>`;
 
   // To'liq ekranli taqdimot: dars ma'lumotidan slaydlar yig'iladi
+  let closeDeck = null;   // ochiq taqdimotni yopadi (sahifa almashganda route() chaqiradi)
   function present(gid, l, m) {
     const S = [];
     S.push(`<div class="s-title"><div class="s-over">${esc(m.title)} · ${l.n}-dars</div><h1>${esc(l.t)}</h1></div>`);
@@ -60,7 +61,7 @@
       sl.querySelectorAll(".s-opts .opt").forEach((b) => b.onclick = () => sl.querySelectorAll(".s-opts .opt").forEach((x) => { x.disabled = true; if (x.dataset.ok === "1") x.classList.add("right"); else if (x === b) x.classList.add("wrong"); }));
     };
     const go = (d) => { const n = i + d; if (n >= 0 && n < S.length) { i = n; show(); } };
-    const close = () => { document.removeEventListener("keydown", key); if (document.fullscreenElement) document.exitFullscreen(); ov.remove(); document.body.style.overflow = ""; };
+    const close = () => { closeDeck = null; document.removeEventListener("keydown", key); if (document.fullscreenElement) document.exitFullscreen(); ov.remove(); document.body.style.overflow = ""; };
     const key = (e) => {
       if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); go(1); }
       else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(-1); }
@@ -71,6 +72,7 @@
     ov.querySelector(".d-close").onclick = close;
     ov.querySelector(".d-full").onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (ov.requestFullscreen) ov.requestFullscreen().catch(() => {}); };
     document.addEventListener("keydown", key);
+    closeDeck = close;
     document.body.appendChild(ov); document.body.style.overflow = "hidden"; show();
     ov.querySelector(".d-next").focus();
   }
@@ -259,12 +261,21 @@
 
     const gradeList = [
       { id: "all", label: "Barcha yoshlar" },
-      { id: "2–3-sinf", label: "1–3-sinf (WeDo / Tudao / Scratch)" },
-      { id: "4–5-sinf", label: "4–5-sinf (Tinkercad / Bloklar)" },
-      { id: "6–7-sinf", label: "6–8-sinf (Arduino / ESP32)" },
-      { id: "7-sinf", label: "7–8-sinf (MINDSTORMS EV3 / Python)" },
+      { id: "1–3-sinf", range: [1, 3], label: "1–3-sinf (WeDo / Tudao / Scratch)" },
+      { id: "4–5-sinf", range: [4, 5], label: "4–5-sinf (Tinkercad / Bloklar)" },
+      { id: "6–8-sinf", range: [6, 8], label: "6–8-sinf (Arduino / ESP32)" },
+      { id: "7–8-sinf", range: [7, 8], label: "7–8-sinf (MINDSTORMS EV3 / Python)" },
       { id: "Barcha sinflar", label: "Umumiy / Mentorlar uchun" }
     ];
+
+    // "4–6-sinf" kabi yozuv filtr oralig'i bilan kesishsa, resurs shu filtrda chiqadi
+    const inGrade = (item) => {
+      if (curGrade === "all") return true;
+      if (curGrade === "Barcha sinflar") return /Barcha|Mentor/.test(item.grade);
+      const [from, to] = gradeList.find((g) => g.id === curGrade).range;
+      const nums = (item.grade.match(/\d+/g) || []).map(Number);
+      return nums.length > 0 && Math.min(...nums) <= to && Math.max(...nums) >= from;
+    };
 
     app.innerHTML = `
       <div class="res-head">
@@ -296,7 +307,7 @@
     function renderList() {
       const filtered = resData.items.filter((item) => {
         const matchCat = curCat === "all" || item.cat === curCat;
-        const matchGrade = curGrade === "all" || item.grade.includes(curGrade) || (curGrade === "Barcha sinflar" && (item.grade.includes("Barcha") || item.grade.includes("Mentor")));
+        const matchGrade = inGrade(item);
         const s = q.toLowerCase();
         const matchSearch = !s || (
           item.title.toLowerCase().includes(s) ||
@@ -430,6 +441,7 @@
   }
 
   function route() {
+    if (closeDeck) closeDeck();
     const hash = location.hash.replace(/^#\/?/, "");
     const parts = hash.split("/").filter(Boolean);
     const reslink = document.querySelector(".reslink");

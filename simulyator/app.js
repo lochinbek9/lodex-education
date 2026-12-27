@@ -521,14 +521,24 @@ if (editorMode === 'pyedit') pyRunner.load().catch(e => setPyStatus(e.message));
 async function runPython() {
   const src = cm.getValue();
   clearPyMarks();
+  // run yuklashdan oldin belgilanadi: aks holda Ctrl+Enter takror bosilsa, kod ikki marta ishlaydi
+  const ctx = { stopped: false, t0: 0, blockId: null, line: 0, cancel: null };
+  run = ctx;
   setButtons(true);
-  if (!pyRunner.isLoaded()) setStatus('Python yuklanmoqda…', '');
-  try { await pyRunner.load(); }
-  catch (e) { setButtons(false); setStatus(e.message, 'bad'); return; }
+  resetTask();                            // oldingi urinish taymeri yuklashni to'xtatib qo'ymasin
+  setStatus('Python yuklanmoqda…', '');
+  let loadError = null;
+  try { await Promise.race([pyRunner.load(), new Promise(r => { ctx.cancel = r; })]); }
+  catch (e) { loadError = e; }
+  ctx.cancel = null;
+  if (loadError || ctx.stopped) {
+    if (run === ctx) { run = null; setButtons(false); }
+    if (!ctx.stopped) setStatus(loadError.message, 'bad');
+    return;
+  }
 
   resetAll();
-  const ctx = { stopped: false, t0: sim.time, blockId: null, line: 0 };
-  run = ctx;
+  ctx.t0 = sim.time;
   pyCtx.current = ctx;
   pyCtx.api = makeApi(ctx);
   pyCtx.lastYield = performance.now();
@@ -565,6 +575,7 @@ function stopProgram(reason) {
   if (reason === 'user' && task.active && !task.done) { task.active = false; setStatus('To\'xtatildi', ''); }
   if (!run) return;
   run.stopped = true;
+  if (run.cancel) { run.cancel(); setStatus('To\'xtatildi', ''); }   // Python hali yuklanayotgan edi
   sim.motor.B = sim.motor.C = 0;
   releaseStep();                          // qadam kutayotgan bo'lsa, to'xtash uchun bo'shatiladi
 }
@@ -599,6 +610,11 @@ sim.listeners.push(() => {
   if (f === 0 && t === 0) {
     if (manual) { sim.motor.B = sim.motor.C = 0; manual = false; }
     return;
+  }
+  // Topshiriq faqat dastur bilan bajariladi: dastur tugagach qo'lda haydalsa, urinish hisoblanmaydi
+  if (task.active && !task.done) {
+    task.active = false;
+    setStatus("Robot qo'lda boshqarildi, shuning uchun urinish hisoblanmaydi. Dasturni qayta ishga tushiring.", 'bad');
   }
   manual = true;
   sim.motor.B = f * 60 + t * 40;

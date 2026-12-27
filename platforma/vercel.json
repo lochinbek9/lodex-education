@@ -1,4 +1,8 @@
 {
+  "redirects": [
+    { "source": "/simulyator", "destination": "/simulyator/", "permanent": false },
+    { "source": "/qollanma", "destination": "/qollanma/", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/((?!simulyator/|qollanma/|assets/|favicon).*)", "destination": "/index.html" }
   ]
