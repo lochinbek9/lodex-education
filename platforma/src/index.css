@@ -35,9 +35,9 @@
 .prose-lx a { @apply link; }
 .prose-lx blockquote { @apply rounded-xl border-l-4 border-brand-500 bg-brand-50 px-4 py-3 text-ink-soft; }
 .prose-lx blockquote p { @apply m-0; }
-.prose-lx code { @apply rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[13.5px] text-ink; }
+.prose-lx code { @apply rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[13.5px] text-ink; overflow-wrap: anywhere; }
 .prose-lx pre { @apply overflow-x-auto rounded-xl bg-slate-900 p-4 text-[13.5px] leading-6 text-slate-100; }
-.prose-lx pre code { @apply bg-transparent p-0 text-inherit; }
+.prose-lx pre code { @apply bg-transparent p-0 text-inherit; overflow-wrap: normal; }
 .quiz-option { overflow-wrap: anywhere; }
 .quiz-option code { @apply rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[13.5px] text-ink; }
 .doc-table { @apply my-4 overflow-x-auto; }
