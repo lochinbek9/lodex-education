@@ -14,7 +14,7 @@ export const AI = {
   icon: 'network',
   description: `Kurs mashinali o'qitishni tayyor kutubxona tugmasini bosish emas, uning ichida nima bo'layotganini tushunish orqali o'rgatadi. Avval algoritmni NumPy'da o'zingiz yozasiz, keyin kasbiy kutubxonalarga o'tasiz.
 
-Kod brauzerning o'zida ishlaydi: hech narsa o'rnatilmaydi, pullik xizmat yoki kalit kerak emas. Boshlash uchun Python asoslari (ro'yxat, sikl, funksiya) kifoya. Kurs modulma-modul chiqadi: dastlabki to'rttasi ochiq, qolganlari tayyorlanmoqda.`,
+Kod brauzerning o'zida ishlaydi: hech narsa o'rnatilmaydi, pullik xizmat yoki kalit kerak emas. Boshlash uchun Python asoslari (ro'yxat, sikl, funksiya) kifoya. Kurs modulma-modul chiqadi: dastlabki beshtasi ochiq, oxirgisi tayyorlanmoqda.`,
   outcomes: [
     "Jadval ma'lumotini tozalash va modelga tayyorlash",
     "Chiziqli regressiya va gradient tushishini noldan yozish",
@@ -29,6 +29,9 @@ Kod brauzerning o'zida ishlaydi: hech narsa o'rnatilmaydi, pullik xizmat yoki ka
     "Javobsiz ma'lumotni k-means va PCA bilan tahlil qilish",
     "Neyron tarmoq, orqaga tarqatish va Adamni NumPy'da noldan yozish",
     "Qo'lda yozilgan raqamlarni taniydigan tarmoq qurish va uning zaif joyini topish",
+    "O'zbekcha matnni tozalash, tasniflash va undan qidirish",
+    "Tokenizator, attention va kichik transformerni noldan yozish",
+    "Til modeli javobini tekshiradigan ishonchli dastur va RAG qidiruvini qurish",
     "scikit-learn'da tozalashdan bashoratgacha to'liq quvur qurish",
   ],
   modules: lazyModules('aim',
@@ -36,7 +39,6 @@ Kod brauzerning o'zida ishlaydi: hech narsa o'rnatilmaydi, pullik xizmat yoki ka
     import.meta.glob('./m*.md', { query: '?raw', import: 'default' }),
   ),
   upcoming: [
-    'Matn va til modellari',
     'Yakuniy loyihalar va ishga tayyorgarlik',
   ],
 };
