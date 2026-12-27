@@ -6,6 +6,7 @@ import { TRACKS } from '../data/tracks.js';
 import { LANGS, useI18n } from '../i18n/index.jsx';
 import Icon from './Icon.jsx';
 import { Logo } from './ui.jsx';
+import { useTheme } from '../theme.js';
 import ErrorBoundary from './ErrorBoundary.jsx';
 
 const navClass = ({ isActive }) =>
@@ -22,6 +23,16 @@ function LangSwitch({ className = '' }) {
         </button>
       ))}
     </div>
+  );
+}
+
+function ThemeSwitch({ className = '' }) {
+  const { t } = useI18n();
+  const [dark, toggle] = useTheme();
+  return (
+    <button onClick={toggle} aria-pressed={dark} aria-label={t('nav.dark')} title={t('nav.dark')} className={`rounded-lg p-2 text-ink-mute transition hover:bg-slate-100 hover:text-ink ${className}`}>
+      <Icon name="moon" className="h-5 w-5 dark:hidden" /><Icon name="sun" className="hidden h-5 w-5 dark:block" />
+    </button>
   );
 }
 
@@ -80,6 +91,7 @@ function Header() {
         <Logo />
         <nav className="ml-6 hidden items-center gap-1 lg:flex">{links}</nav>
         <div className="ml-auto flex items-center gap-2">
+          <ThemeSwitch className="hidden min-[360px]:block" />
           <LangSwitch className="hidden sm:flex" />
           {user ? (
             <UserMenu user={user} onLogout={doLogout} />
@@ -100,7 +112,7 @@ function Header() {
         <nav className="container-lx flex flex-col gap-1 border-t border-slate-100 pb-4 pt-2 lg:hidden">
           {links}
           {!user && <NavLink to="/kirish" className={navClass}>{t('nav.login')}</NavLink>}
-          <div className="flex items-center gap-3 px-3 pt-2 text-sm text-ink-mute">{t('nav.language')}: <LangSwitch /></div>
+          <div className="flex items-center gap-3 px-3 pt-2 text-sm text-ink-mute">{t('nav.language')}: <LangSwitch /><ThemeSwitch className="ml-auto min-[360px]:hidden" /></div>
         </nav>
       )}
     </header>

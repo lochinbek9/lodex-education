@@ -16,7 +16,7 @@ function Pad({ strokes, setStrokes, label }) {
   const at = e => { const r = ref.current.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
   return (
     <canvas ref={ref} width={SIZE} height={SIZE} role="img" aria-label={label}
-      className="w-full max-w-[260px] cursor-crosshair touch-none rounded-2xl border-2 border-dashed border-violet-300 bg-white"
+      className="yorug w-full max-w-[260px] cursor-crosshair touch-none rounded-2xl border-2 border-dashed border-violet-300 bg-white"
       onPointerDown={e => { e.currentTarget.setPointerCapture?.(e.pointerId); on.current = true; const p = at(e); setStrokes(x => [...x, [p]]); }}
       onPointerMove={e => { if (!on.current) return; const p = at(e); setStrokes(x => [...x.slice(0, -1), [...x[x.length - 1], p]]); }}
       onPointerUp={() => { on.current = false; }} onPointerCancel={() => { on.current = false; }} />
@@ -24,7 +24,7 @@ function Pad({ strokes, setStrokes, label }) {
 }
 
 const Mini = ({ strokes }) => (
-  <svg viewBox="0 0 100 100" className="h-11 w-11 rounded-lg border border-slate-200 bg-white" aria-hidden="true">
+  <svg viewBox="0 0 100 100" className="yorug h-11 w-11 rounded-lg border border-slate-200 bg-white" aria-hidden="true">
     {strokes.map((s, i) => <polyline key={i} points={s.map(p => `${p[0] * 100},${p[1] * 100}`).join(' ')} fill="none" stroke="#4c1d95" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />)}
   </svg>
 );

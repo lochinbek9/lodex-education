@@ -16,7 +16,7 @@ export default {
   nav: {
     courses: 'Курсы', python: 'Учебник Python', simulator: 'Симулятор', mentors: 'Для наставников', about: 'О нас',
     login: 'Войти', signup: 'Регистрация', signupShort: 'Начать', cabinet: 'Личный кабинет',
-    logout: 'Выйти', menu: 'Меню', language: 'Язык',
+    logout: 'Выйти', menu: 'Меню', language: 'Язык', dark: 'Тёмная тема',
   },
   footer: {
     desc: 'Онлайн-платформа для изучения искусственного интеллекта, программирования и робототехники прямо в браузере.',

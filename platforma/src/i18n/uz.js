@@ -14,7 +14,7 @@ export default {
   nav: {
     courses: 'Kurslar', python: 'Python darslik', simulator: 'Simulyator', mentors: 'Mentorlar uchun', about: 'Biz haqimizda',
     login: 'Kirish', signup: "Ro'yxatdan o'tish", signupShort: 'Boshlash', cabinet: 'Shaxsiy kabinet',
-    logout: 'Chiqish', menu: 'Menyu', language: 'Til',
+    logout: 'Chiqish', menu: 'Menyu', language: 'Til', dark: 'Tungi rejim',
   },
   footer: {
     desc: "Sun'iy intellekt, dasturlash va robototexnikani o'zbek tilida, brauzerning o'zida o'rganish uchun onlayn platforma.",

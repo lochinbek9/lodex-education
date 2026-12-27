@@ -15,7 +15,7 @@ export function storyHtml(text = '') {
   for (const line of text.split('\n')) {
     const say = line.match(/^@(\w+) (.+)$/), fig = line.match(/^\[\[([\w-]+)\]\]$/);
     if (say && FACES[say[1]]) { flush(); out.push(`<div class="say${say[1] === 'Zukko' ? ' say-bot' : ''}"><span class="say-face">${FACES[say[1]]}</span><div><b>${say[1]}</b><p>${toInline(say[2])}</p></div></div>`); }
-    else if (fig && FIGURES[fig[1]]) { flush(); out.push(`<figure class="kid-fig">${FIGURES[fig[1]]}</figure>`); }
+    else if (fig && FIGURES[fig[1]]) { flush(); out.push(`<figure class="kid-fig yorug">${FIGURES[fig[1]]}</figure>`); }
     else buf.push(line);
   }
   flush();

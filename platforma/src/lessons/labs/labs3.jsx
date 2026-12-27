@@ -23,7 +23,7 @@ export function DescentLab({ config, finish, s }) {
   return (
     <div>
       <Head title={r.text} i={ri} n={config.rounds.length} s={s} />
-      <svg viewBox="0 0 400 225" className="mt-3 w-full max-w-xl" role="img" aria-label={s.gdAxis}>
+      <svg viewBox="0 0 400 225" className="yorug mt-3 w-full max-w-xl rounded-xl bg-white" role="img" aria-label={s.gdAxis}>
         <polyline points={curve} fill="none" stroke="#94a3b8" strokeWidth="2.5" />
         {run && run.path.slice(0, at + 1).map((v, i) => <circle key={i} cx={X(Math.max(-1, Math.min(11, v)))} cy={Y(loss(v))} r="3" fill="#c4b5fd" />)}
         <circle cx={X(Math.max(-1, Math.min(11, w)))} cy={Y(loss(w))} r="8" fill={ok ? '#16a34a' : '#7c3aed'} />
@@ -55,7 +55,7 @@ export function FitLab({ config, finish, s }) {
     <div>
       <Head title={r.text} i={ri} n={config.rounds.length} s={s} />
       <div className="mt-3 grid gap-6 md:grid-cols-2">
-        <svg viewBox="0 0 300 240" className="w-full max-w-md overflow-hidden rounded-xl bg-slate-50" role="img" aria-label={s.ftLegend}>
+        <svg viewBox="0 0 300 240" className="yorug w-full max-w-md overflow-hidden rounded-xl bg-slate-50" role="img" aria-label={s.ftLegend}>
           <polyline points={path} fill="none" stroke="#7c3aed" strokeWidth="2.5" />
           {r.train.map((p, i) => <circle key={i} cx={X(p[0])} cy={Y(p[1])} r="5" fill="#0ea5e9" />)}
           {r.test.map((p, i) => <circle key={i} cx={X(p[0])} cy={Y(p[1])} r="5" fill="#fff" stroke="#e11d48" strokeWidth="2.5" />)}

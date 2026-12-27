@@ -22,7 +22,7 @@ const grid = row => {
 
 const html = text => toHtml(text
   .replace(/^```katak\n([\s\S]*?)^```$/gm, (_, b) => `<div class="kataklar">${b.trim().split('\n').map(grid).join('')}</div>`)
-  .replace(/^\[\[(\w+)\]\]$/gm, (_, n) => `<figure class="kid-fig">${FIGURES[n]}</figure>`));
+  .replace(/^\[\[(\w+)\]\]$/gm, (_, n) => `<figure class="kid-fig yorug">${FIGURES[n]}</figure>`));
 
 // Loyiha matni -> ko'rsatiladigan bo'laklar. Kod va uning natijasi alohida: sahifada u ishga tushadi, PDF da bosiladi
 export function parseProject(md) {

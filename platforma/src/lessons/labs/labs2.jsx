@@ -25,7 +25,7 @@ export function NeuronLab({ config, finish, s }) {
   const names = [...config.features, s.nrBias];
   return (
     <div className="grid gap-6 md:grid-cols-2">
-      <svg viewBox="0 0 300 305" className="w-full max-w-sm" role="img" aria-label={s.nrGood(good, config.points.length)}>
+      <svg viewBox="0 0 300 305" className="yorug w-full max-w-sm rounded-xl bg-white" role="img" aria-label={s.nrGood(good, config.points.length)}>
         <Axes axes={config.features} />
         {line.length === 2 && <line x1={px(line[0][0])} y1={py(line[0][1])} x2={px(line[1][0])} y2={py(line[1][1])} stroke="#7c3aed" strokeWidth="3" />}
         {config.points.map(p => { const ok = (neuronScore(w, p.x) > 0 ? 1 : 0) === p.y; return <g key={p.t}><circle cx={px(p.x[0])} cy={py(p.x[1])} r="13" fill={ok ? '#dcfce7' : '#fee2e2'} stroke={ok ? '#16a34a' : '#dc2626'} strokeWidth="2" /><text x={px(p.x[0])} y={py(p.x[1]) + 5} fontSize="14" textAnchor="middle">{p.e}</text></g>; })}
@@ -98,7 +98,7 @@ export function ClusterLab({ config, finish, s }) {
     <div>
       <div className="flex justify-between gap-3"><h3 className="font-semibold">{r.text}</h3><span className="shrink-0 text-xs text-ink-mute">{s.level(ri + 1, config.rounds.length)}</span></div>
       <div className="mt-3 grid gap-6 md:grid-cols-2">
-        <svg ref={box} viewBox="0 0 300 305" onClick={click} className={`w-full max-w-sm rounded-xl ${placed ? '' : 'cursor-crosshair bg-violet-50'}`} role="img" aria-label={config.axes.join(', ')}>
+        <svg ref={box} viewBox="0 0 300 305" onClick={click} className={`yorug w-full max-w-sm rounded-xl ${placed ? 'bg-white' : 'cursor-crosshair bg-violet-50'}`} role="img" aria-label={config.axes.join(', ')}>
           <Axes axes={config.axes} />
           {config.points.map((p, i) => <circle key={i} cx={px(p[0])} cy={py(p[1])} r="6" fill={g ? COLORS[g[i]] : '#94a3b8'} style={{ transition: 'fill .4s' }} />)}
           {cs.map((c, i) => <g key={i} style={{ transition: 'transform .5s', transform: `translate(${px(c[0])}px,${py(c[1])}px)` }}><path d="M-9-9L9 9M9-9L-9 9" stroke="#fff" strokeWidth="8" /><path d="M-9-9L9 9M9-9L-9 9" stroke={COLORS[i]} strokeWidth="4" /></g>)}

@@ -29,7 +29,7 @@ export default function Certificate() {
       </div>
 
       <div className="mx-auto max-w-3xl">
-        <div className="relative overflow-hidden rounded-3xl border-[10px] border-double border-brand-200 bg-white p-10 text-center shadow-card sm:p-14">
+        <div className="yorug relative overflow-hidden rounded-3xl border-[10px] border-double border-brand-200 bg-white p-10 text-center shadow-card sm:p-14">
           <div className="absolute -left-20 -top-20 h-56 w-56 rounded-full bg-brand-50" />
           <div className="absolute -bottom-24 -right-16 h-64 w-64 rounded-full bg-indigo-50" />
           <div className="relative">

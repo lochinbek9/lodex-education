@@ -44,7 +44,7 @@ function HeroVisual() {
           </figure>
           <figure className="p-4">
             <svg viewBox="0 0 200 110" className="w-full" aria-hidden="true">
-              <rect x="22" y="14" width="156" height="82" rx="32" fill="none" stroke="#1e293b" strokeWidth="4" />
+              <rect x="22" y="14" width="156" height="82" rx="32" fill="none" stroke="currentColor" strokeWidth="4" />
               <circle cx="178" cy="55" r="7" fill="#fff" stroke="#8250df" strokeWidth="2" />
               <g transform="translate(74 96)"><rect x="-12" y="-9" width="24" height="18" rx="4" fill="#f1f5f9" stroke="#1e293b" strokeWidth="1.5" /><rect x="-5" y="-5" width="10" height="8" fill="#1e293b" /><circle cx="12" cy="0" r="2.5" fill="#cf222e" /></g>
             </svg>
@@ -67,7 +67,7 @@ export default function Home() {
   return (
     <>
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_left,theme(colors.brand.50),transparent_60%)]" />
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_left,rgb(var(--bg-brand-50)),transparent_60%)]" />
         <div className="container-lx grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
           <div className="min-w-0">
             <span className="badge bg-brand-50 text-brand-700"><Icon name="sparkle" className="h-3.5 w-3.5" />{t('home.badge')}</span>

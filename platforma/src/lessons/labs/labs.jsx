@@ -196,7 +196,7 @@ export function PixelsLab({ config, finish, s }) {
     <div>
       <div className="flex justify-between"><h3 className="font-semibold">{s.pxQ}</h3><span className="text-xs text-ink-mute">{s.level(i + 1, config.rounds.length)}</span></div>
       <div className="mt-4 flex flex-wrap gap-6">
-        <div className="grid w-full max-w-[280px] self-start overflow-hidden rounded-xl border border-slate-200" style={{ gridTemplateColumns: `repeat(${r.rows[0].length}, 1fr)` }}>
+        <div className="yorug grid w-full max-w-[280px] self-start overflow-hidden rounded-xl border border-slate-200 bg-white" style={{ gridTemplateColumns: `repeat(${r.rows[0].length}, 1fr)` }}>
           {r.rows.flatMap((row, y) => [...row].map((c, x) => { const v = Number(c); return <span key={`${x}-${y}`} className="flex aspect-square items-center justify-center font-mono text-xs transition-colors duration-700" style={ok ? { background: `rgba(91,33,182,${v / 9})`, color: 'transparent' } : undefined}>{v}</span>; }))}
         </div>
         <div className="min-w-[200px] flex-1 space-y-2">

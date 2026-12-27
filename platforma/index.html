@@ -6,6 +6,11 @@
     <title>Lodex Education — AI, dasturlash va robototexnikani o'zbek tilida o'rganing</title>
     <meta name="description" content="Sun'iy intellekt, dasturlash va robototexnika bo'yicha bepul onlayn kurslar: kod va robot simulyatori brauzerning o'zida ishlaydi, natija avtomatik tekshiriladi." />
     <meta name="theme-color" content="#1f4ff0" />
+    <script>
+      // Tungi rejim birinchi chizilishdan oldin qo'yiladi: sahifa oq bo'lib yonib ketmaydi (almashtirish: src/theme.js)
+      try { var t = localStorage.getItem('lodex:theme'); } catch (e) {}
+      if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+    </script>
     <script>try { if (localStorage.getItem('lodex:session') || localStorage.getItem('lodex:lang') === 'ru') document.documentElement.classList.add('kutish'); } catch (e) {}</script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
