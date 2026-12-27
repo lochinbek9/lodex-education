@@ -15,3 +15,13 @@ export function markTopicDone(slug) {
   write('docs:done', next);
   return next;
 }
+
+// Bo'lim testlari: eng yaxshi natija (foizda) saqlanadi
+export const QUIZ_PASS = 80;
+export const quizBest = id => read('docs:quiz', {})[id] ?? null;
+export function saveQuiz(id, percent) {
+  const all = read('docs:quiz', {});
+  const best = Math.max(percent, all[id] ?? 0);
+  write('docs:quiz', { ...all, [id]: best });
+  return best;
+}

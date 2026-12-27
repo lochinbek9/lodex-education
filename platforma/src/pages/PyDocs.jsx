@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { ProgressBar, useTitle } from '../components/ui.jsx';
 import { SECTIONS, TOPICS } from '../data/pydocs/index.js';
-import { doneTopics } from '../api/docs.js';
+import { QUIZ_PASS, doneTopics, quizBest } from '../api/docs.js';
 import { useI18n } from '../i18n/index.jsx';
 
 // Python darslik: bosh sahifa va barcha mavzular ro'yxati
@@ -48,6 +48,10 @@ export default function PyDocs() {
                 </li>
               ))}
             </ul>
+            <Link to={`/python/test/${s.id}`} className="mt-4 inline-flex items-center gap-2 font-semibold text-brand-700 hover:text-brand-800">
+              {t('docs.quiz.title')}<Icon name="arrowRight" className="h-4 w-4" />
+              {quizBest(s.id) != null && <span className={`badge ${quizBest(s.id) >= QUIZ_PASS ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-ink-mute'}`}>{quizBest(s.id)}%</span>}
+            </Link>
           </section>
         ))}
 

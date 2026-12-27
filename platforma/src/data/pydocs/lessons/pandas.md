@@ -152,6 +152,20 @@ print(buyurtma.merge(mijoz, on="mijoz_id", how="inner"))
 print(buyurtma.merge(mijoz, on="mijoz_id", how="left")["ism"].isna().sum())
 ```
 
+O'ng jadvalda kalit takrorlansa, satrlar jimgina ko'payadi va yig'indilar shishib ketadi. `validate` bu holatni darhol xato qilib ko'rsatadi:
+
+```python run
+import pandas as pd
+
+buyurtma = pd.DataFrame({"mijoz_id": [1, 2], "summa": [100, 250]})
+mijoz = pd.DataFrame({"mijoz_id": [1, 1, 2], "ism": ["Ali", "Ali", "Laylo"]})
+print(buyurtma["summa"].sum(), buyurtma.merge(mijoz, on="mijoz_id")["summa"].sum())
+try:
+    buyurtma.merge(mijoz, on="mijoz_id", validate="many_to_one")
+except pd.errors.MergeError as e:
+    print("Xato:", e)
+```
+
 ## Sikl yozmang
 
 `iterrows()` bilan qator ustidan yurish juda sekin. Avval vektorli amal, keyin `.str`, `.dt`, `groupby` ni qidiring. `apply` — oxirgi chora.

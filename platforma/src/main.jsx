@@ -19,6 +19,7 @@ import NotFound from './pages/NotFound.jsx';
 // Darslik alohida yuklanadi: boshqa sahifalar og'irlashmaydi
 const PyDocs = lazy(() => import('./pages/PyDocs.jsx'));
 const PyDoc = lazy(() => import('./pages/PyDoc.jsx'));
+const PyQuiz = lazy(() => import('./pages/PyQuiz.jsx'));
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
@@ -36,6 +37,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             <Route path="kabinet" element={<RequireAuth><Dashboard /></RequireAuth>} />
             <Route path="sertifikat/:slug" element={<RequireAuth><Certificate /></RequireAuth>} />
             <Route path="python" element={<Suspense fallback={null}><PyDocs /></Suspense>} />
+            <Route path="python/test/:section" element={<Suspense fallback={null}><PyQuiz /></Suspense>} />
             <Route path="python/:slug" element={<Suspense fallback={null}><PyDoc /></Suspense>} />
             <Route path="biz-haqimizda" element={<About />} />
             <Route path="*" element={<NotFound />} />

@@ -1,27 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Marked } from 'marked';
 import Icon from '../components/Icon.jsx';
 import { Spinner, useTitle } from '../components/ui.jsx';
 import { SECTIONS, TOPICS, loadTopic } from '../data/pydocs/index.js';
 import { parseTopic } from '../data/pydocs/parse.js';
-import { doneTopics, markExercise, passedExercises } from '../api/docs.js';
+import { QUIZ_PASS, doneTopics, markExercise, passedExercises, quizBest } from '../api/docs.js';
 import { read, remove, write } from '../api/client.js';
 import { useI18n } from '../i18n/index.jsx';
 import PyEditor from '../lessons/python/PyEditor.jsx';
 import RunResult from '../lessons/python/RunResult.jsx';
 import { highlightPython } from '../lessons/python/highlight.js';
+import { toHtml } from '../lessons/python/markdown.js';
 import { runPython, stopPython } from '../lessons/python/runner.js';
 import NotFound from './NotFound.jsx';
-
-// Matn o'zimizniki (data/pydocs/lessons), tashqi foydalanuvchi kiritmasi emas
-const md = new Marked({
-  gfm: true,
-  renderer: { code: ({ text, lang }) => (lang === 'python' ? `<pre><code>${highlightPython(text)}</code></pre>` : false) },
-});
-
-// Keng jadval telefonda sahifani emas, o'zini yon tomonga suradi
-const toHtml = text => md.parse(text).replace(/<table>/g, '<div class="doc-table"><table>').replace(/<\/table>/g, '</table></div>');
 
 function Sidebar({ current, done }) {
   const { t } = useI18n();
@@ -51,6 +42,14 @@ function Sidebar({ current, done }) {
                 </Link>
               </li>
             ))}
+            {!q.trim() && (
+              <li>
+                <Link to={`/python/test/${s.id}`} className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm text-brand-700 hover:bg-slate-100">
+                  <span className="min-w-0 flex-1">{t('docs.quiz.title')}</span>
+                  {quizBest(s.id) >= QUIZ_PASS && <Icon name="check" className="h-4 w-4 shrink-0 text-emerald-600" />}
+                </Link>
+              </li>
+            )}
           </ul>
         </div>
       ))}
@@ -154,6 +153,28 @@ function Exercise({ topic, slug, index, total, passed, active, setActive, onDone
   );
 }
 
+// Oldin o'tiladigan mavzular va shu darsda uchrab, keyinroq batafsil ochiladiganlari
+function Requires({ meta, done }) {
+  const { t } = useI18n();
+  const link = slug => (
+    <li key={slug}>
+      <Link className="link" to={`/python/${slug}`}>{TOPICS.find(x => x.slug === slug).title}</Link>
+      {done.includes(slug) && <span className="ml-1 inline-block align-[-3px] text-emerald-600" title={t('docs.done')}><Icon name="check" className="h-4 w-4" /><span className="sr-only">{t('docs.done')}</span></span>}
+    </li>
+  );
+  if (!meta.need.length && !meta.later.length) return <p className="mt-4 text-sm text-ink-mute">{t('docs.needNone')}</p>;
+  return (
+    <dl className="mt-5 space-y-2 border-l-2 border-slate-200 pl-4 text-sm leading-6">
+      {[['docs.need', meta.need], ['docs.later', meta.later]].map(([label, list]) => list.length > 0 && (
+        <div key={label} className="sm:flex sm:gap-3">
+          <dt className="shrink-0 font-semibold text-ink sm:w-48">{t(label)}</dt>
+          <dd><ul className="flex flex-wrap gap-x-4">{list.map(link)}</ul></dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 function Body({ topic, slug, onDone }) {
   const [active, setActive] = useState(null);
   const [passed, setPassed] = useState(() => passedExercises(slug));
@@ -209,11 +230,19 @@ export default function PyDoc() {
           <h1 className="text-3xl font-bold tracking-tight">{meta.title}</h1>
           {done.includes(slug) && <span className="badge bg-emerald-50 text-emerald-700"><Icon name="check" className="h-3.5 w-3.5" />{t('docs.done')}</span>}
         </div>
+        <Requires meta={meta} done={done} />
         <div className="mt-6">
           {failed && <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">{t('docs.loadError')} <button className="link" onClick={() => window.location.reload()}>{t('crash.reload')}</button></div>}
           {!topic && !failed && <Spinner />}
           {topic && <Body key={slug} topic={topic} slug={slug} onDone={setDone} />}
         </div>
+        {(!next || next.sectionId !== meta.sectionId) && (
+          <div className="mt-12 rounded-xl border border-brand-200 bg-brand-50 p-5">
+            <div className="font-bold text-ink">{t('docs.quiz.endTitle', { s: meta.section })}</div>
+            <p className="mt-1 text-ink-soft">{t('docs.quiz.endText')}</p>
+            <Link to={`/python/test/${meta.sectionId}`} className="btn-primary mt-4">{t('docs.quiz.start')}<Icon name="arrowRight" className="h-4 w-4" /></Link>
+          </div>
+        )}
         <div className="mt-12 flex items-center justify-between gap-4 border-t border-slate-200 pt-6">
           {prev ? <Link to={`/python/${prev.slug}`} className="btn-ghost"><Icon name="arrowLeft" className="h-4 w-4" />{prev.title}</Link> : <span />}
           {next ? <Link to={`/python/${next.slug}`} className="btn-primary">{next.title}<Icon name="arrowRight" className="h-4 w-4" /></Link>

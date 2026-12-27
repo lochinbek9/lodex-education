@@ -1,3 +1,5 @@
+import { REQUIRES } from './requires.js';
+
 // "Python darslik" bo'limi: mavzular ro'yxati. Dars matnlari lessons/<slug>.md fayllarida, sahifa ochilganda yuklanadi.
 // Mavzular tartibi learnpython.org (Apache 2.0) dan olingan, matn va mashqlar o'zimizniki.
 export const SECTIONS = [
@@ -87,9 +89,13 @@ export const SECTIONS = [
       ['pandas', 'Pandas asoslari', "DataFrame, loc va iloc, groupby, merge"],
     ],
   },
-].map(s => ({ ...s, topics: s.topics.map(([slug, title, about]) => ({ slug, title, about })) }));
+].map(s => ({ ...s, topics: s.topics.map(([slug, title, about]) => ({ slug, title, about, ...REQUIRES[slug] })) }));
 
-export const TOPICS = SECTIONS.flatMap(s => s.topics.map(t => ({ ...t, section: s.title })));
+export const TOPICS = SECTIONS.flatMap(s => s.topics.map(t => ({ ...t, section: s.title, sectionId: s.id })));
 
 const files = import.meta.glob('./lessons/*.md', { query: '?raw', import: 'default' });
 export const loadTopic = slug => files[`./lessons/${slug}.md`]();
+
+// Bo'lim oxiridagi testlar: quiz/<bo'lim id>.md
+const quizzes = import.meta.glob('./quiz/*.md', { query: '?raw', import: 'default' });
+export const loadQuiz = id => quizzes[`./quiz/${id}.md`]();
