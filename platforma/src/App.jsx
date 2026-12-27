@@ -3,7 +3,7 @@ import { matchPath, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { I18nProvider } from './i18n/index.jsx';
 import Layout from './components/Layout.jsx';
-import { RequireAuth } from './components/ui.jsx';
+import { CourseAuth, RequireAuth } from './components/ui.jsx';
 import Home from './pages/Home.jsx';
 import Catalog from './pages/Catalog.jsx';
 import Course from './pages/Course.jsx';
@@ -56,11 +56,11 @@ export default function App() {
             <Route index element={<Home />} />
             <Route path="kurslar" element={<Catalog />} />
             <Route path="kurslar/:slug" element={<Course />} />
-            <Route path="kurslar/:slug/dars/:lessonId" element={<RequireAuth><Lesson /></RequireAuth>} />
+            <Route path="kurslar/:slug/dars/:lessonId" element={<CourseAuth><Lesson /></CourseAuth>} />
             <Route path="kirish" element={<Login />} />
             <Route path="royxatdan-otish" element={<Register />} />
             <Route path="kabinet" element={<RequireAuth><Dashboard /></RequireAuth>} />
-            <Route path="sertifikat/:slug" element={<RequireAuth><Certificate /></RequireAuth>} />
+            <Route path="sertifikat/:slug" element={<CourseAuth><Certificate /></CourseAuth>} />
             {PAGES.map(([path, Page]) => <Route key={path} path={path} element={<Page />} />)}
             <Route path="biz-haqimizda" element={<About />} />
             <Route path="*" element={<NotFound />} />

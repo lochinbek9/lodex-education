@@ -15,6 +15,7 @@ import { KIDS_7, KIDS_11, KIDS_14, KIDS_16 } from './kids/index.js';
 const VR = {
   slug: 'virtual-robototexnika',
   track: 'robototexnika',
+  guest: true, // 15 yoshgacha (8-sinfgacha): hisobsiz o'qiladi
   title: 'Virtual robototexnika',
   subtitle: "Brauzerda robotni bloklar bilan dasturlash: harakat, sensorlar va musobaqa topshiriqlari",
   level: "Boshlang'ich",
@@ -298,6 +299,7 @@ Mashq uchun: oddiy aylana topshirig'ini Pythonda bajaring, keyin koeffitsientni 
 const EV3_PY = {
   slug: 'python-robototexnika',
   track: 'robototexnika',
+  guest: true, // 15 yoshgacha (8-sinfgacha): hisobsiz o'qiladi
   title: 'MINDSTORMS EV3 va Python',
   subtitle: "LEGO MINDSTORMS EV3 arxitekturasi, Python (Pybricks) tilida dasturlash, PD-regulyator va WRO/FLL musobaqa algoritmlari",
   level: "O'rta",
@@ -547,6 +549,7 @@ while True:
 const ARDUINO = {
   slug: 'arduino-asoslari',
   track: 'robototexnika',
+  guest: true, // 15 yoshgacha (8-sinfgacha): hisobsiz o'qiladi
   title: 'Arduino va Elektronika asoslari',
   subtitle: 'Elektr zanjiri, Om qonuni, datchiklar, servomotor va L298N mobil robotlarni C++ tilida dasturlash',
   level: "Boshlang'ich – O'rta",

@@ -3,6 +3,7 @@ import CourseCard from '../components/CourseCard.jsx';
 import Guide from '../components/Guide.jsx';
 import Icon from '../components/Icon.jsx';
 import { useTitle } from '../components/ui.jsx';
+import { learnerId } from '../api/guest.js';
 import { getCourseProgress } from '../api/progress.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { BOOKS, GUIDES, loadGuide } from '../data/kids/books.js';
@@ -47,7 +48,7 @@ export default function Kids() {
         <section aria-labelledby="k-courses">
           <h2 id="k-courses" className="text-2xl font-bold tracking-tight">{t('kids.coursesTitle')}</h2>
           <div className="mt-6 grid gap-6 md:grid-cols-2">
-            {list.map(c => <CourseCard key={c.slug} course={c} progress={user ? getCourseProgress(user.id, c) : null} />)}
+            {list.map(c => <CourseCard key={c.slug} course={c} progress={getCourseProgress(learnerId(user, c), c)} />)}
           </div>
         </section>
         <section aria-labelledby="k-projects" className="rounded-2xl border border-brand-200 bg-brand-50 p-6 sm:p-8">

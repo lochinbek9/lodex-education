@@ -91,7 +91,7 @@ function Header() {
         <Logo />
         <nav className="ml-2 hidden items-center gap-1 min-[1152px]:flex">{links}</nav>
         <div className="ml-auto flex items-center gap-2">
-          <ThemeSwitch className="hidden min-[360px]:block" />
+          <ThemeSwitch className="hidden min-[440px]:block" />
           <LangSwitch className="hidden sm:flex" />
           {user ? (
             <UserMenu user={user} onLogout={doLogout} />
@@ -112,7 +112,7 @@ function Header() {
         <nav className="container-lx flex flex-col gap-1 border-t border-slate-100 pb-4 pt-2 min-[1152px]:hidden">
           {links}
           {!user && <NavLink to="/kirish" className={navClass}>{t('nav.login')}</NavLink>}
-          <div className="flex items-center gap-3 px-3 pt-2 text-sm text-ink-mute">{t('nav.language')}: <LangSwitch /><ThemeSwitch className="ml-auto min-[360px]:hidden" /></div>
+          <div className="flex items-center gap-3 px-3 pt-2 text-sm text-ink-mute">{t('nav.language')}: <LangSwitch /><ThemeSwitch className="ml-auto min-[440px]:hidden" /></div>
         </nav>
       )}
     </header>

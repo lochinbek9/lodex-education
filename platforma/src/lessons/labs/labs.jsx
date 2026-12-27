@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Icon from '../../components/Icon.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { read, write } from '../../api/client.js';
+import { GUEST } from '../../api/guest.js';
 import { feedPick, inferences, nearestLabel, nextWords, rankBy, robotRun, shuffled } from './logic.js';
 
 const Bar = ({ v, color = 'bg-violet-500' }) => <span className="block h-2 w-full rounded-full bg-slate-100"><span className={`block h-2 rounded-full ${color}`} style={{ width: `${Math.round(v * 100)}%` }} /></span>;
@@ -327,13 +328,15 @@ const NO_DRAFT = { done: [], a: [] };
 function loadDraft(userId, id) {
   const own = read(`loyiha:${userId}:${id}`, null);
   if (own) return own;
+  if (userId === GUEST) return NO_DRAFT;
   // Eski qoralama hisobga bog'lanmagan edi: egasi aniq, ya'ni brauzerda bitta hisob bo'lsagina olinadi
   return (Object.keys(read('users', {})).length === 1 && read(`loyiha:${id}`, null)) || NO_DRAFT;
 }
 export function ProjectLab({ config, finish, s, id }) {
   const { user } = useAuth();
-  const [d, setD] = useState(() => loadDraft(user.id, id));
-  useEffect(() => { if (d !== NO_DRAFT) write(`loyiha:${user.id}:${id}`, d); }, [d, user.id, id]);
+  const owner = user?.id || GUEST;
+  const [d, setD] = useState(() => loadDraft(owner, id));
+  useEffect(() => { if (d !== NO_DRAFT) write(`loyiha:${owner}:${id}`, d); }, [d, owner, id]);
   const [warn, setWarn] = useState(false);
   const len = i => (d.a[i] || '').trim().length;
   const ready = config.steps.every((_, i) => d.done.includes(i)) && config.fields.every((f, i) => len(i) >= f.min);

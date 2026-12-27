@@ -1,3 +1,4 @@
+import { moveGuestTo } from './guest.js';
 import { read, write, remove, delay, ApiError } from './client.js';
 
 // Parol hech qachon ochiq saqlanmaydi: tuz + SHA-256
@@ -11,7 +12,7 @@ const randomId = () => crypto.getRandomValues(new Uint32Array(2)).reduce((s, n) 
 
 const publicUser = u => (u ? { id: u.id, name: u.name, email: u.email, role: u.role, createdAt: u.createdAt } : null);
 
-export async function register({ name, email, password, role }) {
+export async function register({ name, email, password, role, moveGuest }) {
   await delay();
   name = (name || '').trim();
   email = (email || '').trim().toLowerCase();
@@ -28,6 +29,7 @@ export async function register({ name, email, password, role }) {
   users[email] = user;
   write('users', users);
   write('session', { userId: user.id, email });
+  if (moveGuest) moveGuestTo(user.id);
   return publicUser(user);
 }
 

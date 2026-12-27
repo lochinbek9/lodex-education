@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Link, Navigate, useLocation } from 'react-router-dom';
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { BRAND } from '../config.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import Icon from './Icon.jsx';
@@ -35,6 +35,13 @@ export function RequireAuth({ children }) {
   const loc = useLocation();
   if (!user) return <Navigate to={`/kirish?next=${encodeURIComponent(loc.pathname)}`} replace />;
   return children;
+}
+
+// Kurs hisobsiz ochiq bo'lsa (guest), kirish so'ralmaydi
+export function CourseAuth({ children }) {
+  const { slug } = useParams();
+  const { findCourse } = useI18n();
+  return findCourse(slug)?.guest ? children : <RequireAuth>{children}</RequireAuth>;
 }
 
 export function CourseIcon({ course, size = 'h-12 w-12' }) {

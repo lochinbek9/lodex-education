@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { marked } from 'marked';
 import Icon from '../components/Icon.jsx';
 import { Spinner } from '../components/ui.jsx';
+import { GUEST } from '../api/guest.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useI18n } from '../i18n/index.jsx';
 import { wrapTables } from './python/markdown.js';
@@ -21,7 +22,7 @@ function saveDraft(key, value) {
 export default function CodeLesson({ lesson, done, onComplete }) {
   const { t } = useI18n();
   const { user } = useAuth();
-  const key = `lodex:code:${user?.id}:${lesson.id}`;
+  const key = `lodex:code:${user?.id || GUEST}:${lesson.id}`;
   const [code, setCode] = useState(() => loadDraft(key) ?? lesson.starter);
   const [stdin, setStdin] = useState(lesson.stdin ?? '');
   const [status, setStatus] = useState('idle');   // idle | loading | running

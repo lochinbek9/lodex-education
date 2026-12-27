@@ -8,6 +8,7 @@ export const KIDS_7 = {
   title: "Zukko bilan sun'iy intellekt",
   subtitle: "Dilnoza, Sardor va dastur Zukko hikoyalari, o'yinlar hamda birinchi o'rgatilgan model",
   level: '7–10 yosh',
+  guest: true, // 15 yoshgacha: hisobsiz o'qiladi
   status: 'open',
   free: true,
   color: 'from-amber-500 to-pink-500',
@@ -32,6 +33,7 @@ export const KIDS_11 = {
   title: "Sun'iy intellekt: 11–13 yosh",
   subtitle: "Sensordan deepfake'gacha: modelni o'rgating, ma'lumotni davolang, lentani boshqaring va o'z loyihangizni himoya qiling",
   level: '11–13 yosh',
+  guest: true, // 15 yoshgacha: hisobsiz o'qiladi
   status: 'open',
   free: true,
   color: 'from-violet-600 to-sky-500',
@@ -60,6 +62,7 @@ export const KIDS_14 = {
   title: "Sun'iy intellekt: 14–15 yosh",
   subtitle: "Neyronni sozlang, robotga mukofot tuzing, xato narxini hisoblang va Python'da birinchi modelingizni yozing",
   level: '14–15 yosh',
+  guest: true, // 15 yoshgacha: hisobsiz o'qiladi
   status: 'open',
   free: true,
   color: 'from-emerald-600 to-cyan-500',

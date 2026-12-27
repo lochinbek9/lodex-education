@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { Logo, Spinner, useTitle } from '../components/ui.jsx';
+import { hasGuestProgress } from '../api/guest.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useI18n } from '../i18n/index.jsx';
 
@@ -80,6 +81,8 @@ export function Register() {
   const [params] = useSearchParams();
   const next = safeNext(params.get('next'));
   const [form, setForm] = useState({ name: '', email: '', password: '', role: 'student' });
+  const [guest] = useState(hasGuestProgress);
+  const [moveGuest, setMoveGuest] = useState(true);
   const [err, setErr] = useState(null);
   const [busy, setBusy] = useState(false);
   if (user) return <Navigate to={next} replace />;
@@ -87,7 +90,7 @@ export function Register() {
   const submit = async e => {
     e.preventDefault();
     setBusy(true); setErr(null);
-    try { await register(form); nav(next, { replace: true }); }
+    try { await register({ ...form, moveGuest: guest && moveGuest }); nav(next, { replace: true }); }
     catch (ex) { setErr({ field: ex.field, message: errText(t, ex) }); }
     finally { setBusy(false); }
   };
@@ -109,6 +112,7 @@ export function Register() {
         <Field id="name" label={t('auth.name')} autoComplete="name" value={form.name} onChange={set('name')} error={fe('name')} required />
         <Field id="email" label={t('auth.email')} type="email" autoComplete="email" value={form.email} onChange={set('email')} error={fe('email')} required />
         <Field id="password" label={t('auth.passwordHint')} type="password" autoComplete="new-password" value={form.password} onChange={set('password')} error={fe('password')} required />
+        {guest && <label className="flex gap-2.5 text-sm text-ink-soft"><input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-brand-600" checked={moveGuest} onChange={e => setMoveGuest(e.target.checked)} />{t('auth.moveGuest')}</label>}
         <button className="btn-primary w-full" disabled={busy}>{busy ? <Spinner className="h-4 w-4" /> : t('auth.regBtn')}</button>
         <p className="text-center text-xs leading-5 text-ink-mute">{t('auth.demoNote')}</p>
       </form>

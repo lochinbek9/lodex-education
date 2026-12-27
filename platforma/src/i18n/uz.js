@@ -11,7 +11,7 @@ export default {
     codeTasks: ({ n }) => `${n} ta kod topshirig'i`,
     modulesLessons: ({ m, l }) => `${m} modul, ${l} dars`,
   },
-  common: { free: 'Bepul', soon: 'Tez kunda', progress: 'Jarayon', loading: 'Yuklanmoqda' },
+  common: { free: 'Bepul', noAccount: 'Hisobsiz', soon: 'Tez kunda', progress: 'Jarayon', loading: 'Yuklanmoqda' },
   nav: {
     courses: 'Kurslar', python: 'Python darslik', simulator: 'Simulyator', mentors: 'Mentorlar uchun', about: 'Biz haqimizda',
     login: 'Kirish', signup: "Ro'yxatdan o'tish", signupShort: 'Boshlash', cabinet: 'Shaxsiy kabinet',
@@ -32,7 +32,7 @@ export default {
     robototexnika: { title: 'Robototexnika', text: "Robotni bloklar va Python bilan boshqarish, datchiklar, musobaqa topshiriqlari va Arduino.", extra: 'Robot simulyatori' },
   },
   kids: {
-    intro: "Hikoyalar, o'yinlar, tajribalar va loyihalar bilan sun'iy intellektni tushunamiz. Bolalar modelni o'zi o'rgatadi, xatosini topadi va shaxsiy ma'lumotini himoya qilishni o'rganadi.",
+    intro: "Hikoyalar, o'yinlar, tajribalar va loyihalar bilan sun'iy intellektni tushunamiz. Bolalar modelni o'zi o'rgatadi, xatosini topadi va shaxsiy ma'lumotini himoya qilishni o'rganadi. 15 yoshgacha bo'lganlar kurslari uchun hisob ochish shart emas.",
     langNote: '', coursesTitle: "Yoshga mos kurslar",
     guidesTitle: "O'qituvchi qo'llanmasi", guidesText: "Har bir mavzu uchun maqsad, kompyutersiz mashg'ulot, muhokama savollari va baholash mezonlari. Kirish talab qilinmaydi, chop etsa bo'ladi.",
     booksTitle: 'Kitoblar', booksText: "«Sun'iy idrok» to'plami. Darslardagi mavzular shu kitoblarga mos, matn va mashqlar esa sayt uchun alohida yozilgan.",
@@ -61,7 +61,7 @@ export default {
     pyCourse: 'Python kursi', pyDocs: "Python darslik va bo'lim testlari", robotCourses: 'Robototexnika kurslari', simulator: '3D robot simulyatori',
     knowTitle: 'Darsdan oldin bilib oling',
     know: [
-      "Qo'llanmalar kirishsiz ochiladi va chop etsa bo'ladi. Kurs darslari uchun o'quvchi ro'yxatdan o'tadi.",
+      "Qo'llanmalar kirishsiz ochiladi va chop etsa bo'ladi. 15 yoshgacha bo'lganlar kurslari ham hisobsiz ochiladi, qolgan kurslar uchun o'quvchi ro'yxatdan o'tadi. Bir kompyuterda bir necha bola o'qisa, har biriga alohida hisob oching.",
       "O'quvchida darslar ketma-ket ochiladi. Mentor hisobida hamma dars ochiq: istalganini guruhdan oldin ko'rib chiqing.",
       "O'quvchining natijasi uning o'z brauzerida saqlanadi va sizga avtomatik ko'rinmaydi. Topshiriqni ekrandan yoki yuborilgan koddan qabul qiling.",
     ],
@@ -103,6 +103,8 @@ export default {
     perksSoon: ['Bepul, cheklovsiz', "Brauzerda ishlaydi, o'rnatish kerak emas", "Yangi modullar qo'shib boriladi, sertifikat kurs to'liq chiqqach beriladi"],
     about: 'Kurs haqida', outcomes: "Nimalarni o'rganasiz", program: 'Dastur',
     module: ({ n, title }) => `${n}-modul. ${title}`,
+    perkGuest: 'Hisob ochish shart emas',
+    guestNote: "Hisobsiz o'qiyapsiz: natija shu brauzerda saqlanadi. Bir kompyuterda bir necha bola o'qisa, natijalari aralashmasligi uchun har biriga alohida", guestLink: 'hisob oching',
     perkKit: "Nazariya va testlar brauzerda. Sxemani haqiqiy Arduino to'plamida yoki bepul Tinkercad / Wokwi saytida yig'asiz",
     extra: "Qo'shimcha", extraNote: 'Sertifikat uchun shart emas',
     certLocked: "Sertifikat hali tayyor emas: u kursning barcha darslari tugagach ochiladi.",
@@ -183,7 +185,7 @@ export default {
     regTitle: 'Bepul hisob yarating', regSub: 'Bir daqiqa — va birinchi darsni boshlaysiz.',
     haveAccount: 'Hisobingiz bormi?', loginLink: 'Kiring',
     student: "O'quvchi", teacher: "Mentor / o'qituvchi", name: 'Ism va familiya', passwordHint: 'Parol (kamida 8 belgi)',
-    regBtn: "Ro'yxatdan o'tish", demoNote: "Hisob va natijalar faqat shu qurilmadagi shu brauzerda saqlanadi. Boshqa telefon yoki kompyuterda bu hisob bilan kirib bo'lmaydi.",
+    regBtn: "Ro'yxatdan o'tish", moveGuest: "Shu brauzerda hisobsiz o'qilgan darslarni mening hisobimga o'tkazish", demoNote: "Hisob va natijalar faqat shu qurilmadagi shu brauzerda saqlanadi. Boshqa telefon yoki kompyuterda bu hisob bilan kirib bo'lmaydi.",
   },
   err: {
     nameShort: 'Ismingizni kiriting (kamida 2 harf).', emailInvalid: "Email manzil noto'g'ri.",
@@ -208,6 +210,7 @@ export default {
     openGuide: "Qo'llanmalarni ko'rish",
   },
   cert: {
+    guestTitle: 'Sertifikatga ism yozing', guestText: 'Ism faqat shu brauzerda saqlanadi.', guestName: 'Ism va familiya', guestBtn: 'Sertifikatni ochish', changeName: "Ismni o'zgartirish", backCourse: 'Kursga qaytish',
     back: 'Kabinetga qaytish', print: 'Chop etish / PDF', title: 'Sertifikat', intro: 'Ushbu sertifikat',
     body: ({ course, n }) => n > 0
       ? `«${course}» kursini to'liq tugatgani, jumladan ${n} ta simulyator topshirig'ini muvaffaqiyatli bajargani uchun berildi.`

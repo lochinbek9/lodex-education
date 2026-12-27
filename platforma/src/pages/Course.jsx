@@ -4,6 +4,7 @@ import { CourseIcon, ProgressBar, useTitle } from '../components/ui.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { courseLessons, courseMinutes, LESSON_TYPE } from '../data/courses.js';
 import { useI18n } from '../i18n/index.jsx';
+import { learnerId } from '../api/guest.js';
 import { extraLessons, getCourseProgress } from '../api/progress.js';
 import NotFound from './NotFound.jsx';
 
@@ -17,18 +18,20 @@ export default function Course() {
   if (!course || course.status !== 'open') return <NotFound />;
 
   const lessons = courseLessons(course);
-  const p = getCourseProgress(user?.id, course, user?.role === 'teacher');
+  const p = getCourseProgress(learnerId(user, course), course, user?.role === 'teacher');
   const hours = Math.max(1, Math.round(courseMinutes(course) / 60));
   const sims = lessons.filter(l => l.type === 'sim').length;
   const codes = lessons.filter(l => l.type === 'code').length;
+  const canStudy = !!user || !!course.guest;
   const upcoming = course.upcoming || [];
   const extra = extraLessons(course);
   const note = t('course.notes')[course.slug];
   const perks = t(upcoming.length ? 'course.perksSoon' : 'course.perks').map((x, i) => (i === 1 && course.kit ? t('course.perkKit') : x));
+  if (course.guest && !user) perks.unshift(t('course.perkGuest'));
   const lessonUrl = l => `/kurslar/${course.slug}/dars/${l.id}`;
 
   let cta;
-  if (!user) cta = <Link to={`/royxatdan-otish?next=${encodeURIComponent(lessonUrl(lessons[0]))}`} className="btn-primary btn-lg w-full">{t('course.ctaFree')}<Icon name="arrowRight" className="h-4 w-4" /></Link>;
+  if (!canStudy) cta = <Link to={`/royxatdan-otish?next=${encodeURIComponent(lessonUrl(lessons[0]))}`} className="btn-primary btn-lg w-full">{t('course.ctaFree')}<Icon name="arrowRight" className="h-4 w-4" /></Link>;
   else if (p.completedAt) cta = <Link to={`/sertifikat/${course.slug}`} className="btn-primary btn-lg w-full"><Icon name="award" className="h-4 w-4" />{t('course.ctaCert')}</Link>;
   else if (!p.nextLesson) cta = <p className="flex gap-2 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-900"><Icon name="checkCircle" className="h-5 w-5 shrink-0" />{t('lesson.moduleSoon')}</p>;
   else cta = <Link to={lessonUrl(p.nextLesson)} className="btn-primary btn-lg w-full">{p.done ? t('course.ctaContinue') : t('course.ctaBegin')}<Icon name="arrowRight" className="h-4 w-4" /></Link>;
@@ -58,7 +61,7 @@ export default function Course() {
               {note && <p className="mt-5 max-w-2xl rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm leading-6 text-ink-soft">{note.text} <Link to={note.to} className="link">{note.link}</Link>.</p>}
             </div>
             <div className="card p-5 lg:row-span-2">
-              {user && p.done > 0 && (
+              {canStudy && p.done > 0 && (
                 <div className="mb-4">
                   <div className="mb-1.5 flex justify-between text-sm"><span className="font-medium">{t('common.progress')}</span><span className="text-ink-mute">{t('course.lessonsDone', { d: p.done, t: p.total })}</span></div>
                   <ProgressBar percent={p.percent} />
@@ -68,6 +71,7 @@ export default function Course() {
               <ul className="mt-5 space-y-2 text-sm text-ink-soft">
                 {perks.map(x => <li key={x} className="flex gap-2"><Icon name="check" className="h-5 w-5 shrink-0 text-emerald-600" />{x}</li>)}
               </ul>
+              {course.guest && !user && p.done > 0 && <p className="mt-4 border-t border-slate-200 pt-4 text-xs leading-5 text-ink-mute">{t('course.guestNote')} <Link to={`/royxatdan-otish?next=${encodeURIComponent(`/kurslar/${course.slug}`)}`} className="link">{t('course.guestLink')}</Link>.</p>}
             </div>
           </div>
         </div>
@@ -106,11 +110,11 @@ export default function Course() {
                       <h3 className="font-semibold">{t('course.module', { n: mi + 1, title: m.title })}</h3>
                       {course.optional?.includes(m.id) && <p className="mt-0.5 text-xs text-ink-mute">{t('course.extra')}. {t('course.extraNote')}</p>}
                     </div>
-                    <span className="text-xs font-medium text-ink-mute">{user ? `${mdone}/${ml.length}` : t('units.lessons', { n: ml.length })}</span>
+                    <span className="text-xs font-medium text-ink-mute">{canStudy ? `${mdone}/${ml.length}` : t('units.lessons', { n: ml.length })}</span>
                   </div>
                   <ul className="divide-y divide-slate-100">
                     {ml.map(l => {
-                      const done = p.isDone(l.id), open = user && p.isUnlocked(l.id);
+                      const done = p.isDone(l.id), open = canStudy && p.isUnlocked(l.id);
                       const row = (
                         <div className={`flex items-center gap-3 px-5 py-3 text-sm ${open ? 'hover:bg-slate-50' : ''}`}>
                           <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${done ? 'bg-emerald-50 text-emerald-600' : 'bg-slate-100 text-ink-mute'}`}>
@@ -118,10 +122,10 @@ export default function Course() {
                           </span>
                           <span className={`flex-1 ${open ? 'text-ink' : 'text-ink-mute'}`}>{l.title}</span>
                           <span className="hidden text-xs text-ink-mute sm:block">{t(`lesson.types.${l.type}`)} · {t('units.minutes', { n: l.minutes })}</span>
-                          {user && !open && <Icon name="lock" className="h-4 w-4 text-slate-400" />}
+                          {canStudy && !open && <Icon name="lock" className="h-4 w-4 text-slate-400" />}
                         </div>
                       );
-                      return <li key={l.id} title={user && !open ? t('lesson.lockedHint') : undefined}>{open ? <Link to={lessonUrl(l)}>{row}</Link> : row}</li>;
+                      return <li key={l.id} title={canStudy && !open ? t('lesson.lockedHint') : undefined}>{open ? <Link to={lessonUrl(l)}>{row}</Link> : row}</li>;
                     })}
                   </ul>
                 </div>

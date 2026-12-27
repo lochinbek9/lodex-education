@@ -16,7 +16,7 @@ export default function CourseCard({ course, progress }) {
       <div className="flex items-start justify-between gap-3">
         <CourseIcon course={course} />
         {soon ? <span className="badge bg-slate-100 text-ink-mute">{t('common.soon')}</span>
-          : course.free && <span className="badge bg-emerald-50 text-emerald-700">{t('common.free')}</span>}
+          : course.free && <span className="badge bg-emerald-50 text-emerald-700">{t('common.free')}{course.guest && ` · ${t('common.noAccount')}`}</span>}
       </div>
       <h3 className="mt-5 text-lg font-bold leading-snug">{course.title}</h3>
       <p className="mt-1.5 flex-1 text-sm leading-6 text-ink-mute">{course.subtitle}</p>

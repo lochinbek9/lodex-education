@@ -5,6 +5,7 @@ import { ProgressBar, Spinner, useTitle } from '../components/ui.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { courseLessons, LESSON_TYPE } from '../data/courses.js';
 import { useI18n } from '../i18n/index.jsx';
+import { learnerId } from '../api/guest.js';
 import { completeLesson, getCourseProgress } from '../api/progress.js';
 import TextLesson from '../lessons/TextLesson.jsx';
 import QuizLesson from '../lessons/QuizLesson.jsx';
@@ -55,7 +56,7 @@ export default function Lesson() {
   const lessons = course ? courseLessons(course) : [];
   const idx = lessons.findIndex(l => l.id === lessonId);
   const lesson = lessons[idx];
-  const [progress, setProgress] = useState(() => course && getCourseProgress(user?.id, course, openAll));
+  const [progress, setProgress] = useState(() => course && getCourseProgress(learnerId(user, course), course, openAll));
   const [busy, setBusy] = useState(false);
   const [justDone, setJustDone] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -63,7 +64,7 @@ export default function Lesson() {
   useTitle(lesson?.title);
 
   useEffect(() => { setJustDone(false); setMenu(false); }, [lessonId]);
-  useEffect(() => { if (course) setProgress(getCourseProgress(user?.id, course, openAll)); }, [course, user, lessonId]);
+  useEffect(() => { if (course) setProgress(getCourseProgress(learnerId(user, course), course, openAll)); }, [course, user, lessonId]);
 
   // AI va Python darslari matni dars ochilganda keladi, qolgan kurslarniki kurs ichida
   useEffect(() => {
@@ -76,7 +77,7 @@ export default function Lesson() {
   const onComplete = useCallback(async result => {
     if (!course || !lesson) return;
     setBusy(true);
-    const p = await completeLesson(user.id, course, lesson.id, result, openAll);
+    const p = await completeLesson(learnerId(user, course), course, lesson.id, result, openAll);
     setProgress(p);
     setBusy(false);
     setJustDone(true);

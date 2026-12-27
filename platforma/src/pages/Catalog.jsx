@@ -7,6 +7,7 @@ import { useTitle } from '../components/ui.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { TRACKS } from '../data/tracks.js';
 import { useI18n } from '../i18n/index.jsx';
+import { learnerId } from '../api/guest.js';
 import { getCourseProgress } from '../api/progress.js';
 
 export default function Catalog() {
@@ -34,7 +35,7 @@ export default function Catalog() {
             <TrackExtra track={tr} className="btn-secondary" />
           </div>
           <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {courses.filter(c => c.track === tr.id).map(c => <CourseCard key={c.slug} course={c} progress={user && c.status === 'open' ? getCourseProgress(user.id, c) : null} />)}
+            {courses.filter(c => c.track === tr.id).map(c => <CourseCard key={c.slug} course={c} progress={c.status === 'open' ? getCourseProgress(learnerId(user, c), c) : null} />)}
           </div>
         </section>
       ))}
