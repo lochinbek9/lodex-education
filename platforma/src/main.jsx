@@ -22,6 +22,8 @@ const PyDoc = lazy(() => import('./pages/PyDoc.jsx'));
 const PyQuiz = lazy(() => import('./pages/PyQuiz.jsx'));
 const Kids = lazy(() => import('./pages/Kids.jsx'));
 const KidsGuide = lazy(() => import('./pages/Kids.jsx').then(m => ({ default: m.KidsGuide })));
+const Mentors = lazy(() => import('./pages/Mentors.jsx'));
+const MentorGuide = lazy(() => import('./pages/Mentors.jsx').then(m => ({ default: m.MentorGuide })));
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
@@ -43,6 +45,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             <Route path="python/:slug" element={<Suspense fallback={null}><PyDoc /></Suspense>} />
             <Route path="bolalar" element={<Suspense fallback={null}><Kids /></Suspense>} />
             <Route path="bolalar/qollanma/:slug" element={<Suspense fallback={null}><KidsGuide /></Suspense>} />
+            <Route path="mentorlar" element={<Suspense fallback={null}><Mentors /></Suspense>} />
+            <Route path="mentorlar/qollanma/:slug" element={<Suspense fallback={null}><MentorGuide /></Suspense>} />
             <Route path="biz-haqimizda" element={<About />} />
             <Route path="*" element={<NotFound />} />
           </Route>

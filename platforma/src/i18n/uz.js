@@ -19,7 +19,7 @@ export default {
   footer: {
     desc: "Sun'iy intellekt, dasturlash va robototexnikani o'zbek tilida, brauzerning o'zida o'rganish uchun onlayn platforma.",
     platform: 'Platforma', info: "Ma'lumot", courses: 'Kurslar', simulator: 'Robot simulyatori',
-    mentorGuide: "Mentorlar uchun qo'llanma", about: 'Biz haqimizda', cabinet: 'Shaxsiy kabinet',
+    about: 'Biz haqimizda', cabinet: 'Shaxsiy kabinet',
     demo: 'Demo versiya: hisoblar va natijalar shu brauzerda saqlanadi',
   },
   tracks: {
@@ -40,6 +40,25 @@ export default {
     pages: ({ n, mb }) => `PDF, ${n} bet, ${mb} MB`, read: "O'qish", download: 'Yuklab olish',
     credit: "Kitoblar: «Yangi O'zbekiston universiteti», 2026. O'quvchi kitoblari muallifi Davron Uyg'unov, boshlang'ich sinf kitobida hammuallif S. I. Djurayev, metodik qo'llanmalar muallifi Sirojiddin Juraev. Kitoblar universitet ruxsati bilan joylandi.",
     openCourse: 'Kursni ochish', print: 'Chop etish',
+  },
+  mentors: {
+    intro: "To'rt yo'nalish bo'yicha dars o'tish uchun materiallar: mashg'ulot rejasi va vaqti, o'quvchilar qoqiladigan joylar, muhokama savollari va baholash mezonlari.",
+    guideText: "Mashg'ulotlar rejasi, jonli ko'rsatish uchun kodlar, ko'p uchraydigan xatolar va ularning sababi, muhokama savollari, loyihani baholash mezonlari.",
+    langNote: '', guides: "O'qituvchi qo'llanmasi", more: 'Dars uchun',
+    about: {
+      ai: "Kattalar va talabalar guruhi uchun 32 mashg'ulotlik reja, tajribalar va loyiha himoyasi.",
+      bolalar: "To'rt yosh guruhi uchun alohida qo'llanma: kompyutersiz mashg'ulotlar, savollar va mashq javoblari.",
+      dasturlash: "Kattalar va talabalar guruhi uchun 24 mashg'ulotlik reja, xatolar tahlili va loyiha himoyasi.",
+      robototexnika: "1–8-sinflar uchun dars rejalari, mashg'ulot ssenariylari, o'yinlar va WeDo ma'lumotnomasi.",
+    },
+    robotGuide: "Robototexnika: metodik qo'llanma", aiCourse: "AI kursi va yakuniy loyihalar", books: 'Kurslar va kitoblar (PDF)',
+    pyCourse: 'Python kursi', pyDocs: "Python darslik va bo'lim testlari", robotCourses: 'Robototexnika kurslari', simulator: '3D robot simulyatori',
+    knowTitle: 'Darsdan oldin bilib oling',
+    know: [
+      "Qo'llanmalar kirishsiz ochiladi va chop etsa bo'ladi. Kurs darslari uchun o'quvchi ro'yxatdan o'tadi.",
+      "Darslar ketma-ket ochiladi: kursni guruhdan oldin o'zingiz yechib chiqing.",
+      "O'quvchining natijasi uning o'z brauzerida saqlanadi va sizga avtomatik ko'rinmaydi. Topshiriqni ekrandan yoki yuborilgan koddan qabul qiling.",
+    ],
   },
   home: {
     badge: "O'zbek tilida, brauzerda",
@@ -67,8 +86,8 @@ export default {
       { title: 'Sertifikat', text: "Kursni to'liq tugatganingizda raqamli sertifikat beriladi — uni chop etish yoki PDF sifatida saqlash mumkin." },
     ],
     mentorTitle: "Mentor yoki o'qituvchimisiz?",
-    mentorText: "Sinflar bo'yicha dars rejalari, mashg'ulot ssenariylari va o'yinlar jamlangan metodik qo'llanmadan foydalaning.",
-    mentorCta: "Qo'llanmani ochish",
+    mentorText: "AI, dasturlash, robototexnika va bolalar kurslari uchun mashg'ulot rejalari, ko'p uchraydigan xatolar va baholash mezonlari.",
+    mentorCta: "Qo'llanmalarni ko'rish",
   },
   catalog: { title: 'Kurslar', sub: "Har bir kurs nazariy darslar, testlar va amaliy topshiriqlardan iborat: kod yoziladi yoki robot simulyatorda dasturlanadi." },
   course: {
@@ -168,8 +187,8 @@ export default {
     save: 'Saqlash', saved: 'Saqlandi',
     practiceTitle: 'Erkin mashq', practiceText: "Simulyatorda istalgan maydonni tanlab, o'z dasturlaringizni sinang.", openSim: 'Simulyatorni ochish',
     mentorTitle: 'Mentorlar uchun',
-    mentorText: "Dars rejalari va mashg'ulot ssenariylari metodik qo'llanmada. Sinf boshqaruvi paneli keyingi bosqichda qo'shiladi.",
-    openGuide: "Qo'llanmani ochish",
+    mentorText: "Har yo'nalish uchun dars rejalari va baholash mezonlari. Sinf boshqaruvi paneli keyingi bosqichda qo'shiladi.",
+    openGuide: "Qo'llanmalarni ko'rish",
   },
   cert: {
     back: 'Kabinetga qaytish', print: 'Chop etish / PDF', title: 'Sertifikat', intro: 'Ushbu sertifikat',
@@ -189,7 +208,7 @@ export default {
       "AI: ma'lumot tayyorlashdan til modellarigacha to'liq kurs, ikki yakuniy loyiha bilan",
       "Dasturlash: Python kursi va kasbga yo'naltirilgan 56 mavzuli darslik",
       'Robototexnika: 3D simulyator, EV3 va Arduino kurslari',
-      "Mentorlar uchun 1–8-sinflar bo'yicha metodik qo'llanma",
+      "Mentorlar uchun har yo'nalish bo'yicha o'qituvchi qo'llanmalari",
     ],
     statusTitle: 'Loyiha holati',
     status: "Hozirgi versiya — demo: hisoblar va natijalar foydalanuvchi brauzerida saqlanadi. Keyingi bosqichlarda server qismi, o'qituvchi va maktab paneli, to'lovlar va sertifikatni onlayn tekshirish qo'shiladi.",

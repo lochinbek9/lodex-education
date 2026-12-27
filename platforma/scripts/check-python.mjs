@@ -36,6 +36,33 @@ for (const l of lessons) {
   }
 }
 problems.push(...quizBalance(lessons.filter(l => l.type === 'quiz')));
+
+// Mentor qo'llanmalari: modullari, dars soni va mashg'ulotlar yig'indisi kursga mos, havolalari bor, kodlari yozilgan natijani beradi
+const mavzular = new Set([...fs.readFileSync(path.join(root, 'src/data/pydocs/index.js'), 'utf8').matchAll(/^\s+\['([a-z0-9-]+)',/gm)].map(m => m[1]));
+let namuna = 0;
+for (const [slug, prefix] of [['python-noldan', 'py'], ['ai-noldan', 'ai']]) {
+  const md = fs.readFileSync(path.join(root, `src/data/mentor/${slug}.md`), 'utf8');
+  const err = m => problems.push(`mentor/${slug}: ${m}`);
+  const own = lessons.filter(l => new RegExp(`^${prefix}\\d+-`).test(l.id)), modules = new Set(own.map(l => l.id.split('-')[0])).size;
+  const [, m, d] = md.match(/Kursda (\d+) modul, (\d+) dars bor/) || [], [, meets] = md.match(/Reja (\d+) mashg'ulotga/) || [];
+  if (+m !== modules || +d !== own.length) err(`kursda ${modules} modul, ${own.length} dars bor`);
+  const plan = [...md.matchAll(/^\| \d+\. [^|]+\| (\d+) \|/gm)].map(x => +x[1]);
+  if (plan.length !== modules || plan.reduce((a, b) => a + b, 0) !== +meets) err("mashg'ulotlar jadvali umumiy songa mos emas");
+  if ([...md.matchAll(/^## (\d+)\. /gm)].map(x => x[1]).join() !== Array.from({ length: modules }, (_, i) => i + 1).join()) err("bo'limlar modullarga mos emas");
+  for (const [, link] of md.matchAll(/\]\(([^)]+)\)/g)) if (link !== '/python' && !(link.startsWith('/python/') && mavzular.has(link.slice(8)))) err(`havola yo'q: ${link}`);
+  for (const [, table] of md.matchAll(/\| Mezon \| Ball [^\n]*\n\| ---[^\n]*\n((?:\|.*\n)+)/g)) {
+    const sum = [...table.matchAll(/^\| [^|]+\| (\d+) \|/gm)].reduce((a, x) => a + +x[1], 0);
+    if (!md.includes(`**Baholash, ${sum} ball**`)) err(`mezonlar yig'indisi ${sum}`);
+  }
+  const blocks = md.split('```python\n').slice(1);
+  for (const b of blocks) {
+    const [, kod, natija] = b.match(/^([\s\S]*?)```\n\n```text\n([\s\S]*?)```/) || [];
+    if (!kod) { err("kodning natijasi yozilmagan"); continue; }
+    const res = spawnSync('python3', ['-c', kod], { cwd: tmp, encoding: 'utf8' });
+    namuna++;
+    if (res.stdout !== natija) err(`natija mos emas:\n${kod}\n${res.stdout}${res.stderr}`);
+  }
+}
 const count = t => lessons.filter(l => l.type === t).length;
 const code = lessons.filter(l => l.type === 'code');
 fs.writeFileSync(path.join(tmp, 'lessons.json'), JSON.stringify(code));
@@ -56,4 +83,4 @@ process.stdout.write(r.stdout + r.stderr);
 problems.forEach(p => console.log(p));
 fs.rmSync(tmp, { recursive: true, force: true });
 if (r.status !== 0 || problems.length) process.exit(1);
-console.log(`OK: ${lessons.length} dars, ${code.length} amaliy topshiriq, ${count('text')} matn, ${count('quiz')} test`);
+console.log(`OK: ${lessons.length} dars, ${code.length} amaliy topshiriq, ${count('text')} matn, ${count('quiz')} test, ${namuna} mentor namunasi`);

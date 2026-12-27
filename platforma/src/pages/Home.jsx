@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import TrackExtra from '../components/TrackExtra.jsx';
 import { useTitle } from '../components/ui.jsx';
-import { LINKS } from '../config.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { TRACKS } from '../data/tracks.js';
 import { courseLessons } from '../data/courses.js';
@@ -173,7 +172,7 @@ export default function Home() {
                 <h2 className="text-2xl font-bold sm:text-3xl">{t('home.mentorTitle')}</h2>
                 <p className="mt-2 max-w-xl text-brand-100">{t('home.mentorText')}</p>
               </div>
-              <a href={LINKS.mentorGuide} className="btn btn-lg bg-white text-brand-700 hover:bg-brand-50">{t('home.mentorCta')}<Icon name="external" className="h-4 w-4" /></a>
+              <Link to="/mentorlar" className="btn btn-lg bg-white text-brand-700 hover:bg-brand-50">{t('home.mentorCta')}<Icon name="arrowRight" className="h-4 w-4" /></Link>
             </div>
           </div>
         </div>

@@ -112,7 +112,7 @@ export default function Dashboard() {
             <div className="card border-brand-200 bg-brand-50/50 p-6">
               <h2 className="font-semibold">{t('dash.mentorTitle')}</h2>
               <p className="mt-1.5 text-sm text-ink-mute">{t('dash.mentorText')}</p>
-              <a href={LINKS.mentorGuide} className="btn-primary mt-4 w-full">{t('dash.openGuide')}</a>
+              <Link to="/mentorlar" className="btn-primary mt-4 w-full">{t('dash.openGuide')}</Link>
             </div>
           )}
         </div>
