@@ -38,7 +38,7 @@ Dars oynasida yechim uch marta urinilgandan yoki hamma maslahat ochilgandan keyi
 
 **Oldindan bilish kerak bo'lgan texnik narsalar**
 
-- Darslar ketma-ket ochiladi. Kursni o'tishdan oldin o'zingiz ham kirib, kamida keyingi modulgacha yechib qo'ying.
+- O'quvchida darslar ketma-ket ochiladi, mentor hisobida esa hammasi ochiq. Kursni o'tishdan oldin kamida keyingi modulgacha topshiriqlarni o'zingiz yechib qo'ying.
 - Natijalar o'quvchining o'z brauzerida saqlanadi, sizga avtomatik ko'rinmaydi. Topshiriqni ekrandan yoki yuborilgan koddan qabul qiling. Umumiy kompyuterda har kim o'z hisobi bilan kirsin.
 - Birinchi ishga tushirishda Python internetdan yuklanadi. Mashg'ulotdan oldin har kompyuterda bitta dasturni ishga tushirib qo'ying.
 - [Python darslik](/python) kirishsiz, to'liq ochiq. Jonli ko'rsatish va takrorlash uchun shu qulay.

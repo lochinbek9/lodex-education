@@ -63,9 +63,13 @@ export default function Dashboard() {
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_340px]">
         <div className="min-w-0 space-y-8">
           <section>
-            <h2 className="text-xl font-bold">{t('dash.myCourses')}</h2>
+            <div className="flex items-baseline justify-between gap-4">
+              <h2 className="text-xl font-bold">{t('dash.myCourses')}</h2>
+              {started.length > 0 && <Link to="/kurslar" className="link text-sm">{t('dash.otherCourses')}</Link>}
+            </div>
             <div className="mt-4 space-y-4">
-              {open.map(({ course, p }) => (
+              {!started.length && <EmptyState icon="book" title={t('dash.noCourses')} action={<Link to="/kurslar" className="btn-primary">{t('dash.pickCourse')}<Icon name="arrowRight" className="h-4 w-4" /></Link>}>{t('dash.noCoursesText')}</EmptyState>}
+              {started.map(({ course, p }) => (
                 <div key={course.slug} className="card flex flex-col gap-5 p-5 sm:flex-row sm:items-center">
                   <CourseIcon course={course} />
                   <div className="min-w-0 flex-1">
@@ -76,7 +80,7 @@ export default function Dashboard() {
                   {p.completedAt
                     ? <Link to={`/sertifikat/${course.slug}`} className="btn-secondary"><Icon name="award" className="h-4 w-4" />{t('dash.cert')}</Link>
                     : !p.nextLesson ? <span className="badge bg-slate-100 text-ink-mute">{t('dash.moduleSoon')}</span>
-                    : <Link to={`/kurslar/${course.slug}/dars/${p.nextLesson.id}`} className="btn-primary">{p.done ? t('dash.continueBtn') : t('dash.startBtn')}<Icon name="arrowRight" className="h-4 w-4" /></Link>}
+                    : <Link to={`/kurslar/${course.slug}/dars/${p.nextLesson.id}`} className="btn-primary">{t('dash.continueBtn')}<Icon name="arrowRight" className="h-4 w-4" /></Link>}
                 </div>
               ))}
             </div>

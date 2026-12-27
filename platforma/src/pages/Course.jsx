@@ -1,10 +1,10 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { CourseIcon, ProgressBar, useTitle } from '../components/ui.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { courseLessons, courseMinutes, LESSON_TYPE } from '../data/courses.js';
 import { useI18n } from '../i18n/index.jsx';
-import { getCourseProgress } from '../api/progress.js';
+import { extraLessons, getCourseProgress } from '../api/progress.js';
 import NotFound from './NotFound.jsx';
 
 export default function Course() {
@@ -12,15 +12,19 @@ export default function Course() {
   const { t, findCourse } = useI18n();
   const course = findCourse(slug);
   const { user } = useAuth();
+  const { state } = useLocation();
   useTitle(course?.title);
   if (!course || course.status !== 'open') return <NotFound />;
 
   const lessons = courseLessons(course);
-  const p = getCourseProgress(user?.id, course);
+  const p = getCourseProgress(user?.id, course, user?.role === 'teacher');
   const hours = Math.max(1, Math.round(courseMinutes(course) / 60));
   const sims = lessons.filter(l => l.type === 'sim').length;
   const codes = lessons.filter(l => l.type === 'code').length;
   const upcoming = course.upcoming || [];
+  const extra = extraLessons(course);
+  const note = t('course.notes')[course.slug];
+  const perks = t(upcoming.length ? 'course.perksSoon' : 'course.perks').map((x, i) => (i === 1 && course.kit ? t('course.perkKit') : x));
   const lessonUrl = l => `/kurslar/${course.slug}/dars/${l.id}`;
 
   let cta;
@@ -34,6 +38,7 @@ export default function Course() {
       <section className="border-b border-slate-200 bg-gradient-to-b from-brand-50/60 to-white">
         <div className="container-lx py-10">
           <nav className="text-sm text-ink-mute"><Link to="/kurslar" className="hover:text-ink">{t('course.breadcrumb')}</Link> <span className="mx-1">/</span> <span className="text-ink-soft">{course.title}</span></nav>
+          {state?.certLocked && !p.completedAt && <p className="mt-4 flex gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status"><Icon name="lock" className="h-5 w-5 shrink-0" />{t('course.certLocked')}</p>}
           <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_340px]">
             <div>
               <div className="flex items-center gap-4">
@@ -45,11 +50,12 @@ export default function Course() {
               </div>
               <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-soft">
                 <span className="flex items-center gap-1.5"><Icon name="layers" className="h-4 w-4 text-ink-mute" />{course.level}</span>
-                <span className="flex items-center gap-1.5"><Icon name="book" className="h-4 w-4 text-ink-mute" />{t('units.modulesLessons', { m: course.modules.length, l: lessons.length })}</span>
+                <span className="flex items-center gap-1.5"><Icon name="book" className="h-4 w-4 text-ink-mute" />{t('units.modules', { n: course.modules.length })}, {extra ? t('units.lessonsExtra', { n: lessons.length - extra, x: extra }) : t('units.lessons', { n: lessons.length })}</span>
                 {sims > 0 && <span className="flex items-center gap-1.5"><Icon name="robot" className="h-4 w-4 text-ink-mute" />{t('units.simTasks', { n: sims })}</span>}
                 {codes > 0 && <span className="flex items-center gap-1.5"><Icon name="code" className="h-4 w-4 text-ink-mute" />{t('units.codeTasks', { n: codes })}</span>}
                 <span className="flex items-center gap-1.5"><Icon name="clock" className="h-4 w-4 text-ink-mute" />{t('units.hours', { n: hours })}</span>
               </div>
+              {note && <p className="mt-5 max-w-2xl rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm leading-6 text-ink-soft">{note.text} <Link to={note.to} className="link">{note.link}</Link>.</p>}
             </div>
             <div className="card p-5 lg:row-span-2">
               {user && p.done > 0 && (
@@ -60,7 +66,7 @@ export default function Course() {
               )}
               {cta}
               <ul className="mt-5 space-y-2 text-sm text-ink-soft">
-                {t(upcoming.length ? 'course.perksSoon' : 'course.perks').map(x => <li key={x} className="flex gap-2"><Icon name="check" className="h-5 w-5 shrink-0 text-emerald-600" />{x}</li>)}
+                {perks.map(x => <li key={x} className="flex gap-2"><Icon name="check" className="h-5 w-5 shrink-0 text-emerald-600" />{x}</li>)}
               </ul>
             </div>
           </div>
@@ -96,7 +102,10 @@ export default function Course() {
               return (
                 <div key={m.id} className="card overflow-hidden">
                   <div className="flex items-center justify-between gap-4 border-b border-slate-100 bg-slate-50 px-5 py-3.5">
-                    <h3 className="font-semibold">{t('course.module', { n: mi + 1, title: m.title })}</h3>
+                    <div>
+                      <h3 className="font-semibold">{t('course.module', { n: mi + 1, title: m.title })}</h3>
+                      {course.optional?.includes(m.id) && <p className="mt-0.5 text-xs text-ink-mute">{t('course.extra')}. {t('course.extraNote')}</p>}
+                    </div>
                     <span className="text-xs font-medium text-ink-mute">{user ? `${mdone}/${ml.length}` : t('units.lessons', { n: ml.length })}</span>
                   </div>
                   <ul className="divide-y divide-slate-100">
@@ -112,7 +121,7 @@ export default function Course() {
                           {user && !open && <Icon name="lock" className="h-4 w-4 text-slate-400" />}
                         </div>
                       );
-                      return <li key={l.id}>{open ? <Link to={lessonUrl(l)}>{row}</Link> : row}</li>;
+                      return <li key={l.id} title={user && !open ? t('lesson.lockedHint') : undefined}>{open ? <Link to={lessonUrl(l)}>{row}</Link> : row}</li>;
                     })}
                   </ul>
                 </div>

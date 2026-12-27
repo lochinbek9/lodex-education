@@ -34,7 +34,7 @@ Kursda 6 modul, 66 dars bor. Reja 32 mashg'ulotga, har biri 90 daqiqaga mo'ljall
 3. Sinov qismi bir marta, eng oxirida ochiladi.
 4. Raqam yonida doim uch narsa turadi: qaysi ma'lumotda, nima bilan solishtirganda, qanchalik ishonchli.
 
-**Texnik jihatlar.** Kod brauzerda ishlaydi. scikit-learn birinchi safar internetdan yuklanadi, uni mashg'ulotdan oldin har kompyuterda bir marta ishga tushirib qo'ying. Dastur 10 soniyada to'xtatiladi: o'quvchi daraxtlar yoki davrlar sonini keragidan ko'p oshirsa, xato emas, vaqt tugaydi. PyTorch brauzerda ishlamaydi, uning kodi darsda faqat o'qish uchun, uni kompyuterda yoki bulutdagi daftarda ko'rsating. Darslar ketma-ket ochiladi va natija o'quvchining brauzerida saqlanadi, shuning uchun kursni oldindan o'zingiz yechib chiqing va topshiriqni ekrandan qabul qiling.
+**Texnik jihatlar.** Kod brauzerda ishlaydi. scikit-learn birinchi safar internetdan yuklanadi, uni mashg'ulotdan oldin har kompyuterda bir marta ishga tushirib qo'ying. Dastur 10 soniyada to'xtatiladi: o'quvchi daraxtlar yoki davrlar sonini keragidan ko'p oshirsa, xato emas, vaqt tugaydi. PyTorch brauzerda ishlamaydi, uning kodi darsda faqat o'qish uchun, uni kompyuterda yoki bulutdagi daftarda ko'rsating. O'quvchida darslar ketma-ket ochiladi, mentor hisobida esa hammasi ochiq: mavzuni oldindan ko'rib, topshiriqlarini o'zingiz yechib chiqing. Natija o'quvchining brauzerida saqlanadi, shuning uchun topshiriqni ekrandan qabul qiling.
 
 **AI yordamchilar.** Kurs til modellari haqida ham bo'lgani uchun taqiq o'rniga qoida ma'qul: yordamchidan olingan har parcha belgilanadi, muallif uni qog'ozda kichik sonlar bilan tekshirib beradi.
 

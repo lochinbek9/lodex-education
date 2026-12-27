@@ -19,6 +19,7 @@ export default function PyDocs() {
         <div className="container-lx py-12">
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{t('docs.title')}</h1>
           <p className="mt-3 max-w-2xl leading-7 text-ink-soft">{t('docs.intro')}</p>
+          <p className="mt-3 max-w-2xl leading-7 text-ink-soft">{t('docs.versus')} <Link className="link" to="/kurslar/python-noldan">{t('docs.moreCourse')}</Link>.</p>
           {t('docs.langNote') && <p className="mt-2 text-sm text-ink-mute">ⓘ {t('docs.langNote')}</p>}
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
             <Link to={`/python/${next.slug}`} className="btn-primary btn-lg">{count ? t('docs.continue') : t('docs.start')}<Icon name="arrowRight" className="h-4 w-4" /></Link>

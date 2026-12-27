@@ -17,7 +17,7 @@ export default function Certificate() {
   useTitle(course ? t('titles.cert', { course: course.title }) : t('cert.title'));
   if (!course) return <NotFound />;
   const p = getCourseProgress(user.id, course);
-  if (!p.completedAt) return <Navigate to={`/kurslar/${course.slug}`} replace />;
+  if (!p.completedAt) return <Navigate to={`/kurslar/${course.slug}`} state={{ certLocked: true }} replace />;
   const id = certificateId(user.id, course, p.completedAt);
   const sims = courseLessons(course).filter(l => l.type === 'sim').length;
 

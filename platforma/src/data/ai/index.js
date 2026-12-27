@@ -7,7 +7,7 @@ export const AI = {
   track: 'ai',
   title: 'AI: noldan amaliyotgacha',
   subtitle: "Ma'lumot tayyorlashdan neyron tarmoqlar va til modellarigacha: algoritmlarni o'zingiz yozasiz, natija brauzerda tekshiriladi",
-  level: "Boshlang'ich – O'rta",
+  level: 'Python asoslari kerak',
   status: 'open',
   free: true,
   color: 'from-violet-600 to-fuchsia-500',

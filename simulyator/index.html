@@ -54,6 +54,9 @@
     </div>
   </header>
 
+  <p class="runote" id="ruNote" lang="ru" hidden>Симулятор и названия блоков пока только на узбекском языке.</p>
+  <script>try { document.getElementById('ruNote').hidden = localStorage.getItem('lodex:lang') !== 'ru'; } catch (e) { /* til tanlanmagan */ }</script>
+
   <main class="layout">
     <section class="editor mode-blocks" id="editor">
       <div class="tabs" role="tablist">

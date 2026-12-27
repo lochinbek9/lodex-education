@@ -68,6 +68,9 @@ body {
 }
 .backlink:hover { color: var(--accent); border-color: var(--hover); }
 .tag { font-size: 11px; font-weight: 500; color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 1px 8px; margin-left: 6px; }
+/* Ruscha interfeysdan kelganlarga eslatma (dars ichida platformaning o'z eslatmasi bor) */
+.runote { margin: 0; padding: 6px 16px; font-size: 13px; color: var(--muted); background: var(--panel); border-bottom: 1px solid var(--line); }
+.embed .runote { display: none; }
 /* Tungi rejim tugmasi (theme.js) */
 .theme { display: inline-grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 99px; background: none; color: var(--muted); cursor: pointer; }
 .theme:hover { color: var(--text); border-color: var(--hover); }

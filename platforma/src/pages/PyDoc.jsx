@@ -225,6 +225,7 @@ export default function PyDoc() {
           <h1 className="text-3xl font-bold tracking-tight">{meta.title}</h1>
           {done.includes(slug) && <span className="badge bg-emerald-50 text-emerald-700"><Icon name="check" className="h-3.5 w-3.5" />{t('docs.done')}</span>}
         </div>
+        {t('docs.langNote') && <p className="mt-2 text-sm text-ink-mute">ⓘ {t('docs.langNote')}</p>}
         <Requires meta={meta} done={done} />
         <div className="mt-6">
           {failed && <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">{t('docs.loadError')} <button className="link" onClick={() => window.location.reload()}>{t('crash.reload')}</button></div>}

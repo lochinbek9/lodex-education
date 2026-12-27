@@ -35,7 +35,9 @@ export async function login({ email, password }) {
   await delay();
   email = (email || '').trim().toLowerCase();
   const user = read('users', {})[email];
-  if (!user || (await hashPassword(password || '', user.salt)) !== user.hash) {
+  // Hisoblar shu brauzerda: boshqa qurilmadan kirgan odam parolini xato deb o'ylamasin
+  if (!user) throw new ApiError('noAccountHere', 'email');
+  if ((await hashPassword(password || '', user.salt)) !== user.hash) {
     throw new ApiError('badCredentials', 'password');
   }
   write('session', { userId: user.id, email });

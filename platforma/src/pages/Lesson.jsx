@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { ProgressBar, Spinner, useTitle } from '../components/ui.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -19,6 +19,7 @@ const LabLesson = lazy(() => import('../lessons/LabLesson.jsx'));
 const VIEWS = { text: TextLesson, quiz: QuizLesson, match: MatchLesson, sim: SimLesson, code: CodeLesson, story: StoryLesson, lab: LabLesson };
 
 function Sidebar({ course, lessons, progress, current, onNavigate }) {
+  const { t } = useI18n();
   return (
     <nav className="space-y-5">
       {course.modules.map((m, mi) => (
@@ -35,7 +36,7 @@ function Sidebar({ course, lessons, progress, current, onNavigate }) {
                   <span className="truncate">{l.title}</span>
                 </span>
               );
-              return <li key={l.id}>{open ? <Link to={`/kurslar/${course.slug}/dars/${l.id}`} onClick={onNavigate}>{inner}</Link> : inner}</li>;
+              return <li key={l.id} title={open ? l.title : t('lesson.lockedHint')}>{open ? <Link to={`/kurslar/${course.slug}/dars/${l.id}`} onClick={onNavigate}>{inner}</Link> : inner}</li>;
             })}
           </ul>
         </div>
@@ -49,10 +50,12 @@ export default function Lesson() {
   const { t, findCourse } = useI18n();
   const course = findCourse(slug);
   const { user } = useAuth();
+  const openAll = user?.role === 'teacher';
+  const locked = useLocation().state?.locked;   // yopiq dars havolasidan shu yerga qaytarilgan
   const lessons = course ? courseLessons(course) : [];
   const idx = lessons.findIndex(l => l.id === lessonId);
   const lesson = lessons[idx];
-  const [progress, setProgress] = useState(() => course && getCourseProgress(user?.id, course));
+  const [progress, setProgress] = useState(() => course && getCourseProgress(user?.id, course, openAll));
   const [busy, setBusy] = useState(false);
   const [justDone, setJustDone] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -60,7 +63,7 @@ export default function Lesson() {
   useTitle(lesson?.title);
 
   useEffect(() => { setJustDone(false); setMenu(false); }, [lessonId]);
-  useEffect(() => { if (course) setProgress(getCourseProgress(user?.id, course)); }, [course, user, lessonId]);
+  useEffect(() => { if (course) setProgress(getCourseProgress(user?.id, course, openAll)); }, [course, user, lessonId]);
 
   // AI va Python darslari matni dars ochilganda keladi, qolgan kurslarniki kurs ichida
   useEffect(() => {
@@ -73,16 +76,16 @@ export default function Lesson() {
   const onComplete = useCallback(async result => {
     if (!course || !lesson) return;
     setBusy(true);
-    const p = await completeLesson(user.id, course, lesson.id, result);
+    const p = await completeLesson(user.id, course, lesson.id, result, openAll);
     setProgress(p);
     setBusy(false);
     setJustDone(true);
-  }, [course, lesson, user]);
+  }, [course, lesson, user, openAll]);
 
   if (!course || course.status !== 'open' || !lesson) return <NotFound />;
   if (!progress.isUnlocked(lesson.id)) {
     const target = progress.nextLesson || lessons[0];
-    return <Navigate to={`/kurslar/${course.slug}/dars/${target.id}`} replace />;
+    return <Navigate to={`/kurslar/${course.slug}/dars/${target.id}`} state={{ locked: lesson.title }} replace />;
   }
 
   const View = VIEWS[lesson.type];
@@ -128,6 +131,8 @@ export default function Lesson() {
           <span className="badge bg-slate-100 text-ink-soft"><Icon name={LESSON_TYPE[lesson.type].icon} className="h-3.5 w-3.5" />{t(`lesson.types.${lesson.type}`)}</span>
           {done && <span className="badge bg-emerald-50 text-emerald-700"><Icon name="check" className="h-3.5 w-3.5" />{t('lesson.done')}</span>}
         </div>
+
+        {locked && !justDone && <p className="mt-6 flex gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status"><Icon name="lock" className="h-5 w-5 shrink-0" />{t('lesson.lockedNote', { title: locked })}</p>}
 
         {justDone && (
           <div className="mt-6 flex flex-wrap items-center gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">

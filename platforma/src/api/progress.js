@@ -6,7 +6,10 @@ import { courseLessons } from '../data/courses.js';
 const required = course => (course.optional ? courseLessons({ ...course, modules: course.modules.filter(m => !course.optional.includes(m.id)) }) : courseLessons(course));
 const all = () => read('progress', {});
 
-export function getCourseProgress(userId, course) {
+export const extraLessons = course => courseLessons(course).length - required(course).length;
+
+// openAll: mentor hisobida darslar ketma-ketliksiz ochiladi
+export function getCourseProgress(userId, course, openAll = false) {
   const p = (userId && all()[userId]?.[course.slug]) || { lessons: {} };
   const lessons = courseLessons(course);
   const need = required(course);
@@ -20,13 +23,13 @@ export function getCourseProgress(userId, course) {
     // Ketma-ket ochilish: oldingi darslarning hammasi tugagan bo'lsa ochiq
     isUnlocked: id => {
       const i = lessons.findIndex(l => l.id === id);
-      return i >= 0 && lessons.slice(0, i).every(l => p.lessons[l.id]);
+      return i >= 0 && (openAll || lessons.slice(0, i).every(l => p.lessons[l.id]));
     },
     nextLesson: lessons.find(l => !p.lessons[l.id]) || null,
   };
 }
 
-export async function completeLesson(userId, course, lessonId, result = {}) {
+export async function completeLesson(userId, course, lessonId, result = {}, openAll = false) {
   await delay(120);
   const data = all();
   const user = (data[userId] ||= {});
@@ -41,7 +44,7 @@ export async function completeLesson(userId, course, lessonId, result = {}) {
   // Modullari hali chiqayotgan kurs (upcoming) tugallangan hisoblanmaydi
   if (!cp.completedAt && !course.upcoming?.length && lessons.every(l => cp.lessons[l.id])) cp.completedAt = new Date().toISOString();
   write('progress', data);
-  return getCourseProgress(userId, course);
+  return getCourseProgress(userId, course, openAll);
 }
 
 // Sertifikat raqami: foydalanuvchi + kurs + tugatish sanasidan barqaror kod

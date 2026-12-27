@@ -66,6 +66,7 @@ export function Login() {
         <Field id="password" label={t('auth.password')} type="password" autoComplete="current-password" value={form.password} onChange={set('password')} error={err?.field === 'password' && err.message} required />
         {err && !err.field && <p className="text-sm text-red-600">{err.message}</p>}
         <button className="btn-primary w-full" disabled={busy}>{busy ? <Spinner className="h-4 w-4" /> : t('auth.loginBtn')}</button>
+        <p className="text-center text-xs leading-5 text-ink-mute">{t('auth.demoNote')}</p>
       </form>
     </AuthShell>
   );
@@ -109,7 +110,7 @@ export function Register() {
         <Field id="email" label={t('auth.email')} type="email" autoComplete="email" value={form.email} onChange={set('email')} error={fe('email')} required />
         <Field id="password" label={t('auth.passwordHint')} type="password" autoComplete="new-password" value={form.password} onChange={set('password')} error={fe('password')} required />
         <button className="btn-primary w-full" disabled={busy}>{busy ? <Spinner className="h-4 w-4" /> : t('auth.regBtn')}</button>
-        <p className="text-center text-xs text-ink-mute">{t('auth.demoNote')}</p>
+        <p className="text-center text-xs leading-5 text-ink-mute">{t('auth.demoNote')}</p>
       </form>
     </AuthShell>
   );

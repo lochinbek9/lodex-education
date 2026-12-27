@@ -47,10 +47,11 @@ Avval robotni harakatlantirishni, keyin rang sensori, masofa sensori va giroskop
 
 ## Bizning robot
 
-Simulyatordagi robot ikki g'ildirakli. Chap g'ildirakni **B** motor, o'ng g'ildirakni **C** motor aylantiradi. Robotda uchta sensor bor:
+Simulyatordagi robot ikki g'ildirakli. Chap g'ildirakni **B** motor, o'ng g'ildirakni **C** motor aylantiradi. Robotda to'rtta sensor bor:
 
 | Port | Sensor | Nimani o'lchaydi |
 | --- | --- | --- |
+| 1 | Tegish sensori | Robot biror narsaga tekkan yoki tegmagani |
 | 2 | Giroskop | Robot qancha gradusga burilgani |
 | 3 | Rang sensori | Pastdagi rang va yorug'lik (0–100%) |
 | 4 | Masofa sensori | Oldindagi to'siqqacha masofa (sm) |
@@ -304,9 +305,9 @@ const EV3_PY = {
   free: true,
   color: 'from-emerald-500 to-teal-500',
   icon: 'code',
-  description: `Ushbu kursda siz jahon maktab olimpiadalari (WRO va FLL) standarti bo'lgan **LEGO MINDSTORMS EV3** arxitekturasi hamda robotni matnli **Python** tilida dasturlashni o'rganasiz.
+  description: `Ushbu kursda siz jahon maktab olimpiadalari (WRO va FLL) standarti bo'lgan LEGO MINDSTORMS EV3 arxitekturasi hamda robotni matnli Python tilida dasturlashni o'rganasiz.
 
-Har bir amaliy topshiriqda 3D simulyator bevosita **✎ Python muharriri** rejimida ochiladi: siz funksiyalar (\`def\`), sikllar, motor enkoderlari, giroskop va PD-regulyator kodini o'zingiz yozib, WRO hamda FLL uslubidagi musobaqa vazifalarini yechasiz.`,
+Har bir amaliy topshiriqda 3D simulyator bevosita «✎ Python muharriri» rejimida ochiladi: siz funksiyalar (def), sikllar, motor enkoderlari, giroskop va PD-regulyator kodini o'zingiz yozib, WRO hamda FLL uslubidagi musobaqa vazifalarini yechasiz.`,
   outcomes: [
     "LEGO MINDSTORMS EV3 port tizimi (A–D motorlar va 1–4 sensorlar) va Pybricks API da ishlash",
     "Python funksiyalari (def), sikllari va shart operatorlari orqali toza robot kodi yozish",
@@ -550,6 +551,7 @@ const ARDUINO = {
   subtitle: 'Elektr zanjiri, Om qonuni, datchiklar, servomotor va L298N mobil robotlarni C++ tilida dasturlash',
   level: "Boshlang'ich – O'rta",
   grade: '5–8 sinf',
+  kit: true, // amaliyot uchun to'plam yoki onlayn simulyator kerak
   free: true,
   status: 'open',
   color: 'from-amber-500 to-orange-500',
