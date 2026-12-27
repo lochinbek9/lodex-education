@@ -78,7 +78,7 @@ window.QOLLANMA.resources = {
       badge: "Xalqaro standart (ISTE)",
       icon: "📐",
       desc: "Xalqaro ISTE va NGSS standartlariga moslashtirilgan tayyor 3D va elektronika dars rejalari, taqdimotlar va 'Tinkercad Classrooms' tizimi (o'quvchilarga elektron pochta talab qilmasdan kod orqali sinf ochish va loyihalarini nazorat qilish).",
-      link: "https://www.tinkercad.com/teach",
+      link: "https://www.tinkercad.com/teachers",
       btnText: "Tinkercad Teach portaliga o'tish ↗"
     },
     {
@@ -150,7 +150,7 @@ window.QOLLANMA.resources = {
       badge: "DK Bestseller",
       icon: "🐱",
       desc: "7–11 yoshli o'quvchilar uchun dunyodagi eng ko'rgazmali Scratch qo'llanmasi. Katta rangli skrinshotlar, o'yin fizikasi (to'qnashuv, sakrash, gravitatsiya) va qadam-baqadam ko'rsatmalar orqali labirint, poyga va mini-o'yinlar yasashni o'rgatadi.",
-      link: "https://www.dk.com/us/book/9781465477347-coding-games-in-scratch/",
+      link: "https://www.google.com/books?vid=ISBN9781465477330",
       btnText: "Kitob haqida batafsil ↗"
     },
     {
@@ -178,7 +178,7 @@ window.QOLLANMA.resources = {
       badge: "3D Chop etish",
       icon: "📐",
       desc: "Maktab o'quvchilari uchun Tinkercad'da geometrik primitivlar bilan ishlash, o'lchamli chizmalar, robot shassilari va korpuslarini loyihalash hamda ularni 3D printerda chop etishga tayyorlash (STL, Slicer) bo'yicha eng yaxshi qo'llanma.",
-      link: "https://www.oreilly.com/library/view/3d-modeling-and/9780133596953/",
+      link: "https://www.informit.com/store/3d-modeling-and-printing-with-tinkercad-create-and-print-9780789754905",
       btnText: "Kitob haqida ma'lumot ↗"
     },
     {
@@ -220,7 +220,7 @@ window.QOLLANMA.resources = {
       badge: "Dasturlash standarti",
       icon: "💻",
       desc: "Arduino uchun C/C++ dasturlashining eng nufuzli qo'llanmasi. O'zgaruvchilar, sikllar, massivlar, funksiyalar, stringlar va datchik kutubxonalarini noldan professional darajagacha sodda va aniq misollar bilan tushuntiradi.",
-      link: "https://simonmonk.org/prog_arduino_2e/",
+      link: "https://simonmonk.org/prog-arduino-3ed",
       btnText: "Muallif saytiga o'tish ↗"
     },
     {
@@ -248,7 +248,7 @@ window.QOLLANMA.resources = {
       badge: "EV3 Oltin standarti",
       icon: "🦾",
       desc: "LEGO MINDSTORMS EV3 ni noldan mukammal o'rgatuvchi rangli tasvirli kitob: g'ildirakli va yuruvchi robotlar, tishli uzatmalar, barcha datchiklar, ma'lumot simlari, o'zgaruvchilar va murakkab avtonom loyihalar.",
-      link: "https://nostarch.com/ev3",
+      link: "https://nostarch.com/ev3discovery",
       btnText: "Kitob sahifasiga o'tish ↗"
     },
     {
