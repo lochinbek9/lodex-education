@@ -1,5 +1,5 @@
 // Python va AI kurslarini tekshiradi: har bir yechim topshiriqdan o'tishi, boshlang'ich kod esa o'tmasligi kerak.
-// Ishga tushirish: npm run test:python   (python3 >= 3.10 va numpy kerak)
+// Ishga tushirish: npm run test:python   (python3 >= 3.10, numpy va scikit-learn kerak)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

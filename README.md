@@ -12,7 +12,7 @@ Platforma uch yo'nalishga bo'lingan (`platforma/src/data/tracks.js`): AI, Dastur
 
 Platformadagi `/python` — "Python darslik": 56 ta mavzu (asoslardan algoritmlar, SQL, FastAPI va ishga tayyorgarlikkacha), brauzerda ishlaydigan misollar va mashqlar. Darslar `platforma/src/data/pydocs/lessons/` da, tekshiruv: `npm run test:docs`. Mavzular bog'liqligi `requires.js` da, bo'lim testlari (98 ta savol) `quiz/<bo'lim>.md` da: `test:docs` ularni ham tekshiradi. Asoslar va Yuqori daraja mavzulari tartibi [learnpython.org](https://www.learnpython.org/) (Apache 2.0) dan olingan, matn va mashqlar qaytadan yozilgan.
 
-AI kursi `platforma/src/data/ai/` da, Python kursi bilan bir xil formatda (`npm run test:python` ikkalasini tekshiradi, numpy kerak). U modulma-modul chiqadi: `index.js` dagi `upcoming` ro'yxati bo'shamaguncha kursda "Tez kunda" modullari ko'rinadi va sertifikat berilmaydi.
+AI kursi `platforma/src/data/ai/` da, Python kursi bilan bir xil formatda (`npm run test:python` ikkalasini tekshiradi, numpy va scikit-learn kerak). U modulma-modul chiqadi: `index.js` dagi `upcoming` ro'yxati bo'shamaguncha kursda "Tez kunda" modullari ko'rinadi va sertifikat berilmaydi.
 
 Platforma dev rejimda va build'da simulyator hamda qo'llanmani o'z ichiga oladi: `http://localhost:5173/simulyator/` va `http://localhost:5173/qollanma/`.
 

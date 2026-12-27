@@ -20,6 +20,10 @@ self.onmessage = async e => {
     // numpy, pandas kabi kutubxonalar kod import qilsagina yuklanadi (vaqt chegarasiga kirmaydi)
     // Tekshiruv kodi ham numpy ishlatishi mumkin, o'quvchi import satrini o'chirib qo'ygan bo'lsa ham
     for (const code of [src, checks]) if (code) await py.loadPackagesFromImports(code, { messageCallback: () => {} });
+    // sklearn importi bir necha soniya oladi: u ham vaqt chegarasidan oldin bajariladi
+    const preload = py.globals.get('_preload');
+    preload(src);
+    preload.destroy();
   } catch {
     ready = null;
     self.postMessage({ type: 'loadError' });

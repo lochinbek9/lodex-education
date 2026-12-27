@@ -61,7 +61,7 @@ def _preload(src):
         names = [a.name for a in n.names] if isinstance(n, _ast.Import) else [n.module] if isinstance(n, _ast.ImportFrom) and n.module and not n.level else []
         for name in names:
             top = name.split('.')[0]
-            if (top in _sys.stdlib_module_names and top not in _NO_PRELOAD) or top in ('numpy', 'pandas'):
+            if (top in _sys.stdlib_module_names and top not in _NO_PRELOAD) or top in ('numpy', 'pandas', 'sklearn'):
                 try:
                     _il.import_module(name)
                 except Exception:
