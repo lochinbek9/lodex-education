@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { BRAND, LINKS } from '../config.js';
 import { useAuth } from '../context/AuthContext.jsx';
+import { TRACKS } from '../data/tracks.js';
 import { LANGS, useI18n } from '../i18n/index.jsx';
 import Icon from './Icon.jsx';
 import { Logo } from './ui.jsx';
@@ -110,10 +111,16 @@ function Footer() {
   const { t } = useI18n();
   return (
     <footer className="border-t border-slate-200 bg-slate-50">
-      <div className="container-lx grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="container-lx grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-5">
         <div className="lg:col-span-2">
           <Logo />
           <p className="mt-3 max-w-sm text-sm text-ink-mute">{t('footer.desc')}</p>
+        </div>
+        <div>
+          <h4 className="text-sm font-semibold">{t('tracks.heading')}</h4>
+          <ul className="mt-3 space-y-2 text-sm text-ink-mute">
+            {TRACKS.map(x => <li key={x.id}><Link to={`/kurslar#${x.id}`} className="hover:text-ink">{t(`tracks.${x.id}.title`)}</Link></li>)}
+          </ul>
         </div>
         <div>
           <h4 className="text-sm font-semibold">{t('footer.platform')}</h4>
@@ -144,8 +151,9 @@ function Footer() {
 }
 
 export default function Layout() {
-  const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  const { pathname, hash } = useLocation();
+  // Hash bo'lsa, kerakli joyga sahifaning o'zi olib boradi
+  useEffect(() => { if (!hash) window.scrollTo(0, 0); }, [pathname, hash]);
   return (
     <div className="flex min-h-screen flex-col">
       <Header />

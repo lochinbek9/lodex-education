@@ -82,7 +82,7 @@
     document.title = "Roboqo'llanma — metodik qo'llanma";
     app.innerHTML = `
       <section class="hero">
-        <div><h1>Robototexnika darslari uchun metodik qo'llanma</h1>
+        <div><h1>Robototexnika va dasturlash darslari uchun metodik qo'llanma</h1>
         <p>Har bir sinf uchun tayyor dars rejalari, qadam-baqadam amaliy qo'llanmalar, savollar, testlar, interaktiv o'yinlar va video namunalar. Sinfni tanlang va darsni boshlang.</p></div>
         <div class="bot" aria-hidden="true">🤖</div>
       </section>

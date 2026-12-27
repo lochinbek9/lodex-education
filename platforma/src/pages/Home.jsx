@@ -1,45 +1,56 @@
 import { Link } from 'react-router-dom';
-import CourseCard from '../components/CourseCard.jsx';
 import Icon from '../components/Icon.jsx';
+import TrackExtra from '../components/TrackExtra.jsx';
 import { useTitle } from '../components/ui.jsx';
 import { LINKS } from '../config.js';
 import { useAuth } from '../context/AuthContext.jsx';
+import { TRACKS } from '../data/tracks.js';
+import { courseLessons } from '../data/courses.js';
 import { useI18n } from '../i18n/index.jsx';
-import { getCourseProgress } from '../api/progress.js';
 
-const FEATURE_ICONS = ['robot', 'puzzle', 'checkCircle', 'bulb', 'layers', 'award'];
+const FEATURE_ICONS = ['robot', 'code', 'checkCircle', 'bulb', 'layers', 'award'];
+
+const CODE = `import numpy as np
+
+X1 = np.column_stack(
+    [X, np.ones(len(X))])
+w, *_ = np.linalg.lstsq(
+    X1, narx, rcond=None)
+print(X1 @ w)`;
+// AI kursidagi kvartiralar: maydon (m²) va narx (ming $), chiziq esa shu ma'lumotga o'qitilgan model
+const POINTS = [[45, 44], [60, 68], [75, 92], [52, 52], [90, 108], [38, 33], [110, 139], [67, 74]];
+const px = m => 14 + (m - 30) * 2;
+const py = n => 100 - n * 0.62;
 
 function HeroVisual() {
   const { t } = useI18n();
   const v = t('home.visual');
   return (
-    <div className="relative">
+    <div className="relative min-w-0">
       <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-brand-200/60 via-indigo-100/50 to-transparent blur-2xl" />
       <div className="card relative overflow-hidden">
         <div className="flex items-center gap-1.5 border-b border-slate-100 bg-slate-50 px-4 py-2.5">
           <span className="h-2.5 w-2.5 rounded-full bg-red-300" /><span className="h-2.5 w-2.5 rounded-full bg-amber-300" /><span className="h-2.5 w-2.5 rounded-full bg-emerald-300" />
-          <span className="ml-3 text-xs font-medium text-ink-mute">{v.title}</span>
+          <span className="ml-3 font-mono text-xs font-medium text-ink-mute">{v.title}</span>
         </div>
-        <div className="grid grid-cols-5">
-          <div className="col-span-2 space-y-2 border-r border-slate-100 p-4 text-[11px] font-semibold text-white">
-            <div className="rounded-md bg-amber-500 px-2 py-1.5">{v.start}</div>
-            <div className="rounded-md bg-emerald-600 px-2 py-1.5">{v.loop}</div>
-            <div className="ml-3 rounded-md bg-sky-600 px-2 py-1.5">{v.steer}</div>
-            <div className="ml-3 rounded-md bg-sky-600 px-2 py-1.5">{v.power}</div>
-            <pre className="mt-3 overflow-hidden rounded-md bg-slate-900 p-2 font-mono text-[10px] font-normal leading-4 text-slate-200">{`while True:
-  xato = 50 - rang.reflection()
-  robot.steer(xato*1.2, 35)`}</pre>
-          </div>
-          <div className="col-span-3 bg-[#e9edf2] p-4">
-            <svg viewBox="0 0 200 140" className="h-full w-full">
-              <rect x="6" y="6" width="188" height="128" rx="4" fill="#fff" stroke="#59636e" strokeWidth="3" />
-              <rect x="40" y="30" width="120" height="80" rx="30" fill="none" stroke="#111" strokeWidth="3.5" />
-              <rect x="80" y="64" width="9" height="9" fill="#d1242f" /><rect x="93" y="64" width="9" height="9" fill="#f2c200" />
-              <rect x="106" y="64" width="9" height="9" fill="#2da44e" /><rect x="119" y="64" width="9" height="9" fill="#1f6feb" />
-              <circle cx="160" cy="70" r="7" fill="none" stroke="#8250df" strokeWidth="1.5" />
-              <g transform="translate(62 104)"><rect x="-9" y="-7" width="18" height="14" rx="3" fill="#f0f0f0" stroke="#2b3440" /><rect x="-4" y="-4" width="8" height="6" fill="#2b3440" /><circle cx="9" cy="0" r="2" fill="#cf222e" /></g>
+        <pre className="overflow-hidden bg-slate-900 p-4 font-mono text-[12px] leading-5 text-slate-200 sm:text-[13px]">{CODE}</pre>
+        <div className="grid grid-cols-2 divide-x divide-slate-100">
+          <figure className="p-4">
+            <svg viewBox="0 0 200 110" className="w-full" aria-hidden="true">
+              <path d="M10 4v98h186" fill="none" stroke="#cbd5e1" strokeWidth="1.5" />
+              <path d={`M${px(35)} ${py(1.47 * 35 - 22.4)}L${px(115)} ${py(1.47 * 115 - 22.4)}`} stroke="#7c3aed" strokeWidth="2.5" strokeLinecap="round" />
+              {POINTS.map(([m, n]) => <circle key={m} cx={px(m)} cy={py(n)} r="4" fill="#fff" stroke="#c026d3" strokeWidth="2" />)}
             </svg>
-          </div>
+            <figcaption className="mt-2 text-xs text-ink-mute">{v.model}</figcaption>
+          </figure>
+          <figure className="p-4">
+            <svg viewBox="0 0 200 110" className="w-full" aria-hidden="true">
+              <rect x="22" y="14" width="156" height="82" rx="32" fill="none" stroke="#1e293b" strokeWidth="4" />
+              <circle cx="178" cy="55" r="7" fill="#fff" stroke="#8250df" strokeWidth="2" />
+              <g transform="translate(74 96)"><rect x="-12" y="-9" width="24" height="18" rx="4" fill="#f1f5f9" stroke="#1e293b" strokeWidth="1.5" /><rect x="-5" y="-5" width="10" height="8" fill="#1e293b" /><circle cx="12" cy="0" r="2.5" fill="#cf222e" /></g>
+            </svg>
+            <figcaption className="mt-2 text-xs text-ink-mute">{v.robot}</figcaption>
+          </figure>
         </div>
         <div className="flex items-center justify-between border-t border-slate-100 px-4 py-2.5 text-xs">
           <span className="font-semibold text-emerald-700">{v.done}</span>
@@ -54,23 +65,22 @@ export default function Home() {
   useTitle('');
   const { user } = useAuth();
   const { t, courses } = useI18n();
-  const main = courses[0];
   return (
     <>
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_left,theme(colors.brand.50),transparent_60%)]" />
         <div className="container-lx grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
-          <div>
+          <div className="min-w-0">
             <span className="badge bg-brand-50 text-brand-700"><Icon name="sparkle" className="h-3.5 w-3.5" />{t('home.badge')}</span>
             <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
               {t('home.titleA')}<span className="text-brand-600">{t('home.titleB')}</span>{t('home.titleC')}
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-8 text-ink-soft">{t('home.subtitle')}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to={user ? `/kurslar/${main.slug}` : '/royxatdan-otish'} className="btn-primary btn-lg">
+              <Link to={user ? '/kabinet' : '/royxatdan-otish'} className="btn-primary btn-lg">
                 {user ? t('home.ctaContinue') : t('home.ctaStart')}<Icon name="arrowRight" className="h-4 w-4" />
               </Link>
-              <a href={LINKS.simulator} className="btn-secondary btn-lg"><Icon name="play" className="h-4 w-4" />{t('home.ctaSim')}</a>
+              <Link to="/kurslar" className="btn-secondary btn-lg">{t('home.ctaCourses')}</Link>
             </div>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-mute">
               {t('home.perks').map(p => (
@@ -79,6 +89,33 @@ export default function Home() {
             </ul>
           </div>
           <HeroVisual />
+        </div>
+      </section>
+
+      <section className="pb-16" aria-labelledby="tracks">
+        <div className="container-lx">
+          <h2 id="tracks" className="text-3xl font-bold tracking-tight">{t('tracks.heading')}</h2>
+          <p className="mt-3 max-w-2xl text-ink-mute">{t('tracks.sub')}</p>
+          <div className="mt-8 grid gap-6 lg:grid-cols-3">
+            {TRACKS.map(tr => (
+              <div key={tr.id} className="card flex flex-col p-6">
+                <span className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${tr.color} text-white`}><Icon name={tr.icon} className="h-6 w-6" /></span>
+                <h3 className="mt-5 text-xl font-bold">{t(`tracks.${tr.id}.title`)}</h3>
+                <p className="mt-2 text-sm leading-6 text-ink-mute">{t(`tracks.${tr.id}.text`)}</p>
+                <ul className="mt-4 flex-1 divide-y divide-slate-100 border-t border-slate-100 text-sm">
+                  {courses.filter(c => c.track === tr.id).map(c => (
+                    <li key={c.slug}>
+                      <Link to={`/kurslar/${c.slug}`} className="flex items-baseline justify-between gap-3 py-2.5 font-medium hover:text-brand-700">
+                        {c.title}<span className="shrink-0 text-xs font-normal text-ink-mute">{t('units.lessons', { n: courseLessons(c).length })}</span>
+                      </Link>
+                    </li>
+                  ))}
+                  {tr.extra && <li><TrackExtra track={tr} className="flex items-center gap-2 py-2.5 font-medium hover:text-brand-700" /></li>}
+                </ul>
+                <Link to={`/kurslar#${tr.id}`} className="link mt-4 inline-flex items-center gap-1 text-sm">{t('tracks.open')}<Icon name="arrowRight" className="h-4 w-4" /></Link>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -113,21 +150,6 @@ export default function Home() {
       </section>
 
       <section className="py-16">
-        <div className="container-lx">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 className="text-3xl font-bold tracking-tight">{t('home.coursesTitle')}</h2>
-              <p className="mt-3 text-ink-mute">{t('home.coursesSub')}</p>
-            </div>
-            <Link to="/kurslar" className="link flex items-center gap-1 text-sm">{t('home.allCourses')}<Icon name="arrowRight" className="h-4 w-4" /></Link>
-          </div>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {courses.map(c => <CourseCard key={c.slug} course={c} progress={user && c.status === 'open' ? getCourseProgress(user.id, c) : null} />)}
-          </div>
-        </div>
-      </section>
-
-      <section className="pb-16">
         <div className="container-lx">
           <h2 className="text-3xl font-bold tracking-tight">{t('home.featuresTitle')}</h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

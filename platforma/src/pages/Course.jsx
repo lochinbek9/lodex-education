@@ -20,13 +20,14 @@ export default function Course() {
   const hours = Math.max(1, Math.round(courseMinutes(course) / 60));
   const sims = lessons.filter(l => l.type === 'sim').length;
   const codes = lessons.filter(l => l.type === 'code').length;
-  const target = p.nextLesson || lessons[0];
+  const upcoming = course.upcoming || [];
   const lessonUrl = l => `/kurslar/${course.slug}/dars/${l.id}`;
 
   let cta;
   if (!user) cta = <Link to={`/royxatdan-otish?next=${encodeURIComponent(lessonUrl(lessons[0]))}`} className="btn-primary btn-lg w-full">{t('course.ctaFree')}<Icon name="arrowRight" className="h-4 w-4" /></Link>;
   else if (p.completedAt) cta = <Link to={`/sertifikat/${course.slug}`} className="btn-primary btn-lg w-full"><Icon name="award" className="h-4 w-4" />{t('course.ctaCert')}</Link>;
-  else cta = <Link to={lessonUrl(target)} className="btn-primary btn-lg w-full">{p.done ? t('course.ctaContinue') : t('course.ctaBegin')}<Icon name="arrowRight" className="h-4 w-4" /></Link>;
+  else if (!p.nextLesson) cta = <p className="flex gap-2 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-900"><Icon name="checkCircle" className="h-5 w-5 shrink-0" />{t('lesson.moduleSoon')}</p>;
+  else cta = <Link to={lessonUrl(p.nextLesson)} className="btn-primary btn-lg w-full">{p.done ? t('course.ctaContinue') : t('course.ctaBegin')}<Icon name="arrowRight" className="h-4 w-4" /></Link>;
 
   return (
     <>
@@ -59,7 +60,7 @@ export default function Course() {
               )}
               {cta}
               <ul className="mt-5 space-y-2 text-sm text-ink-soft">
-                {t('course.perks').map(x => <li key={x} className="flex gap-2"><Icon name="check" className="h-5 w-5 shrink-0 text-emerald-600" />{x}</li>)}
+                {t(upcoming.length ? 'course.perksSoon' : 'course.perks').map(x => <li key={x} className="flex gap-2"><Icon name="check" className="h-5 w-5 shrink-0 text-emerald-600" />{x}</li>)}
               </ul>
             </div>
           </div>
@@ -117,6 +118,12 @@ export default function Course() {
                 </div>
               );
             })}
+            {upcoming.map((title, i) => (
+              <div key={title} className="flex items-center justify-between gap-4 rounded-2xl border border-dashed border-slate-300 px-5 py-3.5">
+                <h3 className="font-semibold text-ink-mute">{t('course.module', { n: course.modules.length + i + 1, title })}</h3>
+                <span className="badge shrink-0 bg-slate-100 text-ink-mute">{t('common.soon')}</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>

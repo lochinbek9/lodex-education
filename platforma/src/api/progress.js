@@ -35,7 +35,8 @@ export async function completeLesson(userId, course, lessonId, result = {}) {
     || (result.time != null && (prev.time == null || result.time < prev.time));
   if (better) cp.lessons[lessonId] = { at: new Date().toISOString(), ...result };
   const lessons = courseLessons(course);
-  if (!cp.completedAt && lessons.every(l => cp.lessons[l.id])) cp.completedAt = new Date().toISOString();
+  // Modullari hali chiqayotgan kurs (upcoming) tugallangan hisoblanmaydi
+  if (!cp.completedAt && !course.upcoming?.length && lessons.every(l => cp.lessons[l.id])) cp.completedAt = new Date().toISOString();
   write('progress', data);
   return getCourseProgress(userId, course);
 }

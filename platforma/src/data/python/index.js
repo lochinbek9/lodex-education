@@ -12,6 +12,7 @@ import m8 from './m8.md?raw';
 // bo'yicha tanlangan, ko'pchilik darslarda asl savollarga havola bor.
 export const PYTHON = {
   slug: 'python-noldan',
+  track: 'dasturlash',
   title: 'Python: noldan murakkabgacha',
   subtitle: "Birinchi print() dan dekoratorlar va algoritmlargacha: kodni brauzerda yozasiz, natija avtomatik tekshiriladi",
   level: "Noldan yuqorigacha",

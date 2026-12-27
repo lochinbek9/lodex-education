@@ -1,6 +1,7 @@
 // Python kursi modullari .md fayllarda yoziladi. Format:
 //   # Modul nomi
-//   === id | code|quiz | Dars nomi | daqiqa
+//   === id | text|code|quiz | Dars nomi | daqiqa
+//   text: faqat markdown matn
 //   code: markdown matn, keyin "--- bo'lim" qismlari:
 //     task, starter, checks (Python assert), solution, hints ("- " bilan), stdin, so ("id | izoh")
 //   quiz: "? savol", keyin "- noto'g'ri" va "* to'g'ri" javoblar
@@ -51,7 +52,7 @@ export function parseModule(id, raw) {
       const nl = p.indexOf('\n');
       const [lid, type, title, minutes] = p.slice(0, nl).split('|').map(x => x.trim());
       const text = p.slice(nl + 1);
-      return { id: lid, type, title, minutes: Number(minutes), ...(type === 'quiz' ? parseQuiz(text) : parseCode(text)) };
+      return { id: lid, type, title, minutes: Number(minutes), ...(type === 'quiz' ? parseQuiz(text) : type === 'text' ? { body: text.trim() } : parseCode(text)) };
     }),
   };
 }

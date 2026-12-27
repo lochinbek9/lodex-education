@@ -44,7 +44,7 @@ export default function Dashboard() {
   const started = open.filter(x => x.p.done > 0);
   const certs = open.filter(x => x.p.completedAt);
   const totalDone = open.reduce((s, x) => s + x.p.done, 0);
-  const sims = open.reduce((s, x) => s + x.course.modules.flatMap(m => m.lessons).filter(l => l.type === 'sim' && x.p.isDone(l.id)).length, 0);
+  const tasks = open.reduce((s, x) => s + x.course.modules.flatMap(m => m.lessons).filter(l => ['sim', 'code'].includes(l.type) && x.p.isDone(l.id)).length, 0);
 
   return (
     <div className="container-lx py-10">
@@ -52,7 +52,7 @@ export default function Dashboard() {
       <p className="mt-1 text-ink-mute">{started.length ? t('dash.continue') : t('dash.startFirst')}</p>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
-        {[['book', t('dash.stats')[0], totalDone], ['robot', t('dash.stats')[1], sims], ['award', t('dash.stats')[2], certs.length]].map(([ic, label, v]) => (
+        {[['book', t('dash.stats')[0], totalDone], ['checkCircle', t('dash.stats')[1], tasks], ['award', t('dash.stats')[2], certs.length]].map(([ic, label, v]) => (
           <div key={label} className="card flex items-center gap-4 p-5">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600"><Icon name={ic} /></div>
             <div><div className="text-2xl font-bold">{v}</div><div className="text-sm text-ink-mute">{label}</div></div>
@@ -61,7 +61,7 @@ export default function Dashboard() {
       </div>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_340px]">
-        <div className="space-y-8">
+        <div className="min-w-0 space-y-8">
           <section>
             <h2 className="text-xl font-bold">{t('dash.myCourses')}</h2>
             <div className="mt-4 space-y-4">
@@ -75,6 +75,7 @@ export default function Dashboard() {
                   </div>
                   {p.completedAt
                     ? <Link to={`/sertifikat/${course.slug}`} className="btn-secondary"><Icon name="award" className="h-4 w-4" />{t('dash.cert')}</Link>
+                    : !p.nextLesson ? <span className="badge bg-slate-100 text-ink-mute">{t('dash.moduleSoon')}</span>
                     : <Link to={`/kurslar/${course.slug}/dars/${p.nextLesson.id}`} className="btn-primary">{p.done ? t('dash.continueBtn') : t('dash.startBtn')}<Icon name="arrowRight" className="h-4 w-4" /></Link>}
                 </div>
               ))}
@@ -100,7 +101,7 @@ export default function Dashboard() {
           </section>
         </div>
 
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <Profile />
           <div className="card p-6">
             <h2 className="font-semibold">{t('dash.practiceTitle')}</h2>

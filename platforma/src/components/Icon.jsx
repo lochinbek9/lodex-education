@@ -1,6 +1,7 @@
 // Yengil inline SVG ikonkalar (tashqi kutubxonasiz)
 const PATHS = {
   robot: <><rect x="5" y="8" width="14" height="11" rx="3" /><path d="M12 4v4M9 13h.01M15 13h.01M9 16h6" /><circle cx="12" cy="3.5" r="1" /></>,
+  network: <><circle cx="5" cy="7" r="2" /><circle cx="5" cy="17" r="2" /><circle cx="12" cy="12" r="2.5" /><circle cx="19" cy="7" r="2" /><circle cx="19" cy="17" r="2" /><path d="m6.7 8.1 3.2 2.4M6.7 15.9l3.2-2.4M14.1 10.5l3.2-2.4M14.1 13.5l3.2 2.4" /></>,
   code: <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />,
   chip: <><rect x="7" y="7" width="10" height="10" rx="2" /><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4" /></>,
   doc: <><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></>,

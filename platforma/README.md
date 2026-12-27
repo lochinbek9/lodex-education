@@ -1,6 +1,6 @@
 # Lodex Education — platforma
 
-Robototexnika kurslari uchun veb-platforma: bosh sahifa, kurslar katalogi, ketma-ket ochiladigan darslar, testlar, interaktiv topshiriqlar, simulyatordagi amaliy topshiriqlar, shaxsiy kabinet va sertifikat.
+AI, dasturlash va robototexnika kurslari uchun veb-platforma: bosh sahifa, kurslar katalogi, ketma-ket ochiladigan darslar, testlar, interaktiv topshiriqlar, simulyatordagi amaliy topshiriqlar, shaxsiy kabinet va sertifikat.
 
 Stek: Vite 5, React 18, React Router 6, Tailwind CSS 3, marked.
 

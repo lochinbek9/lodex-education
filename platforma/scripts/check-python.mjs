@@ -1,5 +1,5 @@
-// Python kursini tekshiradi: har bir yechim topshiriqdan o'tishi, boshlang'ich kod esa o'tmasligi kerak.
-// Ishga tushirish: npm run test:python   (python3 >= 3.10 kerak)
+// Python va AI kurslarini tekshiradi: har bir yechim topshiriqdan o'tishi, boshlang'ich kod esa o'tmasligi kerak.
+// Ishga tushirish: npm run test:python   (python3 >= 3.10 va numpy kerak)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -15,7 +15,8 @@ const src = fs.readFileSync(path.join(dir, 'parse.js'), 'utf8')
 fs.writeFileSync(path.join(tmp, 'parse.mjs'), src);
 const { parseModule } = await import(path.join(tmp, 'parse.mjs'));
 
-const lessons = [1, 2, 3, 4, 5, 6, 7, 8].flatMap(n => parseModule(`pym${n}`, fs.readFileSync(path.join(dir, `m${n}.md`), 'utf8')).lessons);
+const lessons = [dir, path.join(root, 'src/data/ai')].flatMap(d => fs.readdirSync(d).filter(f => /^m\d+\.md$/.test(f)).sort()
+  .flatMap(f => parseModule(f, fs.readFileSync(path.join(d, f), 'utf8')).lessons));
 const problems = [];
 const ids = new Set();
 for (const l of lessons) {
@@ -23,12 +24,14 @@ for (const l of lessons) {
   ids.add(l.id);
   if (!l.title || !l.minutes) problems.push(`${l.id}: sarlavha yoki vaqt yo'q`);
   if (l.type === 'quiz') l.questions.forEach((q, i) => { if (q.options.length !== 4 || q.answer < 0) problems.push(`${l.id}: ${i + 1}-savol noto'g'ri`); });
+  else if (l.type === 'text') { if (!l.body) problems.push(`${l.id}: matn yo'q`); }
   else {
     for (const k of ['body', 'task', 'checks', 'solution']) if (!l[k]) problems.push(`${l.id}: ${k} yo'q`);
     if (!l.hints.length) problems.push(`${l.id}: maslahat yo'q`);
     for (const s of l.so) if (!s.title || !s.note) problems.push(`${l.id}: Stack Overflow savoli ${s.id} to'liq emas`);
   }
 }
+const count = t => lessons.filter(l => l.type === t).length;
 const code = lessons.filter(l => l.type === 'code');
 fs.writeFileSync(path.join(tmp, 'lessons.json'), JSON.stringify(code));
 fs.writeFileSync(path.join(tmp, 'run.py'), `import json, sys
@@ -48,4 +51,4 @@ process.stdout.write(r.stdout + r.stderr);
 problems.forEach(p => console.log(p));
 fs.rmSync(tmp, { recursive: true, force: true });
 if (r.status !== 0 || problems.length) process.exit(1);
-console.log(`OK: ${lessons.length} dars, ${code.length} amaliy topshiriq, ${lessons.length - code.length} test`);
+console.log(`OK: ${lessons.length} dars, ${code.length} amaliy topshiriq, ${count('text')} matn, ${count('quiz')} test`);

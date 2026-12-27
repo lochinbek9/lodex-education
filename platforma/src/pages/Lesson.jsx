@@ -119,7 +119,7 @@ export default function Lesson() {
             <div className="flex-1">
               <div className="font-semibold text-emerald-900">{finished && !next ? t('lesson.courseDone') : t('lesson.lessonDone')}</div>
               <div className="text-sm text-emerald-800">
-                {finished && !next ? t('lesson.certReady') : next ? t('lesson.nextOpened', { title: next.title }) : t('lesson.saved')}
+                {finished && !next ? t('lesson.certReady') : next ? t('lesson.nextOpened', { title: next.title }) : t(course.upcoming?.length ? 'lesson.moduleSoon' : 'lesson.saved')}
               </div>
             </div>
             {finished && !next

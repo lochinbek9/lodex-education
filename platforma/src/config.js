@@ -2,7 +2,7 @@
 export const BRAND = {
   name: 'Lodex',
   suffix: 'Education',
-  tagline: "Robototexnikani brauzerda o'rganing",
+  tagline: "AI, dasturlash va robototexnikani o'zbek tilida o'rganing",
   supportEmail: '',          // haqiqiy manzil qo'yilganda footerda ko'rinadi
 };
 

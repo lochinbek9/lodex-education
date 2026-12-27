@@ -1,15 +1,17 @@
 import RU from './courses.ru.js';
+import { AI } from './ai/index.js';
 import { PYTHON } from './python/index.js';
 
 // Kurslar mazmuni. Dars turlari:
 //   text  — markdown matn
 //   quiz  — test (o'tish bali: passPercent)
 //   match — juftini topish (chap ↔ o'ng)
-//   code  — Python topshirig'i: brauzerda yoziladi va tekshiriladi (python/*.md)
+//   code  — Python topshirig'i: brauzerda yoziladi va tekshiriladi (python/*.md, ai/*.md)
 //   sim   — simulyator topshirig'i (field = simulyator maydoni, natija avtomatik qaytadi)
 
 const VR = {
   slug: 'virtual-robototexnika',
+  track: 'robototexnika',
   title: 'Virtual robototexnika',
   subtitle: "Brauzerda robotni bloklar bilan dasturlash: harakat, sensorlar va musobaqa topshiriqlari",
   level: "Boshlang'ich",
@@ -291,6 +293,7 @@ Mashq uchun: oddiy aylana topshirig'ini Pythonda bajaring, keyin koeffitsientni 
 
 const EV3_PY = {
   slug: 'python-robototexnika',
+  track: 'robototexnika',
   title: 'MINDSTORMS EV3 va Python',
   subtitle: "LEGO MINDSTORMS EV3 arxitekturasi, Python (Pybricks) tilida dasturlash, PD-regulyator va WRO/FLL musobaqa algoritmlari",
   level: "O'rta",
@@ -539,6 +542,7 @@ while True:
 
 const ARDUINO = {
   slug: 'arduino-asoslari',
+  track: 'robototexnika',
   title: 'Arduino va Elektronika asoslari',
   subtitle: 'Elektr zanjiri, Om qonuni, datchiklar, servomotor va L298N mobil robotlarni C++ tilida dasturlash',
   level: "Boshlang'ich – O'rta",
@@ -821,8 +825,9 @@ void tank(int chap, int ong) {
 };
 
 export const COURSES = [
-  VR,
+  AI,
   PYTHON,
+  VR,
   EV3_PY,
   ARDUINO,
 ];
