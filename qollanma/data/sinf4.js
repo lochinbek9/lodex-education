@@ -83,7 +83,7 @@ window.QOLLANMA.grades[4] = {
         { e: "🚀", h: "4-sinfda bizni nimalar kutmoqda?", p: "Bu yil biz faqat spraytlarni yurgizmaymiz: o'z bloklarimizni yaratamiz, fizika (sakrash) qonunlarini dasturlaymiz va Tinkercad'da o'z 3D modellarimizni loyihalaymiz!", q: "3D nima degani?", a: "Uch o'lchamli: uzunligi, kengligi va balandligi bor jism." }
       ],
       prog: [{ t: "Silliq harakat skripti", b: ["y:🏳 Bayroq bosilganda", "b:x: 0 y: 0 ga bor", "o:🔁 Doim [", "o:Agar", "s:o'ng strelka bosilsa", "b:x ni 8 ga o'zgartir", "o:Agar", "s:chap strelka bosilsa", "b:x ni -8 ga o'zgartir", "o:]"] }],
-      video: [["wY9kQz1B-lM", "Scratch 3.0: Koordinatalar bilan ishlash"], ["AKUtkYZTUfo", "Scratch'da silliq harakat yaratish"]],
+      video: [["6_5lxDCTjI4", "Scratch: harakat (Motion) bloklari, 1-dars (o'zbek tilida)"], ["Zs3Yj7nCaug", "Scratch: x va y koordinatalar (ingliz tilida)"]],
       yq: "scratch koordinatalar x y harakat",
       hw: ["Daftaringizga koordinata to'rini chizing va (50, 50), (-100, 50), (0, -100) nuqtalarini belgilang."]
     },
@@ -135,7 +135,7 @@ window.QOLLANMA.grades[4] = {
         { e: "⚡", h: "Run without screen refresh", p: "Yangi blok yaratayotganda «Run without screen refresh» degan parametr bor. U belgilansa, blok ichidagi sikl bir lahzada (ekranni yangilamasdan) chaqmoqdek tez bajariladi!", q: "Bu xususiyat qachon asqotadi?", a: "Katta naqsh yoki labirintni bir soniyada chizib olish kerak bo'lganda." }
       ],
       prog: [{ t: "O'z blokimizni ta'riflash va chaqirish", b: ["g:define kvadrat", "o:🔁 4 marta [", "b:80 qadam yur", "b:↻ 90 gradus buril", "o:]", "y:▶ Bayroq bosilganda", "g:kvadrat", "b:100 qadam yur", "g:kvadrat"] }],
-      video: [["wz5qGqZ7u88", "Scratch 3.0: Custom Blocks (My Blocks)"], ["a68_g2IpepU", "Scratch'da funksiyalar bilan ishlash"]],
+      video: [["vutRrx2YrnE", "Scratch: protsedurali blok (o'zbek tilida)"], ["rfklBqvDl-s", "Scratch My Blocks: o'z blokingizni yaratish, 1-qism (ingliz tilida)"]],
       yq: "scratch 3.0 my blocks make a block",
       hw: ["Uyingizdagi ertalabki tartibingizni funksiya sifatida daftarga yozing: «ertalabki_mashq» blokining ichida qanday 4 ta buyruq bor?"]
     },
@@ -188,7 +188,7 @@ window.QOLLANMA.grades[4] = {
         { e: "💡", h: "Kelajak dasturchisi kodi", p: "Professional dasturchilar (Python, JavaScript) barcha funksiyalarini argumentlar (parametrlar) bilan yozadilar. Biz hozirdan shu tamoyilni o'rganyapmiz!", q: "Bitta funksiya ko'p parametrlarga ega bo'lishi mumkinmi?", a: "Ha, masalan: `mashina_chiz(rang, tezlik, gildirak_soni)`." }
       ],
       prog: [{ t: "Parametrli universal shakl bloki", b: ["g:define shakl (n) (uzunlik)", "o:🔁 (n) marta [", "b:(uzunlik) qadam yur", "b:↻ (360 / n) gradus buril", "o:]", "y:▶ Bayroq bosilganda", "g:shakl (3) (120)", "g:shakl (6) (60)"] }],
-      video: [["P7t_V6tC9gM", "Scratch: Custom Blocks with Inputs"], ["2e3Z2N_Cj3g", "Scratch 3.0: Parametrli bloklar"]],
+      video: [["596LEqy6p7M", "Scratch My Blocks: parametrli bloklar, 3-qism (ingliz tilida)"], ["SMUtkMuGi-w", "Scratch: maxsus bloklar darsi (ingliz tilida)"]],
       yq: "scratch custom block with input parameters",
       hw: ["Daftaringizga `sakrash(balandlik)` bloki uchun reja yozing: qahramon qanday parametrlarga qarab sakrashi kerak?"]
     },
@@ -244,7 +244,7 @@ window.QOLLANMA.grades[4] = {
         { e: "🧱", h: "Platformer nima?", p: "Platformer — qahramon turli platformalar ustida sakrab, to'siqlardan o'tadigan eng mashhur o'yin janri (Super Mario, Sonic).", q: "Platformerda pol qanday aniqlanadi?", a: "Rang sensori (`touching color`) yoki spraytga tegish orqali." }
       ],
       prog: [{ t: "Gravitatsiya va sakrash fizikasi", b: ["y:▶ Bayroq bosilganda", "v:tezlik_y = 0", "o:🔁 Doim [", "b:y ni (tezlik_y) ga o'zgartir", "v:tezlik_y ni -1 ga o'zgartir", "o:Agar", "s:yashil polga tegsa", "v:tezlik_y = 0", "o:Agar", "s:bo'sh joy bosilsa", "v:tezlik_y = 12", "o:]"] }],
-      video: [["r_dY3nNqFzA", "Scratch 3.0 Platformer Tutorial: Gravity & Jumping"], ["T_8wM6V2b7w", "Scratch'da sakrash fizikasi"]],
+      video: [["M_ewhZa-gtM", "Scratch'da o'yin: to'siqlardan sakrab o'tish (o'zbek tilida)"], ["9zn9t48cCug", "Scratch: sakrash va gravitatsiya kodi (ingliz tilida)"]],
       yq: "scratch platformer tutorial gravity jumping physics",
       hw: ["Daftaringizga bitta qahramon va 3 xil balandlikdagi platforma chizing. Sakrash yo'lini yoy chizig'i bilan ko'rsating."]
     },
@@ -295,7 +295,7 @@ window.QOLLANMA.grades[4] = {
         { e: "🎯", h: "Har bir klonning o'z hayoti bor", p: "Klon paydo bo'lganda o'z o'lchami, o'z tezligi va o'z koordinatasiga ega bo'lishi mumkin. Ular bir xil ko'rinsa ham, mustaqil harakat qiladi.", q: "Klonlarni qanday qilib turlicha qilish mumkin?", a: "Kostyumini yoki rang effektini tasodifiy o'zgartirish orqali." }
       ],
       prog: [{ t: "Klon yaratish va uni boshqarish", b: ["y:▶ Bayroq bosilganda", "p:yashirin", "o:🔁 Doim [", "o:⏳ 1 soniya kut", "o:o'zimning klonimni yarat", "o:]", "y:👥 Men klon bo'lib boshlaganimda", "p:ko'rin", "b:x: tasodifiy y: 180 ga bor", "o:🔁 to y < -160 gacha [", "b:y ni -5 ga o'zgartir", "o:]", "o:bu klonni o'chir"] }],
-      video: [["j_eA6dO2P_g", "Scratch 3.0: Clones Tutorial"], ["mK8E8V3o6f8", "Scratch'da klonlar bilan ishlash"]],
+      video: [["8G-QDBi7AOo", "Scratch Team: klonlar (ingliz tilida)"], ["ihaCsZq3nEg", "Scratch'da klon yaratish (qisqa)"]],
       yq: "scratch clone tutorial create clone of myself",
       hw: ["Uyingizdagi qor parchalari tushishi loyihasi uchun algoritm yozing: qor qayerdan boshlanadi, qanday tushadi va qayerda eriydi?"]
     },
@@ -351,7 +351,7 @@ window.QOLLANMA.grades[4] = {
         { e: "🔢", h: "Indeks — har narsaning o'z o'rni bor", p: "Ro'yxatdagi har bir element raqamlangan: birinchi element — 1, ikkinchisi — 2. Istalgan paytda «3-o'rindagi elementni ol» deb buyruq berish mumkin.", q: "Ro'yxat bo'sh bo'lsa uzunligi necha bo'ladi?", a: "0 ga teng bo'ladi." }
       ],
       prog: [{ t: "Sumkaga narsa yig'ish va tekshirish", b: ["y:▶ Bayroq bosilganda", "v:sumkaning barcha elementlarini o'chir", "y:🔘 Bu sprayt bosilganda", "v:olmani sumkaga qo'sh", "p:«Olma olindi!» de 1 soniya", "p:yashirin", "y:⌨️ bo'sh joy bosilganda", "o:Agar", "s:sumkada kalit bormi?", "p:«Eshik ochildi!» de", "o:Aks holda", "p:«Eshik qulflangan» de"] }],
-      video: [["F_v73T6wBv8", "Scratch 3.0: Lists Tutorial"], ["mK8E8V3o6f8", "Scratch'da ro'yxatlar bilan ishlash"]],
+      video: [["1rb226XBBMo", "Scratch 3.0: ro'yxatlardan foydalanish (ingliz tilida)"], ["LyiIZd6k0NU", "Scratch'da inventar yasash (ingliz tilida)"]],
       yq: "scratch 3.0 lists inventory tutorial",
       hw: ["Daftaringizga o'zingizning sevimli 5 ta o'yiningiz ro'yxatini tuzing va ularni 1 dan 5 gacha raqamlang."]
     },
@@ -404,7 +404,7 @@ window.QOLLANMA.grades[4] = {
         { e: "🛡️", h: "O'yin xavfsizligi va qoidalar", p: "O'yin qahramoni suvdan o'tishi uchun: `qayiq_bor = 1 YOKI suzish_biladi = 1`. Shunday qilib bir necha yo'l bilan yutish imkoniyati yaratiladi.", q: "O'yinchiga tanlov berish o'yinni qiziq qiladimi?", a: "Albatta, erkinlik o'yinni ancha qiziqarli qiladi." }
       ],
       prog: [{ t: "Murakkab shartlar bilan darvoza ochish", b: ["y:▶ Bayroq bosilganda", "o:🔁 Doim [", "o:Agar", "g:<(kalit = 1) va (eshikka tegdimi?)>", "p:«Darvoza ochildi!» de", "o:Aks holda", "o:Agar", "g:emas (kalit = 1)", "p:«Kalitni toping!» de", "o:]"] }],
-      video: [["wY9kQz1B-lM", "Scratch Operators: AND, OR, NOT"], ["a68_g2IpepU", "Scratch mantiqiy amallar"]],
+      video: [["ZGl5pXBmwII", "Scratch: Operatorlar bo'limi, 7-dars (o'zbek tilida)"], ["hklZB3ivCFw", "Scratch'da AND, OR, NOT mantig'i (ingliz tilida)"]],
       yq: "scratch boolean operators and or not",
       hw: ["Uyingizdagi 2 ta qoidani «VA» yoki «YOKI» operatorlari orqali daftarga yozing."]
     },
@@ -458,7 +458,7 @@ window.QOLLANMA.grades[4] = {
         { e: "🎖️", h: "Mustaqil geym-dizayner", p: "Yaxshi o'yin faqat kod emas, balki qoidalar muvozanati (balans) hamdir. O'yin juda oson ham, juda qiyin ham bo'lmasligi kerak.", q: "O'yin balansini qanday topish mumkin?", a: "Ko'p marta sinab ko'rish va boshqa o'yinchilarning fikrini olish orqali." }
       ],
       prog: [{ t: "Space Shooter: Lazer va to'qnashuv", b: ["y:👥 Lazer klon bo'lib boshlanganda", "b:kema oldiga bor", "p:ko'rin", "o:🔁 to y > 170 gacha [", "b:y ni 12 ga o'zgartir", "o:Agar", "s:asteroidga tegsa", "v:ball ni 1 ga oshir", "o:bu klonni o'chir", "o:]", "o:bu klonni o'chir"] }],
-      video: [["wY9kQz1B-lM", "Scratch Space Shooter Full Game"], ["AKUtkYZTUfo", "Scratch'da to'liq o'yin yaratish"]],
+      video: [["sqsNb0s7Oq4", "griffpatch: kosmik otishma o'yini, 1-qism (ingliz tilida)"], ["zEWClhMQHJg", "Scratch'da Space Shooter o'yini (ingliz tilida)"]],
       yq: "scratch space shooter game tutorial",
       hw: ["O'yiningizga yangi turdagi dushman (masalan, tez uchadigan uchar likopcha) g'oyasini o'ylab toping va qog'ozda chizing."]
     }

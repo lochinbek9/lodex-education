@@ -84,7 +84,7 @@ window.QOLLANMA.grades[6] = {
         { e: "💻", h: "Tinkercad Circuits mo''jizasi", p: "Haqiqiy sxema yig'ishda detalni kuydirib qo'yishdan qo'rqish mumkin. Virtual laboratoriyada esa istalgancha tajriba o'tkazish, portlatib ko'rish va o'rganish mutlaqo bepul va xavfsizdir!", q: "Virtual laboratoriyada tok urishi mumkinmi?", a: "Yo'q, bu mutlaqo xavfsiz!" }
       ],
       prog: [{ t: "Oddiy elektr zanjiri", b: ["y:🔋 9V Batareya (+)", "b:🔴 Qizil sim", "g:💡 Lampochka", "b:⚫ Qora sim", "y:🔋 9V Batareya (-)"] }],
-      video: [["wY9kQz1B-lM", "Elektr toki va kuchlanish nima? (o'zbek tilida)"], ["a68_g2IpepU", "Tinkercad Circuits darslari: 1-dars"]],
+      video: [["8KMgh74RMZc", "Tok, kuchlanish, quvvat va Om qonuni (o'zbek tilida)"], ["buRP8EmBMRQ", "Tinkercad Circuits: Om qonuni laboratoriyasi (ingliz tilida)"]],
       yq: "tinkercad circuits tutorial electric circuit basics ohm law",
       hw: ["Uyingizdagi elektr bilan ishlaydigan 5 ta maishiy texnikani yozing va ularning quvvat manbaini (tarmoq 220V yoki batareya) belgilang."]
     },
@@ -139,7 +139,7 @@ window.QOLLANMA.grades[6] = {
         { e: "🛡️", h: "Rezistor — kichik qahramon", p: "Rezistor ustidagi rangli chiziqlar (kodlar) uning qarshiligini bildiradi. Qizil-qizil-jigarrang = 220 Om. U o'zidan o'tadigan tokni jilovlab, nozik diodlarni kuyishdan asraydi.", q: "Katta rezistor qo'ysak nima bo'ladi?", a: "Tok kamayib, chiroq juda xira yonadi." }
       ],
       prog: [{ t: "LED ulanish zanjiri", b: ["y:🔋 Quvvat (+)", "b:🛑 Rezistor 220 Om", "g:💡 LED Anod (+)", "b:💡 LED Katod (-)", "y:⚫ GND (Yer / -)"] }],
-      video: [["wY9kQz1B-lM", "Breadboard qanday ishlaydi? (o'zbek tilida)"], ["a68_g2IpepU", "LED va rezistor bilan ishlash"]],
+      video: [["0UisEyVN92k", "Svetodiod, RGB, maket platasi va simlar bilan tanishish (o'zbek tilida)"], ["MojSo7OtF9w", "Tinkercad: LED va breadboard (ingliz tilida)"]],
       yq: "breadboard tutorial led resistor tinkercad circuits",
       hw: ["Rangli qalamlar bilan daftaringizga LED rasmini chizing va Anod hamda Katod oyoqlarini belgilang."]
     },
@@ -196,7 +196,7 @@ window.QOLLANMA.grades[6] = {
         { e: "🔌", h: "HIGH va LOW", p: "Raqamli dunyoda faqat ikkita holat bor: 1 va 0. Arduino tilida `HIGH` = 5 Volt (chiroq yondi), `LOW` = 0 Volt (chiroq o'chdi).", q: "Raqamli signal (Digital) nima?", a: "Faqat «Ha» yoki «Yo'q» (1 yoki 0) deb javob beradigan signal." }
       ],
       prog: [{ t: "Blink dasturining kodi", b: ["y:⚙️ void setup()", "b:pinMode(13, OUTPUT);", "o:🔁 void loop()", "b:digitalWrite(13, HIGH);", "r:⏳ delay(1000);", "b:digitalWrite(13, LOW);", "r:⏳ delay(1000);"] }],
-      video: [["wY9kQz1B-lM", "Arduino darslari: 1-dars. Blink"], ["a68_g2IpepU", "Arduino Uno bilan tanishuv va birinchi kod"]],
+      video: [["iSo3m75H-n8", "Arduino LED miltillatish: birinchi loyiha (o'zbek tilida)"], ["yyG0koj9nNY", "Tinkercad: Arduino bilan Blink (ingliz tilida)"]],
       yq: "arduino uno blink tutorial tinkercad circuits for kids",
       hw: ["Daftaringizga `delay(500)` va `delay(2000)` da chiroq qanday miltillashini tushuntirib yozing."]
     },
@@ -255,7 +255,7 @@ window.QOLLANMA.grades[6] = {
         { e: "🏙️", h: "Aqlli shahar (Smart City)", p: "Zamonaviy aqlli svetoforlar datchiklar bilan jihozlangan: qaysi tomonda mashina ko'p bo'lsa, o'sha tomonga yashil chiroqni uzoqroq yoqib turadi.", q: "Kelajakda biz ham shunday aqlli svetofor yasaymizmi?", a: "Albatta, 8-darsda tugmali svetofor yasaymiz!" }
       ],
       prog: [{ t: "Svetofor sikli", b: ["y:⚙️ pinMode(12, 11, 10, OUTPUT);", "o:🔁 Qizil yonsin (12 HIGH)", "r:⏳ delay(3000);", "b:Sariq yonsin (11 HIGH)", "r:⏳ delay(1000);", "b:Yashil yonsin (10 HIGH)", "r:⏳ delay(3000);"] }],
-      video: [["wY9kQz1B-lM", "Arduino svetofor loyihasi"], ["a68_g2IpepU", "Tinkercad Circuits: Traffic Light Project"]],
+      video: [["-OfUKGcCmnc", "Arduino bilan svetofor yasaymiz, 2-dars (o'zbek tilida)"], ["lk3nuIlBBnU", "Tinkercad: Arduino svetofor"]],
       yq: "arduino traffic light project tutorial tinkercad circuits",
       hw: ["Uyingiz yaqinidagi chorrahadagi svetoforni kuzating: chiroqlar necha soniyadan almashadi? Daftarga yozib keling."]
     },
@@ -313,7 +313,7 @@ window.QOLLANMA.grades[6] = {
         { e: "💡", h: "INPUT_PULLUP — muhandislar ayyorligi", p: "Arduino mikrosxemasining ichida tayyor rezistorlar yashiringan! Agar kodda `pinMode(2, INPUT_PULLUP)` deb yozsak, tashqaridan ortiqcha rezistor qo'yish shart emas.", q: "Bu nima uchun qulay?", a: "Sxemani ortiqcha sim va detallardan tozalaydi." }
       ],
       prog: [{ t: "Tugma o'qish va qaror qabul qilish", b: ["y:⚙️ pinMode(2, INPUT); pinMode(13, OUTPUT);", "o:🔁 int x = digitalRead(2);", "g:❓ Agar (x == HIGH)", "b:💡 digitalWrite(13, HIGH); // Yoqish", "g:❗ Aks holda", "b:⚫ digitalWrite(13, LOW);  // O'chirish"] }],
-      video: [["wY9kQz1B-lM", "Arduino darslari: Tugma bilan ishlash"], ["a68_g2IpepU", "Tinkercad Circuits: Button and DigitalRead"]],
+      video: [["DjWcjzIvS40", "Arduino: tugma yordamida diodni yoqish, 2-dars (o'zbek tilida)"], ["PC15jBx2UxI", "Tinkercad: tugma va raqamli kirish (ingliz tilida)"]],
       yq: "arduino button digitalread tutorial pull down resistor tinkercad",
       hw: ["Uyingizda tugma bilan ishlaydigan 5 ta asbobni toping (masalan: eshik qo'ng'irog'i, mikrotolqinli pech tugmasi...)."]
     },
@@ -370,7 +370,7 @@ window.QOLLANMA.grades[6] = {
         { e: "🛡️", h: "Xavfsizlik tizimlari", p: "Bunday o'zgaruvchilar sanoatda «Favqulodda to'xtatish» (Emergency Stop) tizimlarida ishlatiladi: bitta bosish butun liniyani to'xtatadi va qayta bosilmaguncha yoqilmaydi.", q: "O'yinchog'ingizda shunday tugma bormi?", a: "Ha, pultlarda va o'yinchoq robotlarda." }
       ],
       prog: [{ t: "Trigger (Toggle) mexanikasi", b: ["y:🔘 Tugma bosildimi?", "g:❗ chiroq = !chiroq (teskarisi)", "b:💡 digitalWrite(13, chiroq)", "r:⏳ delay(300); // Debounce", "o:🔁 Keyingi bosishga tayyor"] }],
-      video: [["wY9kQz1B-lM", "Arduino button toggle push on push off"], ["a68_g2IpepU", "Arduino tugma bilan chiroqni saqlab yoqish"]],
+      video: [["jYOYgU2vlSE", "Arduino: tugma drebezgi (debounce) (ingliz tilida)"], ["TFf7zkDjERk", "Tugma drebezgi va ish rejimlari (ESP32 misolida, ingliz tilida)"]],
       yq: "arduino button toggle push on push off tutorial debounce",
       hw: ["Uyingizdagi qaysi jihozlar bitta tugma bilan yoqilib-o'chishini tekshiring va daftarga yozing."]
     },
@@ -426,7 +426,7 @@ window.QOLLANMA.grades[6] = {
         { e: "🚨", h: "Xavfsizlik signallari", p: "Yong'in datchiklari, avtomobil orqaga yurgandagi signal, bankomat tugmalarining ovozi — barchasida xuddi shu pyezo-buzzerlar xizmat qiladi.", q: "Nega oddiy dinamik emas, pyezo ishlatiladi?", a: "Chunki u juda ixcham, arzon va kam tok sarflaydi." }
       ],
       prog: [{ t: "Sirena ovozi kodi", b: ["y:🔊 tone(8, 800); // Baland", "r:⏳ delay(300);", "y:🔉 tone(8, 500); // Past", "r:⏳ delay(300);", "o:🔁 Takrorlash", "b:🔇 noTone(8); // O'chirish"] }],
-      video: [["wY9kQz1B-lM", "Arduino Piezo buzzer tone tutorial"], ["a68_g2IpepU", "Arduino bilan musiqa chalish"]],
+      video: [["XKrLQmFJ8ts", "Arduino bilan musiqa: buzzer va notalar (o'zbek tilida)"], ["RDOwKRBpEZY", "Arduino: tone() va noTone() funksiyalari (ingliz tilida)"]],
       yq: "arduino piezo buzzer tone notone tutorial tinkercad",
       hw: ["Daftaringizga «Do, Re, Mi, Fa, Sol, Lya, Si» notalarining chastotalarini topib, jadval qilib yozib keling."]
     },
@@ -485,7 +485,7 @@ window.QOLLANMA.grades[6] = {
         { e: "🌟", h: "Insonlarga foyda keltiruvchi texnologiya", p: "Texnologiya va robototexnikaning bosh maqsadi — insonlar hayotini qulayroq va xavfsizroq qilishdir. Yaxshi muhandis har doim odamlar ehtiyojini o'ylaydi.", q: "Siz qanday aqlli qurilma ixtiro qilishni xohlaysiz?", a: "O'quvchilarning orzulari va g'oyalari." }
       ],
       prog: [{ t: "Aqlli svetofor boshqaruvi", b: ["y:🚗 Mashinaga: Yashil, Piyodaga: Qizil", "o:🔘 if (digitalRead(tugma) == HIGH)", "b:⚠️ Mashinaga: Sariq (2s)", "b:🛑 Mashinaga: Qizil, Piyodaga: Yashil", "r:🔊 Buzzer: bip-bip-bip (5s)", "o:🔁 Tinch holatga qaytish"] }],
-      video: [["wY9kQz1B-lM", "Arduino Smart Pedestrian Traffic Light Project"], ["a68_g2IpepU", "Tugmali va buzzerli svetofor loyihasi"]],
+      video: [["bjuP3_MXDp4", "Piyoda svetofori: holatlar mashinasi, 30-dars (o'zbek tilida)"], ["PYgPImkcu-Q", "Arduino: piyoda tugmali svetofor (ingliz tilida)"]],
       yq: "arduino smart pedestrian traffic light with buzzer and push button",
       hw: ["Uyingiz atrofidagi piyodalar o'tish joylarini tekshiring: u yerda tugmali svetofor bormi? Kamchiliklarini daftarga yozing."]
     }

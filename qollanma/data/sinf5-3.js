@@ -51,7 +51,7 @@ window.QOLLANMA.grades[5].lessons.push(
       { e: "🔩", h: "M3 standarti", p: "Dunyo bo'ylab barcha kompyuterlar, 3D printerlar va robotlarda eng ko'p ishlatiladigan bolt — 3 mm li M3 vintlaridir. Bugun siz yasagan teshiklar aynan shu xalqaro standartga mos keladi.", q: "Uyda M3 bolt ko'rganmisiz?", a: "Kompyuter korpusining orqasida ko'rish mumkin." }
     ],
     prog: [{ t: "Arduino uyasi o'lchamlari", b: ["y:📦 Asos quti: 82×60×15 mm", "o:🕳️ Ichki bo'shliq: 76×54 mm", "b:🕳️ USB tirqishi: 12×11 mm", "g:🏛️ 4 ta 3 mm li ustunchalar", "p:🔗 Group: himoyalangan korpus!"] }],
-    video: [["wY9kQz1B-lM", "Tinkercad Arduino Uno Enclosure Box Tutorial"], ["a68_g2IpepU", "Arduino uchun 3D korpus yasash"]],
+    video: [["i5TSe1QAH68", "Tinkercad: Arduino Uno uchun 3D korpus"], ["H3e4EequGFY", "Tinkercad: elektronika loyihasi uchun quti (ingliz tilida)"]],
     yq: "tinkercad arduino uno enclosure box case tutorial 3d print",
     hw: ["Daftaringizga Arduino platasi va uning 4 ta burchak teshiklari chizmasini chizing."]
   },
@@ -106,7 +106,7 @@ window.QOLLANMA.grades[5].lessons.push(
       { e: "🚪", h: "Avtomat to'siqlar", p: "Bozorlarda yoki metro bekatlaridagi turniketlar aynan shunday servomotorlar bilan ishlaydi: chipta tekkanda darvoza ochiladi va odam o'tgach yopiladi.", q: "Turniketni ochish uchun qanday datchik kerak?", a: "Karta o'quvchi yoki masofa sensori." }
     ],
     prog: [{ t: "Servomotor blokli kodi", b: ["y:▶ Boshlash", "o:🔁 Doim [", "g:❓ Agar <tugma == 1> bo'lsa", "b:🚀 rotate servo [9] to [90] deg", "g:❗ Aks holda", "b:🛑 rotate servo [9] to [0] deg", "o:]"] }],
-    video: [["wY9kQz1B-lM", "Tinkercad Circuits Servo Motor Block Coding"], ["a68_g2IpepU", "Arduino servomotor bloklar bilan boshqarish"]],
+    video: [["2BJIO7Skon4", "Servomotorni Arduino orqali boshqarish (o'zbek tilida)"], ["CGfTiGeqmw0", "Tinkercad: Arduino va servomotor (ingliz tilida)"]],
     yq: "tinkercad circuits servo motor block coding tutorial for kids",
     hw: ["Daftaringizga transportir burchaklarini (0°, 45°, 90°, 180°) va servomotor yelkamasining o'sha burchakdagi holatini chizing."]
   },
@@ -162,7 +162,7 @@ window.QOLLANMA.grades[5].lessons.push(
       { e: "🚘", h: "Haydovchisiz avtomobillar (Avtopilot)", p: "Kelajak mashinalari inson boshqaruvsiz o'zi harakatlanadi. Ular atrofidagi piyodalar va boshqa mashinalarni masofa datchiklari orqali kuzatib boradi.", q: "Ular qanday datchiklar ishlatadi?", a: "Ultratovush, radar, lidar va kameralarni." }
     ],
     prog: [{ t: "Masofa radari kodi", b: ["o:🔁 Doim [", "s:📏 masofa = read ultrasonic pin 7, 6 in cm", "g:❓ Agar <masofa < 20> bo'lsa", "b:🚨 set pin [13] to HIGH // Xavf", "r:🔊 play speaker on pin [8] with tone [C4]", "g:❗ Aks holda", "b:⚫ set pin [13] to LOW // Ochiq yo'l", "o:]"] }],
-    video: [["wY9kQz1B-lM", "Tinkercad Circuits Ultrasonic Sensor Block Coding"], ["a68_g2IpepU", "Arduino masofa datchigi bloklarda"]],
+    video: [["StT7POkKSws", "Ultratovush datchigi: Arduino va Tinkercad, 24-dars (o'zbek tilida)"], ["dgQuT0zOOpc", "Tinkercad: ultratovush datchigini Arduino'ga ulash (ingliz tilida)"]],
     yq: "tinkercad circuits ultrasonic distance sensor block coding tutorial",
     hw: ["Xonangizdagi buyumlar orasidagi masofalarni o'lchov tasmasi bilan o'lchang: 20 sm masofa qanchalik yaqin ekanini tasavvur qiling."]
   },
@@ -219,7 +219,7 @@ window.QOLLANMA.grades[5].lessons.push(
       { e: "🔋", h: "Energiyani tejash", p: "Agar robotning chiroqlari kunduzi ham yonib yursa, batareyasi tez o'tirib qoladi. Avtomat datchik esa batareya quvvatini ikki barobar tejaydi.", q: "Tejamkorlik robot uchun muhimmi?", a: "Albatta, u uzoqroq xizmat qiladi." }
     ],
     prog: [{ t: "Avto-fara blokli kodi", b: ["o:🔁 Doim [", "s:☀️ nur = read analog pin [A0]", "g:❓ Agar <nur < 500> bo'lsa", "b:💡 set pin [12] to HIGH // Fara 1", "b:💡 set pin [13] to HIGH // Fara 2", "g:❗ Aks holda", "b:⚫ set pin [12, 13] to LOW", "o:]"] }],
-    video: [["wY9kQz1B-lM", "Tinkercad Circuits Photoresistor Block Coding"], ["a68_g2IpepU", "Arduino fotorezistor bilan avtomatik fara"]],
+    video: [["ja22vdK4w1g", "Arduino fotorezistor: tungi chiroq (o'zbek tilida)"], ["ZdXjdPmnxKY", "Tinkercad bloklari: avtomatik ko'cha chirog'i, LDR (ingliz tilida)"]],
     yq: "tinkercad circuits photoresistor automatic headlights block coding tutorial",
     hw: ["Daftaringizga avtomatik farali robot rasmini chizing va fotorezistor qayerga o'rnatilishini ko'rsating."]
   },
@@ -272,7 +272,7 @@ window.QOLLANMA.grades[5].lessons.push(
       { e: "🚀", h: "6-sinfga tayyorgarlik", p: "Keyingi yilda siz xuddi shu bilimlaringiz bilan haqiqiy matnli C++ dasturlarini yoza olasiz va ekranga qaramay buyruqlarni yoddan terishni boshlaysiz!", q: "O'zingizga ishonasizmi?", a: "Ha, bloklar orqali mantiqni to'liq tushunib oldim!" }
     ],
     prog: [{ t: "Blokdan C++ ga ko'prik", b: ["y:🧩 Blok: set pin [13] to HIGH", "b:💻 C++: digitalWrite(13, HIGH);", "y:🧩 Blok: wait 1 secs", "r:💻 C++: delay(1000);", "p:🚀 Siz C++ tilini tushunyapsiz!"] }],
-    video: [["wY9kQz1B-lM", "Tinkercad Blocks to C++ Text Tutorial"], ["a68_g2IpepU", "Arduino bloklardan C++ kodiga o'tish"]],
+    video: [["3SuX9rbUMk0", "Tinkercad: bloklar bilan Arduino C++ (ingliz tilida)"], ["PxGNnoLXgcQ", "Tinkercad: Arduino'ni bloklar bilan dasturlash va simulyatsiya (ingliz tilida)"]],
     yq: "tinkercad circuits blocks to text c++ arduino tutorial transition",
     hw: ["Daftaringizga 3 ta sevimli blokingizni va uning yoniga C++ dagi yozilishini chiroyli qilib ko'chirib yozing."]
   },
@@ -324,7 +324,7 @@ window.QOLLANMA.grades[5].lessons.push(
       { e: "🤝", h: "Fikr almashish kuchi", p: "Do'stingizga g'oyangizni aytib berganingizda, u «Bunga chiroq ham qo'shsa zo'r bo'lardi!» deb ajoyib maslahat berishi mumkin. Jamoa bilan ishlash ixtironi ikki barobar kuchaytiradi.", q: "Do'stingiz maslahat bersa xafa bo'lasizmi?", a: "Yo'q, xursand bo'lib loyihamni yaxshilayman!" }
     ],
     prog: [{ t: "Ixtiro pasporti", b: ["y:💡 G'oya va nom", "b:📐 3D korpus chizmasi", "o:🔌 Elektronika va pinlar", "g:🧩 Blokli algoritm", "p:🚀 Amalga oshirishga tayyor!"] }],
-    video: [["wY9kQz1B-lM", "How to Design a STEM Robotics Project"], ["a68_g2IpepU", "Yosh ixtirochilar loyiha rejalashtirish"]],
+    video: [["FHaoWgTOKf4", "Muhandislik loyihalash sikli: 5 qadam (o'zbek tilida)"], ["fxJWin195kU", "Crash Course Kids: muhandislik jarayoni (ingliz tilida)"]],
     yq: "stem robotics project design engineering process for kids",
     hw: ["Loyihangizning to'liq chiroyli rasmini rangli qalamlar bilan chizib, taqdimotga tayyorlab keling."]
   },
@@ -377,7 +377,7 @@ window.QOLLANMA.grades[5].lessons.push(
       { e: "🌟", h: "Ertangi bayramga tayyormiz!", p: "Loyihangiz tayyor. Ertaga barcha sinfdoshlar, ustozlar oldida o'z ishingizni namoyish qilasiz va faxr bilan sertifikat olasiz!", q: "Taqdimotga tayyormisiz?", a: "Ha, tayyorman!" }
     ],
     prog: [{ t: "Debugging va sinov", b: ["y:▶ Simulyatsiyani yoq", "o:👀 Natijani kuzat", "g:🔍 Xato blokni to'g'rila", "b:💡 Qayta sina", "p:🎉 Loyiha 100% tayyor!"] }],
-    video: [["wY9kQz1B-lM", "Tinkercad Circuits Testing and Debugging Tutorial"], ["a68_g2IpepU", "Arduino loyihalarini sozlash va sinash"]],
+    video: [["inX1c2Bhifc", "Tinkercad: simulyatsiya, kod va xatolarni topish (ingliz tilida)"], ["cZ0LObhTQiQ", "DigiKey: Arduino xatolari va ularni tuzatish (ingliz tilida)"]],
     yq: "tinkercad circuits testing debugging block coding tutorial for kids",
     hw: ["Taqdimot uchun 2 daqiqalik nutq tayyorlang: «Mening loyiham nima uchun foydali va u qanday ishlaydi?»"]
   },
@@ -431,7 +431,7 @@ window.QOLLANMA.grades[5].lessons.push(
       { e: "⚡", h: "Oldinda 6-sinf va C++ dasturlash!", p: "Keyingi sinfda biz bloklar bilan xayrlashib, xuddi professional dasturchilar kabi haqiqiy C++ tilida matnli kod yozamiz va murakkab harorat, harakat datchiklari, LCD displeylarni o'rganamiz!", q: "Kelajakka tayyormisiz?", a: "Ha, tayyormiz, olg'a!" }
     ],
     prog: [{ t: "5-sinf yutug'i", b: ["y:💡 Fikr va qoralama", "b:📐 3D korpus dizayni", "o:🧩 Blokli Arduino sxemasi", "g:🧪 Sinov va xatolarni tuzatish", "p:🏆 Muvaffaqiyatli taqdimot va sertifikat!"] }],
-    video: [["wY9kQz1B-lM", "Kids Tinkercad Arduino Demo Day Projects"], ["a68_g2IpepU", "Yosh robototexniklar loyihalari ko'rgazmasi"]],
+    video: [["kKsGonHl0GE", "NASA JPL: ilmiy ko'rgazma loyihasi qanday tayyorlanadi (ingliz tilida)"], ["lgiVQ6u-dSg", "Muvaffaqiyatli ilmiy ko'rgazma uchun maslahatlar (ingliz tilida)"]],
     yq: "kids tinkercad arduino science fair project exhibition presentation demo day",
     hw: ["O'z sertifikatingizni xonangizga iling va 6-sinfda qanday yangi robot loyihalarini yaratmoqchi ekaningizni orzu qiling!"]
   }

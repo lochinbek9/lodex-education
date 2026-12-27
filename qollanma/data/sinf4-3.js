@@ -53,7 +53,7 @@ window.QOLLANMA.grades[4].lessons.push(
       { e: "🌟", h: "Cheksiz ijod", p: "Endi siz internetdan tayyor rasm qidirishingiz shart emas. Xohlagan qahramoningizni Tinkercad'da loyihalang va uni o'zingizning Scratch o'yiningizga olib kiring!", q: "Qanday qahramon yasashni orzu qilasiz?", a: "O'zga sayyoralik robot, poyga mashinasi yoki qush." }
     ],
     prog: [{ t: "3D modelni Scratch'ga olib kirish", b: ["y:📐 Tinkercad'da modelni tayyorla", "b:📸 Rasm (skrinshot) qilib saqla", "o:📥 Scratch'ga «Upload Sprite» qil", "g:🎯 Kostyumni markazga to'g'irla", "p:🎮 Silliq harakat kodini yoz!"] }],
-    video: [["wY9kQz1B-lM", "How to make 3D Sprites for Scratch"], ["AKUtkYZTUfo", "Tinkercad modelini Scratch'ga sprayt qilish"]],
+    video: [["EER83wPt6vA", "Tinkercad modelini PNG rasm qilib saqlash (ingliz tilida)"], ["alh5UTV11GI", "Scratch'ga rasmni sprayt qilib yuklash (ingliz tilida)"]],
     yq: "tinkercad model to scratch sprite tutorial",
     hw: ["Daftaringizga o'z 3D qahramoningizni 3 xil burchakdan (oldi, yoni, tepasi) tasvirlab chizing."]
   },
@@ -109,7 +109,7 @@ window.QOLLANMA.grades[4].lessons.push(
       { e: "👁️", h: "Optik illyuziyalar", p: "Miyamiz kattalashayotgan shaklni ko'rib, darhol «u menga qarab uchib kelyapti!» deb qaror qiladi. Dasturlash — bu inson his-tuyg'ulari va miyasini tushunish demakdir.", q: "Qo'rqinchli o'yinlarda bu qanday ishlaydi?", a: "To'satdan katta bo'lib ekranga sakrab chiqish orqali." }
     ],
     prog: [{ t: "Psevdo-3D chuqurlik kodi", b: ["y:👥 Klon boshlanganda", "b:x: 0 y: 0 ga bor", "p:o'lchamni 5 % qil", "p:ko'rin", "o:🔁 30 marta [", "b:5 qadam yur", "p:o'lchamni 5 ga o'zgartir", "o:]", "o:bu klonni o'chir"] }],
-    video: [["wz5qGqZ7u88", "Scratch 3D Illusion Tutorial"], ["2e3Z2N_Cj3g", "Scratch'da 3D chuqurlik effekti"]],
+    video: [["vaIWPCbgbSc", "Scratch'da 3D pol (chuqurlik) loyihasi (ingliz tilida)"], ["oQL45lXRFUA", "Scratch: parallaks orqali chuqurlik effekti (ingliz tilida)"]],
     yq: "scratch pseudo 3d illusion tutorial perspective",
     hw: ["Daftaringizga bitta uzoqlashuvchi yo'l chizing: yaqindagi daraxt katta, uzoqdagi daraxt kichik bo'lsin."]
   },
@@ -164,7 +164,7 @@ window.QOLLANMA.grades[4].lessons.push(
       { e: "👟", h: "Oyoq tovushlari", p: "Animatsiya tovush bilan birlashganda mo''jiza yuz beradi. Har safar oyoq yerga tekkanda chiqadigan qisqa «tup-tup» tovushi o'yinga haqiqiy hayot bag'ishlaydi.", q: "Tovush qaysi blok bilan qo'yiladi?", a: "«start sound» bloki orqali." }
     ],
     prog: [{ t: "Silliq yugurish animatsiyasi", b: ["y:▶ Bayroq bosilganda", "o:🔁 Doim [", "o:Agar", "s:o'ng strelka bosilsa", "b:x ni 6 ga o'zgartir", "p:keyingi kostyum", "o:⏳ 0.1 soniya kut", "o:Aks holda", "p:kostyumni (1-turish) ga o'zgartir", "o:]"] }],
-    video: [["r_dY3nNqFzA", "Scratch Character Animation Tutorial"], ["T_8wM6V2b7w", "Scratch'da yurish animatsiyasi"]],
+    video: [["QJ9lG7Sz4sM", "Scratch: personajga kostyum berish, 3-dars (o'zbek tilida)"], ["n_y5eFnZBWM", "Scratch: yurish va sakrash animatsiyasi (ingliz tilida)"]],
     yq: "scratch walk animation next costume smooth tutorial",
     hw: ["Daftaringizning burchagiga 5 ta varaqqa to'pning pastga tushib qayta sakrashi rasmini chizing va tez varaqlab jonlantiring."]
   },
@@ -219,7 +219,7 @@ window.QOLLANMA.grades[4].lessons.push(
       { e: "🚀", h: "Kosmosda 3D bosma", p: "Xalqaro kosmik stansiyadagi (XKS) kosmonavtlar yerga buyurtma bermaydilar: kerakli gayka yoki kalit buzilsa, yer yuborgan 3D faylni kosmosning o'zida printerda chiqarib oladilar!", q: "Kelajakda Marsda uylarni qanday qurishadi?", a: "Ulkan 3D printerlar Mars tuprog'idan uylar bosib chiqaradi." }
     ],
     prog: [{ t: "3D bosma texnologik zanjiri", b: ["y:📐 Tinkercad: Dizayn tayyor", "b:💾 Export: .STL fayl", "o:🔪 Slicer: Qatlamlarga bo'lish (0.2 mm)", "g:🧵 Infill: 20% asalari ini", "p:🖨️ 3D Print: Qatlam-qatlam bosish!"] }],
-    video: [["wY9kQz1B-lM", "How 3D Printers Work for Kids"], ["a68_g2IpepU", "3D printer qanday ishlaydi?"]],
+    video: [["HY7w9vhTYzM", "3D printerlar qanday ishlaydi? (Edukids, o'zbek tilida)"], ["HlvK6DLwCz4", "Nat Geo Kids: 3D printer qanday ishlaydi (ingliz tilida)"]],
     yq: "how 3d printing works for kids tutorial",
     hw: ["Agar sizda 3D printer bo'lsa, o'zingiz va uyingiz uchun eng birinchi qanday 3 ta narsa chiqarardingiz? Yozib keling."]
   },
@@ -270,7 +270,7 @@ window.QOLLANMA.grades[4].lessons.push(
       { e: "🤝", h: "Halol o'yin — sport ruhi", p: "O'yin dasturchisi har doim halol qoidalar yaratishi shart. Hech bir tomon nohaq ustunlikka ega bo'lmasligi kerak.", q: "Agar do'stingiz yutqazsa nima deysiz?", a: "«Ajoyib o'yin bo'ldi, yana bir marta o'ynaymiz!»" }
     ],
     prog: [{ t: "2 kishilik boshqaruv", b: ["y:▶ Bayroq bosilganda", "b:1-mashina: x: -200 y: 50", "b:2-mashina: x: -200 y: -50", "o:🔁 Doim [", "o:Agar W/A/S/D bosilsa: 1-mashina yursin", "o:Agar Strelkalar bosilsa: 2-mashina yursin", "o:Agar finishga tegsa: «G'alaba!» de va to'xtat", "o:]"] }],
-    video: [["wz5qGqZ7u88", "Scratch 2 Player Game Tutorial"], ["2e3Z2N_Cj3g", "Scratch'da 2 kishilik poyga o'yini"]],
+    video: [["n0xnPV6iMyY", "Scratch: 2 kishilik poyga, WASD va strelkalar (ingliz tilida)"], ["GFwjqx3aQ8g", "Scratch: 2 kishilik otishma o'yini (ingliz tilida)"]],
     yq: "scratch 2 player game wasd arrow keys tutorial",
     hw: ["Do'stingiz bilan birga o'ynash uchun yangi o'yin qoidasini o'ylab toping va shartlarini yozing."]
   },
@@ -324,7 +324,7 @@ window.QOLLANMA.grades[4].lessons.push(
       { e: "🚀", h: "Kichik qadamlar — katta g'alaba", p: "Bitta katta ishni bir necha kichik bo'laklarga bo'lib bajarish har doim oson. Bugun reja tuzamiz, keyingi darsda kodini yozamiz va ko'rgazmada namoyish qilamiz!", q: "Rejangizni amalga oshirishga tayyormisiz?", a: "Ha, tayyormiz!" }
     ],
     prog: [{ t: "Loyiha arxitekturasi rejasi", b: ["y:📝 G'oya va ssenariy", "b:🎨 Spraytlar va fonlar", "o:⚙️ Asosiy harakat va mexanika", "g:🏆 Ball, jon va finish sharti", "p:🧪 Sinov va takomillashtirish!"] }],
-    video: [["wY9kQz1B-lM", "How to Plan a Scratch Game"], ["a68_g2IpepU", "O'yin loyihasini rejalashtirish"]],
+    video: [["8D65_pYsrgk", "Scratch o'yinini loyihalash darsi (ingliz tilida)"], ["zAcwouPol9c", "Scratch dasturida o'yin yasaymiz, 3-dars (o'zbek tilida, g'oya uchun)"]],
     yq: "how to plan and design a scratch game for kids",
     hw: ["Loyihangiz uchun qog'ozda to'liq rangli sarlavha (muqova) rasmini chizib keling."]
   },
@@ -377,7 +377,7 @@ window.QOLLANMA.grades[4].lessons.push(
       { e: "🎮", h: "Playtesting san'ati", p: "Dunyodagi eng zo'r o'yinlar ham yuzlab sinovchilardan (testerlardan) o'tadi. O'yinchilar qayerda qiynalyapti, qayeri juda oson — bularning hammasi kuzatilib, yaxshilanadi.", q: "O'yiningizni kim birinchi bo'lib o'ynashini xohlaysiz?", a: "Ota-onam va eng yaqin do'stlarim." }
     ],
     prog: [{ t: "Debugging va sinov algoritmi", b: ["y:▶ Dasturni ishga tushir", "o:👀 Natijani kuzat", "g:🔍 Xato blokni top", "b:✏️ O'zgartir va to'g'rila", "p:🎉 Qayta sina — ishlayapti!"] }],
-    video: [["wY9kQz1B-lM", "Scratch Debugging: How to Fix Bugs"], ["AKUtkYZTUfo", "Scratch'da xatolarni topish va tuzatish"]],
+    video: [["rSkClQsM9iM", "Scratch kodi nega ishlamaydi va qanday tuzatiladi (ingliz tilida)"], ["XPHuYWmvk3A", "Scratch'da xatolarni topish mashg'uloti (ingliz tilida)"]],
     yq: "scratch debugging how to fix bugs tutorial",
     hw: ["Loyihangizga yakuniy pardoz bering: tovushlar, qiziqarli xabarlar va ranglar qo'shing."]
   },
@@ -429,7 +429,7 @@ window.QOLLANMA.grades[4].lessons.push(
       { e: "⚡", h: "Oldinda 5-sinf va Arduino kutmoqda!", p: "Keyingi sinfda biz kompyuter ekranidan chiqib, haqiqiy mikrokontrollerlar, chiroqlar (LED), tugmalar, dvigatellar va Arduino platasi bilan jonli sxemalar yasaymiz. Sarguzasht endi boshlanmoqda!", q: "Arduino'da birinchi nima yasashni xohlaysiz?", a: "Aqlli svetofor yoki robot mashina." }
     ],
     prog: [{ t: "Yillik yutuqlar formulasi", b: ["y:💡 Fikr va qoralama", "b:🧱 Scratch algoritmlari", "o:📐 Tinkercad 3D modellari", "g:🧪 Sinov va xatolarni tuzatish", "p:🏆 Muvaffaqiyatli taqdimot va sertifikat!"] }],
-    video: [["wz5qGqZ7u88", "Kids Coding Demo Day Presentations"], ["2e3Z2N_Cj3g", "Bolalar loyihalari ko'rgazmasi"]],
+    video: [["qozj78W2v5U", "Scratch loyihasini ulashish va studiyaga qo'shish (ingliz tilida)"], ["8IbheB2-ixM", "Bolalardan taqdimot qilish sirlari, 1-qism (ingliz tilida)"]],
     yq: "kids scratch tinkercad demo day project presentation",
     hw: ["O'z sertifikatingizni xonangizning ko'rinarli joyiga ilib qo'ying va yozgi ta'tilda yangi o'yin g'oyalarini to'plang!"]
   }

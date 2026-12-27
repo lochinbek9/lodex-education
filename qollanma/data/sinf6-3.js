@@ -61,7 +61,7 @@ window.QOLLANMA.grades[6].lessons.push(
       { e: "💻", h: "HEX va RGB kodlari", p: "Web-dasturlashda va grafikada ranglar `#FF0000` (Qizil) yoki `rgb(255, 0, 0)` kabi yoziladi. Arduino dasturchisi bu kodlarni to'g'ridan-to'g'ri diodlarga yuboradi.", q: "Qora rang qanday bo'ladi?", a: "Barcha ranglar 0 bo'lganda (0, 0, 0) — ya'ni chiroq o'chiq." }
     ],
     prog: [{ t: "RGB ranglar palitrasi", b: ["y:⚙️ pinMode(11, 10, 9, OUTPUT);", "b:🔴 analogWrite(11, 255); // Red", "g:🟢 analogWrite(10, 255); // Green", "b:🔵 analogWrite(9, 0);    // Blue", "r:⏳ delay(1000); // Sariq!", "p:🎨 Yangi rangni tanla"] }],
-    video: [["wY9kQz1B-lM", "Arduino RGB LED tutorial"], ["a68_g2IpepU", "Tinkercad Circuits: RGB LED ranglar aralashtirish"]],
+    video: [["ed0k_AglJKc", "Arduino RGB LED: ranglar olami, 9-dars (o'zbek tilida)"], ["DeG72gVNNXc", "Tinkercad: RGB LED ranglarini aralashtirish"]],
     yq: "arduino rgb led color mixing tutorial pwm tinkercad",
     hw: ["Daftaringizga o'zingiz yoqtirgan 3 ta rangning (masalan: pushti, zangori, olovrang) RGB nisbatlarini taxminan yozib keling."]
   },
@@ -127,7 +127,7 @@ window.QOLLANMA.grades[6].lessons.push(
       { e: "🐱", h: "Mushuklar va xato signallar", p: "Uy hayvonlari ham issiqlik taratadi. Shuning uchun professional signalizatsiyalarda datchik kichik hayvonlarga (masalan: 10 kg gacha) e'tibor bermaydigan qilib filtrlanadi.", q: "Robotlar hayvonni odamdan ajrata oladimi?", a: "Ha, vazni va haroratiga qarab." }
     ],
     prog: [{ t: "PIR signalizatsiyasi kodi", b: ["y:⚙️ pinMode(2, INPUT); pinMode(13, OUTPUT);", "o:🔁 int h = digitalRead(2);", "g:❓ Agar (h == HIGH) {", "b:🚨 digitalWrite(13, HIGH);", "r:🔊 tone(8, 1000);", "g:❗ } else {", "b:⚫ digitalWrite(13, LOW);", "b:🔇 noTone(8);", "g:❗ }"] }],
-    video: [["wY9kQz1B-lM", "Arduino PIR motion sensor tutorial"], ["a68_g2IpepU", "Tinkercad Circuits: PIR harakat datchigi"]],
+    video: [["Y0sHjAEQWx0", "Uy signalizatsiyasi: PIR harakat sensori, 20-dars (o'zbek tilida)"], ["MHKjwBnZPD0", "Tinkercad: PIR harakat detektori"]],
     yq: "arduino pir motion sensor burglar alarm tutorial tinkercad",
     hw: ["Uyingizdagi yoki do'kondagi harakat datchiklarini ko'zdan kechiring va ularning qayerga o'rnatilganini daftarga yozing."]
   },
@@ -182,7 +182,7 @@ window.QOLLANMA.grades[6].lessons.push(
       { e: "🔌", h: "I2C moduli — simlarni tejash", p: "Oddiy LCD ekranga 16 ta sim kerak bo'ladi. Lekin zamonaviy I2C moduli yordamida bu simlar soni atigi 4 taga (VCC, GND, SDA, SCL) tushadi! Bu robot yasashda juda qulay.", q: "SDA va SCL nima?", a: "Ma'lumotlar va soat chastotasi uzatuvchi ikkita sim." }
     ],
     prog: [{ t: "LCD ekranga ma'lumot chiqarish", b: ["y:📚 #include <LiquidCrystal.h>", "y:⚙️ lcd.begin(16, 2);", "p:📍 lcd.setCursor(0, 0);", "p:💬 lcd.print(\"Aqlli Xona\");", "p:📍 lcd.setCursor(0, 1);", "p:🔢 lcd.print(\"Harorat: 24C\");"] }],
-    video: [["wY9kQz1B-lM", "Arduino LCD 16x2 displey darsi"], ["a68_g2IpepU", "Tinkercad Circuits: LCD 16x2 tutorial"]],
+    video: [["gMkLHIcpDXY", "LCD 1602 displeyni Arduino orqali boshqarish (o'zbek tilida)"], ["bvpJuR0idzo", "Tinkercad: 16x2 LCD asoslari (ingliz tilida)"]],
     yq: "arduino lcd 16x2 display tutorial liquidcrystal tinkercad",
     hw: ["Daftaringizga 16 ustun va 2 qatordan iborat to'r chizing va uning ichiga o'z ismingiz va familiyangizni kataklarga joylab yozing."]
   },
@@ -237,7 +237,7 @@ window.QOLLANMA.grades[6].lessons.push(
       { e: "🧯", h: "Qisqa tutashuv xavfi", p: "Agar 5V simi bexosdan to'g'ridan-to'g'ri GND simiga tegib ketsa, «Qisqa tutashuv» yuz beradi. Bunda simlar qiziydi va mikrosxema kuyishi mumkin. Shuning uchun har doim sxemani tekshirib, keyin quvvat bering.", q: "Sxemani o'zgartirganda nima qilamiz?", a: "Avval USB ni uzamiz!" }
     ],
     prog: [{ t: "Arduino IDE ish jarayoni", b: ["y:💻 C++ kodini yoz", "b:✔️ Verify (Kompilyatsiya)", "o:🔌 USB & COM-portni ula", "g:➡️ Upload (Yuklash)", "p:💡 Haqiqiy plata ishga tushdi!"] }],
-    video: [["wY9kQz1B-lM", "Arduino IDE o'rnatish va birinchi yuklash"], ["a68_g2IpepU", "Arduino drayverlar va COM-port muammolarini hal qilish"]],
+    video: [["Nps1A3i6Usg", "Arduino IDE o'rnatish, Windows (o'zbek tilida)"], ["XfYs7EWW9TY", "Arduino IDE va drayverlarni o'rnatish (o'zbek tilida)"]],
     yq: "arduino ide installation first upload blink com port tutorial",
     hw: ["Kompyuteringizga rasmiy arduino.cc saytidan Arduino IDE dasturini o'rnatib ko'ring (yoki Web Editorni oching)."]
   },
@@ -294,7 +294,7 @@ window.QOLLANMA.grades[6].lessons.push(
       { e: "🔋", h: "Yashil shahar — tejamkorlik", p: "Odam yo'q xonalarda chiroq va konditsionerlar o'z-o'zidan o'chishi orqali har bir xonadon yuzlab kilovatt elektr energiyasini tejaydi.", q: "Bu tabiatni asrashga yordam beradimi?", a: "Juda katta foyda keltiradi!" }
     ],
     prog: [{ t: "Aqlli uy sikli", b: ["o:🔁 harorat = getTemp();", "o:🔁 yoruglik = getLight();", "g:❓ Agar (yoruglik < 400) -> Chiroqni yoq", "g:❓ Agar (PIR == HIGH) -> LCD: \"Xavf!\"", "p:📺 LCD: harorat va holatni ko'rsat", "r:⏳ delay(1000);"] }],
-    video: [["wY9kQz1B-lM", "Arduino Smart Home Project Tutorial"], ["a68_g2IpepU", "Tinkercad Circuits: Aqlli uy loyihasi"]],
+    video: [["EGgjMUu2LF8", "Aqlli uy (Smart home) (o'zbek tilida)"], ["0i7gKcAliiE", "Tinkercad: sensorlar bilan aqlli uy"]],
     yq: "arduino smart home project tutorial tinkercad circuits for kids",
     hw: ["O'z xonangiz uchun «Aqlli xona» loyihasi rejasini tuzing: unda qanday 3 ta avtomat funksiya bo'lishini xohlardingiz? Daftarga yozing."]
   },
@@ -348,7 +348,7 @@ window.QOLLANMA.grades[6].lessons.push(
       { e: "🚀", h: "Yosh ixtirochilar", p: "Dunyodagi ko'plab mashhur startaplar maktab partalarida o'ylab topilgan g'oyalardan boshlangan. Sizning bugungi loyihangiz ertaga katta texnologik biznesga aylanishi mumkin!", q: "Buning uchun nima kerak?", a: "Qiziqish, bilim va tinimsiz mehnat!" }
     ],
     prog: [{ t: "Muhandislik rejasi", b: ["y:💡 G'oya va maqsad", "b:📋 Komponentlar (BOM)", "o:🔌 Pinlar taqsimoti jadvali", "g:📐 Sxemotexnika chizmasi", "p:💻 Algoritm va kod rejasi!"] }],
-    video: [["wY9kQz1B-lM", "Arduino loyihalarini qanday rejalashtirish kerak?"], ["a68_g2IpepU", "Yosh ixtirochilar: Arduino Engineering Process"]],
+    video: [["x2R_kGFWAsM", "Arduino: kod yozishdan oldin blok-sxema tuzish (ingliz tilida)"], ["_-EDnEE7xjI", "Arduino loyihasini rejalash va loyihalash (ingliz tilida)"]],
     yq: "how to plan and build an arduino project engineering process for kids",
     hw: ["Loyihangizning chiroyli qoralama sxemasini rangli qalamlar bilan daftarga to'liq chizib keling."]
   },
@@ -403,7 +403,7 @@ window.QOLLANMA.grades[6].lessons.push(
       { e: "🤝", h: "Hamkorlik va yordam", p: "Sinfdoshlaringiz bilan bir-biringizning sxemangizni ko'rib, xatolarni birgalikda izlash — jamoaviy muhandislik ruhini tarbiyalaydi.", q: "Do'stingizga yordam berish o'zingizga nima beradi?", a: "O'z bilimlaringizni yanada mustahkamlaydi!" }
     ],
     prog: [{ t: "Debugging zanjiri", b: ["y:🔌 Sxemani ula", "o:🔍 Serial Monitor: datchikni ko'r", "g:✏️ Xato shartni to'g'rila", "b:💡 Qayta tekshir", "p:🎉 Tizim 100% ishlayapti!"] }],
-    video: [["wY9kQz1B-lM", "Arduino troubleshooting and common errors"], ["a68_g2IpepU", "Arduino loyihalaridagi nosozliklarni tuzatish"]],
+    video: [["cZ0LObhTQiQ", "DigiKey: Arduino xatolari va ularni tuzatish (ingliz tilida)"], ["inX1c2Bhifc", "Tinkercad: simulyatsiya, kod va xatolarni topish (ingliz tilida)"]],
     yq: "arduino troubleshooting common errors debugging tutorial tinkercad",
     hw: ["Loyihangiz taqdimoti uchun 2 daqiqalik nutq rejasini tayyorlang: loyihangiz nomi, nima qilishi va qanday qismlardan iborat ekani."]
   },
@@ -457,7 +457,7 @@ window.QOLLANMA.grades[6].lessons.push(
       { e: "⚡", h: "Oldinda 7-sinf va LEGO MINDSTORMS EV3!", p: "Keyingi sinfda biz haqiqiy avtonom mobil robotlar olamiga sho'ng'iymiz: LEGO MINDSTORMS EV3 konstruktori, giroskop va rang datchiklari, proporsional chiziq poygasi, WRO/FLL xalqaro musobaqa topshiriqlari hamda Python dasturlash tili kutmoqda!", q: "Kelajak sari tayyormisiz?", a: "Ha, tayyormiz, olg'a!" }
     ],
     prog: [{ t: "Muhandislik yutug'i", b: ["y:💡 Fikr va qoralama", "b:🔌 Sxemotexnika va datchiklar", "o:💻 C++ dasturlash kodi", "g:🧪 Debugging va xatolarni yengish", "p:🏆 Muvaffaqiyatli namoyish va sertifikat!"] }],
-    video: [["wY9kQz1B-lM", "Kids Arduino project exhibition Demo Day"], ["a68_g2IpepU", "Yosh robototexniklar loyihalar ko'rgazmasi"]],
+    video: [["0qFIiKEamHo", "NASA JPL: ilmiy ko'rgazma loyihasi, 5-qadam (ingliz tilida)"], ["cEIyV-fTQ5Y", "O'quvchilar uchun 5 ta taqdimot maslahati (ingliz tilida)"]],
     yq: "kids arduino science fair exhibition project presentation demo day",
     hw: ["O'z sertifikatingizni xonangizga iling va yozgi ta'tilda yangi robot loyihalari uchun g'oyalar kundaligini yuriting!"]
   }

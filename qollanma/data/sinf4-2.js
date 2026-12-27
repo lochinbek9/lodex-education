@@ -51,7 +51,7 @@ window.QOLLANMA.grades[4].lessons.push(
       { e: "🚀", h: "Tinkercad nima uchun qulay?", p: "U Autodesk kompaniyasi tomonidan yaratilgan bo'lib, hech qanday dastur o'rnatmasdan brauzerda ishlaydi va loyihalarni avtomatik tarzda bulutda saqlab boradi.", q: "Tinkercad'da yasalgan narsani ushlab ko'rish mumkinmi?", a: "Ha! Uni 3D printerda chiqarib, qo'lda ushlab ko'rish mumkin." }
     ],
     prog: [{ t: "Tinkercad: 3D fazoda navigatsiya zanjiri", b: ["y:🖱️ O'ng tugma: har tomondan qara", "b:🔍 G'ildirak: yaqinlashtir", "o:🏠 Home: bosh holatga qayt", "g:📦 Shaklni ish maydoniga qo'y"] }],
-    video: [["M6s5w_q7a7E", "Tinkercad Tutorial for Beginners: Basics"], ["z7k9P1A5Ew8", "Tinkercad bilan 3D modellashtirish asoslari"]],
+    video: [["WxLnD2PMpJk", "Tinkercad nima? Kirish va login qilish (o'zbek tilida)"], ["gOs6Mdj7y_4", "Tinkercad: yangi boshlovchilar uchun 9 daqiqada (ingliz tilida)"]],
     yq: "tinkercad tutorial for beginners workplane navigation",
     hw: ["Uyingizdagi istalgan 3 ta buyumni (masalan: choynak, stul, quti) o'lchov tasmasi bilan o'lchang: uzunligi, eni va balandligi necha santimetr?"]
   },
@@ -106,7 +106,7 @@ window.QOLLANMA.grades[4].lessons.push(
       { e: "⚙️", h: "Sides — poligonlar siri", p: "Kompyuter aylanani kichik tekis qirralardan (poligonlardan) yasaydi. Qirralar soni qancha ko'p bo'lsa, aylana shuncha silliq bo'ladi.", q: "Nega kompyuter boshida kam qirra beradi?", a: "Kompyuter xotirasini tejash va tez ishlash uchun." }
     ],
     prog: [{ t: "Minora poydevori va o'lchamlari", b: ["y:📦 Kubni ol", "b:↔️ Eni: 40 mm", "b:↕️ Bo'yi: 40 mm", "b:⬆️ Balandligi: 10 mm", "g:🛢️ Silindr: 30×30 mm, balandlik: 50 mm", "p:🎨 Sides = 64 (silliq)"] }],
-    video: [["wY9kQz1B-lM", "Tinkercad Dimensions and Shapes"], ["a68_g2IpepU", "Tinkercad'da aniq o'lchamlar kiritish"]],
+    video: [["ju4zUN_Seuc", "Tinkercad: shakllar va ularning o'lchamlari (ingliz tilida)"], ["BEWGc7EInRs", "Tinkercad: asosiy shakllar va o'lchamlar (ingliz tilida)"]],
     yq: "tinkercad basic shapes and dimensions tutorial",
     hw: ["Daftaringizga kubik chizing va uning uchta o'lchamiga (uzunlik, kenglik, balandlik) raqamlar yozing."]
   },
@@ -158,7 +158,7 @@ window.QOLLANMA.grades[4].lessons.push(
       { e: "⌨️", h: "Qaynoq tugmalar — usta maslahati", p: "`D` tugmasi (Drop) — buyumni yerga tushiradi. `Ctrl + Z` — xatoni bekor qiladi. Bu tugmalar bilan ishlash vaqtingizni juda tejaydi.", q: "Xato qilib shaklni o'chirib yuborsak nima qilamiz?", a: "`Ctrl + Z` ni bosib qaytaramiz." }
     ],
     prog: [{ t: "Ko'tarish va burish bosqichlari", b: ["y:▲ Qora konusni ushla", "b:⬆️ 60 mm ga ko'tar", "o:🔄 Burish yoyini ushla", "g:📐 45 gradusga bur", "p:👁️ Har tomondan tekshir"] }],
-    video: [["P7t_V6tC9gM", "Tinkercad: Moving & Rotating Shapes in 3D"], ["2e3Z2N_Cj3g", "Tinkercad'da obyektlarni ko'tarish va burish"]],
+    video: [["kELoOcUyXcs", "Tinkercad: burish, ko'tarish va tekislash (ingliz tilida)"], ["VMkJ5maVCpc", "Tinkercad: obyektlarni burish (ingliz tilida)"]],
     yq: "tinkercad rotate lift shapes tutorial",
     hw: ["Daftaringizga transportir chizing va 45°, 90°, 180° burchaklarni belgilang."]
   },
@@ -211,7 +211,7 @@ window.QOLLANMA.grades[4].lessons.push(
       { e: "🔄", h: "Hech narsa yo'qolmaydi — Ungroup", p: "Eng ajoyib tomoni: xohlagan paytda «Ungroup» tugmasini bosib, guruhni buzishingiz va ichidagi detalni to'g'rilab, qayta guruhlashingiz mumkin.", q: "Bu xatolardan qo'rqmaslikka yordam beradimi?", a: "Albatta, 3D dizaynda xatoni to'g'rilash juda oson!" }
     ],
     prog: [{ t: "Guruhlash algoritmi", b: ["y:📦 4 ta oyoq va stol ustini ter", "b:🖱️ Hammasini birga tanla", "o:🔗 Group (Ctrl + G) ni bos", "p:🎨 Rang: Multicolor ni yoq"] }],
-    video: [["r_dY3nNqFzA", "Tinkercad Group and Ungroup Tutorial"], ["T_8wM6V2b7w", "Tinkercad'da shakllarni birlashtirish"]],
+    video: [["fC3XtYvYXw0", "Tinkercad: Group va Ungroup (ingliz tilida)"], ["Opa_6jCPBEY", "Tinkercad 101: guruhlash va ajratish (ingliz tilida)"]],
     yq: "tinkercad group ungroup tutorial",
     hw: ["Uyingizdagi stulni qismlarga ajrating: unda nechta oyoq, qanday o'rindiq va suyang'ich bor? Qog'ozga eskiz chizing."]
   },
@@ -267,7 +267,7 @@ window.QOLLANMA.grades[4].lessons.push(
       { e: "💡", h: "Cheksiz shakllar imkoniyati", p: "Solid va Hole amallarini birlashtirib, dunyodagi istalgan eng murakkab mexanik detalni ham yasash mumkin.", q: "Teshikni qayta yo'qotish mumkinmi?", a: "Ha, `Ungroup` bosilsa, teshik yana alohida shaklga aylanadi." }
     ],
     prog: [{ t: "Ichi bo'sh idish yasash algoritmi", b: ["y:🛢️ Katta silindr: Solid", "b:🛢️ Kichik silindr: Hole", "o:⬆️ Hole'ni 3 mm yuqoriga ko'tar", "g:🎯 Ikkalasini markazga qo'y", "p:🔗 Group (Ctrl + G) ni bos!"] }],
-    video: [["j_eA6dO2P_g", "Tinkercad: Creating Holes and Cutouts"], ["mK8E8V3o6f8", "Tinkercad teshik ochish va o'yish"]],
+    video: [["QSYinrdRsXA", "Tinkercad, 3-dars: Group, Hole, Align va Mirror (ingliz tilida)"], ["LLOiUzMOFTA", "Tinkercad: guruhlab teshik o'yish"]],
     yq: "tinkercad holes cutouts boolean subtract tutorial",
     hw: ["Uyingizdagi teshigi yoki bo'shlig'i bor 3 ta narsani toping (masalan: nina ko'zi, krujka, qulf teshigi)."]
   },
@@ -322,7 +322,7 @@ window.QOLLANMA.grades[4].lessons.push(
       { e: "🎁", h: "Do'stlar uchun ajoyib sovg'a", p: "O'z qo'lingiz bilan yaratilgan, ustida do'stingizning ismi yozilgan brelok — eng qadrli va esda qolarli sovg'adir.", q: "Ota-onangiz uchun ham shunday brelok yasay olasizmi?", a: "Albatta, ularning ismlari bilan ham yasash mumkin!" }
     ],
     prog: [{ t: "Brelok yasash texnologik zanjiri", b: ["y:📦 Asos plastina: 60×25×3 mm", "p:🔘 Radius: 2.0 (yumaloq qirra)", "g:✍️ Text: ismni yoz va joyla", "b:🕳️ Silindr Hole: 5 mm (teshik)", "o:🔗 Group: hammasini birlashtir!"] }],
-    video: [["wY9kQz1B-lM", "Tinkercad Keychain Tutorial"], ["a68_g2IpepU", "Tinkercad'da nomli brelok yasash"]],
+    video: [["xc1k1gPz2Ec", "Tinkercad'da brelok yasash (qisqa, ingliz tilida)"], ["N7Khh0f8JqY", "Tinkercad: 8 daqiqada shaxsiy brelok (ingliz tilida)"]],
     yq: "tinkercad keychain name tutorial for beginners",
     hw: ["Do'stingiz uchun brelok dizayni loyihasini qog'ozda chizing: qanday shakl va qanday yozuv bo'ladi?"]
   },
@@ -376,7 +376,7 @@ window.QOLLANMA.grades[4].lessons.push(
       { e: "🤖", h: "Robototexnikada simmetriya", p: "Robot to'g'ri yurishi uchun uning chap va o'ng g'ildiraklari, og'irlik markazi mutlaqo simmetrik bo'lishi shart. Aks holda robot bir tomonga og'ib ketadi.", q: "Simulyatordagi robotimiz simmetrikmidi?", a: "Ha, ikki g'ildiragi bir xil markazda joylashgan." }
     ],
     prog: [{ t: "Align va Mirror texnikasi", b: ["y:📦 2 ta shaklni tanla", "b:⌨️ «L» (Align) tugmasini bos", "o:⚫ O'rta qora nuqtani bos (Markaz)", "g:📋 Nusxa ol (Ctrl + C, Ctrl + V)", "p:🪞 «M» (Mirror) bilan akslantir!"] }],
-    video: [["wz5qGqZ7u88", "Tinkercad Align and Mirror Tutorial"], ["AKUtkYZTUfo", "Tinkercad'da tekislash va akslantirish"]],
+    video: [["qYETdZ1xdbc", "Tinkercad: Align va Mirror asboblari (ingliz tilida)"], ["zL7c33oOe1M", "Tinkercad: Mirror asbobi (ingliz tilida)"]],
     yq: "tinkercad align and mirror tool tutorial",
     hw: ["Uyingizdagi simmetrik bo'lgan 3 ta buyumni toping (masalan: qaychi, ko'zoynak, chashka)."]
   },
@@ -429,7 +429,7 @@ window.QOLLANMA.grades[4].lessons.push(
       { e: "🌟", h: "Fikrdan buyumgacha", p: "Eng katta mo''jiza — bu miyangizdagi g'oyani avval kompyuter ekranida chizib, keyin qo'lingizda ushlay oladigan buyumga aylantirishdir.", q: "Kelajakda yana nima loyihalashni xohlaysiz?", a: "O'z orzuingizdagi robot yoki kosmik kema modelini." }
     ],
     prog: [{ t: "Qalamdon yaratish bosqichlari", b: ["y:📦 Asos korpus: 80×60×70 mm", "b:🕳️ Silindr Hole: qalamlar joyi", "o:🕳️ Box Hole: o'chirg'ich joyi", "g:🎯 Align: hammasini tekisla", "p:🔗 Group: yaxlit organayzer!"] }],
-    video: [["P7t_V6tC9gM", "Tinkercad Desk Organizer Tutorial"], ["2e3Z2N_Cj3g", "Tinkercad'da qalamdon loyihalash"]],
+    video: [["jaUYBTgZoCU", "Tinkercad: qalamdon loyihasi, qadam-baqadam (ingliz tilida)"], ["JiqTc_zwyEo", "Tinkercad'da qalamdon yasash (qisqa)"]],
     yq: "tinkercad desk organizer pencil holder tutorial",
     hw: ["Stolingizdagi qalamdonni ko'zdan kechiring: unga yana qanday qulay bo'limlar qo'shish mumkinligini o'ylab, daftarga chizing."]
   }

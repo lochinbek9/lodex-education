@@ -54,7 +54,7 @@ window.QOLLANMA.grades[6].lessons.push(
       { e: "💡", h: "Zamonaviy gadjetlarda nafas chirog'i", p: "Apple noutbuklarida uyqu rejimiga (Sleep mode) o'tganda kichik oq chiroq xuddi shunday silliq yonib-o'chadi. Bu kompyuterning «uxlab dam olayotganini» ko'rsatadi.", q: "Sizning telefoningizda ham shunday indikator bormi?", a: "Bildirishnomalar indikatorida bo'lishi mumkin." }
     ],
     prog: [{ t: "Silliq yorug'lik kodi", b: ["y:⚙️ pinMode(9, OUTPUT);", "o:🔁 for (int i = 0; i <= 255; i++)", "b:💡 analogWrite(9, i);", "r:⏳ delay(15);", "o:🔁 for (int i = 255; i >= 0; i--)", "b:💡 analogWrite(9, i);", "r:⏳ delay(15);"] }],
-    video: [["wY9kQz1B-lM", "Arduino PWM nima va analogWrite"], ["a68_g2IpepU", "Tinkercad Circuits: PWM and Breathing LED"]],
+    video: [["I-6jYzc0mkM", "LED yorqinligini silliq o'zgartirish: PWM va analogWrite (o'zbek tilida)"], ["X8dHbdhnGKY", "Tinkercad: LED'ni silliq yoqib-o'chirish (ingliz tilida)"]],
     yq: "arduino pwm analogwrite tutorial breathing led tinkercad",
     hw: ["Daftaringizga 0%, 25%, 50%, 75%, 100% yorug'lik uchun `analogWrite` qiymatlarini hisoblab yozing (0 dan 255 gacha)."]
   },
@@ -111,7 +111,7 @@ window.QOLLANMA.grades[6].lessons.push(
       { e: "🗺️", h: "map() — universal matematik ko'prik", p: "Tasavvur qiling, maktabdagi 5 baholik tizimni 100 ballik tizimga o'tkazmoqchisiz. `map()` funksiyasi aynan shunday masshtablash formulasidir: `map(baho, 2, 5, 40, 100)`.", q: "Bu dasturchining ishini osonlashtiradimi?", a: "Juda ham, qo'lda murakkab kasr formulalari yozish shart emas!" }
     ],
     prog: [{ t: "Potensiometr va Dimmer kodi", b: ["o:🔁 int pot = analogRead(A0);", "g:📐 int val = map(pot, 0, 1023, 0, 255);", "b:💡 analogWrite(9, val);", "r:⏳ delay(10);"] }],
-    video: [["wY9kQz1B-lM", "Arduino analogRead va Potensiometr"], ["a68_g2IpepU", "Tinkercad Circuits: Potentiometer dimmer"]],
+    video: [["QXmbJvV0AmI", "Potensiometr va analogRead, 8-dars (o'zbek tilida)"], ["-EDYMQ9lczA", "Tinkercad: potensiometr va analog kirish (ingliz tilida)"]],
     yq: "arduino potentiometer analogread map function tutorial tinkercad",
     hw: ["Daftaringizga potensiometrning 3 ta oyog'i qayerga ulanishini sxema tarzida chizing."]
   },
@@ -169,7 +169,7 @@ window.QOLLANMA.grades[6].lessons.push(
       { e: "🌍", h: "Yashil energiya va ekologiya", p: "Agar butun shahar chiroqlari tong otganda o'z vaqtida o'chsa, davlat millionlab kilovatt elektr energiyasini tejaydi va havoga chiqadigan karbon gazini kamaytiradi.", q: "Dasturchilar tabiatni asray oladimi?", a: "Ha, aqlli algoritmlar orqali resurslarni tejash mumkin!" }
     ],
     prog: [{ t: "Aqlli ko'cha chirog'i", b: ["o:🔁 int nur = analogRead(A1);", "g:❓ Agar (nur < 400) // Qorong'i", "b:💡 digitalWrite(13, HIGH); // Yoqish", "g:❗ Aks holda // Yorug'", "b:⚫ digitalWrite(13, LOW);  // O'chirish"] }],
-    video: [["wY9kQz1B-lM", "Arduino LDR sensor va aqlli chiroq"], ["a68_g2IpepU", "Tinkercad Circuits: Photoresistor Night Light"]],
+    video: [["2JJABbV0Pu0", "Qorong'ida o'zi yonadigan chiroq: fotorezistor (o'zbek tilida)"], ["XwJQJnY6iUs", "Science Buddies: Arduino va fotorezistor (ingliz tilida)"]],
     yq: "arduino photoresistor ldr tutorial night light tinkercad circuits",
     hw: ["Uyingizdagi avtomatik yorug'lik datchigi bor qurilmalarni aniqlang va daftarga yozing."]
   },
@@ -228,7 +228,7 @@ window.QOLLANMA.grades[6].lessons.push(
       { e: "📦", h: "Kutubxona (Library) nima?", p: "Dasturlashda kutubxona — boshqa mohir muhandislar tomonidan oldindan yozib qo'yilgan tayyor buyruqlar to'plamidir. `#include <Servo.h>` yozish orqali biz murakkab impulslarni bir so'z bilan boshqaramiz.", q: "Kutubxonalar vaqtni tejaydimi?", a: "Albatta, noldan g'ildirak ixtiro qilish shart emas!" }
     ],
     prog: [{ t: "Servomotor shlagbaum kodi", b: ["y:📚 #include <Servo.h>", "y:⚙️ shlagbaum.attach(9);", "o:🔁 shlagbaum.write(0);  // Yopiq", "r:⏳ delay(2000);", "b:🚀 shlagbaum.write(90); // Ochiq", "r:⏳ delay(2000);"] }],
-    video: [["wY9kQz1B-lM", "Arduino Servo motor SG90 bilan ishlash"], ["a68_g2IpepU", "Tinkercad Circuits: Servo tutorial"]],
+    video: [["2BJIO7Skon4", "Servomotorni Arduino orqali boshqarish (o'zbek tilida)"], ["rPYQrtcMit8", "Tinkercad: Arduino bilan servomotor (ingliz tilida)"]],
     yq: "arduino servo motor sg90 tutorial tinkercad circuits",
     hw: ["Uyingizdagi yoki ko'chadagi shlagbaumni kuzating: u ochilganda necha gradusga ko'tariladi? Daftarga chizing."]
   },
@@ -290,7 +290,7 @@ window.QOLLANMA.grades[6].lessons.push(
       { e: "🚗", h: "Avtomobillar xavfsizligi", p: "Zamonaviy mashinalarning bamperida ko'rgan kichik doirachalaringiz — aynan shu ultratovush sensorlaridir. Ular mashina devorga yoki ustunga urilishining oldini oladi.", q: "To'siq yaqinlashsa mashina nima qiladi?", a: "Tez-tez chiyillab signal beradi." }
     ],
     prog: [{ t: "Masofa o'lchash formulasi", b: ["y:📡 Trig: tovush to'lqini ot", "r:⏳ pulseIn(Echo): vaqtni o'lcha", "g:📐 masofa = vaqt * 0.034 / 2;", "p:💻 Serial.println(masofa);", "o:🔁 Takrorlash"] }],
-    video: [["wY9kQz1B-lM", "Arduino Ultrasonic sensor HC-SR04 darsi"], ["a68_g2IpepU", "Tinkercad Circuits: Ultrasonic distance sensor"]],
+    video: [["vFaTUBkOvQ4", "HC-SR04 bilan masofani o'lchash, 5-dars (o'zbek tilida)"], ["Oq0BVeMJszs", "Tinkercad: ultratovush bilan masofa o'lchash (ingliz tilida)"]],
     yq: "arduino ultrasonic sensor hcsr04 tutorial tinkercad circuits",
     hw: ["Daftaringizga ko'rshapalak yoki sensorning to'siqqa tovush yuborib qaytarish rasmini chizing."]
   },
@@ -348,7 +348,7 @@ window.QOLLANMA.grades[6].lessons.push(
       { e: "🎖️", h: "Haqiqiy muhandislik zavqi", p: "O'z qo'lingiz bilan yasagan tizim to'siqni sezib chiyillaganida his qilgan quvonchingiz — kelajakdagi buyuk kashfiyotlaringizning birinchi qadamidir.", q: "Loyihangizga yana nima qo'shishni xohlardingiz?", a: "Masofani santimetrda ko'rsatuvchi kichik ekran." }
     ],
     prog: [{ t: "Parktronik zonalari mantig'i", b: ["o:🔁 int sm = masofa_olchash();", "g:❓ Agar (sm > 50) -> Yashil LED", "g:❓ Aks holda agar (sm > 20) -> Sariq LED + Bip", "g:❗ Aks holda -> Qizil LED + Qattiq signal!", "r:⏳ delay(100);"] }],
-    video: [["wY9kQz1B-lM", "Arduino Reverse Parking Sensor Project"], ["a68_g2IpepU", "Tinkercad Circuits parktronik loyihasi"]],
+    video: [["SHdXHs-BqTU", "Arduino parkovka sensori, HC-SR04 (o'zbek tilida)"], ["1_SQSk3cegc", "Tinkercad: ultratovushli parktronik (ingliz tilida)"]],
     yq: "arduino parking sensor tutorial buzzer led ultrasonic tinkercad",
     hw: ["Daftaringizga parktronikning 3 ta zonasini (yashil, sariq, qizil) rangli qalamlar bilan chizing va masofalarini yozing."]
   },
@@ -410,7 +410,7 @@ window.QOLLANMA.grades[6].lessons.push(
       { e: "❄️", h: "Aqlli iqlim nazorati (Termostat)", p: "Uyingizdagi konditsioner yoki isitish qozoni aynan shunday datchik bilan ishlaydi: xona sovib ketsa isitgichni yoqadi, isib ketsa o'chiradi.", q: "Bu uyda qulaylik yaratadimi?", a: "Albatta, doimiy bir xil toza havo va harorat saqlanadi." }
     ],
     prog: [{ t: "Haroratni o'qish va chiqarish", b: ["y:⚙️ Serial.begin(9600);", "o:🔁 int x = analogRead(A0);", "g:📐 float C = (x * (5.0/1024.0) - 0.5) * 100;", "p:💻 Serial.print(\"Harorat: \");", "p:💻 Serial.println(C);", "r:⏳ delay(1000);"] }],
-    video: [["wY9kQz1B-lM", "Arduino TMP36 harorat datchigi"], ["a68_g2IpepU", "Tinkercad Circuits: Temperature sensor and Serial Monitor"]],
+    video: [["kh1E7C6nH3A", "Serial Monitor: kompyuterdan Arduino'ga buyruq yuborish (o'zbek tilida)"], ["sFmuz4mU5w8", "Tinkercad: TMP36 harorat sensori (ingliz tilida)"]],
     yq: "arduino temperature sensor tmp36 serial monitor tutorial tinkercad",
     hw: ["Daftaringizga xona harorati, suv qaynash harorati va muz erish haroratini yozing."]
   },
@@ -474,7 +474,7 @@ window.QOLLANMA.grades[6].lessons.push(
       { e: "🚀", h: "Keyingi qadam — 3-modul", p: "Oldinda bizni haqiqiy matnli LCD ekranlar, ko'p rangli RGB chiroqlar, infraqizil harakat datchiklari va kompyuterga haqiqiy Arduino IDE dasturini o'rnatish kutmoqda!", q: "Tayyormisiz?", a: "Ha, olg'a!" }
     ],
     prog: [{ t: "Aqlli shlagbaum kodi", b: ["o:🔁 int sm = masofa();", "g:❓ Agar (sm < 30) {", "b:🚀 servo.write(90); // Ochish", "b:💡 Yashil: HIGH, Qizil: LOW", "r:⏳ delay(4000);", "g:❗ } else {", "b:🛑 servo.write(0); // Yopish", "b:💡 Qizil: HIGH, Yashil: LOW", "g:❗ }"] }],
-    video: [["wY9kQz1B-lM", "Arduino Smart Barrier Gate Tutorial"], ["a68_g2IpepU", "Tinkercad Circuits aqlli shlagbaum loyihasi"]],
+    video: [["qghBAOtnLts", "Tinkercad: ultratovush va servo bilan aqlli darvoza (ingliz tilida)"], ["ajqZXVkETME", "Tinkercad: avtomatik ochiladigan eshik"]],
     yq: "arduino smart barrier gate servo ultrasonic tutorial tinkercad circuits",
     hw: ["Uyingizdagi to'xtash joyi shlagbaumini ko'zdan kechiring: u qanday boshqariladi (pult, karta yoki kamera)? Daftarga yozing."]
   }

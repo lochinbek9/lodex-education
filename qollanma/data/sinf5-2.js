@@ -53,7 +53,7 @@ window.QOLLANMA.grades[5].lessons.push(
       { e: "🚀", h: "Kelajakka ko'prik", p: "Bloklar yordamida siz robot miyasi qanday ishlashini to'liq tushunib olasiz. Keyinchalik 6-sinfda bemalol C++ matnli kodiga o'ta olasiz.", q: "Bloklar kattalarda ham bormi?", a: "Ha, ko'plab zamonaviy dasturlar (MakeCode, App Inventor) bloklar bilan ishlaydi." }
     ],
     prog: [{ t: "Blokli Blink kodi", b: ["y:▶ Simulyatsiya boshlanganda", "b:💡 set built-in LED to HIGH", "r:⏳ wait 1 secs", "b:⚫ set built-in LED to LOW", "r:⏳ wait 1 secs", "o:🔁 Doimiy takrorlash"] }],
-    video: [["wY9kQz1B-lM", "Tinkercad Circuits Block Coding for Arduino"], ["a68_g2IpepU", "Arduino blokli dasturlash 1-dars"]],
+    video: [["0jy3DAbcSXA", "Arduino va Tinkercad, 1-dars (o'zbek tilida)"], ["0GyiUFrSJV0", "Tinkercad: Arduino'ni bloklar bilan dasturlash (ingliz tilida)"]],
     yq: "tinkercad circuits block coding arduino tutorial for kids beginners",
     hw: ["Daftaringizga `wait 1 secs` va `wait 0.2 secs` bloklarida chiroq qanday miltillashini yozib keling."]
   },
@@ -110,7 +110,7 @@ window.QOLLANMA.grades[5].lessons.push(
       { e: "🛡️", h: "Xavfsiz tajriba", p: "Tinkercad Circuits'da agar rezistorni qo'ymay ulasangiz, LED ustida qizil yulduzcha chiqib kuyadi! Bu virtual xatolik sizga haqiqiy hayotda detallarni kuydirmaslikni o'rgatadi.", q: "Xato qilish foydalimi?", a: "Ha, virtualda xato qilib to'g'risini o'rganamiz!" }
     ],
     prog: [{ t: "Tashqi chiroqni yoqish kodi", b: ["y:▶ Boshlash", "b:💡 set pin [13] to HIGH", "r:⏳ wait 0.5 secs", "b:⚫ set pin [13] to LOW", "r:⏳ wait 0.5 secs", "o:🔁 Takrorlash"] }],
-    video: [["wY9kQz1B-lM", "Arduino external LED breadboard tutorial"], ["a68_g2IpepU", "Tinkercad Circuits tashqi LED ulash"]],
+    video: [["0UisEyVN92k", "Svetodiod, RGB, maket platasi va simlar bilan tanishish (o'zbek tilida)"], ["yyG0koj9nNY", "Tinkercad: Arduino bilan LED miltillatish (ingliz tilida)"]],
     yq: "arduino breadboard external led blinking tutorial tinkercad blocks",
     hw: ["Daftaringizga Arduino 13-pini, rezistor, LED va GND ulanish chizmasini chizing."]
   },
@@ -167,7 +167,7 @@ window.QOLLANMA.grades[5].lessons.push(
       { e: "💡", h: "Algoritmik fikrlash", p: "Bugun siz kompyuterga aniq vaqt bo'yicha ketma-ketlikni o'rgatdingiz. Bir buyruq ikkinchisining ortidan intizom bilan kelishi — dasturlashning asosiy qonunidir.", q: "Bitta buyruq o'rni almashib qolsa nima bo'ladi?", a: "Chiroqlar tartibsiz sakrab ketadi." }
     ],
     prog: [{ t: "Yuguruvchi chiroq zanjiri", b: ["b:💡 pin 13: HIGH", "r:⏳ wait 0.2 s", "b:⚫ pin 13: LOW", "b:💡 pin 12: HIGH", "r:⏳ wait 0.2 s", "b:⚫ pin 12: LOW", "o:🔁 11 va 10 ga davom et!"] }],
-    video: [["wY9kQz1B-lM", "Arduino Running LEDs Chaser Tutorial"], ["a68_g2IpepU", "Tinkercad Circuits ketma-ket chiroqlar"]],
+    video: [["Fm1eiPcfrdo", "Tinkercad: yuguruvchi chiroqlar (LED chaser)"], ["IykZvPSiNsw", "Arduino LED chaser yasash (qisqa)"]],
     yq: "arduino running leds chaser tutorial tinkercad blocks for kids",
     hw: ["Daftaringizga 4 ta LEDning Ping-pong (borib-qaytuvchi) harakati uchun bloklar ketma-ketligini yozib keling."]
   },
@@ -225,7 +225,7 @@ window.QOLLANMA.grades[5].lessons.push(
       { e: "🌈", h: "Yorug'lik fizikasi", p: "Bo'yoqlarni aralashtirsangiz qorayib ketadi. Nurlarni (yorug'likni) aralashtirsangiz esa yorishadi va oq rangga aylanadi. Bu hodisa «Optik additiv sintez» deyiladi.", q: "Kamalakda nechta rang bor?", a: "7 ta asosiy rang bor." }
     ],
     prog: [{ t: "RGB blokli boshqaruvi", b: ["y:▶ Boshlash", "b:🎨 set RGB [11, 10, 9] to 🔴 Qizil", "r:⏳ wait 1 secs", "b:🎨 set RGB [11, 10, 9] to 🟢 Yashil", "r:⏳ wait 1 secs", "b:🎨 set RGB [11, 10, 9] to 🔵 Ko'k", "o:🔁 Takrorlash"] }],
-    video: [["wY9kQz1B-lM", "Tinkercad Circuits RGB LED Block Coding"], ["a68_g2IpepU", "Arduino RGB LED bloklar bilan ishlash"]],
+    video: [["YqHkULDmmGU", "Tinkercad: Arduino bilan RGB LED (ingliz tilida)"], ["ed0k_AglJKc", "Arduino RGB LED: ranglar olami, 9-dars (o'zbek tilida)"]],
     yq: "tinkercad circuits rgb led block coding tutorial for kids",
     hw: ["Daftaringizga doira chizing va uning ichiga Qizil, Yashil va Ko'k aralashmasidan qanday ranglar chiqishini rangli qalamlar bilan tasvirlang."]
   },
@@ -282,7 +282,7 @@ window.QOLLANMA.grades[5].lessons.push(
       { e: "🤖", h: "Robotning his-tuyg'ulari", p: "Yulduzlar jangi filmidagi R2-D2 roboti so'zlar bilan emas, balki qisqa «bip-bup» tovushlari bilan gaplashgan. Siz ham robotingizga xursand yoki xafa bo'lgandagi tovushlarni dasturlashingiz mumkin!", q: "Robotingiz sizga qanday signal berishini xohlaysiz?", a: "Xushchaqchaq salomlashuv ohangi bilan." }
     ],
     prog: [{ t: "Qo'ng'iroq ohangi", b: ["y:▶ Boshlash", "r:🔊 play speaker on pin [8] with tone [C4] for 0.3s", "r:🔊 play speaker on pin [8] with tone [E4] for 0.3s", "r:🔊 play speaker on pin [8] with tone [G4] for 0.5s", "r:⏳ wait 1 secs", "o:🔁 Takrorlash"] }],
-    video: [["wY9kQz1B-lM", "Tinkercad Circuits Buzzer Block Coding"], ["a68_g2IpepU", "Arduino pyezo buzzer bloklar bilan musiqa"]],
+    video: [["o6HRDJtBH2w", "Tinkercad: pyezo-buzzer bilan kuy chalish (ingliz tilida)"], ["VhA505aq4w8", "Zummerni Arduino orqali boshqarish (o'zbek tilida)"]],
     yq: "tinkercad circuits buzzer speaker block coding tutorial kids",
     hw: ["Daftaringizga sevimli qo'shig'ingizning boshlang'ich notalarini yoki oddiy 3 ta ohang ketma-ketligini yozib keling."]
   },
@@ -339,7 +339,7 @@ window.QOLLANMA.grades[5].lessons.push(
       { e: "🎮", h: "O'yin joystiklari", p: "PlayStation yoki kompyuter pultidagi barcha tugmalar xuddi shu prinsipda ishlaydi: har bir bosish kompyuterga 1 signalini jo'natadi va qahramon sakraydi yoki o'q otadi.", q: "Pultda nechta tugma bor?", a: "Odatda 10–14 ta tugma bo'ladi." }
     ],
     prog: [{ t: "Tugmali chiroq kodi", b: ["o:🔁 Doim [", "g:❓ Agar <read pin [2] == 1> bo'lsa", "b:💡 set pin [13] to HIGH", "g:❗ Aks holda", "b:⚫ set pin [13] to LOW", "o:]"] }],
-    video: [["wY9kQz1B-lM", "Tinkercad Circuits Button Input Block Tutorial"], ["a68_g2IpepU", "Arduino tugma bilan chiroqni yoqish bloklarda"]],
+    video: [["DjWcjzIvS40", "Arduino: tugma yordamida diodni yoqish, 2-dars (o'zbek tilida)"], ["goH3MsyUSMM", "Tinkercad bloklari: tugma va signal (ingliz tilida)"]],
     yq: "tinkercad circuits push button if else block coding tutorial for kids",
     hw: ["Daftaringizga tugmali fonar sxemasini chizing va uning ishlash qoidasini yozing."]
   },
@@ -396,7 +396,7 @@ window.QOLLANMA.grades[5].lessons.push(
       { e: "🤖", h: "Robotimiz harakatga tayyor", p: "Biz 1-modulda shassi va g'ildiraklar yasagan edik. Endi esa ularni aylantiruvchi haqiqiy motorlarni boshqarishni o'rgandik!", q: "Keyingi qadam nima?", a: "Chiroq va motorni bitta aqlli qurilmaga birlashtirish!" }
     ],
     prog: [{ t: "Ventilyator boshqaruvi", b: ["y:▶ Boshlash", "b:🚀 set pin [9] to HIGH (Motor yonsin)", "r:⏳ wait 3 secs", "b:🛑 set pin [9] to LOW (To'xtasin)", "r:⏳ wait 2 secs", "o:🔁 Takrorlash"] }],
-    video: [["wY9kQz1B-lM", "Tinkercad Circuits DC Motor Transistor Tutorial"], ["a68_g2IpepU", "Arduino bilan DC motor boshqarish bloklarda"]],
+    video: [["64k5aGMMBo8", "Arduino: DC motor va tranzistor, 31-dars (o'zbek tilida)"], ["4qpFQPPJ21U", "Tinkercad: Arduino bilan DC motorni boshqarish"]],
     yq: "tinkercad circuits dc motor transistor block coding tutorial",
     hw: ["Uyingizdagi ichida motor bor 3 ta maishiy texnikani toping (masalan: changyutgich, mikser, soch quritgich)."]
   },
@@ -453,7 +453,7 @@ window.QOLLANMA.grades[5].lessons.push(
       { e: "🚀", h: "Oldinda buyuk birlashuv!", p: "Keyingi modulda biz 1-modulda o'rgangan 3D modellashtirish va 2-moduldagi elektronika bilimlarini birlashtiramiz va haqiqiy aqlli robot yasaymiz!", q: "Tayyormisiz?", a: "Ha, tayyormiz, olg'a!" }
     ],
     prog: [{ t: "Aqlli stol gadjeti kodi", b: ["o:🔁 Doim [", "g:❓ Agar (tugma1 == 1) -> LED: HIGH (aks holda LOW)", "g:❓ Agar (tugma2 == 1) -> Motor: HIGH (aks holda LOW)", "r:⏳ wait 0.05 secs", "o:]"] }],
-    video: [["wY9kQz1B-lM", "Tinkercad Circuits Multi-device control project"], ["a68_g2IpepU", "Arduino mini ventilyator va chiroq loyihasi"]],
+    video: [["A3V1qZ0xLwk", "Mini loyiha: avtomatik ventilyator (o'zbek tilida)"], ["Dku6vIEq2IY", "Tinkercad bloklari: haroratga qarab ishlaydigan ventilyator (ingliz tilida)"]],
     yq: "arduino smart desk lamp fan project tinkercad circuits block coding",
     hw: ["Daftaringizga o'z aqlli stol gadjetingizning tashqi ko'rinishi qanday bo'lishini chizib keling."]
   }

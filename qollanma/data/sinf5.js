@@ -83,7 +83,7 @@ window.QOLLANMA.grades[5] = {
         { e: "🚀", h: "5-sinf — haqiqiy robotlar davri", p: "Bu yil biz shunchaki o'yinchoqlar emasmiz: mexanika va elektronika tutashgan haqiqiy robototexnika sohasiga qadam qo'ymoqdamiz!", q: "Robot nimalardan iborat?", a: "Korpus (mexanika), datchiklar (sezgi), mikrokontroller (miya) va motorlar (harakat)." }
       ],
       prog: [{ t: "Workplane bilan ishlash", b: ["y:📦 Asosiy binoni yasa (60×60×80 mm)", "b:⌨️ «W» tugmasini bos", "o:📐 Binoning tomiga chert (yangi pol)", "g:🛢️ Vertolyot maydonchasini qo'y", "p:⌨️ «W» bosib bo'sh joyga chert (qaytish)"] }],
-      video: [["wY9kQz1B-lM", "Tinkercad Workplane Tool Tutorial"], ["a68_g2IpepU", "Tinkercad ish tekisligi bilan tez ishlash"]],
+      video: [["rdL6832qz3k", "Tinkercad: Workplane'dan foydalanish (ingliz tilida)"], ["F5W1dwkprdw", "Tinkercad: Cruise va Workplane bilan tez ishlash (ingliz tilida)"]],
       yq: "tinkercad workplane tool tutorial for kids beginners",
       hw: ["Daftaringizga ko'p qavatli uy va uning tomidagi quyosh panellari eskizini chizib keling."]
     },
@@ -136,7 +136,7 @@ window.QOLLANMA.grades[5] = {
         { e: "📐", h: "Koordinata boshi (Origin)", p: "Ruler qo'yilgan joy — koordinata boshi hisoblanadi. Maydondagi har bir detal o'sha burchakdan necha millimetr uzoqlikda turgani sonlar bilan ko'rinadi.", q: "Bu Scratch'dagi koordinatalarga o'xshaydimi?", a: "Ha, bu 3D fazodagi koordinatalar tizimidir!" }
       ],
       prog: [{ t: "Ruler bilan aniq masofa kiritish", b: ["y:📏 Ruler (R) asbobini qo'y", "b:📦 Asos plastina: 80×40 mm", "o:🕳️ Silindr Hole: 4×4 mm", "g:📐 X masofa: 10 mm, Y masofa: 10 mm", "p:🔗 Group: tayyor o'rnatish plastinasi!"] }],
-      video: [["wY9kQz1B-lM", "Tinkercad Ruler Tool Tutorial"], ["a68_g2IpepU", "Tinkercad'da chizg'ich bilan aniq o'lchash"]],
+      video: [["PCg-vKYUe-U", "Tinkercad: Ruler asbobi darsi (ingliz tilida)"], ["X3_JOFf69QE", "Tinkercad Ruler 3 daqiqada (ingliz tilida)"]],
       yq: "tinkercad ruler tool precision dimensions tutorial",
       hw: ["Uyingizdagi istalgan vint yoki boltni topib, uning qalinligini chizg'ich bilan o'lchang (necha millimetr?)."]
     },
@@ -189,7 +189,7 @@ window.QOLLANMA.grades[5] = {
         { e: "💨", h: "Sovutish panjaralari siri", p: "Har bir kompyuter, o'yin konsoli yoki robot qizigan havoni tashqariga chiqarishi kerak. `Ctrl + D` yordamida chiroyli panjaralar o'yish robot dizaynini professional qiladi.", q: "Sizning kompyuteringizda ham shunday panjara bormi?", a: "Ha, orqa va pastki qismida bor." }
       ],
       prog: [{ t: "Ctrl + D algoritmi", b: ["y:📦 1-zinani qo'y", "b:⌨️ Ctrl + D (Nusxala)", "o:⬆️ 3 mm ko'tar va 15° bur", "g:🔁 Ctrl + D ni 20 marta bos!", "p:🔗 Group: aylanma spiral zina!"] }],
-      video: [["wY9kQz1B-lM", "Tinkercad Duplicate and Repeat Tutorial"], ["a68_g2IpepU", "Tinkercad Ctrl+D bilan spiral yasash"]],
+      video: [["C_zlqHC15Bg", "Tinkercad: nusxalash, burish va takrorlash (ingliz tilida)"], ["7uW2AUGXqZk", "Tinkercad'da spiral zina yasash (ingliz tilida)"]],
       yq: "tinkercad duplicate and repeat ctrl d tutorial spiral staircase",
       hw: ["Daftaringizga aylanma spiral zina yoki panjara rasmini chizib keling."]
     },
@@ -245,7 +245,7 @@ window.QOLLANMA.grades[5] = {
         { e: "🖨️", h: "3D bosmaga tayyor shassi", p: "Bugun siz chizgan shassi modelini to'g'ridan-to'g'ri 3D printerda chiqarib, ustiga haqiqiy motorlarni qotirish mumkin!", q: "Shassi printerda qancha vaqtda chiqadi?", a: "Taxminan 2–3 soatda." }
       ],
       prog: [{ t: "Robot shassisi dizayni", b: ["y:📦 Asos plastina: 110×80×4 mm", "b:🕳️ 2 ta motor o'yiqlari (40×20 mm)", "o:🔘 Oldi erkin g'ildirak o'rni", "g:🕳️ Simlar uchun 6 mm teshiklar", "p:🔗 Group: tayyor mobil platforma!"] }],
-      video: [["wY9kQz1B-lM", "Tinkercad 3D Robot Chassis Design"], ["a68_g2IpepU", "Robot shassisini 3D modellashtirish"]],
+      video: [["m6zALVaupHI", "Tinkercad'da Sumo robot shassisi, 1-qism (ispan tilida)"], ["vzUzR1FJo3A", "Tinkercad: jangovar robot korpusini loyihalash (ingliz tilida)"]],
       yq: "tinkercad 3d robot chassis design tutorial 3d printing",
       hw: ["Daftaringizga o'z robotingizning shassisini tepadan ko'rinishda chizing va batareya, Arduino qayerda turishini belgilang."]
     },
@@ -298,7 +298,7 @@ window.QOLLANMA.grades[5] = {
         { e: "🏎️", h: "Poyga mashinalari shinalari (Sliklar)", p: "Quruq poyga yo'lida «slik» deb ataladigan tishsiz silliq shinalar ishlatiladi, chunki ular asfaltdagi mayinlikka yopishadi. Lekin chang va yomg'irda faqat chuqur protektorli shinalar yordam beradi.", q: "Bizning robotimiz qayerda yuradi?", a: "Sinf polida va mashg'ulot maydonida." }
       ],
       prog: [{ t: "G'ildirak yaratish zanjiri", b: ["y:🛢️ Silindr: 50×50×12 mm", "b:🕳️ D-shaft o'q teshigi: 5 mm", "o:🦷 1-protektor tishini qo'y", "g:🔁 Ctrl + D bilan 36 ta tish ter", "p:🔗 Group: sirpanmas g'ildirak!"] }],
-      video: [["wY9kQz1B-lM", "Tinkercad 3D Wheel Design Tutorial"], ["a68_g2IpepU", "Tinkercad robot g'ildiragini yasash"]],
+      video: [["8M1wvoPBIJ0", "Tinkercad'da 3D g'ildirak yasash, 10 daqiqada"], ["7HiNG5EMbHA", "Tinkercad: traktor shinasi va protektor (ingliz tilida)"]],
       yq: "tinkercad wheel tire tread tutorial 3d print robot",
       hw: ["Velosiped yoki mashina g'ildiragining protektor naqshini daftaringizga chizib keling."]
     },
@@ -352,7 +352,7 @@ window.QOLLANMA.grades[5] = {
         { e: "🛡️", h: "Datchikni zarbadan himoyalash", p: "Braket datchikni faqat ushlab turmaydi, balki to'qnashuv paytida nozik elektron plataning sinib ketishidan ham himoya qiladi.", q: "Ushlagich mustahkam bo'lishi uchun nima kerak?", a: "Yetarli qalinlik (kamida 3–4 mm)." }
       ],
       prog: [{ t: "Datchik braketi o'lchamlari", b: ["y:📦 Devor: 50×4×25 mm", "o:🕳️ 1-ko'z teshigi: 16.5 mm", "g:📐 2-ko'z teshigi: 26 mm surilgan", "b:📦 L-taglik: 50×15×3 mm", "p:🔗 Group: datchik ushlagichi tayyor!"] }],
-      video: [["wY9kQz1B-lM", "Tinkercad Ultrasonic Sensor Bracket Tutorial"], ["a68_g2IpepU", "HC-SR04 datchigi uchun ushlagich yasash"]],
+      video: [["jLVC-8b64lU", "Tinkercad: HC-SR04 datchigining o'lchamli 3D modeli (ingliz tilida)"], ["zhOXMOnkArE", "Tinkercad: siljitib o'rnatiladigan ushlagich yasash (ingliz tilida)"]],
       yq: "tinkercad ultrasonic sensor holder bracket tutorial 3d print",
       hw: ["Daftaringizga HC-SR04 datchigining old tomondan ko'rinishi rasmini o'lchamlari bilan chizing."]
     },
@@ -406,7 +406,7 @@ window.QOLLANMA.grades[5] = {
         { e: "🌱", h: "Qayta ishlashga qulay", p: "Yelimsiz yasalgan buyumlarni kelajakda qismlarga ajratish va plastigini eritib qayta ishlash juda oson. Bu tabiatni asrashga katta hissa qo'shadi.", q: "Yelimli narsa nega yomon?", a: "Chunki uni buzmasdan ajratib bo'lmaydi." }
       ],
       prog: [{ t: "Snap-fit loyihalash qadamlari", b: ["y:📦 Asos korpusni yasa", "o:🕳️ Ichki qulf chuqurchasini o'y", "b:📦 Qopqoqqa elastik oyoqcha qo'sh", "g:📐 Uchiga ushlab qoluvchi tishcha qo'y", "p:🔗 Group: shiqillab yopiluvchi qopqoq!"] }],
-      video: [["wY9kQz1B-lM", "Tinkercad Snap Fit Joints Tutorial"], ["a68_g2IpepU", "3D bosmada qisqichli ulanishlar"]],
+      video: [["K_MlvIZAbqg", "Tinkercad: snap-fit ulagichlar, qadam-baqadam (ingliz tilida)"], ["7SzdCp8CX-w", "Tinkercad: qopqog'i qisilib yopiladigan quti (ingliz tilida)"]],
       yq: "tinkercad snap fit joint 3d printing tutorial cantilever",
       hw: ["Uyingizdagi Snap-fit (shiqillab yopiluvchi) 3 ta buyumni toping va qanday ochilishini daftarga yozing."]
     },
@@ -460,7 +460,7 @@ window.QOLLANMA.grades[5] = {
         { e: "💡", h: "Modul 2 ga tayyorgarlik", p: "Endi biz Tinkercad Circuits laboratoriyasiga o'tamiz va Scratch'dagi kabi qulay bloklar yordamida chiroqlar, motorlar va tovushlarni jonlantiramiz!", q: "Dasturlashga tayyormisiz?", a: "Ha, tayyormiz!" }
       ],
       prog: [{ t: "To'liq robot yig'ilishi", b: ["y:🚗 Shassi platformasi (110×80 mm)", "b:⚙️ 2 ta tishli g'ildirak", "o:👀 HC-SR04 datchik braketi", "g:🔋 Batareya va Arduino o'rni", "p:🏆 3D Robot korpusi 100% tayyor!"] }],
-      video: [["wY9kQz1B-lM", "Tinkercad Full 3D Robot Assembly"], ["a68_g2IpepU", "Tinkercad to'liq robot korpusini yig'ish"]],
+      video: [["nrACpYSF0_U", "Tinkercad: yetkazib beruvchi robot modeli"], ["TjCZqR3oIRY", "Tinkercad: o'yinchoq robot modeli"]],
       yq: "tinkercad full 3d robot assembly 3d print tutorial for kids",
       hw: ["Robotingiz uchun chiroyli nom va uning nima vazifa bajarishi haqida qisqa hikoya yozib keling."]
     }
