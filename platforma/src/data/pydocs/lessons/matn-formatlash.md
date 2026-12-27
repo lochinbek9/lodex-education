@@ -1,63 +1,118 @@
-Dasturlar ko'pincha tayyor matn ichiga qiymat qo'yadi: "Salom, Laylo! Sizda 3 ta xabar bor". Buning uch usuli bor.
+Hisobot, xabar yoki jurnal yozuvi — hammasida tayyor matn ichiga qiymat joylash kerak. Python'da buning uch usuli bor. Yangi kodda **f-satr** yoziladi, qolgan ikkitasini esa o'qib tushunish uchun bilish kerak.
 
-## f-satr: tavsiya etiladigan usul
+## f-satr
 
-Matn oldiga `f` qo'yiladi, qiymatlar esa `{ }` ichida yoziladi. Qavs ichida har qanday ifoda bo'lishi mumkin:
-
-```python run
-ism = "Laylo"
-xabar = 3
-print(f"Salom, {ism}! Sizda {xabar} ta xabar bor.")
-print(f"Ikki baravari: {xabar * 2}, katta harfda: {ism.upper()}")
-```
-
-Ikki nuqtadan keyin **ko'rinish** beriladi:
+Matn oldiga `f` qo'yiladi, `{ }` ichidagi ifoda hisoblanib, o'rniga natija yoziladi (Python 3.6 dan):
 
 ```python run
-pi = 3.14159265
-print(f"{pi:.2f}")          # verguldan keyin 2 xona
-print(f"{1234567:,}")       # minglik ajratgich
-print(f"{0.256:.1%}")       # foiz
-print(f"[{'chap':<8}]")     # 8 belgilik joy, chapga
-print(f"[{'ong':>8}]")      # o'ngga
-print(f"{7:03d}")           # boshini nol bilan to'ldirish
+mijoz = "Karimova D."
+summa = 1250000
+print(f"Mijoz: {mijoz}, to'lov: {summa} so'm")
+print(f"QQS bilan: {summa * 1.12:.0f}, bosh harflar: {mijoz.upper()}")
+print(f"Qavsning o'zi: {{ }}")
 ```
 
-`{nom=}` yozuvi nom va qiymatni birga chiqaradi. Bu xato qidirishda juda qulay:
+## Format tavsifi
+
+Ikki nuqtadan keyin **ko'rinish** beriladi. Umumiy tuzilishi:
+
+`{qiymat:[to'ldiruvchi][tekislash][ishora][kenglik][ajratgich][.aniqlik][tur]}`
+
+| Yozuv | Ma'nosi | Natija |
+| --- | --- | --- |
+| `{3.14159:.2f}` | verguldan keyin 2 xona | `3.14` |
+| `{1234567:,}` | minglik ajratgich | `1,234,567` |
+| `{0.256:.1%}` | foiz | `25.6%` |
+| `{42:05d}` | nol bilan to'ldirish | `00042` |
+| `{255:x}` `{5:b}` | o'n oltilik, ikkilik | `ff` `101` |
+| `{12345.678:.3e}` | ilmiy ko'rinish | `1.235e+04` |
+| `{7:+d}` | ishorani doim ko'rsatish | `+7` |
+| `{'a':<5}` `{'a':>5}` `{'a':^5}` | chapga, o'ngga, o'rtaga | |
 
 ```python run
-tezlik = 75
-print(f"{tezlik=}")
+print(f"{1234567:,}".replace(",", " "))     # 1 234 567
+print(f"[{'chap':<10}] [{'ong':>10}] [{'orta':*^10}]")
+print(f"{12345.678:.3e} {255:#x} {-7:+d}")
+
+kenglik, aniqlik = 12, 3
+print(f"[{2.718281828:{kenglik}.{aniqlik}f}]")   # tavsif ichida ham o'zgaruvchi
 ```
+
+## Jadval chiqarish
+
+Kenglik va tekislash birga matnli jadval beradi:
+
+```python run
+savdo = [("Noutbuk", 3, 8_900_000), ("Monitor", 12, 2_150_000), ("Sichqoncha", 40, 95_000)]
+
+print(f"{'Mahsulot':<12}{'Soni':>6}{'Summa':>16}")
+print("-" * 34)
+for nom, soni, narx in savdo:
+    print(f"{nom:<12}{soni:>6}{soni * narx:>16,}")
+```
+
+## Sana va vaqt
+
+Sana obyektlari o'z format tavsifini tushunadi:
+
+```python run
+from datetime import datetime
+
+vaqt = datetime(2026, 9, 1, 8, 30)
+print(f"{vaqt:%d.%m.%Y %H:%M}")
+print(f"{vaqt:%Y-%m-%d}")
+```
+
+## Xato qidirishda: = va !r
+
+`{nom=}` nomni ham, qiymatni ham chiqaradi. `!r` esa obyektning `repr()` ko'rinishini beradi, unda ko'zga ko'rinmas belgilar ham bilinadi:
+
+```python run
+kiritilgan = "5 \n"
+print(f"{kiritilgan!r}")
+print(f"{len(kiritilgan)=}")
+```
+
+`str()` odam uchun, `repr()` dasturchi uchun mo'ljallangan ko'rinish.
 
 ## format() metodi
 
-Andoza oldindan tayyor bo'lsa va qiymatlar keyin kelsa, `format()` ishlatiladi:
+Andoza oldindan tayyor, qiymatlar esa keyin keladigan joyda qulay. Format tavsifi f-satrdagi bilan bir xil:
 
 ```python run
-andoza = "{} shahrida harorat {:.1f} daraja"
-print(andoza.format("Toshkent", 31.456))
-print("{a} + {b} = {c}".format(a=2, b=3, c=5))
+andoza = "{shahar}: {harorat:.1f} °C"
+for m in [{"shahar": "Toshkent", "harorat": 31.456}, {"shahar": "Nukus", "harorat": 28}]:
+    print(andoza.format(**m))
+print("{0} {1} {0}".format("a", "b"))
 ```
 
-## % operatori: eski usul
+> Foydalanuvchidan kelgan matnni **andoza** sifatida `format()` ga bermang: u orqali obyektning ichki atributlarini o'qish mumkin. Bunday holat uchun `string.Template` bor.
 
-Eski kodlarda va C tilida shu usul uchraydi. Uni tanib olish kerak, lekin yangi kodda f-satr yozing:
+## % operatori
+
+C tilidan kelgan eng eski usul. Eski kodda va `logging` modulida uchraydi:
 
 ```python run
-ism = "Jasur"
-yosh = 15
+ism, yosh = "Jasur", 35
 print("%s %d yoshda" % (ism, yosh))
-print("Narxi: %.2f" % 12.5)
+print("Narxi: %.2f, kodi: %x" % (12.5, 255))
+print("Ro'yxat: %s" % [1, 2, 3])
 ```
 
 | Belgi | Ma'nosi |
 | --- | --- |
-| `%s` | matn (har qanday obyekt) |
+| `%s` | matn, istalgan obyekt |
 | `%d` | butun son |
-| `%f` | kasr son |
-| `%.2f` | verguldan keyin 2 xona |
-| `%x` | o'n oltilik son |
+| `%f` `%.2f` | kasr son, 2 xona bilan |
+| `%x` `%X` | o'n oltilik son |
+
+Bu usulning kamchiligi: qiymat yagona tuple bo'lsa, u argumentlar ro'yxati deb qabul qilinadi va `"%s" % (1, 2)` xato beradi.
+
+## Qaysi birini tanlash kerak
+
+- Yangi kod — f-satr: qisqa, tez va o'qilishi oson.
+- Andoza alohida saqlansa — `format()`.
+- SQL so'rov yoki buyruq qatori yig'ish uchun **hech biri** yaramaydi: u SQL in'ektsiyasiga yo'l ochadi. Ma'lumotlar bazasi kutubxonasining parametrlaridan foydalaning.
 --- task
 `malumot` ichida ism, familiya va qoldiq summa bor. `xabar` o'zgaruvchisiga formatlash yordamida quyidagi matnni yozing (summa verguldan keyin 2 xona bilan):
 
@@ -82,3 +137,43 @@ print(xabar)
 - 2 xona uchun: {summa:.2f}
 --- expected
 Salom, Ali Valiyev! Hisobingizda 53.44 dollar bor.
+--- task
+`chek(mahsulotlar)` funksiyasi `(nom, soni, narx)` ro'yxatidan jadval matnini qaytarsin:
+
+- nom — 12 belgi, chapga; soni — 4 belgi, o'ngga; summa (`soni * narx`) — 12 belgi, o'ngga, minglar **vergul** bilan;
+- 12 belgidan uzun nom 11 belgigacha qisqarib, oxiriga `…` qo'yiladi;
+- keyin 28 ta `-` va oxirida `Jami` satri: `Jami` 16 belgi chapga, summa 12 belgi o'ngga.
+--- starter
+def chek(mahsulotlar):
+    return "\n".join(f"{nom} {soni} {soni * narx}" for nom, soni, narx in mahsulotlar)
+
+print(chek([("Daftar", 10, 4500), ("Elektr choynak", 1, 349000)]))
+--- checks
+_j = ["Daftar        10      45,000", "Elektr choy…   1     349,000", "-" * 28, "Jami                 394,000"]
+_k = chek([("Daftar", 10, 4500), ("Elektr choynak", 1, 349000)]).splitlines()
+for _x, _y in zip(_k, _j):
+    assert _x == _y, f"Satr «{_y}» bo'lishi kerak, hozir «{_x}»."
+assert len(_k) == 4, f"4 satr bo'lishi kerak, hozir {len(_k)}."
+assert chek([("a" * 12, 1, 1)]).splitlines()[0].startswith("a" * 12), "Aynan 12 belgili nom qisqarmasin."
+assert chek([]).splitlines() == ["-" * 28, "Jami" + " " * 23 + "0"], "Bo'sh chekda ham chiziq va Jami 0 chiqsin."
+--- solution
+def chek(mahsulotlar):
+    satrlar, jami = [], 0
+    for nom, soni, narx in mahsulotlar:
+        if len(nom) > 12:
+            nom = nom[:11] + "…"
+        summa = soni * narx
+        jami += summa
+        satrlar.append(f"{nom:<12}{soni:>4}{summa:>12,}")
+    satrlar += ["-" * 28, f"{'Jami':<16}{jami:>12,}"]
+    return "\n".join(satrlar)
+
+print(chek([("Daftar", 10, 4500), ("Elektr choynak", 1, 349000)]))
+--- hints
+- {summa:>12,} — 12 belgi, o'ngga, minglar vergul bilan.
+- Qisqartirishni formatlashdan oldin alohida bajaring.
+--- expected
+Daftar        10      45,000
+Elektr choy…   1     349,000
+----------------------------
+Jami                 394,000

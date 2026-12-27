@@ -1,70 +1,147 @@
-**Introspeksiya** — dastur ishlab turganda obyektning turi, atributlari va hujjatini o'rganish. Notanish kutubxona bilan ishlaganda bu birinchi yordamchi.
+**Introspeksiya** — dasturning ishlab turgan paytda obyektlar haqida ma'lumot olish qobiliyati: turi nima, qanday atributlari bor, funksiya qanday argument oladi. Muharrirdagi avtoto'ldirish, sinov kutubxonalari va veb-freymvorklar shunga tayanadi.
 
-| Funksiya | Nimani ko'rsatadi |
+| Funksiya | Vazifasi |
 | --- | --- |
-| `help(x)` | hujjat |
-| `dir(x)` | barcha atribut va metodlar nomi |
+| `help(x)` | hujjatni ko'rsatadi |
+| `dir(x)` | atribut va metodlar nomlari |
 | `type(x)` | obyekt turi |
 | `id(x)` | obyektning o'ziga xos raqami |
-| `isinstance(x, T)` | x shu turdanmi |
-| `hasattr(x, "nom")` | bunday atribut bormi |
-| `getattr(x, "nom")` | atribut qiymati |
-| `callable(x)` | uni chaqirib bo'ladimi |
+| `repr(x)` | dasturchi uchun matn ko'rinishi |
+| `hasattr` `getattr` `setattr` | atribut bilan nomi orqali ishlash |
+| `callable(x)` | chaqirib bo'ladimi |
+| `isinstance(x, T)` `issubclass(A, B)` | tur va meros tekshiruvi |
+| `vars(x)` | obyekt atributlari lug'ati |
+| `x.__doc__` `x.__name__` | hujjat va nom |
+
+Ularning eng muhimi — `help()`: qolgan hamma funksiya nima qilishini u orqali bilib olasiz.
 
 ```python run
-s = "salom"
-print(type(s))
-print([n for n in dir(s) if n.startswith("is")][:4])
-print(hasattr(s, "upper"), hasattr(s, "append"))
-print(callable(len), callable(5))
+help(len)
+print(len.__name__, callable(len), callable(5))
+print(repr("matn\n"), type(3.5).__name__)
 ```
 
-`dir()` natijasidagi `__init__` kabi nomlar — Python'ning maxsus metodlari. O'zingizga kerakli nomlarni ko'rish uchun ularni saralab tashlang:
+## Notanish obyektni o'rganish
+
+Kutubxonadan noma'lum obyekt oldingiz. Avval turi, keyin ochiq nomlari, so'ng kerakligining hujjati:
 
 ```python run
-print([n for n in dir([]) if not n.startswith("_")])
+from datetime import date
+
+x = date(2026, 9, 1)
+print(type(x))
+print([n for n in dir(x) if not n.startswith("_")][:8])
+print(x.isoweekday.__doc__.splitlines()[0])
+print(x.isoweekday())
 ```
 
-## Atributga nomi bilan murojaat
+`__nom__` ko'rinishidagi nomlar — tilning maxsus metodlari, `_nom` esa ichki, kelgusi versiyada o'zgarishi mumkin.
 
-Atribut nomi matn ko'rinishida kelsa, `getattr` va `setattr` ishlatiladi:
+## Turni tekshirish
+
+`isinstance()` merosni hisobga oladi, `type(x) == T` esa yo'q:
 
 ```python run
-class Robot:
-    def __init__(self):
-        self.tezlik = 50
+class Hayvon: pass
+class Mushuk(Hayvon): pass
 
-    def oldinga(self):
-        return "oldinga ketdi"
-
-r = Robot()
-print(getattr(r, "tezlik"))
-print(getattr(r, "rang", "yo'q"))     # standart qiymat
-setattr(r, "tezlik", 80)
-print(vars(r))                        # obyekt ma'lumotlari
-
-buyruq = "oldinga"
-print(getattr(r, buyruq)())           # nomi bo'yicha metod chaqirish
+m = Mushuk()
+print(isinstance(m, Hayvon), type(m) == Hayvon)
+print(isinstance(True, int), isinstance(3, (int, float)))
+print(issubclass(Mushuk, Hayvon), [k.__name__ for k in Mushuk.__mro__])
 ```
 
-## Funksiya haqida ma'lumot
+Aniq klass o'rniga **imkoniyatni** tekshirish moslashuvchanroq. Buning uchun `collections.abc` bor:
 
-`inspect` moduli funksiyaning argumentlari va hujjatini ko'rsatadi:
+```python run
+from collections.abc import Iterable, Mapping, Callable
+
+for x in ([1], "ab", {"a": 1}, 5, len):
+    print(f"{x!r:<28}", isinstance(x, Iterable), isinstance(x, Mapping), isinstance(x, Callable))
+```
+
+## Atributga nomi orqali murojaat
+
+Atribut nomi dastur davomida ma'lum bo'lsa, `getattr` ishlatiladi. Buyruqni metodga bog'lash bunga misol:
+
+```python run
+class Xizmat:
+    def cmd_holat(self):
+        return "ishlayapti"
+    def cmd_versiya(self):
+        return "2.1"
+    def bajar(self, buyruq):
+        metod = getattr(self, f"cmd_{buyruq}", None)
+        return metod() if callable(metod) else f"noma'lum buyruq: {buyruq}"
+    def buyruqlar(self):
+        return [n.removeprefix("cmd_") for n in dir(self) if n.startswith("cmd_")]
+
+x = Xizmat()
+print(x.buyruqlar())
+print(x.bajar("versiya"), "|", x.bajar("ochir"))
+```
+
+`cmd_` old qo'shimchasi bu yerda xavfsizlik chegarasi: usiz tashqaridan kelgan matn istalgan metodni chaqira olardi.
+
+## vars() va __dict__
+
+Oddiy obyekt atributlari lug'atda saqlanadi, metodlar esa klassda:
+
+```python run
+class Nuqta:
+    olcham = 2
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+
+n = Nuqta(3, 4)
+print(vars(n))
+setattr(n, "rang", "ko'k")
+print(vars(n), "olcham" in vars(n), "olcham" in vars(Nuqta))
+```
+
+## inspect
+
+Funksiya imzosi, hujjati va turlarini o'qiydi:
 
 ```python run
 import inspect
 
-def yurgiz(masofa, tezlik=50):
-    """Robotni berilgan masofaga yurgizadi."""
+def otkaz(kimdan: str, kimga: str, summa: float, *, izoh: str = "") -> bool:
+    """Hisoblar orasida pul o'tkazadi."""
+    return True
 
-print(yurgiz.__name__)
-print(yurgiz.__doc__)
-print(inspect.signature(yurgiz))
-for nom, p in inspect.signature(yurgiz).parameters.items():
-    print(nom, "majburiy" if p.default is p.empty else f"standart: {p.default}")
+imzo = inspect.signature(otkaz)
+print(imzo)
+for nom, p in imzo.parameters.items():
+    majburiy = p.default is inspect.Parameter.empty
+    print(f"{nom:<8} {p.annotation.__name__:<6} {'majburiy' if majburiy else 'ixtiyoriy'} {p.kind.description}")
+print(inspect.getdoc(otkaz))
 ```
 
-> `type(x) == int` o'rniga `isinstance(x, int)` yozing: u meros olgan klasslarni ham hisobga oladi.
+FastAPI kabi freymvorklar shu ma'lumotdan so'rovni tekshirish qoidalari va hujjatni avtomatik yaratadi. Umumiy g'oyasi:
+
+```python run
+import inspect
+
+def chaqir(funksiya, malumot):
+    """Matnli lug'atni funksiya kutgan turlarga aylantirib chaqiradi."""
+    tayyor = {}
+    for nom, p in inspect.signature(funksiya).parameters.items():
+        if nom in malumot:
+            tayyor[nom] = p.annotation(malumot[nom])
+        elif p.default is p.empty:
+            raise ValueError(f"{nom} majburiy")
+    return funksiya(**tayyor)
+
+def tolov(summa: float, oylar: int = 12):
+    return round(summa / oylar, 2)
+
+print(chaqir(tolov, {"summa": "1500", "oylar": "6"}), chaqir(tolov, {"summa": "1200"}))
+```
+
+## Me'yor
+
+Introspeksiya vosita va kutubxona yozishda bebaho, oddiy ilova kodida esa ko'pincha ortiqcha. `getattr` bilan yig'ilgan chaqiruvni muharrir ham, qidiruv ham topa olmaydi. Oddiy lug'at yetarli bo'lsa, o'shani tanlang.
 --- task
 `Transport` obyektining nomi `_` bilan **boshlanmaydigan** barcha atribut va metodlarini `ochiq` ro'yxatiga yig'ing va chiqaring.
 --- starter
@@ -107,3 +184,55 @@ print(ochiq)
 - not n.startswith("_") sharti bilan saralang.
 --- expected
 ['nom', 'tezlik', 'toxta', 'yur']
+--- task
+`korsat(obyekt)` — istalgan obyekt uchun `Klass(atribut=qiymat, ...)` ko'rinishidagi matn qaytarsin. Atributlar `__dict__` tartibida, nomi `_` bilan boshlanganlar **chiqmaydi**, qiymatlar `repr` bilan.
+
+`imzo(f)` — funksiyaning **majburiy** (standart qiymatsiz, `*args`/`**kwargs` emas) parametrlari nomlari ro'yxatini qaytarsin.
+--- starter
+import inspect
+
+def korsat(obyekt):
+    return str(obyekt)
+
+def imzo(f):
+    return []
+
+class Xodim:
+    def __init__(self, ism, yosh):
+        self.ism, self.yosh, self._parol = ism, yosh, "sir"
+
+print(korsat(Xodim("Laylo", 28)))
+print(imzo(lambda a, b, c=1, *d, e, **f: 0))
+--- checks
+class _K:
+    def __init__(s): s.a, s._b, s.c = "x", 2, [1]
+class _B: pass
+assert korsat(_K()) == "_K(a='x', c=[1])", f"Natija: {korsat(_K())}"
+assert korsat(_B()) == "_B()", "Atributsiz obyekt: Klass()"
+assert imzo(lambda a, b, c=1, *d, e, **f: 0) == ["a", "b", "e"], f"Natija: {imzo(lambda a, b, c=1, *d, e, **f: 0)}"
+assert imzo(lambda: 0) == [] and imzo(lambda *, k=None: 0) == [], "Parametr bo'lmasa, bo'sh ro'yxat."
+--- solution
+import inspect
+
+def korsat(obyekt):
+    ichi = ", ".join(f"{k}={v!r}" for k, v in vars(obyekt).items() if not k.startswith("_"))
+    return f"{type(obyekt).__name__}({ichi})"
+
+def imzo(f):
+    return [
+        nom for nom, p in inspect.signature(f).parameters.items()
+        if p.default is p.empty and p.kind not in (p.VAR_POSITIONAL, p.VAR_KEYWORD)
+    ]
+
+class Xodim:
+    def __init__(self, ism, yosh):
+        self.ism, self.yosh, self._parol = ism, yosh, "sir"
+
+print(korsat(Xodim("Laylo", 28)))
+print(imzo(lambda a, b, c=1, *d, e, **f: 0))
+--- hints
+- vars(obyekt).items() va type(obyekt).__name__
+- Parametrning default va kind xossalarini tekshiring.
+--- expected
+Xodim(ism='Laylo', yosh=28)
+['a', 'b', 'e']

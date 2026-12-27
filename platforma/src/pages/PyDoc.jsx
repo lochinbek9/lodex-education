@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Marked } from 'marked';
 import Icon from '../components/Icon.jsx';
 import { Spinner, useTitle } from '../components/ui.jsx';
 import { SECTIONS, TOPICS, loadTopic } from '../data/pydocs/index.js';
 import { parseTopic } from '../data/pydocs/parse.js';
-import { doneTopics, markTopicDone } from '../api/docs.js';
+import { doneTopics, markExercise, passedExercises } from '../api/docs.js';
 import { read, remove, write } from '../api/client.js';
 import { useI18n } from '../i18n/index.jsx';
 import PyEditor from '../lessons/python/PyEditor.jsx';
@@ -19,6 +19,9 @@ const md = new Marked({
   gfm: true,
   renderer: { code: ({ text, lang }) => (lang === 'python' ? `<pre><code>${highlightPython(text)}</code></pre>` : false) },
 });
+
+// Keng jadval telefonda sahifani emas, o'zini yon tomonga suradi
+const toHtml = text => md.parse(text).replace(/<table>/g, '<div class="doc-table"><table>').replace(/<\/table>/g, '</table></div>');
 
 function Sidebar({ current, done }) {
   const { t } = useI18n();
@@ -98,13 +101,14 @@ function Example({ part, id, active, setActive }) {
   );
 }
 
-function Exercise({ topic, slug, active, setActive, onDone }) {
+function Exercise({ topic, slug, index, total, passed, active, setActive, onDone }) {
   const { t } = useI18n();
-  const key = `docs:code:${slug}`;
+  const key = `docs:code:${slug}${index ? `:${index}` : ''}`;
+  const id = index ? `mashq-${index + 1}` : 'mashq';
   const [code, setCode] = useState(() => read(key, null) ?? topic.starter);
   const [hints, setHints] = useState(0);
   const [solution, setSolution] = useState(false);
-  const r = useRunner('mashq', active, setActive);
+  const r = useRunner(id, active, setActive);
   const change = v => { setCode(v); write(key, v); };
   const reset = () => { setCode(topic.starter); remove(key); r.setRes(null); };
   const go = async check => {
@@ -112,9 +116,12 @@ function Exercise({ topic, slug, active, setActive, onDone }) {
     if (check && out?.passed) onDone();
   };
   return (
-    <section className="mt-12" aria-labelledby="mashq">
-      <h2 id="mashq" className="text-xl font-bold text-ink">{t('docs.exercise')}</h2>
-      <div className="prose-lx mt-3" dangerouslySetInnerHTML={{ __html: md.parse(topic.task) }} />
+    <section className="mt-12" aria-labelledby={id}>
+      <h2 id={id} className="flex items-center gap-2 text-xl font-bold text-ink">
+        {t('docs.exercise')}{total > 1 && ` ${index + 1}`}
+        {passed && <span className="text-emerald-600" title={t('docs.done')}><Icon name="checkCircle" /><span className="sr-only">{t('docs.done')}</span></span>}
+      </h2>
+      <div className="prose-lx mt-3" dangerouslySetInnerHTML={{ __html: toHtml(topic.task) }} />
       <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 shadow-card">
         <PyEditor className="h-72 sm:h-80" value={code} onChange={change} onRun={() => go(false)} label={t('code.editor')} />
         <div className="flex flex-wrap items-center gap-2 border-t border-slate-200 bg-slate-50 p-3">
@@ -149,13 +156,18 @@ function Exercise({ topic, slug, active, setActive, onDone }) {
 
 function Body({ topic, slug, onDone }) {
   const [active, setActive] = useState(null);
-  const parts = useMemo(() => topic.parts.map(p => (p.type === 'md' ? { ...p, html: md.parse(p.text) } : p)), [topic]);
+  const [passed, setPassed] = useState(() => passedExercises(slug));
+  const total = topic.exercises.length;
+  const pass = i => { const r = markExercise(slug, i, total); setPassed(r.passed); onDone(r.done); };
+  const parts = useMemo(() => topic.parts.map(p => (p.type === 'md' ? { ...p, html: toHtml(p.text) } : p)), [topic]);
   return (
     <>
       {parts.map((p, i) => (p.type === 'md'
         ? <div key={i} className="prose-lx" dangerouslySetInnerHTML={{ __html: p.html }} />
         : <Example key={i} id={i} part={p} active={active} setActive={setActive} />))}
-      <Exercise topic={topic} slug={slug} active={active} setActive={setActive} onDone={onDone} />
+      {topic.exercises.map((x, i) => (
+        <Exercise key={i} topic={x} slug={slug} index={i} total={total} passed={passed.includes(i)} active={active} setActive={setActive} onDone={() => pass(i)} />
+      ))}
     </>
   );
 }
@@ -178,7 +190,6 @@ export default function PyDoc() {
     loadTopic(slug).then(raw => on && setTopic(parseTopic(raw))).catch(() => on && setFailed(true));
     return () => { on = false; stopPython(); };
   }, [slug, meta]);
-  const onDone = useCallback(() => setDone(markTopicDone(slug)), [slug]);
 
   if (!meta) return <NotFound />;
   const prev = TOPICS[idx - 1], next = TOPICS[idx + 1];
@@ -201,7 +212,7 @@ export default function PyDoc() {
         <div className="mt-6">
           {failed && <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">{t('docs.loadError')} <button className="link" onClick={() => window.location.reload()}>{t('crash.reload')}</button></div>}
           {!topic && !failed && <Spinner />}
-          {topic && <Body key={slug} topic={topic} slug={slug} onDone={onDone} />}
+          {topic && <Body key={slug} topic={topic} slug={slug} onDone={setDone} />}
         </div>
         <div className="mt-12 flex items-center justify-between gap-4 border-t border-slate-200 pt-6">
           {prev ? <Link to={`/python/${prev.slug}`} className="btn-ghost"><Icon name="arrowLeft" className="h-4 w-4" />{prev.title}</Link> : <span />}

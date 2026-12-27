@@ -1,78 +1,127 @@
-Ba'zi funksiyalarga nechta qiymat kelishini oldindan bilmaysiz. Masalan, `print()` xohlagancha argument oladi. O'z funksiyangizni ham shunday yozish mumkin.
+Odatda funksiya parametrlari soni ta'rifda qat'iy belgilanadi. Lekin `print()`, `max()`, `dict()` istalgancha argument oladi. Bu darsda shunday funksiyalarni yozish va argumentlarni uzatish qoidalarini to'liq ko'ramiz.
 
-## *args
+## *args: ortiqcha o'rinli argumentlar
 
-Nom oldidagi `*` ortiqcha argumentlarni **tuple** qilib yig'adi:
-
-```python run
-def yigindi(*sonlar):
-    print("keldi:", sonlar)
-    return sum(sonlar)
-
-print(yigindi(1, 2))
-print(yigindi(4, 5, 6, 7))
-print(yigindi())
-```
-
-Oldin majburiy argumentlar, keyin `*args` yoziladi:
+Nom oldidagi `*` qolgan o'rinli argumentlarni **tuple** qilib yig'adi:
 
 ```python run
-def royxat(birinchi, ikkinchi, *qolgani):
-    print("1:", birinchi)
-    print("2:", ikkinchi)
-    print("qolgani:", list(qolgani))
+def foo(birinchi, ikkinchi, uchinchi, *qolgani):
+    print("Birinchi:", birinchi)
+    print("Ikkinchi:", ikkinchi)
+    print("Uchinchi:", uchinchi)
+    print("Qolgani: ", list(qolgani))
 
-royxat("olma", "nok", "uzum", "anor")
+foo(1, 2, 3, 4, 5)
+foo(1, 2, 3)
 ```
-
-## **kwargs
-
-`**` nomi bilan berilgan argumentlarni **lug'at** qilib yig'adi:
 
 ```python run
-def profil(ism, **malumot):
-    print(ism)
-    for kalit, qiymat in malumot.items():
-        print(f"  {kalit}: {qiymat}")
+def geometrik_ortacha(*sonlar):
+    if not sonlar:
+        raise ValueError("kamida bitta son kerak")
+    k = 1
+    for s in sonlar:
+        k *= s
+    return k ** (1 / len(sonlar))
 
-profil("Laylo", yosh=14, shahar="Samarqand")
+print(round(geometrik_ortacha(2, 8), 4), round(geometrik_ortacha(1, 3, 9), 4))
 ```
 
-`args` va `kwargs` — shunchaki odat bo'lgan nomlar. Muhimi `*` va `**` belgilari.
+## **kwargs: ortiqcha nomli argumentlar
 
-## Teskari yo'l: ochib berish
-
-Chaqirish paytida `*` ro'yxatni, `**` lug'atni alohida argumentlarga ochadi:
+`**` nomi bilan berilgan, lekin ta'rifda bo'lmagan argumentlarni **lug'at** qilib yig'adi:
 
 ```python run
-def hajm(a, b, c):
-    return a * b * c
+def bar(birinchi, ikkinchi, uchinchi, **sozlama):
+    if sozlama.get("amal") == "yigindi":
+        print("Yig'indi:", birinchi + ikkinchi + uchinchi)
+    if sozlama.get("qaytar") == "birinchi":
+        return birinchi
 
-olchamlar = [2, 3, 4]
-print(hajm(*olchamlar))
-
-sozlama = {"a": 5, "b": 2, "c": 1}
-print(hajm(**sozlama))
+print("Natija:", bar(1, 2, 3, amal="yigindi", qaytar="birinchi"))
 ```
 
-Shu usul bilan ro'yxat va lug'atlarni ham birlashtirish mumkin:
+`args` va `kwargs` nomlari — odat, muhimi `*` va `**`.
+
+> `**kwargs` imlo xatosini yashiradi: `amla="yigindi"` deb yozilsa, funksiya jimgina hech narsa qilmaydi. Parametrlar oldindan ma'lum bo'lsa, ularni ochiq yozing.
+
+## Chaqiruvda ochib berish
+
+Teskari yo'nalishda `*` ketma-ketlikni, `**` lug'atni alohida argumentlarga ochadi:
 
 ```python run
-print([0, *[1, 2], *"ab"])
-standart = {"tezlik": 50, "rang": "oq"}
-print({**standart, "rang": "qora"})
+def ulan(host, port, timeout=30):
+    return f"{host}:{port} ({timeout}s)"
+
+manzil = ("db.local", 5432)
+sozlama = {"timeout": 5}
+print(ulan(*manzil, **sozlama))
+print(max(*[3, 8], 5))
+print(list(zip(*[(1, "a"), (2, "b"), (3, "c")])))      # ustunlarga ajratish
 ```
 
-## Faqat nomi bilan
+Xuddi shu yozuv to'plam yaratishda ham ishlaydi:
 
-`*` dan keyingi argumentlarni faqat nomi bilan berish mumkin. Bu chaqiruvni tushunarli qiladi:
+```python run
+print([0, *range(1, 4), *"ab"])
+print({**{"til": "uz", "hajm": 12}, "hajm": 14})
+```
+
+## Faqat nomli va faqat o'rinli parametrlar
+
+`*` dan keyingi parametrlar **faqat nomi** bilan beriladi. Mantiqiy bayroqlar uchun bu tavsiya etiladi: `nusxala(a, b, True)` dan nima ekani bilinmaydi.
+
+`/` dan oldingilari esa **faqat o'rni** bilan beriladi (Python 3.8). Kutubxona muallifi bunday parametr nomini keyin bemalol o'zgartira oladi:
 
 ```python run error
-def yurgiz(masofa, *, tezlik=50):
-    print(f"{masofa} sm, tezlik {tezlik}")
+def nusxala(manba, joy, /, *, ustidan_yoz=False):
+    return f"{manba} -> {joy}, ustidan_yoz={ustidan_yoz}"
 
-yurgiz(30, tezlik=80)
-yurgiz(30, 80)
+print(nusxala("a.txt", "b.txt", ustidan_yoz=True))
+print(nusxala("a.txt", "b.txt", True))
+```
+
+## To'liq tartib
+
+Ta'rifda parametrlar shu tartibda keladi:
+
+`def f(faqat_orinli, /, oddiy, standart=1, *args, faqat_nomli, **kwargs)`
+
+```python run
+def f(a, /, b, c=10, *args, d, **kwargs):
+    return a, b, c, args, d, kwargs
+
+print(f(1, 2, d=4))
+print(f(1, 2, 3, 5, 6, d=4, e=7))
+```
+
+## Argumentlarni o'zgarishsiz uzatish
+
+`*args, **kwargs` ning eng muhim qo'llanishi — boshqa funksiyani **o'rash**. O'rovchi uning parametrlarini bilishi shart emas. [Dekoratorlar](/python/dekoratorlar) shunga asoslangan:
+
+```python run
+import time
+
+def vaqt_olch(funksiya, *args, **kwargs):
+    t = time.perf_counter()
+    natija = funksiya(*args, **kwargs)
+    return natija, time.perf_counter() - t
+
+natija, sekund = vaqt_olch(sorted, [3, 1, 2], reverse=True)
+print(natija, sekund < 1)
+```
+
+## Ko'p uchraydigan xatolar
+
+```python run
+def f(a, b=0):
+    return a + b
+
+for chaqiruv in ["f()", "f(1, 2, 3)", "f(1, a=2)", "f(1, x=2)"]:
+    try:
+        eval(chaqiruv)
+    except TypeError as xato:
+        print(f"{chaqiruv:<12} {xato}")
 ```
 --- task
 Ikki funksiyani yozing:
@@ -125,3 +174,44 @@ if __name__ == "__main__":
 --- expected
 1 2
 False True
+--- task
+`sorov(jadval, *ustunlar, tartib=None, limit=None, **shartlar)` — SQL matni va parametrlarni qaytaradigan funksiya:
+
+```
+sorov("xodim", "ism", "yosh", tartib="ism", limit=5, bolim="IT", faol=1)
+→ ("SELECT ism, yosh FROM xodim WHERE bolim = ? AND faol = ? ORDER BY ism LIMIT 5", ["IT", 1])
+```
+
+Ustun berilmasa `*`. Shart, tartib yoki limit bo'lmasa, tegishli qism chiqmaydi. Shart **qiymatlari** matnga hech qachon qo'shilmasin.
+--- starter
+def sorov(jadval, *ustunlar, tartib=None, limit=None, **shartlar):
+    return f"SELECT * FROM {jadval}", []
+
+print(sorov("xodim", "ism", "yosh", tartib="ism", limit=5, bolim="IT", faol=1))
+print(sorov("xodim"))
+--- checks
+_r = sorov("xodim", "ism", "yosh", tartib="ism", limit=5, bolim="IT", faol=1)
+assert _r == ("SELECT ism, yosh FROM xodim WHERE bolim = ? AND faol = ? ORDER BY ism LIMIT 5", ["IT", 1]), f"Natija: {_r}"
+assert sorov("x") == ("SELECT * FROM x", []), f"Ustunsiz va shartsiz: {sorov('x')}"
+assert sorov("x", "a", id=3) == ("SELECT a FROM x WHERE id = ?", [3]), f"Natija: {sorov('x', 'a', id=3)}"
+assert sorov("x", limit=0) == ("SELECT * FROM x LIMIT 0", []), "limit=0 ham berilgan qiymat: is not None bilan tekshiring."
+assert sorov("x", ism="' OR 1=1")[0] == "SELECT * FROM x WHERE ism = ?", "Qiymat SQL matniga tushmasin."
+--- solution
+def sorov(jadval, *ustunlar, tartib=None, limit=None, **shartlar):
+    sql = f"SELECT {', '.join(ustunlar) or '*'} FROM {jadval}"
+    if shartlar:
+        sql += " WHERE " + " AND ".join(f"{k} = ?" for k in shartlar)
+    if tartib is not None:
+        sql += f" ORDER BY {tartib}"
+    if limit is not None:
+        sql += f" LIMIT {limit}"
+    return sql, list(shartlar.values())
+
+print(sorov("xodim", "ism", "yosh", tartib="ism", limit=5, bolim="IT", faol=1))
+print(sorov("xodim"))
+--- hints
+- ustunlar — tuple, shartlar — lug'at. Lug'at tartibi chaqiruvdagi tartib bilan bir xil.
+- limit=0 yolg'on qiymat, lekin berilgan.
+--- expected
+('SELECT ism, yosh FROM xodim WHERE bolim = ? AND faol = ? ORDER BY ism LIMIT 5', ['IT', 1])
+('SELECT * FROM xodim', [])

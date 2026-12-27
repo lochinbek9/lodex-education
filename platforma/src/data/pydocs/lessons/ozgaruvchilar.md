@@ -1,89 +1,155 @@
-**O'zgaruvchi** — qiymatga berilgan nom. Python'da uni oldindan e'lon qilish yoki turini yozish shart emas: `=` bilan qiymat berilgan paytda paydo bo'ladi.
+Python to'liq **obyektga yo'naltirilgan** til: son, matn, funksiya, hatto turning o'zi ham — obyekt. O'zgaruvchini oldindan e'lon qilish yoki turini ko'rsatish shart emas, u birinchi marta qiymat berilganda paydo bo'ladi.
 
 ```python run
-yosh = 14
-ism = "Laylo"
-print(ism, yosh)
-
-yosh = yosh + 1     # eski qiymat o'rniga yangisi yoziladi
-print(yosh)
+shahar = "Toshkent"
+aholi = 3_000_000
+print(shahar, aholi)
+print(type(shahar), type(aholi))
 ```
 
-Python to'liq obyektga yo'naltirilgan til: son ham, matn ham — obyekt, har birining **turi** bor. Turni `type()` ko'rsatadi.
+## O'zgaruvchi — quti emas, yorliq
+
+Ko'p darsliklar o'zgaruvchini qiymat solingan qutiga o'xshatadi. Python uchun bu noto'g'ri tasavvur. Bu yerda o'zgaruvchi — obyektga bog'langan **nom** (yorliq). `=` obyektdan nusxa olmaydi, balki nomni unga bog'laydi. Bir obyektning bir nechta nomi bo'lishi mumkin:
+
+```python run
+a = [1, 2]
+b = a            # yangi ro'yxat yaratilmadi, ikkinchi nom berildi
+b.append(3)
+print(a)
+print(a is b)    # ikkala nom bitta obyektga qaraydi
+```
+
+Qiymat berilganda esa nom boshqa obyektga **qayta bog'lanadi**, eski obyekt o'zgarmaydi:
+
+```python run
+a = 10
+b = a
+a = a + 1        # yangi obyekt yaratildi, a endi unga qaraydi
+print(a, b)
+```
+
+Farq obyektning **o'zgaruvchanligida**: ro'yxat, lug'at va to'plam o'zgaruvchan (mutable), son, matn va tuple o'zgarmas (immutable). Bu tushuncha keyingi mavzularning deyarli hammasida kerak bo'ladi.
+
+## Dinamik, lekin qat'iy tiplash
+
+Tur nomga emas, **obyektga** tegishli. Shuning uchun bitta nom turli turdagi obyektlarga bog'lanishi mumkin — bu **dinamik** tiplash. Shu bilan birga Python **qat'iy**: turlarni o'zicha aylantirmaydi, mos kelmasa xato beradi:
+
+```python run error
+qiymat = 5
+qiymat = "besh"          # mumkin, lekin kodni chalkashtiradi
+print(qiymat)
+print("Jami: " + 5)      # mumkin emas: matn va son
+```
 
 ## Sonlar
 
-Ikki asosiy son turi bor: butun son (`int`) va kasr son (`float`). Kasr son vergul emas, **nuqta** bilan yoziladi:
+| Tur | Misol | Xususiyati |
+| --- | --- | --- |
+| `int` | `7`, `-3`, `1_000_000` | Hajmi cheklanmagan, toshib ketmaydi |
+| `float` | `7.0`, `1.5e-3` | IEEE 754 ikkilik kasri, taxminan 15–17 muhim raqam |
+| `complex` | `2 + 3j` | Kompleks son |
 
 ```python run
-butun = 7
-kasr = 7.0
-aylantirilgan = float(7)
-print(butun, kasr, aylantirilgan)
-print(type(butun), type(kasr))
-print(1_000_000)          # _ katta sonni o'qishni osonlashtiradi
+print(2 ** 100)            # butun son istalgancha katta bo'lishi mumkin
+print(7.0, float(7))
+print(0b1010, 0xFF)        # ikkilik va o'n oltilik yozuv
+print((2 + 3j) * 1j)
 ```
+
+`float` o'nli kasrlarni **taqribiy** saqlaydi, chunki `0.1` ikkilik sanoqda cheksiz kasr. Shuning uchun kasr sonlarni `==` bilan solishtirmang:
+
+```python run
+import math
+from decimal import Decimal
+
+print(0.1 + 0.2)
+print(0.1 + 0.2 == 0.3)
+print(math.isclose(0.1 + 0.2, 0.3))
+print(Decimal("0.1") + Decimal("0.2"))   # pul hisobi uchun
+```
+
+> Pul bilan ishlaganda `float` ishlatmang. `Decimal` yoki eng kichik birlikdagi butun son (tiyin) to'g'ri natija beradi.
 
 ## Matnlar
 
-Matn (`str`) bittalik yoki qo'shtirnoq ichida yoziladi. O'zbekcha matnda `'` belgisi ko'p uchraydi, shuning uchun qo'shtirnoq qulayroq:
+Matn (`str`) — Unicode belgilari ketma-ketligi. U bittalik yoki qo'shtirnoqda yoziladi, ikkalasi teng kuchli. Matnning o'zida `'` belgisi bo'lsa, qo'shtirnoq qulay:
 
 ```python run
 a = 'salom'
-b = "o'quvchi"
+b = "o'qituvchi"
 c = """Bir necha
 satrli matn"""
 print(a, b)
 print(c)
+print("bir" + " " + "ikki")
 ```
 
-## Mantiqiy qiymat va "hech narsa"
+## bool va None
 
-`bool` turida ikkita qiymat bor: `True` (rost) va `False` (yolg'on). `None` esa "qiymat yo'q" degani:
+Mantiqiy tur `bool` ikki qiymatga ega: `True` va `False`. U `int` ning quyi turi, shuning uchun `True` hisobda `1` ga teng: rost javoblarni sanashda bu qulay. `None` esa "qiymat yo'q" degan yagona obyekt:
 
 ```python run
-tayyor = True
+javoblar = [True, False, True, True]
+print(sum(javoblar))
+print(isinstance(True, int))
+
 natija = None
-print(tayyor, type(tayyor))
-print(natija is None)
+print(natija is None)        # None bilan doim is ishlatiladi
 ```
+
+## Turlarni aylantirish
+
+| Yozuv | Natija | Izoh |
+| --- | --- | --- |
+| `int("25")` | `25` | matndan songa |
+| `int(2.9)` | `2` | yaxlitlamaydi, kasr qismini tashlaydi |
+| `int("ff", 16)` | `255` | sanoq tizimi ko'rsatiladi |
+| `float("2.5")` | `2.5` | vergul emas, nuqta |
+| `str(25)` | `"25"` | istalgan obyektdan matnga |
+| `bool("False")` | `True` | bo'sh bo'lmagan matn doim rost |
+
+```python run
+print(int(2.9), round(2.9), round(2.5), round(3.5))
+print(bool(0), bool(""), bool("False"))
+```
+
+`round(2.5)` natijasi `2` ekaniga e'tibor bering: Python yarimni eng yaqin **juft** songa yaxlitlaydi (bank yaxlitlashi). Bu katta hisoblarda xatolikning bir tomonga yig'ilishini kamaytiradi.
 
 ## Bir vaqtda bir nechta qiymat
 
+O'ng tomon to'liq hisoblangach, qiymatlar chapdagi nomlarga taqsimlanadi. Shuning uchun almashtirish uchun oraliq o'zgaruvchi kerak emas:
+
 ```python run
 x, y = 3, 4
+x, y = y, x
 print(x, y)
-x, y = y, x      # qiymatlarni almashtirish
-print(x, y)
+
+birinchi, *orta, oxirgi = [10, 20, 30, 40, 50]
+print(birinchi, orta, oxirgi)
 ```
 
-## Turlarni aralashtirish
+## Nomlash qoidalari
 
-Son bilan sonni, matn bilan matnni qo'shish mumkin. Son bilan matnni qo'shib bo'lmaydi:
+- Nom harf yoki `_` bilan boshlanadi, davomida raqam ham bo'lishi mumkin. Katta va kichik harf farqlanadi.
+- `if`, `class`, `for` kabi kalit so'zlar nom bo'la olmaydi.
+- PEP 8: o'zgaruvchi va funksiya — `oylik_maosh`, klass — `OylikHisobot`, konstanta — `MAKS_URINISH`.
+- `list`, `str`, `sum`, `id` kabi ichki nomlarni band qilmang. Quyidagi xato ko'p uchraydi:
 
 ```python run error
-bir = 1
-ikki = 2
-salom = "salom"
-print(bir + ikki)
-print(bir + ikki + salom)
+sum = 10 + 20        # ichki sum() funksiyasi to'sib qo'yildi
+print(sum)
+print(sum([1, 2, 3]))
 ```
 
-Kerakli turga o'zingiz aylantirasiz:
+## Tur izohlari
 
-| Yozuv | Natija |
-| --- | --- |
-| `int("25")` | `25` |
-| `float("2.5")` | `2.5` |
-| `str(25)` | `"25"` |
-| `int(2.9)` | `2` (yaxlitlamaydi, kasr qismini tashlaydi) |
+Zamonaviy kodda turlar **izoh** sifatida yoziladi. Interpretator ularni tekshirmaydi, lekin muharrir va `mypy` kabi vositalar xatoni oldindan topadi:
 
-## Nom qoidalari
-
-- Harf, raqam va `_` ishlatiladi, lekin nom raqamdan boshlanmaydi.
-- `Yosh` va `yosh` — ikki xil nom.
-- So'zlar `_` bilan ulanadi: `maksimal_tezlik`.
-- `if`, `for`, `class` kabi kalit so'zlarni nom qilib bo'lmaydi.
+```python run
+yosh: int = 28
+ism: str = "Laylo"
+print(f"{ism}, {yosh}")
+```
 --- task
 Uchta o'zgaruvchi yarating:
 
@@ -126,3 +192,37 @@ if isinstance(butun, int) and butun == 20:
 Matn: salom
 Kasr son: 10.0
 Butun son: 20
+--- task
+Kassa hisobi. Narxlar **tiyinda**, butun sonlarda saqlanadi: kasr sonlarda yaxlitlash xatosi to'planadi. `matnli_narx` matnidan hisoblang:
+
+- `tiyin` — narx tiyinda (`int`): `"1249.90"` → `124990`. Kasr songa (`float`) aylantirmasdan;
+- `jami` — `soni` ta mahsulot narxi tiyinda;
+- `som, qoldiq` — `jami` so'm va tiyinga ajratilgan holda.
+--- starter
+matnli_narx = "1249.90"
+soni = 3
+
+tiyin = 0
+jami = 0
+som, qoldiq = 0, 0
+
+print(tiyin, jami, som, qoldiq)
+--- checks
+assert type(tiyin) is int and tiyin == 124990, f"tiyin 124990 (int) bo'lishi kerak, hozir {tiyin!r}."
+assert "float" not in _src and "124990" not in _src, "float ishlatmang va natijani qo'lda yozmang."
+assert jami == 374970, f"jami 374970 bo'lishi kerak, hozir {jami!r}."
+assert (som, qoldiq) == (3749, 70), f"3749 so'm 70 tiyin bo'lishi kerak, hozir {som!r} va {qoldiq!r}."
+--- solution
+matnli_narx = "1249.90"
+soni = 3
+
+tiyin = int(matnli_narx.replace(".", ""))
+jami = tiyin * soni
+som, qoldiq = jami // 100, jami % 100
+
+print(tiyin, jami, som, qoldiq)
+--- hints
+- Matndan nuqtani olib tashlab, int() ga bering.
+- // va % bo'linma va qoldiqni beradi.
+--- expected
+124990 374970 3749 70

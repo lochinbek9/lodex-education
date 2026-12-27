@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { ProgressBar, useTitle } from '../components/ui.jsx';
-import { LINKS } from '../config.js';
 import { SECTIONS, TOPICS } from '../data/pydocs/index.js';
 import { doneTopics } from '../api/docs.js';
 import { useI18n } from '../i18n/index.jsx';
@@ -55,7 +54,6 @@ export default function PyDocs() {
         <section>
           <h2 className="text-xl font-bold">{t('docs.moreTitle')}</h2>
           <ul className="mt-4 space-y-3 text-ink-soft">
-            <li><a className="link" href={LINKS.simulator}>{t('docs.moreSim')}</a> — {t('docs.moreSimText')}</li>
             <li><Link className="link" to="/kurslar/python-noldan">{t('docs.moreCourse')}</Link> — {t('docs.moreCourseText')}</li>
           </ul>
         </section>
