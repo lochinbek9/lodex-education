@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { seo } from './seo.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -45,6 +46,6 @@ function siblingApps() {
 }
 
 export default defineConfig({
-  plugins: [react(), siblingApps()],
+  plugins: [react(), siblingApps(), seo(here)],
   server: { port: 5173 },
 });

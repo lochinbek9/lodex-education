@@ -2,13 +2,14 @@ import { useMemo } from 'react';
 import { marked } from 'marked';
 import Icon from '../components/Icon.jsx';
 import { useI18n } from '../i18n/index.jsx';
+import { wrapTables } from './python/markdown.js';
 
 marked.setOptions({ gfm: true, breaks: false });
 
 // Dars matni bizning o'zimizniki (data/courses.js), tashqi foydalanuvchi kiritmasi emas
 export default function TextLesson({ lesson, done, onComplete, busy }) {
   const { t } = useI18n();
-  const html = useMemo(() => marked.parse(lesson.body), [lesson.body]);
+  const html = useMemo(() => wrapTables(marked.parse(lesson.body)), [lesson.body]);
   return (
     <div>
       <article className="prose-lx" dangerouslySetInnerHTML={{ __html: html }} />

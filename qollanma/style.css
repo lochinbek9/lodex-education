@@ -188,7 +188,6 @@ code, .blk { font: 600 13.5px ui-monospace, Menlo, Consolas, monospace; backgrou
   .hero .bot { display: none; }
   .mem { grid-template-columns: repeat(3, 1fr); }
   .cell { width: 44px; height: 44px; font-size: 24px; }
-  .simlink { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 @media print {
@@ -377,7 +376,13 @@ a.tool.link.tudao em { color: var(--m4); }
 .note { color: var(--muted); font-size: 14px; }
 @media (max-width: 720px) { .wd-row { grid-template-columns: 1fr; gap: 6px; } .wd-row .pb { justify-self: start; } }
 @media print { .wd-faq { break-inside: avoid; } .wd-faq > ul { display: block; } }
-/* Tor ekranda sarlavhadagi havolalar faqat belgi bilan ko'rinadi */
+/* Tor ekranda sarlavha ikki qator: tepada nom va platformaga qaytish, pastda bo'limlar (faqat belgi bilan) */
+@media (max-width: 720px) {
+  .top { flex-wrap: wrap; gap: 6px 8px; padding: 8px 14px; }
+  .top::after { content: ""; order: 2; flex-basis: 100%; height: 0; }
+  .top .platlink { order: 1; }
+  .top .navlink, .top .simlink:not(.platlink) { order: 3; }
+}
 @media (max-width: 720px) { .top .navlink span { display: none; } .top .navlink { padding: 5px 10px; } }
 .wd-link { display: block; text-decoration: none; color: inherit; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 8px 0; transition: border-color .15s; }
 .wd-link:hover { border-color: var(--mc, var(--m2)); }

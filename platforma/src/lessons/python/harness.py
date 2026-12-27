@@ -1,6 +1,6 @@
 # Dastur bajaruvchi: o'quvchi kodini ishga tushiradi, natijani yig'adi va topshiriqni tekshiradi.
 # Brauzerda Pyodide (pyWorker.js), testlarda oddiy Python (scripts/check-python.py) ishlatadi.
-import io as _io, sys as _sys, traceback as _tb
+import ast as _ast, importlib as _il, io as _io, os as _os, shutil as _sh, sys as _sys, traceback as _tb
 
 _MAX_OUT = 20000
 
@@ -45,7 +45,88 @@ def _explain(e):
     return {'name': name, 'msg': msg, 'line': line, 'hint': hint}
 
 
+# Bitta Python barcha oynalarga xizmat qiladi. Har dasturdan keyin uning izi o'chiriladi:
+# yaratgan fayllari, modullarga kiritgan o'zgarishlari (math.pi = 3), muhit va jurnal sozlamalari.
+_KEEP = ('sys', '__main__', 'js', 'pyodide', '_pyodide')
+_NO_PRELOAD = {'this', 'antigravity', 'turtle', 'tkinter', 'idlelib'}
+
+
+def _preload(src):
+    # Kerakli modullar oldindan yuklanadi, shunda ularning asl holatini eslab qolish mumkin
+    try:
+        tree = _ast.parse(src)
+    except (SyntaxError, ValueError, RecursionError):
+        return
+    for n in _ast.walk(tree):
+        names = [a.name for a in n.names] if isinstance(n, _ast.Import) else [n.module] if isinstance(n, _ast.ImportFrom) and n.module and not n.level else []
+        for name in names:
+            top = name.split('.')[0]
+            if (top in _sys.stdlib_module_names and top not in _NO_PRELOAD) or top in ('numpy', 'pandas'):
+                try:
+                    _il.import_module(name)
+                except Exception:
+                    pass
+
+
+def _files(root):
+    return {_os.path.join(d, x) for d, dirs, files in _os.walk(root) for x in dirs + files}
+
+
+def _snapshot():
+    cwd = _os.getcwd()
+    mods = {k: (m, dict(vars(m))) for k, m in list(_sys.modules.items())
+            if k.split('.')[0] not in _KEEP and hasattr(m, '__dict__')}
+    return cwd, _files(cwd), mods, _sys.path[:], _sys.getrecursionlimit(), dict(_os.environ)
+
+
+def _restore(snap):
+    cwd, files, mods, path, limit, env = snap
+    for m, old in mods.values():
+        now = vars(m)
+        for k in [k for k in now if k not in old]:
+            # Quyi modul (concurrent.futures) keyin import qilingan bo'lsa, u joyida qoladi
+            if not isinstance(now[k], type(_sys)):
+                del now[k]
+        for k, v in old.items():
+            if k not in now or now[k] is not v:
+                now[k] = v
+    for k, m in list(_sys.modules.items()):
+        if k not in mods and (getattr(m, '__file__', None) or '').startswith(cwd + _os.sep):
+            del _sys.modules[k]
+    _sys.modules.pop('this', None)   # faqat birinchi importda matn chiqaradi
+    _sys.path[:] = path
+    _sys.setrecursionlimit(limit)
+    if dict(_os.environ) != env:
+        _os.environ.clear()
+        _os.environ.update(env)
+    log = _sys.modules.get('logging')
+    if log:
+        log.root.handlers.clear()
+        log.root.setLevel(log.WARNING)
+        log.root.manager.loggerDict.clear()
+        log.disable(log.NOTSET)
+    dec = _sys.modules.get('decimal')
+    if dec:
+        dec.setcontext(dec.Context())
+    _os.chdir(cwd)
+    for p in sorted(_files(cwd) - files):
+        if _os.path.isdir(p) and not _os.path.islink(p):
+            _sh.rmtree(p, ignore_errors=True)
+        elif _os.path.lexists(p):
+            _os.remove(p)
+    _il.invalidate_caches()
+
+
 def run_code(src, checks='', stdin=''):
+    _preload(src)
+    snap = _snapshot()
+    try:
+        return _run(src, checks, stdin)
+    finally:
+        _restore(snap)
+
+
+def _run(src, checks, stdin):
     """Natija: {out, error, passed, message}. passed=None — tekshiruv bo'lmagan."""
     out = _Out()
     lines = iter(stdin.splitlines())

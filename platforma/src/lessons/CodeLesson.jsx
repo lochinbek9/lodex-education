@@ -4,6 +4,7 @@ import Icon from '../components/Icon.jsx';
 import { Spinner } from '../components/ui.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useI18n } from '../i18n/index.jsx';
+import { wrapTables } from './python/markdown.js';
 import PyEditor from './python/PyEditor.jsx';
 import RunResult from './python/RunResult.jsx';
 import { runPython, stopPython } from './python/runner.js';
@@ -29,7 +30,7 @@ export default function CodeLesson({ lesson, done, onComplete }) {
   const [tries, setTries] = useState(0);
   const [showSolution, setShowSolution] = useState(false);
   const alive = useRef(true);
-  const html = useMemo(() => marked.parse(lesson.body), [lesson.body]);
+  const html = useMemo(() => wrapTables(marked.parse(lesson.body)), [lesson.body]);
 
   useEffect(() => { alive.current = true; return () => { alive.current = false; stopPython(); }; }, []);
 
@@ -50,7 +51,8 @@ export default function CodeLesson({ lesson, done, onComplete }) {
     setRes({ ...r, check });
     if (check) {
       if (r.passed) onComplete({ score: 100 });
-      else setTries(n => n + 1);
+      // To'xtatilgan yoki Python yuklanmagan holat urinish hisoblanmaydi
+      else if (r.kind === 'result' || r.kind === 'timeout') setTries(n => n + 1);
     }
   };
 

@@ -6,6 +6,9 @@ export const BRAND = {
   supportEmail: '',          // haqiqiy manzil qo'yilganda footerda ko'rinadi
 };
 
+// Sayt manzili: sitemap.xml va havola ulashilgandagi ko'rinish uchun. Domen o'zgarsa, shu yerda yangilang
+export const SITE_URL = 'https://lodex-education.vercel.app';
+
 export const LINKS = {
   simulator: '/simulyator/',
   mentorGuide: '/qollanma/',

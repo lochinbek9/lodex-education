@@ -8,5 +8,6 @@ const md = new Marked({
 });
 
 // Keng jadval telefonda sahifani emas, o'zini yon tomonga suradi
-export const toHtml = text => md.parse(text).replace(/<table>/g, '<div class="doc-table"><table>').replace(/<\/table>/g, '</table></div>');
+export const wrapTables = html => html.replace(/<table>/g, '<div class="doc-table"><table>').replace(/<\/table>/g, '</table></div>');
+export const toHtml = text => wrapTables(md.parse(text));
 export const toInline = text => md.parseInline(text);
