@@ -52,3 +52,33 @@ Dasturlashni bilish shart emas. Har bir mavzu amaliy ish bilan tugaydi: ularni u
   ],
   modules: lazyModules('kc', import.meta.glob('./b11/m*.md', { query: '?meta', import: 'default', eager: true }), import.meta.glob('./b11/m*.md', { query: '?raw', import: 'default' })),
 };
+
+export const KIDS_14 = {
+  slug: 'si-14-15',
+  optional: ['kd12'], // qo'shimcha modul: sertifikat va foizga kirmaydi
+  track: 'bolalar',
+  title: "Sun'iy intellekt: 14–15 yosh",
+  subtitle: "Neyronni sozlang, robotga mukofot tuzing, xato narxini hisoblang va Python'da birinchi modelingizni yozing",
+  level: '14–15 yosh',
+  status: 'open',
+  free: true,
+  color: 'from-emerald-600 to-cyan-500',
+  icon: 'network',
+  description: `Bu kurs «SI nima?» degan savoldan «u nega shunday qaror qildi va buni kim tekshiradi?» degan savolgacha olib boradi. Siz neyron vaznlarini qo'lda sozlaysiz, yorliqsiz ma'lumotni guruhlaysiz, robotning noto'g'ri mukofotini tuzatasiz, qaror chegarasini tanlaysiz va kichik tizimni audit qilasiz.
+
+Asosiy o'n bir mavzu uchun dasturlash kerak emas. Kurs jamoaviy loyiha himoyasi bilan tugaydi. Undan keyin istaganlar shu g'oyalarni qo'shimcha modulda Python kodida yozadi.`,
+  outcomes: [
+    "Qoidali dastur va o'rgangan modelni dalil bilan ajratish",
+    "O'lchash, tanish va qaror xatolarini farqlash",
+    'Algoritmlarni tezligi va mezoni bo\'yicha solishtirish',
+    "Bitta neyron qanday hisoblashi va o'rganishini ko'rsatish",
+    "Nazoratli, nazoratsiz va rag'bat asosida o'rganishni qo'llash",
+    'Biryoqlamalikni guruhlar bo\'yicha o\'lchash, sababni birga o\'zgarishdan ajratish',
+    'Xato narxiga qarab qaror chegarasini tanlash',
+    "Chatbot da'volari va deepfake'ni tekshirish",
+    "Ilovani olti maxfiylik qoidasi bo'yicha baholash",
+    'Kichik modelni Python\'da yozish (qo\'shimcha)',
+    'SI loyihasini tuzish va himoya qilish',
+  ],
+  modules: lazyModules('kd', import.meta.glob('./b14/m*.md', { query: '?meta', import: 'default', eager: true }), import.meta.glob('./b14/m*.md', { query: '?raw', import: 'default' })),
+};

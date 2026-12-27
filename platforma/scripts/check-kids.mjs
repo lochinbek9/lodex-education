@@ -55,6 +55,17 @@ const LAB = {
   prompt: (c, e) => c.targets.forEach(t => { if (t.length !== c.slots.length || t.some((v, i) => !c.slots[i].options[v])) e('namuna'); }),
   profile: (c, e) => c.rounds.forEach(r => { if (!r.data.some(d => d.need) || r.infer.some(x => x.need.some(k => !r.data[k]))) e(r.app); }),
   feed: (c, e) => { if (c.wide > c.topics.length) e('kenglik'); },
+  neuron: (c, e) => { let w = [0, 0, 0], n = 0; while (L.neuronGood(w, c.points) < c.points.length && n < 60) { w = L.neuronStep(w, c.points).w; n++; } if (L.neuronGood(w, c.points) < c.points.length) e("neyron 60 qadamda o'rganmadi"); },
+  threshold: (c, e) => c.rounds.forEach((r, i) => { const it = c.items[r.set || 0]; if (L.thresholdCost(it, 50, r.cost) === L.bestCost(it, r.cost)) e(`${i + 1}-bosqich boshidan yechilgan`); }),
+  cluster: (c, e) => { if (c.points.some(p => p.some(v => v < 0 || v > 10)) || c.rounds.some(r => r.k > 5 || !r.why)) e('nuqtalar'); },
+  reward: (c, e) => c.levels.forEach((l, i) => {
+    const end = rw => L.greedyPath(l.map, rw, L.trainQ(l.map, rw, L.newQ(l.map), 300, L.seeded(5))).end;
+    if (new Set(l.map.map(r => r.length)).size !== 1) e(`${i + 1}-bosqich xaritasi notekis`);
+    if (l.edit ? end(l.rewards) === 'goal' : end(l.rewards) !== 'goal') e(`${i + 1}-bosqich boshlang'ich mukofoti: ${end(l.rewards)}`);
+    const good = { goal: 10, step: -1, ...('coin' in l.rewards && { coin: 0 }), ...('trap' in l.rewards && { trap: -10 }) };
+    if (end(good) !== 'goal') e(`${i + 1}-bosqich to'g'ri mukofot bilan ham yechilmaydi`);
+  }),
+  noise: (c, e) => c.rounds.forEach((r, i) => { if (new Set(r.rows.map(x => x.length)).size !== 1 || !r.options[r.a] || !r.why) e(`${i + 1}-rasm`); }),
   project: (c, e) => { if (c.steps.length < 3 || c.fields.some(f => !f.min)) e('qadamlar'); },
 };
 
@@ -75,6 +86,7 @@ for (const dir of fs.readdirSync(path.join(root, 'src/data/kids'), { withFileTyp
         if (new Set(l.questions.map(q => q.answer)).size < 2) e('javoblar bir xil joyda');
       } else if (l.type === 'match') { if (!l.intro || l.pairs.length < 4 || l.pairs.some(p => !p.right)) e('juftliklar'); }
       else if (l.type === 'lab') { if (!LAB[l.kind]) e(`noma'lum mashq: ${l.kind}`); else { count[l.kind] = (count[l.kind] || 0) + 1; LAB[l.kind](l.config, e); } }
+      else if (l.type === 'code') { if (!l.task || !l.solution || !l.checks) e('kod darsi'); } // yechimlarni check-python.mjs tekshiradi
       else if (l.type !== 'story' || !l.body) e('tur yoki matn');
       for (const [, n] of (l.body || '').matchAll(/^\[\[(.+)\]\]$/gm)) if (!FIGURES[n]) e(`chizma yo'q: ${n}`);
       if (l.body && /<p>@\w/.test(storyHtml(l.body))) e('suhbat qatori tanilmadi');

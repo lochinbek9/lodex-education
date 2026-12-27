@@ -17,6 +17,9 @@ const { parseModule } = await import(path.join(tmp, 'parse.mjs'));
 
 const lessons = [dir, path.join(root, 'src/data/ai')].flatMap(d => fs.readdirSync(d).filter(f => /^m\d+\.md$/.test(f)).sort()
   .flatMap(f => parseModule(f, fs.readFileSync(path.join(d, f), 'utf8')).lessons));
+// Bolalar kurslaridagi kod darslari ham shu yerda tekshiriladi (qolgan turlari check-kids.mjs da)
+const kids = path.join(root, 'src/data/kids');
+for (const d of fs.readdirSync(kids).filter(x => /^b\d+$/.test(x))) for (const f of fs.readdirSync(path.join(kids, d))) lessons.push(...parseModule(f, fs.readFileSync(path.join(kids, d, f), 'utf8')).lessons.filter(l => l.type === 'code'));
 const problems = [];
 const ids = new Set();
 for (const l of lessons) {

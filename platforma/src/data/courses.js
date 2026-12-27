@@ -1,7 +1,7 @@
 import RU from './courses.ru.js';
 import { AI } from './ai/index.js';
 import { PYTHON } from './python/index.js';
-import { KIDS_7, KIDS_11 } from './kids/index.js';
+import { KIDS_7, KIDS_11, KIDS_14 } from './kids/index.js';
 
 // Kurslar mazmuni. Dars turlari:
 //   text  — markdown matn
@@ -831,6 +831,7 @@ export const COURSES = [
   AI,
   KIDS_7,
   KIDS_11,
+  KIDS_14,
   PYTHON,
   VR,
   EV3_PY,

@@ -3,7 +3,7 @@ import Icon from '../../components/Icon.jsx';
 import { feedPick, inferences, nearestLabel, nextWords, rankBy, robotRun, shuffled } from './logic.js';
 
 const Bar = ({ v, color = 'bg-violet-500' }) => <span className="block h-2 w-full rounded-full bg-slate-100"><span className={`block h-2 rounded-full ${color}`} style={{ width: `${Math.round(v * 100)}%` }} /></span>;
-const Note = ({ ok, children }) => <div aria-live="polite" className={`mt-4 rounded-xl border p-4 text-sm leading-6 ${ok ? 'border-emerald-200 bg-emerald-50 text-emerald-900' : 'border-amber-200 bg-amber-50 text-amber-900'}`}>{children}</div>;
+export const Note = ({ ok, children }) => <div aria-live="polite" className={`mt-4 rounded-xl border p-4 text-sm leading-6 ${ok ? 'border-emerald-200 bg-emerald-50 text-emerald-900' : 'border-amber-200 bg-amber-50 text-amber-900'}`}>{children}</div>;
 
 /* Saralash: har bir narsani to'g'ri guruhga qo'yish, sababi darhol aytiladi */
 export function SortLab({ config, finish, s }) {

@@ -2,17 +2,20 @@ import { read, write, delay } from './client.js';
 import { courseLessons } from '../data/courses.js';
 
 // progress[userId][courseSlug] = { lessons: { [lessonId]: { at, score?, time? } }, startedAt, completedAt? }
+// Qo'shimcha (majburiy bo'lmagan) modullar foiz va sertifikatga kirmaydi
+const required = course => (course.optional ? courseLessons({ ...course, modules: course.modules.filter(m => !course.optional.includes(m.id)) }) : courseLessons(course));
 const all = () => read('progress', {});
 
 export function getCourseProgress(userId, course) {
   const p = (userId && all()[userId]?.[course.slug]) || { lessons: {} };
   const lessons = courseLessons(course);
-  const done = lessons.filter(l => p.lessons[l.id]).length;
+  const need = required(course);
+  const done = need.filter(l => p.lessons[l.id]).length;
   return {
     ...p,
     done,
-    total: lessons.length,
-    percent: lessons.length ? Math.round((done / lessons.length) * 100) : 0,
+    total: need.length,
+    percent: need.length ? Math.round((done / need.length) * 100) : 0,
     isDone: id => !!p.lessons[id],
     // Ketma-ket ochilish: oldingi darslarning hammasi tugagan bo'lsa ochiq
     isUnlocked: id => {
@@ -34,7 +37,7 @@ export async function completeLesson(userId, course, lessonId, result = {}) {
     || (result.score != null && (prev.score == null || result.score > prev.score))
     || (result.time != null && (prev.time == null || result.time < prev.time));
   if (better) cp.lessons[lessonId] = { at: new Date().toISOString(), ...result };
-  const lessons = courseLessons(course);
+  const lessons = required(course);
   // Modullari hali chiqayotgan kurs (upcoming) tugallangan hisoblanmaydi
   if (!cp.completedAt && !course.upcoming?.length && lessons.every(l => cp.lessons[l.id])) cp.completedAt = new Date().toISOString();
   write('progress', data);

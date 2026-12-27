@@ -94,6 +94,8 @@ export default function Lesson() {
   const prev = lessons[idx - 1], next = lessons[idx + 1];
   const nextOpen = next && progress.isUnlocked(next.id);
   const finished = !!progress.completedAt;
+  // Kurs shu darsda tugaydi: keyingisi yo'q yoki qo'shimcha moduldan
+  const isLast = !next || (!!course.optional?.includes(next.moduleId) && !course.optional.includes(lesson.moduleId));
   // Simulyator darsida maydon kengroq bo'lishi uchun darslar ro'yxati yig'iladi
   const wide = lesson.type === 'sim';
 
@@ -131,12 +133,12 @@ export default function Lesson() {
           <div className="mt-6 flex flex-wrap items-center gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
             <Icon name="checkCircle" className="h-7 w-7 text-emerald-600" />
             <div className="flex-1">
-              <div className="font-semibold text-emerald-900">{finished && !next ? t('lesson.courseDone') : t('lesson.lessonDone')}</div>
+              <div className="font-semibold text-emerald-900">{finished && isLast ? t('lesson.courseDone') : t('lesson.lessonDone')}</div>
               <div className="text-sm text-emerald-800">
-                {finished && !next ? t('lesson.certReady') : next ? t('lesson.nextOpened', { title: next.title }) : t(course.upcoming?.length ? 'lesson.moduleSoon' : 'lesson.saved')}
+                {finished && isLast ? t('lesson.certReady') : next ? t('lesson.nextOpened', { title: next.title }) : t(course.upcoming?.length ? 'lesson.moduleSoon' : 'lesson.saved')}
               </div>
             </div>
-            {finished && !next
+            {finished && isLast
               ? <Link to={`/sertifikat/${course.slug}`} className="btn-primary"><Icon name="award" className="h-4 w-4" />{t('lesson.cert')}</Link>
               : next && <Link to={`/kurslar/${course.slug}/dars/${next.id}`} className="btn-primary">{t('lesson.nextLesson')}<Icon name="arrowRight" className="h-4 w-4" /></Link>}
           </div>

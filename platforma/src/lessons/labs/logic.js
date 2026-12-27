@@ -101,3 +101,69 @@ export function feedPick(weights, n, rnd) {
   }
   return out;
 }
+
+/* Bitta neyron: ball = w1*x1 + w2*x2 + siljish; ball musbat bo'lsa, ikkinchi sinf */
+export const neuronScore = (w, x) => w[0] * x[0] + w[1] * x[1] + w[2];
+export const neuronGood = (w, points) => points.filter(p => (neuronScore(w, p.x) > 0 ? 1 : 0) === p.y).length;
+// Perseptron qadami: birinchi xato misolga qarab vaznlar ozgina suriladi
+export function neuronStep(w, points) {
+  const bad = points.filter(p => (neuronScore(w, p.x) > 0 ? 1 : 0) !== p.y);
+  if (!bad.length) return { w, p: null };
+  const p = bad.reduce((a, b) => (Math.abs(neuronScore(w, b.x)) > Math.abs(neuronScore(w, a.x)) ? b : a));
+  const s = p.y ? 1 : -1;
+  return { w: [w[0] + s * p.x[0] * 0.1, w[1] + s * p.x[1] * 0.1, w[2] + s * 0.5].map(v => Math.round(v * 100) / 100), p };
+}
+
+/* Chegara: p >= chegara bo'lsa, tizim "ha" deydi */
+export function confusion(items, th) {
+  const r = { tp: 0, fp: 0, fn: 0, tn: 0 };
+  items.forEach(i => { r[i.p >= th ? (i.y ? 'tp' : 'fp') : (i.y ? 'fn' : 'tn')]++; });
+  return r;
+}
+export const thresholdCost = (items, th, c) => { const r = confusion(items, th); return r.fn * c.fn + r.fp * c.fp; };
+export const bestCost = (items, c) => Math.min(...Array.from({ length: 21 }, (_, i) => thresholdCost(items, i * 5, c)));
+
+/* k-means: 1) har nuqta eng yaqin markazga, 2) markaz guruh o'rtasiga */
+export const assign = (pts, cs) => pts.map(p => { let b = 0, d = Infinity; cs.forEach((c, i) => { const v = (p[0] - c[0]) ** 2 + (p[1] - c[1]) ** 2; if (v < d) { d = v; b = i; } }); return b; });
+export const moveCenters = (pts, g, cs) => cs.map((c, i) => { const m = pts.filter((_, k) => g[k] === i); return m.length ? [0, 1].map(a => m.reduce((s, p) => s + p[a], 0) / m.length) : c; });
+
+/* Rag'bat asosida o'rganish (Q-jadval). Harakat: 0 yuqori, 1 o'ng, 2 past, 3 chap */
+export const newQ = map => map.map(r => [...r].map(() => [0, 0, 0, 0]));
+export function envStep(map, rw, x, y, a) {
+  const nx = x + DIRS[a][0], ny = y + DIRS[a][1], c = map[ny]?.[nx];
+  if (!c || c === '#') return { x, y, r: rw.step - 1, end: false };
+  return { x: nx, y: ny, r: rw.step + (c === 'G' ? rw.goal : c === 'C' ? rw.coin || 0 : c === 'X' ? rw.trap || 0 : 0), end: c === 'G' || c === 'X' };
+}
+const bestA = q => q.indexOf(Math.max(...q));
+export function trainQ(map, rw, q, episodes, rnd) {
+  const Q = q.map(r => r.map(c => [...c]));
+  const [sx, sy] = findCell(map, 'S');
+  for (let e = 0; e < episodes; e++) {
+    let x = sx, y = sy;
+    for (let t = 0; t < 40; t++) {
+      const a = rnd() < 0.4 ? Math.floor(rnd() * 4) : bestA(Q[y][x]);
+      const n = envStep(map, rw, x, y, a);
+      Q[y][x][a] += 0.5 * (n.r + (n.end ? 0 : 0.9 * Math.max(...Q[n.y][n.x])) - Q[y][x][a]);
+      x = n.x; y = n.y;
+      if (n.end) break;
+    }
+  }
+  return Q;
+}
+export function greedyPath(map, rw, Q, max = 20) {
+  let [x, y] = findCell(map, 'S');
+  const path = [[x, y]];
+  for (let t = 0; t < max; t++) {
+    const n = envStep(map, rw, x, y, bestA(Q[y][x]));
+    x = n.x; y = n.y; path.push([x, y]);
+    if (n.end) return { path, end: map[y][x] === 'G' ? 'goal' : 'trap' };
+  }
+  return { path, end: 'loop' };
+}
+export function seeded(seed) { let s = seed % 233280; return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+
+/* Shovqinli rasm: k = 0 to'liq shovqin, k = 1 toza rasm */
+export function noisy(rows, k, seed = 11) {
+  const rnd = seeded(seed);
+  return rows.map(r => [...r].map(c => { const n = rnd(); return k * (Number(c) / 9) + (1 - k) * n; }));
+}
