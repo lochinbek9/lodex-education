@@ -50,7 +50,6 @@ export default function Kids() {
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             {list.map(c => <CourseCard key={c.slug} course={c} progress={user ? getCourseProgress(user.id, c) : null} />)}
           </div>
-          <p className="mt-4 text-sm text-ink-mute">{t('kids.soon')}</p>
         </section>
         <section aria-labelledby="k-guides">
           <h2 id="k-guides" className="text-2xl font-bold tracking-tight">{t('kids.guidesTitle')}</h2>

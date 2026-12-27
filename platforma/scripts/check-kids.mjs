@@ -66,6 +66,17 @@ const LAB = {
     if (end(good) !== 'goal') e(`${i + 1}-bosqich to'g'ri mukofot bilan ham yechilmaydi`);
   }),
   noise: (c, e) => c.rounds.forEach((r, i) => { if (new Set(r.rows.map(x => x.length)).size !== 1 || !r.options[r.a] || !r.why) e(`${i + 1}-rasm`); }),
+  descent: (c, e) => c.rounds.forEach((r, i) => {
+    if (L.descentOk(L.descend(r.start, r.lr, r.steps), r.goal)) e(`${i + 1}-bosqich boshidan yechilgan`);
+    const st = r.move ? Array.from({ length: 21 }, (_, k) => k / 2) : [r.start];
+    const n = st.flatMap(s => Array.from({ length: 200 }, (_, k) => L.descentOk(L.descend(s, (k + 1) / 100, r.steps), r.goal))).filter(Boolean).length;
+    if (n < 10 || !r.why) e(`${i + 1}-bosqich yechimi kam: ${n}`);
+  }),
+  fit: (c, e) => c.rounds.forEach((r, i) => { const b = L.bestDegree(r.train, r.test, 8), er = d => L.polyErr(L.polyFit(r.train, d), r.test); if (b < 2 || er(1) < er(b) + 0.1 || !r.why) e(`${i + 1}-bosqich darajasi ${b}`); }),
+  bpe: (c, e) => { for (let t = 0; t < 40; t++) { const rnd = L.seeded(t + 1); let w = L.bpeStart(c.text); for (let i = 0; i < c.merges; i++) { const p = L.bpePairs(w); if (p[0].n < 2) return e('juftlik kam'); const top = p.filter(x => x.n === p[0].n); w = L.bpeMerge(w, top[Math.floor(rnd() * top.length)]); } if ((c.expect || []).some(x => !w.flat().includes(x))) return e(`kutilgan bo'lak chiqmadi: ${w.map(x => x.join('·')).join(' ')}`); } return undefined; },
+  temp: (c, e) => c.goals.forEach((g, i) => { const v = c.words.map(w => w.v), ts = Array.from({ length: 30 }, (_, k) => (k + 1) / 10).filter(t => L.tempOk(v, t, g)); if (!ts.length || ts.length > 20 || !g.why || (!i && ts.includes(1))) e(`${i + 1}-maqsad`); }),
+  fair: (c, e) => c.rounds.forEach((r, i) => { let n = 0; for (let a = 0; a <= 100; a += 5) for (let b = 0; b <= 100; b += 5) n += L.fairOk(c.groups, [a, b], r.goal); if (!n || L.fairOk(c.groups, [50, 50], r.goal) || !r.why || !r.hint) e(`${i + 1}-bosqich: ${n} yechim`); }),
+  anon: (c, e) => { let n = 0; const go = (lv, i) => { if (i === c.cols.length) { const a = L.kAnon(c.cols, c.rows, lv); if (a.k >= c.k && a.loss <= c.budget) n++; return; } c.cols[i].levels.forEach((_, k) => go([...lv, k], i + 1)); }; go([], 0); if (!n || n > 4 || L.kAnon(c.cols, c.rows, c.cols.map(() => 0)).k > 1 || c.rows.some(r => r.length !== c.cols.length + 1)) e(`${n} yechim`); c.cols.forEach((o, i) => o.levels.forEach(l => l.map && c.rows.forEach(r => { if (!(r[i] in l.map)) e(`${r[i]} uchun guruh yo'q`); }))); },
   project: (c, e) => { if (c.steps.length < 3 || c.fields.some(f => !f.min)) e('qadamlar'); },
 };
 

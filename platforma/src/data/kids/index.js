@@ -82,3 +82,33 @@ Asosiy o'n bir mavzu uchun dasturlash kerak emas. Kurs jamoaviy loyiha himoyasi 
   ],
   modules: lazyModules('kd', import.meta.glob('./b14/m*.md', { query: '?meta', import: 'default', eager: true }), import.meta.glob('./b14/m*.md', { query: '?raw', import: 'default' })),
 };
+
+export const KIDS_16 = {
+  slug: 'si-16-18',
+  optional: ['ke12'], // qo'shimcha modul: sertifikat va foizga kirmaydi
+  track: 'bolalar',
+  title: "Sun'iy intellekt: 16–18 yosh",
+  subtitle: "Gradient tushish, tokenlar, adolat o'lchovlari va anonimlik: tizimni ichidan tushuning, sinang va audit qiling",
+  level: '16–18 yosh',
+  status: 'open',
+  free: true,
+  color: 'from-slate-700 to-indigo-500',
+  icon: 'network',
+  description: `Bu kurs tayyor javoblarni emas, tekshirish usullarini beradi. Siz yo'qotish chizig'ida eng past nuqtani topasiz, modelning yodlayotganini aniqlaysiz, o'zbekcha matndan token lug'ati yaratasiz, adolatning uch o'lchovi nega to'qnashishini ko'rasiz va jadvalni anonimlashtirasiz.
+
+Har mavzu kichik tadqiqot bilan tugaydi. Asosiy o'n bir mavzu uchun dasturlash kerak emas, maktab algebrasi yetadi. Kurs bitiruv loyihasi va model kartasi himoyasi bilan yakunlanadi. Undan keyin istaganlar qo'shimcha modulda gradient tushish, tokenlashtirgich va audit vositasini Python'da yozadi.`,
+  outcomes: [
+    "Tor va umumiy SI haqidagi da'volarni ta'rif va sinov bilan baholash",
+    'Model qaysi belgiga tayanganini tajribada topish',
+    "Algoritmlarni ma'lumot o'sishi va mezon bo'yicha solishtirish",
+    "Gradient tushish va teskari uzatish g'oyasini tushuntirish, bir necha qadamini qo'lda hisoblash",
+    'Ortiqcha moslashishni aniqlash va halol sinov tuzish',
+    "Adolatning uch o'lchovini hisoblash va tanlovni asoslash",
+    'Kalibrlash, aniqlik darajasi va qamrovni farqlash',
+    "Til modeli qanday ishlashi va nega to'qishini tushuntirish",
+    'Mualliflik, deepfake va SI yordamidan halol foydalanish masalalarini tahlil qilish',
+    "Ma'lumotni anonimlashtirish va tizim xavfini baholash",
+    "Loyihani asos bilan solishtirib, model kartasi bilan himoya qilish",
+  ],
+  modules: lazyModules('ke', import.meta.glob('./b16/m*.md', { query: '?meta', import: 'default', eager: true }), import.meta.glob('./b16/m*.md', { query: '?raw', import: 'default' })),
+};

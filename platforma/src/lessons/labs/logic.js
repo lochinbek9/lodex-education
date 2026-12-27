@@ -167,3 +167,69 @@ export function noisy(rows, k, seed = 11) {
   const rnd = seeded(seed);
   return rows.map(r => [...r].map(c => { const n = rnd(); return k * (Number(c) / 9) + (1 - k) * n; }));
 }
+
+/* Gradient tushish: ikki chuqurli yo'qotish egri chizig'i, chuqurrog'i w ≈ 8 da */
+export const loss = w => 0.02 * (w - 2) ** 2 * (w - 8) ** 2 + 0.15 * (10 - w);
+export const lossSlope = w => 0.04 * (w - 2) * (w - 8) * (2 * w - 10) - 0.15;
+export function descend(start, lr, steps) {
+  const path = [start];
+  for (let i = 0; i < steps; i++) {
+    const w = path[path.length - 1], n = w - lr * lossSlope(w);
+    path.push(n);
+    if (n < -1 || n > 11) return { path, end: 'out' };
+  }
+  const w = path[path.length - 1];
+  const flat = Math.abs(lossSlope(w)) < 0.05;
+  return { path, end: !flat ? 'slow' : w > 5 ? 'global' : 'local' };
+}
+export const descentOk = (r, goal) => r.end === 'global' || (goal === 'min' && r.end === 'local');
+
+/* Ko'phad bilan moslash (eng kichik kvadratlar), x 0..10 */
+const basis = (x, d) => Array.from({ length: d + 1 }, (_, k) => ((x - 5) / 5) ** k);
+export function polyFit(pts, d) {
+  const n = d + 1, A = Array.from({ length: n }, () => Array(n + 1).fill(0));
+  pts.forEach(([x, y]) => { const b = basis(x, d); for (let i = 0; i < n; i++) { for (let j = 0; j < n; j++) A[i][j] += b[i] * b[j]; A[i][n] += b[i] * y; } });
+  for (let i = 0; i < n; i++) A[i][i] += 1e-9;
+  for (let i = 0; i < n; i++) {
+    let p = i; for (let r = i + 1; r < n; r++) if (Math.abs(A[r][i]) > Math.abs(A[p][i])) p = r;
+    [A[i], A[p]] = [A[p], A[i]];
+    for (let r = 0; r < n; r++) if (r !== i) { const f = A[r][i] / A[i][i]; for (let c = i; c <= n; c++) A[r][c] -= f * A[i][c]; }
+  }
+  return A.map((r, i) => r[n] / r[i]);
+}
+export const polyAt = (c, x) => basis(x, c.length - 1).reduce((s, b, i) => s + b * c[i], 0);
+export const polyErr = (c, pts) => Math.sqrt(pts.reduce((s, [x, y]) => s + (polyAt(c, x) - y) ** 2, 0) / pts.length);
+export const bestDegree = (train, test, max) => Array.from({ length: max }, (_, i) => i + 1).reduce((b, d) => (polyErr(polyFit(train, d), test) < polyErr(polyFit(train, b), test) ? d : b), 1);
+
+/* Tokenlarga bo'lish (BPE): eng ko'p uchragan qo'shni juftlik birlashtiriladi */
+export const bpeStart = text => text.split(' ').map(w => [...w]);
+export function bpePairs(words) {
+  const m = new Map();
+  words.forEach(w => { for (let i = 0; i < w.length - 1; i++) { const k = `${w[i]}|${w[i + 1]}`; m.set(k, (m.get(k) || 0) + 1); } });
+  return [...m].map(([k, n]) => ({ a: k.split('|')[0], b: k.split('|')[1], n })).sort((p, q) => q.n - p.n);
+}
+export const bpeMerge = (words, { a, b }) => words.map(w => { const o = []; for (let i = 0; i < w.length; i++) { if (w[i] === a && w[i + 1] === b) { o.push(a + b); i++; } else o.push(w[i]); } return o; });
+
+/* Harorat: ballar ehtimolga aylanadi */
+export function softmax(scores, t) { const m = Math.max(...scores), e = scores.map(s => Math.exp((s - m) / t)), z = e.reduce((a, b) => a + b, 0); return e.map(v => v / z); }
+export const tempOk = (scores, t, g) => { const p = softmax(scores, t); return Math.max(...p) >= (g.topMin || 0) && Math.max(...p) <= (g.topMax || 1) && Math.min(...p) >= (g.lowMin || 0); };
+
+/* Ikki guruh va ikki chegara: adolatning turli o'lchovlari */
+export function groupStats(items, th) {
+  const c = confusion(items, th), pos = c.tp + c.fn;
+  return { ...c, picked: c.tp + c.fp, pos, rate: (c.tp + c.fp) / items.length, tpr: pos ? c.tp / pos : 0 };
+}
+export function fairOk(groups, ths, goal) {
+  const s = groups.map((g, i) => groupStats(g.items, ths[i]));
+  if (goal === 'acc') { const f = (a, b) => [a, b].reduce((n, t, i) => { const c = confusion(groups[i].items, t); return n + c.fp + c.fn; }, 0); let best = Infinity; for (let a = 0; a <= 100; a += 5) for (let b = 0; b <= 100; b += 5) best = Math.min(best, f(a, b)); return f(...ths) === best; }
+  if (goal === 'rate') return s[0].picked === s[1].picked && s[0].rate >= 0.3 && s[0].rate <= 0.7;
+  return Math.abs(s[0].tpr - s[1].tpr) < 0.001 && s[0].tpr >= 0.6 && s.every(x => x.rate <= 0.7);
+}
+
+/* k-anonimlik: tanlangan umumlashtirishda eng kichik guruh necha kishi */
+export function kAnon(cols, rows, lv) {
+  const keys = rows.map(r => cols.map((c, i) => (c.levels[lv[i]].map ? c.levels[lv[i]].map[r[i]] ?? r[i] : c.levels[lv[i]].hide ? '✱' : r[i])));
+  const n = {}; keys.forEach(k => { n[k.join('|')] = (n[k.join('|')] || 0) + 1; });
+  const size = keys.map(k => n[k.join('|')]);
+  return { keys, size, k: Math.min(...size), loss: cols.reduce((s, c, i) => s + c.levels[lv[i]].loss, 0) };
+}

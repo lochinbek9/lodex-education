@@ -5,9 +5,10 @@ import { storyHtml } from './story.js';
 import { LAB_TEXT } from './labs/strings.js';
 import { CriteriaLab, DatasetLab, FeedLab, NextWordLab, OrderLab, PixelsLab, ProfileLab, ProjectLab, PromptLab, RobotLab, SortLab } from './labs/labs.jsx';
 import { ClusterLab, NeuronLab, NoiseLab, RewardLab, ThresholdLab } from './labs/labs2.jsx';
+import { AnonLab, BpeLab, DescentLab, FairLab, FitLab, TempLab } from './labs/labs3.jsx';
 import DrawLab from './labs/DrawLab.jsx';
 
-const LABS = { sort: SortLab, order: OrderLab, robot: RobotLab, draw: DrawLab, dataset: DatasetLab, nextword: NextWordLab, pixels: PixelsLab, criteria: CriteriaLab, prompt: PromptLab, profile: ProfileLab, feed: FeedLab, project: ProjectLab, neuron: NeuronLab, threshold: ThresholdLab, cluster: ClusterLab, reward: RewardLab, noise: NoiseLab };
+const LABS = { sort: SortLab, order: OrderLab, robot: RobotLab, draw: DrawLab, dataset: DatasetLab, nextword: NextWordLab, pixels: PixelsLab, criteria: CriteriaLab, prompt: PromptLab, profile: ProfileLab, feed: FeedLab, project: ProjectLab, neuron: NeuronLab, threshold: ThresholdLab, cluster: ClusterLab, reward: RewardLab, noise: NoiseLab, descent: DescentLab, fit: FitLab, bpe: BpeLab, temp: TempLab, fair: FairLab, anon: AnonLab };
 
 // Interaktiv mashq: matn + mashqning o'zi. Mashq tugaganda finish() chaqiriladi.
 export default function LabLesson({ lesson, onComplete }) {
