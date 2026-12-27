@@ -35,7 +35,7 @@ export default function QuizLesson({ lesson, done, best, onComplete, busy }) {
             <div className="font-semibold">{result.passed ? t('quiz.passed') : t('quiz.failed')}</div>
             <div className="text-sm text-ink-soft">{t('quiz.result', { c: result.correct, n: qs.length, p: result.percent })} {result.passed ? '' : t('quiz.needPass', { p: lesson.passPercent })}</div>
           </div>
-          {!result.passed && <button className="btn-secondary" onClick={retry}>{t('quiz.retry')}</button>}
+          {(!result.passed || result.percent < 100) && <button className="btn-secondary" onClick={retry}>{t('quiz.retry')}</button>}
         </div>
       )}
 

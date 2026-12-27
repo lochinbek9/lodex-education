@@ -101,7 +101,7 @@ export default function Lesson() {
 
   return (
     <div className={`${wide ? 'mx-auto w-full max-w-7xl px-4 sm:px-6' : 'container-lx lg:grid-cols-[280px_1fr]'} grid gap-6 py-6 lg:py-8`}>
-      <aside className={wide ? '' : 'lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto'}>
+      <aside className={wide ? 'no-print' : 'no-print lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto'}>
         <div className="card p-4">
           <div className={wide ? 'flex flex-wrap items-center gap-x-6 gap-y-3' : ''}>
             <Link to={`/kurslar/${course.slug}`} className="flex items-center gap-1.5 px-1 text-sm font-semibold hover:text-brand-700">
@@ -150,7 +150,7 @@ export default function Lesson() {
           {loaded?.failed && <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">{t('docs.loadError')} <button className="link" onClick={() => window.location.reload()}>{t('crash.reload')}</button></div>}
         </div>
 
-        <div className="mt-10 flex items-center justify-between gap-4 border-t border-slate-200 pt-6">
+        <div className="no-print mt-10 flex items-center justify-between gap-4 border-t border-slate-200 pt-6">
           {prev ? <Link to={`/kurslar/${course.slug}/dars/${prev.id}`} className="btn-ghost"><Icon name="arrowLeft" className="h-4 w-4" /><span className="hidden sm:inline">{prev.title}</span><span className="sm:hidden">{t('lesson.prev')}</span></Link> : <span />}
           {next && (nextOpen
             ? <Link to={`/kurslar/${course.slug}/dars/${next.id}`} className="btn-secondary"><span className="hidden sm:inline">{next.title}</span><span className="sm:hidden">{t('lesson.next')}</span><Icon name="arrowRight" className="h-4 w-4" /></Link>

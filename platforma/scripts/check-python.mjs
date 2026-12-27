@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { quizBalance } from './quiz-balance.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = path.join(root, 'src/data/python');
@@ -34,6 +35,7 @@ for (const l of lessons) {
     for (const s of l.so) if (!s.title || !s.note) problems.push(`${l.id}: Stack Overflow savoli ${s.id} to'liq emas`);
   }
 }
+problems.push(...quizBalance(lessons.filter(l => l.type === 'quiz')));
 const count = t => lessons.filter(l => l.type === t).length;
 const code = lessons.filter(l => l.type === 'code');
 fs.writeFileSync(path.join(tmp, 'lessons.json'), JSON.stringify(code));

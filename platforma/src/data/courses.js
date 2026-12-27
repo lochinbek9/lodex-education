@@ -88,7 +88,7 @@ Dastur ishlamayotganda robotni klaviaturadagi **W A S D** tugmalari bilan boshqa
           id: 'l3', type: 'quiz', title: 'Tanishuv testi', minutes: 5, passPercent: 60,
           questions: [
             { q: 'Simulyatordagi robotning chap g\'ildiragini qaysi motor aylantiradi?', options: ['A', 'B', 'C', 'D'], answer: 1 },
-            { q: 'Qaysi bloklar bajariladi?', options: ['Maydondagi barcha bloklar', '"Dastur boshlanganda" blokiga ulangan bloklar', 'Faqat eng oxirgi qo\'shilgan blok', 'Faqat rangli bloklar'], answer: 1 },
+            { q: 'Qaysi bloklar bajariladi?', options: ['Maydonga qo\'yilgan barcha bloklar, ulanmagan bo\'lsa ham', '"Dastur boshlanganda" blokiga ulangan bloklar', 'Faqat eng oxirgi qo\'shilgan blok', 'Faqat rangli bloklar'], answer: 1 },
             { q: 'Masofa sensori odatda qaysi portga ulangan?', options: ['1-port', '2-port', '3-port', '4-port'], answer: 3 },
             { q: 'Robotni start joyiga qaytarish uchun qaysi tugma bosiladi?', options: ['■ To\'xtatish', '↺ Qayta boshlash', '▶ Ishga tushirish', 'Namuna dastur'], answer: 1 },
             { q: 'Dasturdagi xatoni topishga qaysi rejim eng ko\'p yordam beradi?', options: ['Qadam-baqadam', 'Kuzatish kamerasi', 'Bo\'sh maydon', 'Python (ko\'rish)'], answer: 0 },
@@ -434,9 +434,9 @@ robot.stop()
           questions: [
             { q: 'LEGO MINDSTORMS EV3 da datchiklar (kirish) qaysi portlarga ulanadi?', options: ['A, B, C, D', '1, 2, 3, 4 (S1–S4)', 'Faqat USB portga', 'Batareya uyasiga'], answer: 1 },
             { q: 'Python tilida funksiya qaysi kalit so\'z bilan e\'lon qilinadi?', options: ['function', 'void', 'def', 'block'], answer: 2 },
-            { q: 'while masofa.distance() > 12: sikli qachon tugaydi?', options: ['Masofa 12 sm yoki undan kichik bo\'lganda', 'Masofa 255 sm bo\'lganda', '12 soniya o\'tganda', 'Hech qachon tugamaydi'], answer: 0 },
-            { q: 'Gyro Straight formulasida gyro.angle() +5° ga og\'ib ketsa, xato = 0 - gyro.angle() nechaga teng?', options: ['+5', '−5 (rulni chapga to\'g\'rilaydi)', '0', '+90'], answer: 1 },
-            { q: 'Python da sikl va funksiya tanasi qanday ajratiladi?', options: ['Jingalak qavslar { } bilan', 'Qator boshida 4 ta bo\'sh joy (chekinish) bilan', 'Nuqtali vergul ; bilan', 'Qavs ichiga olib'], answer: 1 },
+            { q: 'while masofa.distance() > 12: sikli qachon tugaydi?', options: ['Masofa 12 sm yoki undan kichik bo\'lganda', 'Sensor 255 sm, ya\'ni eng uzoq masofani ko\'rsatganda', '12 soniya o\'tganda', 'Hech qachon tugamaydi'], answer: 0 },
+            { q: 'Gyro Straight formulasida gyro.angle() +5° ga og\'ib ketsa, xato = 0 - gyro.angle() nechaga teng?', options: ['+5 (rulni o\'ngga, og\'ish tomonga buradi)', '−5 (rulni chapga to\'g\'rilaydi)', '0', '+90'], answer: 1 },
+            { q: 'Python da sikl va funksiya tanasi qanday ajratiladi?', options: ['Boshida va oxirida jingalak qavslar { } qo\'yish bilan', 'Qator boshida 4 ta bo\'sh joy (chekinish) bilan', 'Nuqtali vergul ; bilan', 'Qavs ichiga olib'], answer: 1 },
           ],
         },
       ],
@@ -531,11 +531,11 @@ while True:
         {
           id: 'p12', type: 'quiz', title: 'Yakuniy MINDSTORMS EV3 va Python imtihoni', minutes: 6, passPercent: 60,
           questions: [
-            { q: 'PD-regulyatordagi kd * (xato - eski_xato) hadining asosiy vazifasi nima?', options: ['Tebranish va chayqalishni so\'ndirish', 'Batareya kuchlanishini oshirish', 'Rang sensorini o\'chirish', 'Robotni to\'xtatib qo\'yish'], answer: 0 },
+            { q: 'PD-regulyatordagi kd * (xato - eski_xato) hadining asosiy vazifasi nima?', options: ['Tebranish va chayqalishni so\'ndirish', 'Batareya kuchlanishi tushganda uni oshirib berish', 'Rang sensorini o\'chirish', 'Robotni to\'xtatib qo\'yish'], answer: 0 },
             { q: 'Rang sensori qizil rangni ko\'rguncha ishlovchi to\'g\'ri Python sharti qaysi?', options: ['while rang.color() == Color.RED:', 'while rang.color() != Color.RED:', 'if Color.RED:', 'for rang in Color.RED:'], answer: 1 },
             { q: 'quvvat = 42 - abs(xato) * 0.4 formulasida xato = -30 bo\'lsa, quvvat nechaga teng?', options: ['54', '30', '12', '-30'], answer: 1 },
-            { q: 'WRO musobaqasi qoidasiga ko\'ra start oldidan EV3 roboti qanday o\'lchamga sig\'ishi shart?', options: ['250 × 250 × 250 mm (25×25×25 sm)', '500 × 500 × 500 mm', '100 × 100 × 100 mm', 'Cheklov yo\'q'], answer: 0 },
-            { q: 'FLL da yukni BAZAga itarib kiritgandan keyin nima uchun avval orqaga chekinish kerak?', options: ['Burilayotganda kiritilgan yukni turtib chiqarib yubormaslik uchun', 'Giroskop ishlashi uchun', 'Motor sovishi uchun', 'Ekran tozalanishi uchun'], answer: 0 },
+            { q: 'WRO musobaqasi qoidasiga ko\'ra start oldidan EV3 roboti qanday o\'lchamga sig\'ishi shart?', options: ['250 × 250 × 250 mm (25×25×25 sm)', '500 × 500 × 500 mm (50×50×50 sm), kabellarsiz', '100 × 100 × 100 mm', 'Cheklov yo\'q'], answer: 0 },
+            { q: 'FLL da yukni BAZAga itarib kiritgandan keyin nima uchun avval orqaga chekinish kerak?', options: ['Burilayotganda kiritilgan yukni turtib chiqarib yubormaslik uchun', 'Giroskop yangi burchakni o\'lchashdan oldin nolga qaytib olishi uchun', 'Motor sovishi uchun', 'Ekran tozalanishi uchun'], answer: 0 },
           ],
         },
       ],
@@ -751,8 +751,8 @@ void loop() {
           id: 'a9', type: 'quiz', title: 'Sinov: ADC, PWM va Ultratovush hisoblari', minutes: 6, passPercent: 60,
           questions: [
             { q: 'Arduino Uno\'da analogRead(A0) funksiyasi qaytaradigan eng katta son nechaga teng?', options: ['255', '1023', '5', '180'], answer: 1 },
-            { q: 'Qaysi pinlarda analogWrite() (PWM) ishlaydi?', options: ['Oldida tilda (~) belgisi bor 3, 5, 6, 9, 10, 11 pinlarda', 'Faqat 0 va 1 pinlarda', 'Faqat GND portida', 'Faqat 13-pinda'], answer: 0 },
-            { q: 'HC-SR04 formulasidagi vaqt * 0.034 / 2 ifodasida nima uchun natija 2 ga bo\'linadi?', options: ['Chunki 2 ta ko\'zchasi bor', 'Tovush to\'siqqacha borib va orqaga qaytib 2 marta yo\'l bosgani uchun', '5V ni 2.5V qilish uchun', 'Tezlikni sekinlashtirish uchun'], answer: 1 },
+            { q: 'Qaysi pinlarda analogWrite() (PWM) ishlaydi?', options: ['Oldida tilda (~) belgisi bor 3, 5, 6, 9, 10, 11 pinlarda', '0 dan 13 gacha hamma raqamli pinlarda, chunki ular bir xil ishlaydi', 'Faqat GND portida', 'Faqat 13-pinda'], answer: 0 },
+            { q: 'HC-SR04 formulasidagi vaqt * 0.034 / 2 ifodasida nima uchun natija 2 ga bo\'linadi?', options: ['Chunki 2 ta ko\'zchasi bor', 'Tovush to\'siqqacha borib va orqaga qaytib 2 marta yo\'l bosgani uchun', 'Sensor 5V da, Arduino pini esa 2.5V da ishlagani uchun natija ham ikki barobar kichraytiriladi', 'Tezlikni sekinlashtirish uchun'], answer: 1 },
             { q: 'Fotorezistor (LDR) ustiga qorong\'ilik tushganda uning elektr qarshiligi qanday o\'zgaradi?', options: ['Keskin ortadi', 'Nolga tushadi', 'O\'zgarmaydi', 'Manfiy bo\'ladi'], answer: 0 },
           ],
         },
@@ -815,11 +815,11 @@ void tank(int chap, int ong) {
         {
           id: 'a12', type: 'quiz', title: 'Yakuniy Arduino va Elektronika imtihoni', minutes: 7, passPercent: 60,
           questions: [
-            { q: 'Nima uchun DC kollektorli motorni Arduino raqamli piniga to\'g\'ridan-to\'g\'ri ulab bo\'lmaydi?', options: ['Motor 250–800 mA tok tortadi va 40 mA chegarali Arduino pinini kuydiradi', 'Arduino faqat o\'zgaruvchan 220V beradi', 'Motor faqat Wi-Fi orqali ishlaydi', 'DC motorda sim bo\'lmaydi'], answer: 0 },
-            { q: 'Akkumulyator, L298N drayveri va Arduino Uno birgalikda ishlashi uchun qaysi ulanish SHART?', options: ['Common GND — batareya minusi, L298N GND va Arduino GND bitta nuqtada birlashtiriladi', '5V va GND qisqa tutashtiriladi', 'RX va TX bir-biriga ulanadi', 'Barcha analog pinlar 5V ga ulanadi'], answer: 0 },
-            { q: 'Yuqoridagi tank(chap, ong) funksiyasida robotni joyida o\'ngga (soat strelkasi bo\'ylab) aylantirish uchun qanday chaqiriladi?', options: ['tank(180, -180)', 'tank(0, 0)', 'tank(200, 200)', 'tank(-200, -200)'], answer: 0 },
+            { q: 'Nima uchun DC kollektorli motorni Arduino raqamli piniga to\'g\'ridan-to\'g\'ri ulab bo\'lmaydi?', options: ['Motor 250–800 mA tok tortadi va 40 mA chegarali Arduino pinini kuydiradi', 'Arduino pini faqat o\'zgaruvchan tok beradi, DC motor esa o\'zgarmas tokda ishlaydi', 'Motor faqat Wi-Fi orqali ishlaydi', 'DC motorda sim bo\'lmaydi'], answer: 0 },
+            { q: 'Akkumulyator, L298N drayveri va Arduino Uno birgalikda ishlashi uchun qaysi ulanish SHART?', options: ['RX va TX bir-biriga ulanadi', '5V va GND bitta simga tutashtiriladi, shunda uchala qurilmaga bir xil kuchlanish boradi', 'Common GND — batareya minusi, L298N GND va Arduino GND bitta nuqtada birlashtiriladi', 'Barcha analog pinlar 5V ga ulanadi'], answer: 2 },
+            { q: 'Yuqoridagi tank(chap, ong) funksiyasida robotni joyida o\'ngga (soat strelkasi bo\'ylab) aylantirish uchun qanday chaqiriladi?', options: ['tank(-200, -200)', 'tank(0, 0)', 'tank(200, 200)', 'tank(180, -180)'], answer: 3 },
             { q: 'SG90 servomotorini o\'rta (to\'g\'ri) holatga keltirish uchun Servo kutubxonasida qaysi burchak yoziladi?', options: ['radar.write(90);', 'radar.write(1023);', 'radar.write(500);', 'digitalWrite(3, HIGH);'], answer: 0 },
-            { q: '5V zanjirda 2V tushuvchi LED orqali 15 mA (0.015 A) tok o\'tishi uchun R = (5 - 2) / 0.015 nechaga teng?', options: ['200 Ω (standart 220 Ω)', '20 Ω', '2000 Ω', '5 Ω'], answer: 0 },
+            { q: '5V zanjirda 2V tushuvchi LED orqali 15 mA (0.015 A) tok o\'tishi uchun R = (5 - 2) / 0.015 nechaga teng?', options: ['20 Ω', '200 Ω (standart 220 Ω)', '2000 Ω (standart 2.2 kΩ rezistor)', '5 Ω'], answer: 1 },
           ],
         },
       ],

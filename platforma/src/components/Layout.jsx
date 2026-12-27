@@ -75,7 +75,7 @@ function Header() {
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur">
+    <header className="no-print sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur">
       <div className="container-lx flex h-16 items-center gap-2 sm:gap-4">
         <Logo />
         <nav className="ml-6 hidden items-center gap-1 lg:flex">{links}</nav>
@@ -110,7 +110,7 @@ function Header() {
 function Footer() {
   const { t } = useI18n();
   return (
-    <footer className="border-t border-slate-200 bg-slate-50">
+    <footer className="no-print border-t border-slate-200 bg-slate-50">
       <div className="container-lx grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-5">
         <div className="lg:col-span-2">
           <Logo />

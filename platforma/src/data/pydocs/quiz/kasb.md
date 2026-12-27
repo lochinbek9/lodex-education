@@ -1,7 +1,7 @@
 ## pip
 Har loyiha uchun alohida virtual muhit nima beradi?
 + Loyihalar bir kutubxonaning har xil versiyasini ishlata oladi
-- Kod boshqa kompyuterda Python'siz ham ishlaydi
+- Kod Python o'rnatilmagan boshqa kompyuterda ham ishlayveradi
 - Paketlar internetdan tezroq yuklanadi
 - Paketlarning xavfsizligi avtomatik tekshiriladi
 > Muhitlar bir-biriga aralashmaydi, `requirements.txt` yoki lock-fayl esa uni boshqa kompyuterda takrorlaydi.
@@ -38,7 +38,7 @@ def test_bolish():
 ## testlash
 Testda haqiqiy to'lov xizmati o'rniga soxta obyekt (mock) nega qo'yiladi?
 + Test tez, takrorlanadigan va tashqi xizmatdan mustaqil bo'lishi uchun
-- Haqiqiy xizmat bilan ishlashini isbotlash uchun
+- Kod haqiqiy to'lov xizmati bilan ham to'g'ri ishlashini isbotlash uchun
 - Kod qamrovini avtomatik oshirish uchun
 - Testni yozmasa ham bo'lishi uchun
 > Aksincha, mock haqiqiy xizmat bilan mosligini isbotlamaydi. Shuning uchun alohida integratsion testlar ham kerak.
@@ -79,7 +79,7 @@ Buyurtmasi yo'q mijozlar ham ro'yxatda chiqishi uchun qaysi birlashtirish kerak?
 `WHERE telefon = NULL` sharti nega hech narsa topmaydi?
 + `NULL` bilan taqqoslash rost bermaydi, `IS NULL` kerak
 - `NULL` faqat sonli ustunlarda ishlaydi
-- `NULL` qo'shtirnoq ichida yozilishi kerak
+- `NULL` qo'shtirnoq ichida, matn ko'rinishida yozilishi kerak
 - `telefon` ustunida indeks bo'lishi shart
 > `NULL` "noma'lum" degani: noma'lum bilan taqqoslash natijasi ham noma'lum, `WHERE` esa faqat rost satrlarni oladi.
 
@@ -103,7 +103,7 @@ Qaysi javobdan keyin so'rovni kutib, qayta yuborish mantiqli?
 `requests.get(url)` chaqiruvida `timeout` berilmasa, qanday xavf bor?
 + Server jim qolsa, dastur cheksiz kutishi mumkin
 - So'rov 5 soniyadan keyin o'zi uziladi
-- Javob keshdan olinadi va eskirgan bo'ladi
+- Javob server o'rniga keshdan olinadi va eskirgan bo'ladi
 - So'rov shifrlanmasdan yuboriladi
 > `requests` da standart vaqt chegarasi yo'q. Har so'rovda `timeout` aniq yoziladi.
 
@@ -127,14 +127,14 @@ SQL in'ektsiyasidan himoyalanishning to'g'ri usuli qaysi?
 Foydalanuvchi parollari bazada qanday saqlanadi?
 + Tuzli va sekin xesh ko'rinishida (argon2, scrypt)
 - SHA-256 xeshi ko'rinishida
-- Shifrlangan holda, kaliti kodda
+- Shifrlangan holda, kaliti esa kod ichida saqlanadi
 - Base64 ko'rinishida
 > SHA-256 juda tez, uni soniyasiga milliardlab tekshirish mumkin. Sekin xesh va tuz tanlab topishni qimmatlashtiradi.
 
 ## deploy
 Dockerfile'da nega avval `requirements.txt`, keyin qolgan kod nusxalanadi?
 + Kod o'zgarganda kutubxonalar qatlami keshdan olinadi
-- Docker fayllarni alifbo tartibida talab qiladi
+- Docker fayllarni alifbo tartibida nusxalashni talab qiladi
 - Kutubxonalar kodsiz o'rnatilmaydi
 - Shunda konteynerda parol saqlanmaydi
 > Docker o'zgarmagan qatlamni qayta yig'maydi. Tartib teskari bo'lsa, har kichik o'zgarishda hamma paket qayta o'rnatiladi.
@@ -144,5 +144,5 @@ Boshlovchi dasturchi portfoliosida qaysi loyiha eng kuchli taassurot qoldiradi?
 + Ishlab turgan, testli va README'li bitta loyiha
 - O'nta tugallanmagan loyiha
 - Darslikdan aynan ko'chirilgan loyiha
-- Kodi yopiq, faqat skrinshotli loyiha
+- Kodi yopiq, faqat skrinshotlari ko'rsatilgan katta loyiha
 > Ish beruvchi loyihani ochib, kodini va qarorlaringizni ko'radi. Oxiriga yetkazilgan bitta ish ko'p boshlanganidan ishonchliroq.

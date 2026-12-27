@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Icon from '../../components/Icon.jsx';
+import { useAuth } from '../../context/AuthContext.jsx';
+import { read, write } from '../../api/client.js';
 import { feedPick, inferences, nearestLabel, nextWords, rankBy, robotRun, shuffled } from './logic.js';
 
 const Bar = ({ v, color = 'bg-violet-500' }) => <span className="block h-2 w-full rounded-full bg-slate-100"><span className={`block h-2 rounded-full ${color}`} style={{ width: `${Math.round(v * 100)}%` }} /></span>;
@@ -320,11 +322,18 @@ export function FeedLab({ config, finish, s }) {
   );
 }
 
-/* Loyiha: qadamlar, natija va chop etish. Qoralama shu brauzerda turadi. */
+/* Loyiha: qadamlar, natija va chop etish. Qoralama shu brauzerda, har o'quvchining o'z hisobida turadi. */
+const NO_DRAFT = { done: [], a: [] };
+function loadDraft(userId, id) {
+  const own = read(`loyiha:${userId}:${id}`, null);
+  if (own) return own;
+  // Eski qoralama hisobga bog'lanmagan edi: egasi aniq, ya'ni brauzerda bitta hisob bo'lsagina olinadi
+  return (Object.keys(read('users', {})).length === 1 && read(`loyiha:${id}`, null)) || NO_DRAFT;
+}
 export function ProjectLab({ config, finish, s, id }) {
-  const key = `lodex:loyiha:${id}`;
-  const [d, setD] = useState(() => { try { return JSON.parse(localStorage.getItem(key)) || { done: [], a: [] }; } catch { return { done: [], a: [] }; } });
-  useEffect(() => { try { localStorage.setItem(key, JSON.stringify(d)); } catch { /* saqlash yo'q */ } }, [d, key]);
+  const { user } = useAuth();
+  const [d, setD] = useState(() => loadDraft(user.id, id));
+  useEffect(() => { if (d !== NO_DRAFT) write(`loyiha:${user.id}:${id}`, d); }, [d, user.id, id]);
   const [warn, setWarn] = useState(false);
   const len = i => (d.a[i] || '').trim().length;
   const ready = config.steps.every((_, i) => d.done.includes(i)) && config.fields.every((f, i) => len(i) >= f.min);
@@ -333,7 +342,7 @@ export function ProjectLab({ config, finish, s, id }) {
       <h3 className="font-semibold">{s.pjSteps}</h3>
       <ol className="mt-3 space-y-2">{config.steps.map((x, i) => <li key={i}><label className={`flex cursor-pointer gap-3 rounded-xl border px-4 py-3 text-sm leading-6 ${d.done.includes(i) ? 'border-emerald-300 bg-emerald-50' : 'border-slate-200'}`}><input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-600" checked={d.done.includes(i)} onChange={() => setD(v => ({ ...v, done: v.done.includes(i) ? v.done.filter(k => k !== i) : [...v.done, i] }))} /><span><b>{i + 1}.</b> {x}</span></label></li>)}</ol>
       <h3 className="mt-6 font-semibold">{s.pjAnswers}</h3>
-      {config.fields.map((f, i) => <label key={f.q} className="mt-3 block text-sm"><span className="label">{f.q}</span><textarea rows={3} className="input" value={d.a[i] || ''} onChange={e => { const t = e.target.value; setD(v => { const a = [...v.a]; a[i] = t; return { ...v, a }; }); }} /><span className={`text-xs ${len(i) >= f.min ? 'text-emerald-700' : 'text-ink-mute'}`}>{len(i) >= f.min ? '✓' : s.pjShort(f.min)}</span></label>)}
+      {config.fields.map((f, i) => <label key={f.q} className="mt-3 block text-sm"><span className="label">{f.q}</span><textarea rows={3} className="input print:hidden" value={d.a[i] || ''} onChange={e => { const t = e.target.value; setD(v => { const a = [...v.a]; a[i] = t; return { ...v, a }; }); }} /><span className="hidden whitespace-pre-wrap break-words leading-6 print:block">{d.a[i] || '—'}</span><span className={`text-xs print:hidden ${len(i) >= f.min ? 'text-emerald-700' : 'text-ink-mute'}`}>{len(i) >= f.min ? '✓' : s.pjShort(f.min)}</span></label>)}
       <p className="mt-3 text-xs text-ink-mute">🔒 {s.pjNote}</p>
       <div className="no-print mt-4 flex flex-wrap gap-2"><button className="btn-primary" onClick={() => { setWarn(!ready); if (ready) finish({}); }}>{s.pjSave}</button><button className="btn-secondary" onClick={() => window.print()}><Icon name="printer" className="h-4 w-4" />{s.pjPrint}</button></div>
       {warn && !ready && <Note>{s.pjNeed}</Note>}

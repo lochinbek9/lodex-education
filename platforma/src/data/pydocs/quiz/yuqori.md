@@ -169,7 +169,7 @@ print(ikkilik("101"))
 ## introspeksiya
 `type(x) == Hayvon` o'rniga odatda nega `isinstance(x, Hayvon)` tavsiya etiladi?
 + `isinstance` voris klass obyektlarini ham tan oladi
-- `isinstance` obyektning nusxasini tekshiradi
+- `isinstance` obyektning o'zini emas, nusxasini tekshiradi
 - `type()` faqat ichki turlar bilan ishlaydi
 - `type()` tekshiruvi obyektni o'zgartirib yuboradi
 > `Mushuk(Hayvon)` obyekti ham hayvon, lekin uning `type()` qiymati `Mushuk`.
@@ -241,5 +241,5 @@ CSV satrini `satr.split(",")` bilan bo'lish qaysi holatda noto'g'ri natija berad
 + Qo'shtirnoq ichidagi qiymatda vergul bo'lsa
 - Satrda faqat sonlar bo'lsa
 - Satr juda uzun bo'lsa
-- Birinchi satr sarlavha bo'lsa
+- Birinchi satrda ustunlar sarlavhasi yozilgan bo'lsa
 > `"Karimov, Ali",25` ikki ustun, `split` esa uchta bo'lak beradi. `csv` moduli qo'shtirnoq qoidasini biladi.

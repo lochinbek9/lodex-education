@@ -8,6 +8,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parseTopic } from '../src/data/pydocs/parse.js';
 import { parseQuiz } from '../src/data/pydocs/quiz.js';
+import { quizBalance } from './quiz-balance.mjs';
 import { REQUIRES } from '../src/data/pydocs/requires.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -54,6 +55,8 @@ const quiz = sections.flatMap(s => {
     if (!q.question || !q.why) problems.push(`${q.name}: savol matni yoki izoh yo'q`);
     if (q.correct.length !== 1 || new Set([...q.correct, ...q.wrong]).size !== 4) problems.push(`${q.name}: 1 ta to'g'ri va 3 ta har xil noto'g'ri variant kerak`);
   }
+  // Kod natijasi so'ralgan savollarda uzunlikni kod belgilaydi, shuning uchun ular hisobga olinmaydi
+  problems.push(...quizBalance([{ id: `test ${s.id}`, questions: qs.filter(q => !q.code && q.correct.length).map(q => ({ options: [q.correct[0], ...q.wrong], answer: 0 })) }]));
   return qs;
 });
 

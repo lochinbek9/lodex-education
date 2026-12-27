@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
+import { quizBalance } from './quiz-balance.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const server = await createServer({ root, configFile: false, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true } });
@@ -94,6 +95,7 @@ for (const dir of fs.readdirSync(path.join(root, 'src/data/kids'), { withFileTyp
       if (!l.title || !l.minutes) e("sarlavha yoki vaqt yo'q");
       if (l.type === 'quiz') {
         l.questions.forEach((q, i) => { if (q.options.length < 3 || q.answer < 0 || !q.why || new Set(q.options).size !== q.options.length) e(`${i + 1}-savol`); });
+        bad.push(...quizBalance([l]));
         if (new Set(l.questions.map(q => q.answer)).size < 2) e('javoblar bir xil joyda');
       } else if (l.type === 'match') { if (!l.intro || l.pairs.length < 4 || l.pairs.some(p => !p.right)) e('juftliklar'); }
       else if (l.type === 'lab') { if (!LAB[l.kind]) e(`noma'lum mashq: ${l.kind}`); else { count[l.kind] = (count[l.kind] || 0) + 1; LAB[l.kind](l.config, e); } }

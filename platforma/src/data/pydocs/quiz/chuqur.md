@@ -26,7 +26,7 @@ CPython'da axlat yig'uvchi (`gc`) asosan nima uchun kerak?
 ## xotira-modeli
 Klassga `__slots__` qo'shish nima beradi?
 + Obyektlar kamroq xotira oladi, yangi atribut qo'shib bo'lmaydi
-- Metodlar parallel ishlaydi, lekin meros olib bo'lmaydi
+- Metodlar bir necha oqimda parallel ishlaydi, lekin klassdan meros olib bo'lmaydi
 - Atributlar o'zgarmas bo'ladi, obyekt xeshlanadigan bo'ladi
 - Atribut turlari ishga tushganda avtomatik tekshiriladi
 > `__slots__` har obyektdagi `__dict__` lug'atini olib tashlaydi. Bu millionlab bir xil obyekt bo'lganda seziladi.
@@ -55,7 +55,7 @@ print(D().ish())
 Klassda `__eq__` yozildi, `__hash__` yozilmadi. Nima bo'ladi?
 + Obyektni to'plamga yoki kalitga qo'yib bo'lmaydi
 - Xesh avvalgidek `id` asosida ishlayveradi
-- Python `__eq__` dan xeshni o'zi hisoblaydi
+- Python `__eq__` solishtiradigan maydonlardan xeshni o'zi hisoblaydi
 - Klass ta'riflanganda xato chiqadi
 > Python `__hash__` ni `None` qilib qo'yadi. Teng obyektlarning xeshi ham teng bo'lishi kerak, buni dasturchi ta'minlaydi.
 
@@ -108,7 +108,7 @@ except ValueError:
 `__exit__` metodi `True` qaytarsa nima bo'ladi?
 + Blok ichidagi istisno yutiladi, dastur davom etadi
 - Blok yana bir marta bajariladi
-- Istisno tashqariga qayta ko'tariladi
+- Istisno blokdan tashqariga yana bir marta ko'tariladi
 - Resurs yopilmay, ochiq qoladi
 > Shuning uchun `True` faqat ataylab, aniq xato turi uchun qaytariladi. Aks holda xatolar sezilmay qoladi.
 
@@ -124,7 +124,7 @@ except ValueError:
 `Protocol` oddiy bazaviy klassdan nimasi bilan farq qiladi?
 + Klass meros olmasdan, metodlari mos kelsa yetarli
 - Undan faqat bitta klass meros olishi mumkin
-- Undagi metodlar avtomatik asinxron bo'ladi
+- Undagi metodlar avtomatik asinxron bo'lib, `await` talab qiladi
 - U faqat ma'lumot saqlaydi, metodi bo'lmaydi
 > Bu tuzilma bo'yicha tiplash: "o'rdak kabi" yondashuvning mypy tekshira oladigan ko'rinishi.
 
@@ -139,7 +139,7 @@ Odatdagi CPython'da (GIL bilan) og'ir matematik hisobni 4 yadroda tezlatish uchu
 ## parallellik
 Ikki oqim bir vaqtda `hisob += 1` bajarsa, nega natija kam chiqishi mumkin?
 + O'qish, qo'shish va yozish alohida qadamlar, orasiga boshqa oqim kiradi
-- Har oqim o'zgaruvchining o'z nusxasi bilan ishlaydi
+- Har oqim o'zgaruvchining o'z nusxasi bilan ishlaydi va oxirida bittasi saqlanadi
 - Python ikkinchi oqimdagi amalni xato deb o'tkazib yuboradi
 - `+=` operatori oqimlarda taqiqlangan
 > Bu poyga holati. Yechim: amalni `Lock` ichiga olish yoki umumiy holatdan voz kechish.
@@ -164,6 +164,6 @@ Serverda hodisa vaqtini saqlashning ishonchli usuli qaysi?
 Dastur sekin ishlayapti. Birinchi qadam qaysi?
 + Profillab, vaqt qayerda ketayotganini aniqlash
 - Eng uzun funksiyani qayta yozish
-- Hamma sikllarni ro'yxat ifodasiga almashtirish
+- Hamma sikllarni ro'yxat ifodasi yoki generatorga almashtirish
 - Kodni bir necha jarayonga bo'lish
 > Sekin joy ko'pincha kutilmagan yerda bo'ladi. O'lchovsiz optimallashtirish kodni murakkablashtiradi, foydasi esa noma'lum.

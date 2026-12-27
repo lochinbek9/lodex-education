@@ -88,9 +88,12 @@ export function ClusterLab({ config, finish, s }) {
     const ng = assign(config.points, cs), nc = moveCenters(config.points, ng, cs);
     const same = g && ng.every((v, i) => v === g[i]);
     setG(ng); setCs(nc); setN(n + 1);
-    if (same) { setDone(true); if (ri === config.rounds.length - 1) finish({}); }
+    if (same) { setDone(true); if (ri === config.rounds.length - 1 && new Set(ng).size === r.k) finish({}); }
   };
   const reset = () => { setCs([]); setG(null); setDone(false); setN(0); };
+  // Tasodifiy markaz nuqtalardan birining ustiga tushadi, shunda bo'sh guruh kam chiqadi
+  const random = () => { const free = config.points.filter(p => !cs.some(c => c[0] === p[0] && c[1] === p[1])); put(...free[Math.floor(Math.random() * free.length)]); };
+  const full = g && new Set(g).size === r.k;
   return (
     <div>
       <div className="flex justify-between gap-3"><h3 className="font-semibold">{r.text}</h3><span className="shrink-0 text-xs text-ink-mute">{s.level(ri + 1, config.rounds.length)}</span></div>
@@ -103,12 +106,13 @@ export function ClusterLab({ config, finish, s }) {
         <div className="text-sm">
           <p className="leading-6">{placed ? s.clStepText : s.clPut(cs.length, r.k)}</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            {!placed && <button className="btn-secondary" onClick={() => put(Math.random() * 10, Math.random() * 10)}>{s.clRandom}</button>}
+            {!placed && <button className="btn-secondary" onClick={random}>{s.clRandom}</button>}
             {placed && !done && <button className="btn-primary" onClick={step}>{s.clStep}</button>}
             <button className="btn-ghost" onClick={reset}>{s.again}</button>
           </div>
           {g && <ul className="mt-4 space-y-1" aria-live="polite">{cs.map((_, i) => <li key={i} className="flex items-center gap-2"><span className="h-3 w-3 rounded-full" style={{ background: COLORS[i] }} />{s.clSize(i + 1, g.filter(v => v === i).length)}</li>)}</ul>}
-          {done && <Note ok><b>{s.clDone(n)}</b> {r.why}{ri < config.rounds.length - 1 && <div className="mt-3"><button className="btn-primary" onClick={() => { setRi(ri + 1); reset(); }}>{s.next}</button></div>}</Note>}
+          {done && !full && <Note>{s.clEmpty}</Note>}
+          {done && full && <Note ok><b>{s.clDone(n)}</b> {r.why}{ri < config.rounds.length - 1 && <div className="mt-3"><button className="btn-primary" onClick={() => { setRi(ri + 1); reset(); }}>{s.next}</button></div>}</Note>}
         </div>
       </div>
     </div>
