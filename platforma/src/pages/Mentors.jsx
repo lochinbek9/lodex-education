@@ -12,7 +12,7 @@ import { useI18n } from '../i18n/index.jsx';
 const guide = slug => ({ slug, to: `/mentorlar/qollanma/${slug}` });
 const MATERIALS = {
   ai: { guides: [guide('ai-noldan')], more: [{ key: 'aiCourse', to: '/kurslar/ai-noldan' }] },
-  bolalar: { guides: GUIDES.map(slug => ({ slug, to: `/bolalar/qollanma/${slug}` })), more: [{ key: 'books', to: '/bolalar' }] },
+  bolalar: { guides: GUIDES.map(slug => ({ slug, to: `/bolalar/qollanma/${slug}` })), more: [{ key: 'projects', to: '/bolalar/loyihalar' }, { key: 'books', to: '/bolalar' }] },
   dasturlash: { guides: [guide('python-noldan')], more: [{ key: 'pyCourse', to: '/kurslar/python-noldan' }, { key: 'pyDocs', to: '/python' }] },
   robototexnika: { guides: [{ key: 'robotGuide', href: LINKS.mentorGuide }], more: [{ key: 'robotCourses', to: '/kurslar#robototexnika' }, { key: 'simulator', href: LINKS.simulator }] },
 };

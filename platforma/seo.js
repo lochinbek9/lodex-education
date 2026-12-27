@@ -21,6 +21,7 @@ export function seo(root) {
         const { COURSES } = await server.ssrLoadModule('/src/data/courses.js');
         const { SECTIONS } = await server.ssrLoadModule('/src/data/pydocs/index.js');
         const { GUIDES } = await server.ssrLoadModule('/src/data/kids/books.js');
+        const { BOOK, PROJECTS } = await server.ssrLoadModule('/src/data/kids/loyihalar/index.js');
         const { MENTOR_GUIDES } = await server.ssrLoadModule('/src/data/mentor/index.js');
         const { default: uz } = await server.ssrLoadModule('/src/i18n/uz.js');
         brand = `${BRAND.name} ${BRAND.suffix}`;
@@ -32,6 +33,8 @@ export function seo(root) {
           ...COURSES.filter(c => c.status === 'open').map(c => ({ url: `/kurslar/${c.slug}`, title: `${c.title} — ${brand}`, text: c.subtitle })),
           { url: '/bolalar', title: `${uz.tracks.bolalar.title} — ${brand}`, text: uz.kids.intro },
           ...GUIDES.map(g => ({ url: `/bolalar/qollanma/${g}`, title: `${uz.kids.guidesTitle}: ${COURSES.find(c => c.slug === g).title} — ${brand}`, text: uz.kids.guidesText })),
+          { url: '/bolalar/loyihalar', title: `${BOOK.title} — ${brand}`, text: uz.projects.intro },
+          ...PROJECTS.map(p => ({ url: `/bolalar/loyihalar/${p.slug}`, title: `${p.title} — ${BOOK.title}`, text: p.about })),
           { url: '/mentorlar', title: `${uz.nav.mentors} — ${brand}`, text: uz.mentors.intro },
           ...MENTOR_GUIDES.map(g => ({ url: `/mentorlar/qollanma/${g}`, title: `${uz.kids.guidesTitle}: ${COURSES.find(c => c.slug === g).title} — ${brand}`, text: uz.mentors.guideText })),
           { url: '/python', title: `${uz.docs.title} — ${brand}`, text: uz.docs.intro },

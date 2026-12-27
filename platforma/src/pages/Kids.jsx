@@ -6,6 +6,7 @@ import { useTitle } from '../components/ui.jsx';
 import { getCourseProgress } from '../api/progress.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { BOOKS, GUIDES, loadGuide } from '../data/kids/books.js';
+import { BOOK } from '../data/kids/loyihalar/index.js';
 import { useI18n } from '../i18n/index.jsx';
 
 function Book({ b }) {
@@ -48,6 +49,11 @@ export default function Kids() {
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             {list.map(c => <CourseCard key={c.slug} course={c} progress={user ? getCourseProgress(user.id, c) : null} />)}
           </div>
+        </section>
+        <section aria-labelledby="k-projects" className="rounded-2xl border border-brand-200 bg-brand-50 p-6 sm:p-8">
+          <h2 id="k-projects" className="text-2xl font-bold tracking-tight">{BOOK.title}</h2>
+          <p className="mt-2 max-w-2xl leading-7 text-ink-soft">{t('projects.intro')}</p>
+          <Link to="/bolalar/loyihalar" className="btn-primary mt-5">{t('projects.open')}<Icon name="arrowRight" className="h-4 w-4" /></Link>
         </section>
         <section aria-labelledby="k-guides">
           <h2 id="k-guides" className="text-2xl font-bold tracking-tight">{t('kids.guidesTitle')}</h2>

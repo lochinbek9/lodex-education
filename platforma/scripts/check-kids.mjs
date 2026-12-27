@@ -1,5 +1,6 @@
 // Bolalar darslarini tekshiradi: tuzilma, chizmalar, robot yo'llari, to'plam va mezon mashqlari yechiladimi.
 // Ishga tushirish: npm run test:kids
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -111,6 +112,30 @@ const ring = (cx, cy, r) => [Array.from({ length: 25 }, (_, i) => [cx + r * Math
 const tri = (cx, cy, r) => [[[cx, cy - r], [cx + r, cy + r], [cx - r, cy + r], [cx, cy - r]]];
 const ex = [ring(0.5, 0.5, 0.3), ring(0.3, 0.4, 0.1), ring(0.6, 0.6, 0.2)].map(s => ({ y: 0, grid: L.drawingToGrid(s) })).concat([tri(0.5, 0.5, 0.3), tri(0.3, 0.4, 0.1), tri(0.6, 0.6, 0.2)].map(s => ({ y: 1, grid: L.drawingToGrid(s) })));
 if (!(L.classifyDrawing(ex, L.drawingToGrid(ring(0.7, 0.3, 0.15)), 2)[0] > 0.6 && L.classifyDrawing(ex, L.drawingToGrid(tri(0.7, 0.3, 0.15)), 2)[1] > 0.6)) bad.push('chizma modeli shakllarni ajratmadi');
+
+// "12 ta loyiha" kitobi: tuzilish, havolalar, ballar, kodlarning haqiqiy natijasi va PDF nusxasi
+const { BOOK, PROJECTS, loadProject } = await server.ssrLoadModule('/src/data/kids/loyihalar/index.js');
+const { parseProject } = await server.ssrLoadModule('/src/data/kids/loyihalar/render.js');
+const { TOPICS } = await server.ssrLoadModule('/src/data/pydocs/index.js');
+const dir = path.join(root, 'src/data/kids/loyihalar');
+const slugs = new Set(PROJECTS.map(p => p.slug));
+if (fs.readdirSync(dir).filter(f => f.endsWith('.md')).length !== slugs.size + 1) bad.push("loyihalar: fayl va ro'yxat mos emas");
+for (const p of PROJECTS) {
+  const e = m => bad.push(`loyiha/${p.slug}: ${m}`);
+  const md = await loadProject(p.slug), doc = parseProject(md), all = doc.parts.map(x => x.html || '').join('') + doc.teacher;
+  if (!doc.teacher || (p.part < 3 && ['## Sinaymiz', "## O'ylab ko'ring", '## Davom ettiring', '## Kerak bo'].some(h => !md.includes(h)))) e("bo'lim yetishmaydi");
+  if (/\[\[|undefined|```/.test(all)) e("chizma yoki kod bo'lagi ochilmadi");
+  if ((md.match(/^```python$/gm) || []).length !== doc.parts.filter(x => x.code).length) e('kodning natijasi yozilmagan');
+  for (const [, l] of md.matchAll(/\]\(([^)]+)\)/g)) if (!(l.startsWith('/python/') ? TOPICS.some(x => x.slug === l.slice(8)) : slugs.has(l.replace('/bolalar/loyihalar/', '')))) e(`havola yo'q: ${l}`);
+  for (const x of doc.parts.filter(y => y.code)) {
+    const r = spawnSync('python3', ['-W', 'error', '-c', x.code], { encoding: 'utf8' });
+    count.loyihaKodi = (count.loyihaKodi || 0) + 1;
+    if (r.stdout.trimEnd() !== x.out) e(`natija mos emas:\n${r.stdout}${r.stderr}`);
+  }
+  const rubric = md.match(/\| Mezon \| Ball \|\n\| ---[^\n]*\n((?:\|.*\n)+)/);
+  if (rubric && !md.includes(`**Jami: ${[...rubric[1].matchAll(/\| (\d+) \|/g)].reduce((a, x) => a + +x[1], 0)} ball.**`)) e("ballar yig'indisi");
+}
+for (const x of ['pdf', 'jpg']) if (!fs.existsSync(path.join(root, 'public/kitoblar', `${BOOK.file}.${x}`))) bad.push(`kitob fayli yo'q: ${x} (npm run book)`);
 
 await server.close();
 bad.forEach(b => console.log(b));

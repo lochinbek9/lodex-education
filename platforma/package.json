@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test:python": "node scripts/check-python.mjs",
     "test:docs": "node scripts/check-docs.mjs",
-    "test:kids": "node scripts/check-kids.mjs"
+    "test:kids": "node scripts/check-kids.mjs",
+    "book": "node scripts/build-book.mjs"
   },
   "dependencies": {
     "marked": "^14.1.3",

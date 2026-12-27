@@ -41,6 +41,11 @@ export default {
     credit: "Kitoblar: «Yangi O'zbekiston universiteti», 2026. O'quvchi kitoblari muallifi Davron Uyg'unov, boshlang'ich sinf kitobida hammuallif S. I. Djurayev, metodik qo'llanmalar muallifi Sirojiddin Juraev. Kitoblar universitet ruxsati bilan joylandi.",
     openCourse: 'Kursni ochish', print: 'Chop etish',
   },
+  projects: {
+    intro: "11–15 yosh uchun: har loyihada sun'iy intellektning bitta usulini o'z qo'lingiz bilan yasaysiz, sinaysiz va qayerda adashishini topasiz. Beshtasi dasturlashsiz, oltitasi Python'da, oxirgisi esa o'zingizniki.",
+    start: 'Birinchi loyiha', open: "Loyihalarni ko'rish", pdf: "Butun kitob (PDF)", how: 'Kitobdan qanday foydalaniladi', teacher: "O'qituvchiga: javoblar va maslahatlar", all: 'Hamma loyihalar',
+    part1: '1-qism. Dasturlashsiz, 11–13 yosh', part2: '2-qism. Python, 14–15 yosh', part3: '3-qism. Yakuniy loyiha', nth: ({ n }) => `${n}-loyiha`, minutes: ({ n }) => `${n} daqiqa`,
+  },
   mentors: {
     intro: "To'rt yo'nalish bo'yicha dars o'tish uchun materiallar: mashg'ulot rejasi va vaqti, o'quvchilar qoqiladigan joylar, muhokama savollari va baholash mezonlari.",
     guideText: "Mashg'ulotlar rejasi, jonli ko'rsatish uchun kodlar, ko'p uchraydigan xatolar va ularning sababi, muhokama savollari, loyihani baholash mezonlari.",
@@ -51,7 +56,7 @@ export default {
       dasturlash: "Kattalar va talabalar guruhi uchun 24 mashg'ulotlik reja, xatolar tahlili va loyiha himoyasi.",
       robototexnika: "1–8-sinflar uchun dars rejalari, mashg'ulot ssenariylari, o'yinlar va WeDo ma'lumotnomasi.",
     },
-    robotGuide: "Robototexnika: metodik qo'llanma", aiCourse: "AI kursi va yakuniy loyihalar", books: 'Kurslar va kitoblar (PDF)',
+    robotGuide: "Robototexnika: metodik qo'llanma", aiCourse: "AI kursi va yakuniy loyihalar", books: 'Kurslar va kitoblar (PDF)', projects: '12 ta loyiha kitobi',
     pyCourse: 'Python kursi', pyDocs: "Python darslik va bo'lim testlari", robotCourses: 'Robototexnika kurslari', simulator: '3D robot simulyatori',
     knowTitle: 'Darsdan oldin bilib oling',
     know: [
