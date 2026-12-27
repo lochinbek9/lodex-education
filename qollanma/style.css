@@ -236,7 +236,7 @@ code, .blk { font: 600 13.5px ui-monospace, Menlo, Consolas, monospace; backgrou
 .s-rev { align-self: flex-start; font-size: .75em; }
 .s-ans { font-size: 1.25em; font-weight: 700; color: var(--ok); margin: 0; }
 .s-opts .opt { font-size: 1em; padding: .6em .9em; }
-.s-opts .opt b { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: #eef1f6; margin-right: .5em; }
+.s-opts .opt > b:first-child { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: #eef1f6; margin-right: .5em; }
 .tcard.big { grid-template-columns: 4.5em 1fr; border: 0; border-left: 0; background: none; padding: 0; gap: 1em; }
 .tcard.big .te { font-size: 3.6em; }
 .tcard.big h3 { font-size: 1.5em; }

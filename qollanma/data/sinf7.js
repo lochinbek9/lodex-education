@@ -257,15 +257,15 @@ window.QOLLANMA.grades[7] = {
     },
     {
       n: 5, mod: 1, t: "G'ildirak matematikasi va tishli uzatmalar: santimetr aniqligida hisoblash",
-      goal: "O'quvchilar aylana uzunligi formulasi ($C = \pi \cdot D$) orqali har qanday g'ildirak uchun aniq aylanishlar sonini hisoblashni hamda tishli uzatmalar (reduktor) tezlik va kuchga qanday ta'sir qilishini o'rganadi.",
-      out: ["G'ildirak diametridan 1 aylanish masofasini ($C = 3.14 \times D$) hisoblaydi", "Berilgan masofa ($S$) uchun kerakli aylanishlar sonini ($N = S / C$) formulada topadi", "Tezlashtiruvchi va kuchaytiruvchi tishli uzatma nisbatini yig'ib sinaydi"],
+      goal: "O'quvchilar aylana uzunligi formulasi (C = π · D) orqali har qanday g'ildirak uchun aniq aylanishlar sonini hisoblashni hamda tishli uzatmalar (reduktor) tezlik va kuchga qanday ta'sir qilishini o'rganadi.",
+      out: ["G'ildirak diametridan 1 aylanish masofasini (C = 3.14 × D) hisoblaydi", "Berilgan masofa (S) uchun kerakli aylanishlar sonini (N = S / C) formulada topadi", "Tezlashtiruvchi va kuchaytiruvchi tishli uzatma nisbatini yig'ib sinaydi"],
       need: ["EV3 to'plami, chizg'ich, kalkulyator, tishli g'ildiraklar (8, 16, 24, 40 tishli)"],
-      plan: [["7", "Tajriba-topishmoq: mentor polga tasodifiy masofaga (masalan, 74 sm) nishon qo'yadi — sinov urinishisiz, bitta hisob bilan kim aniq yetib boradi?"], ["10", "Matematika robototexnikada: g'ildirak shinasi yonidagi yozuv (`56×26`), $C = \pi \cdot D$ va uzatmalar nisbati."], ["20", "Amaliyot: hisob-kitob orqali «Snayper robot» sinovi va ikki xil tishli reduktor yig'ish."], ["4", "«Test» va hisoblash musobaqasi."], ["4", "Xulosa va uyga vazifa."]],
+      plan: [["7", "Tajriba-topishmoq: mentor polga tasodifiy masofaga (masalan, 74 sm) nishon qo'yadi — sinov urinishisiz, bitta hisob bilan kim aniq yetib boradi?"], ["10", "Matematika robototexnikada: g'ildirak shinasi yonidagi yozuv (`56×26`), C = π · D va uzatmalar nisbati."], ["20", "Amaliyot: hisob-kitob orqali «Snayper robot» sinovi va ikki xil tishli reduktor yig'ish."], ["4", "«Test» va hisoblash musobaqasi."], ["4", "Xulosa va uyga vazifa."]],
       tips: ["Har bir LEGO shinasining yon devorida uning o'lchami bo'rtma qilib yozilganini ko'rsating! Masalan, standart EV3 shinasi: `56 × 26` — diametri `56 mm` (`5.6 sm`), eni `26 mm`.", "Formulani doskaga katta qilib yozing: `1 aylanish = 5.6 sm × 3.14 ≈ 17.6 sm`. EV3 Classroom dagi `1 aylanishni 17.6 sm ga sozlash` blokini ham ko'rsating — shunda dasturning o'zi santimetrni aylanishga o'giradi!"],
       pt: "Amaliy ish: «Snayper marshruti va kuch reduktori»",
       steps: [
-        "Robot g'ildiragi shinasidagi yozuvni o'qing (`56×26`) va aylana uzunligini hisoblang: $C = 3.1416 \times 5.6\text{ sm} \approx 17.6\text{ sm}$.",
-        "Mentor belgilagan masofani (masalan, `70.4 sm`) o'lchang va kerakli aylanishni toping: $N = 70.4 / 17.6 = 4.0$ aylanish.",
+        "Robot g'ildiragi shinasidagi yozuvni o'qing (`56×26`) va aylana uzunligini hisoblang: C = 3.1416 × 5.6 sm ≈ 17.6 sm.",
+        "Mentor belgilagan masofani (masalan, `70.4 sm`) o'lchang va kerakli aylanishni toping: N = 70.4 / 17.6 = 4.0 aylanish.",
         "Sinov urinishisiz dasturni birinchi martadanoq ishga tushirib, robot nishonga qanchalik yaqin to'xtaganini tekshiring!",
         "EV3 Classroom da `1 aylanish masofasini 17.6 sm ga o'rnatish` blokini qo'shing va endi `Oldinga 65 sm yurish` deb to'g'ridan-to'g'ri santimetrda buyruq bering.",
         "Alohida 15 teshikli balkada motor o'qiga **8 tishli**, yonidagi o'qqa **40 tishli** g'ildirak o'rnating — kuchaytiruvchi reduktor (5:1) hosil bo'ldi: ikkinchi o'qni barmoq bilan to'xtatish qanchalik qiyinlashganini his qiling!",
@@ -274,7 +274,7 @@ window.QOLLANMA.grades[7] = {
       extra: ["Kattaroq yoki kichikroq g'ildirak taqilsa, `17.6 sm` o'rniga qanday son kiritilishini hisoblang.", "Chervyakli uzatma (worm gear) yig'ib, nima uchun u «bir tomonlama qulf» (orqaga aylanmaydigan) deb atalishini tekshiring."],
       ask: [
         ["Shinadagi `56 × 26` yozuvi nimani bildiradi?", "G'ildirak diametri 56 millimetr (`5.6 sm`), kengligi esa 26 millimetr."],
-        ["Diametri 5.6 sm bo'lgan g'ildirak 1 marta to'liq aylanganda necha santimetr yo'l bosadi?", "$5.6 \times 3.14 \approx 17.6\text{ sm}$."],
+        ["Diametri 5.6 sm bo'lgan g'ildirak 1 marta to'liq aylanganda necha santimetr yo'l bosadi?", "5.6 × 3.14 ≈ 17.6 sm."],
         ["8 tishli g'ildirak 24 tishli g'ildirakni aylantirsa, tezlik va kuch qanday o'zgaradi?", "Tezlik 3 barobar kamayadi, lekin aylanish kuchi (moment) 3 barobar ortadi."],
         ["Tepa qiyalikdan tushib ketmaydigan kran ko'targichi uchun qaysi uzatma eng xavfsiz?", "Chervyakli uzatma (worm gear), chunki yuk og'irligi motorni orqaga aylantira olmaydi."]
       ],
@@ -425,7 +425,7 @@ window.QOLLANMA.grades[7] = {
       steps: [
         "Avval 3D Robot Simulyatorini oching va tepadan **«Kvadrat chizish»** maydonini tanlang.",
         "`4 marta takrorlash` bloki ichiga `50 sm oldinga yurish` va `chapga (-90°) burilish` bloklarini joylab, 60 soniya ichida 1 → 2 → 3 → 4 nuqtalardan o'ting.",
-        "Endi haqiqiy EV3 robotiga o'ting: $50\text{ sm} / 17.6\text{ sm} = 2.84$ aylanishni va 90° burilish motor qiymatini `4 marta takrorlash` ichiga yozing.",
+        "Endi haqiqiy EV3 robotiga o'ting: 50 sm / 17.6 sm = 2.84 aylanishni va 90° burilish motor qiymatini `4 marta takrorlash` ichiga yozing.",
         "Robotning start nuqtasini bo'r yoki lenta bilan belgilab ishga tushiring; 4 ta tomonni bosib qaytib kelganda startdan necha santimetr xato qilganini o'lchang!",
         "Ikkinchi topshiriq — **Avtoparkovka**: startdan 40 sm oldinga boring, 90° buriling va orqadagi ikki quti orasidagi «garaj»ga tovush signali chalib orqa bilan kirib to'xtang!",
         "Garajga kirib to'xtagach yashil chiroq yoqib, ekranda «PARKED OK!» yozuvini ko'rsating."
@@ -433,7 +433,7 @@ window.QOLLANMA.grades[7] = {
       extra: ["Kvadratdan so'ng xuddi shu mantiq bilan teng tomonli uchburchak yurishni hisoblang (ichki burchak 60°, lekin robot tashqi burchakka — **120°** ga burilishi kerak!).", "Kvadratni eng qisqa vaqtda va chiziqdan chiqmay bosib o'tish bo'yicha rekord o'rnating."],
       ask: [
         ["Kvadrat chizish dasturini siklsiz yozsak 8 ta harakat bloki ketadi, sikl bilan-chi?", "Atigi 1 ta `4 marta takrorlash` va uning ichida 2 ta blok (`yurish` + `burilish`)."],
-        ["Teng tomonli uchburchak bo'ylab yurib startga qaytish uchun robot har uchida necha gradusga burilishi shart?", "120° ga (chunki $360^\circ / 3 = 120^\circ$)."],
+        ["Teng tomonli uchburchak bo'ylab yurib startga qaytish uchun robot har uchida necha gradusga burilishi shart?", "120° ga (chunki 360° / 3 = 120°)."],
         ["Nima uchun faqat motor enkoderi bilan 4 marta burilganda kichik burchak xatosi to'planib boradi?", "Pol ishqalanishi va g'ildiraklarning mikro-sirpanishi tufayli."],
         ["Bu burilish xatosini keyingi modulda qaysi datchik yordamida butunlay yo'qotamiz?", "Giroskop datchigi (Gyro Sensor) yordamida!"]
       ],

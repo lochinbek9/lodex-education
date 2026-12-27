@@ -145,7 +145,7 @@ window.QOLLANMA.grades[4] = {
       out: ["Parametr nima ekanini va u qanday ishlashini tushunadi", "Blok yaratishda «Add an input (number or text)» qo'shadi", "Bitta blok bilan kichik va katta shakllarni chizadi"],
       need: ["Kompyuterlar, Scratch 3.0, «Pen» kengaytmasi"],
       plan: [["5", "O'tgan darsni eslash: kvadrat blokimiz har doim 80 o'lchamda chizdi. Katta yoki kichik qilish uchun nima kerak?"], ["8", "Yangi mavzu: parametrlar — blok ichiga uzatiladigan son."], ["22", "Amaliy ish: `shakl(tomonlar, olcham)` universal bloki."], ["5", "Viktorina va muhokama."], ["5", "Xulosa va saqlash."]],
-      tips: ["Parametrni matematikadagi o'zgaruvchi $x$ bilan solishtiring: u bo'sh quticha bo'lib, unga qanday son solsak, blok o'sha son bilan ishlaydi.", "Ko'pburchakning tashqi burchagi har doim $360 / n$ ga teng ekanini ko'rsating (uchburchak uchun $360/3=120$, beshburchak uchun $360/5=72$)."],
+      tips: ["Parametrni matematikadagi o'zgaruvchi x bilan solishtiring: u bo'sh quticha bo'lib, unga qanday son solsak, blok o'sha son bilan ishlaydi.", "Ko'pburchakning tashqi burchagi har doim 360 / n ga teng ekanini ko'rsating (uchburchak uchun 360/3=120, beshburchak uchun 360/5=72)."],
       pt: "Amaliy ish: «Sehrli universal shakl chizgich»",
       steps: [
         "«My Blocks» bo'limida «Make a Block» ni bosing.",

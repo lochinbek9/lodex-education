@@ -105,7 +105,7 @@ window.QOLLANMA.grades[8] = {
       extra: ["Startda ham silliq tezlanish qo'shing: birinchi 100° davomida quvvat `20%` dan `max_quvvat` gacha o'sib borsin!", "Orqaga yurish (`sm < 0`) holatini ham xuddi shu funksiyada qo'llab-quvvatlang."],
       ask: [
         ["Nima uchun 100% quvvat bilan keskin start olish FLL/WRO robotlarida xatoga olib keladi?", "G'ildirak polda joyida sirpanib (buksuvat qilib), robot bir tomonga burilib ketadi va enkoder yolg'on gradusni sanaydi."],
-        ["56 mm diametrli EV3 g'ildiragi 1 sm yo'l bosganda taxminan necha gradusga aylanadi?", "$360^\circ / 17.6\text{ sm} \approx 20.45^\circ$."],
+        ["56 mm diametrli EV3 g'ildiragi 1 sm yo'l bosganda taxminan necha gradusga aylanadi?", "360° / 17.6 sm ≈ 20.45°."],
         ["Funksiya argumentidagi `max_quvvat=55` yozuvi nimani bildiradi?", "Standart (default) qiymat: agar chaqirganda ikkinchi son yozilmasa (`gyro_yur_sm(50)`), avtomatik `55` olinadi!"],
         ["Marraga 5 sm qolganda quvvatni 60% dan 18% gacha silliq tushirish nima beradi?", "Inersiya zarbasini yo'qotib, robotning nishon ustidan sirpanib o'tib ketishining oldini oladi."]
       ],
@@ -155,7 +155,7 @@ window.QOLLANMA.grades[8] = {
       extra: ["To'liq normallashtirish funksiyasi `def norm_nur():` yozib, har qanday sirt qiymatini `0..100` orasida (`max(0, min(100, ...))`) qaytaring.", "Haqiqiy EV3 xotirasiga kalibrlangan qiymatlarni fayl (`open('cal.txt', 'w')`) qilib saqlash qanday ishlashini ko'rib chiqing!"],
       ask: [
         ["Nima uchun minimum qidirilayotganda dastlabki `qora = 100` (katta son), maksimum qidirilayotganda esa `oq = 0` (kichik son) qilib olinadi?", "Agar `qora = 0` deb olinsa, `min(0, v)` har doim `0` bo'lib qolib haqiqiy qora qiymat (`masalan, 12`) saqlanmay qoladi!"],
-        ["Normallashtirish (`0..100%` ga keltirish) ning oddiy o'rta arifmetikadan ustunligi nimada?", "Nafaqat o'rta nuqta `50` bo'ladi, balki xato ko'lami ham doim `-50..+50` bo'lib, $K_p$ koeffitsienti o'z kuchini yo'qotmaydi!"],
+        ["Normallashtirish (`0..100%` ga keltirish) ning oddiy o'rta arifmetikadan ustunligi nimada?", "Nafaqat o'rta nuqta `50` bo'ladi, balki xato ko'lami ham doim `-50..+50` bo'lib, Kp koeffitsienti o'z kuchini yo'qotmaydi!"],
         ["Funksiya ichidan hisoblangan natijani tashqariga qaytaruvchi Python kalit so'zi qaysi?", "`return` kalit so'zi!"],
         ["Bitta funksiya bir vaqtda ikkita qiymatni (`return qora, oq`) qaytara oladimi?", "Ha! Python da `qora, oq = kalibrla()` ko'rinishida juftlikni (tuple) bitta qatorda qabul qilish mumkin!"]
       ],
@@ -188,12 +188,12 @@ window.QOLLANMA.grades[8] = {
       hw: ["Normallashtirish funksiyasini (`def norm(v, qora, oq):`) daftarda yozib, `qora=20, oq=80` bo'lganda `v=35` necha foiz chiqishini hisoblang."]
     },
     {
-      n: 4, mod: 1, t: "To'liq PID-regulyator ($P + I + D$): Yuqori tezlikdagi barqarorlik",
-      goal: "O'quvchilar boshqaruv nazariyasining klassik uchligi — **Proporsional ($P$), Integral ($I$) va Differensial ($D$)** regulyatorning har bir hadini tushunib, 3D Simulyatorning murakkab trassasida yuqori tezlikdagi to'liq PID-kuzatuvchini Python da yaratadi.",
-      out: ["$P$, $I$ va $D$ hadlarining fizik ma'nosini («Hozirgi xato», «Yig'ilgan tarixiy xato», «Xato o'zgarish tezligi») tushuntiradi", "`integral = integral * 0.8 + xato` (so'nuvchi integral / anti-windup) usulini Python da yozadi", "Murakkab trassani oddiy P-regulyatordan ancha tez va silliq bosib o'tadi"],
+      n: 4, mod: 1, t: "To'liq PID-regulyator (P + I + D): Yuqori tezlikdagi barqarorlik",
+      goal: "O'quvchilar boshqaruv nazariyasining klassik uchligi — **Proporsional (P), Integral (I) va Differensial (D)** regulyatorning har bir hadini tushunib, 3D Simulyatorning murakkab trassasida yuqori tezlikdagi to'liq PID-kuzatuvchini Python da yaratadi.",
+      out: ["P, I va D hadlarining fizik ma'nosini («Hozirgi xato», «Yig'ilgan tarixiy xato», «Xato o'zgarish tezligi») tushuntiradi", "`integral = integral * 0.8 + xato` (so'nuvchi integral / anti-windup) usulini Python da yozadi", "Murakkab trassani oddiy P-regulyatordan ancha tez va silliq bosib o'tadi"],
       need: ["Kompyuterlar, 3D Robot Simulyatori (`Chiziq: murakkab trassa` va `Chiziq: oddiy aylana`)"],
       plan: [["7", " uch vaqt o'lchovi: **P** — Hozirgi lahza, **I** — O'tmish tajribasi, **D** — Kelajak bashorati!"], ["10", "PID formulasi va «Integral to'lib ketishi» (`Integral windup`) ni `* 0.8` ko'paytuvchi bilan jilovlash siri."], ["20", "Amaliy poyga: 3D Simulyatorning «Murakkab trassa» maydonida PID sozlash (Ziegler-Nichols soddalashtirilgan usuli) va vaqt rekordi!"], ["4", "«Saralash» o'yini: P, I yoki D?"], ["4", "Rekordchilar tahlili va test."]],
-      tips: ["$P, I, D$ ni o'quvchi hech qachon unutmaydigan misol bilan tushuntiring: **P** — chiziqdan uzoqlashsang rulni bur; **D** — chiziqqa juda tez qaytayotgan bo'lsang tormozlab yumshat (chayqalma!); **I** — uzoq yoyli burilishda doim biroz tashqarida qolib ketayotgan bo'lsang, xatoni yig'ib rulga qo'shimcha kuch qo'sh!", "Integral hadga kichik koeffitsient (`ki = 0.04`) va so'ndirish (`integral = integral * 0.85 + xato`) berish kerakligini ko'rsating — aks holda u haddan ortiq to'planib robotni aylantirib yuboradi."],
+      tips: ["P, I, D ni o'quvchi hech qachon unutmaydigan misol bilan tushuntiring: **P** — chiziqdan uzoqlashsang rulni bur; **D** — chiziqqa juda tez qaytayotgan bo'lsang tormozlab yumshat (chayqalma!); **I** — uzoq yoyli burilishda doim biroz tashqarida qolib ketayotgan bo'lsang, xatoni yig'ib rulga qo'shimcha kuch qo'sh!", "Integral hadga kichik koeffitsient (`ki = 0.04`) va so'ndirish (`integral = integral * 0.85 + xato`) berish kerakligini ko'rsating — aks holda u haddan ortiq to'planib robotni aylantirib yuboradi."],
       pt: "Amaliy ish: «Formula-EV3: To'liq PID Poygachisi»",
       steps: [
         "3D Simulyatorda **«Chiziq: murakkab trassa»** maydonini va **«✎ Python muharriri»** ni oching.",

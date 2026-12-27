@@ -116,15 +116,15 @@ window.QOLLANMA.grades[7].lessons.push(
   {
     n: 19, mod: 3, t: "Murakkab trassa va keskin burilishlar: PD-boshqaruv sirlari",
     goal: "O'quvchilar chapga va o'ngga keskin (90° ga yaqin) burilishlari bor murakkab musobaqa trassasidan chiziqni yo'qotmay o'tish hamda Proporsional-Differensial (PD) regulyator g'oyasi bilan tanishadi.",
-    out: ["3D Simulyatorning «Chiziq: murakkab trassa» maydonida barcha 4 nazorat nuqtasidan o'tib startga qaytadi", "Keskin o'ng va chap burilishlarda tezlik va $K_p$ nisbatini barqarorlashtiradi", "`eski_xato` o'zgaruvchisi orqali Differensial («D» — tormozlovchi) had qanday chayqalishni so'ndirishini tushunadi"],
+    out: ["3D Simulyatorning «Chiziq: murakkab trassa» maydonida barcha 4 nazorat nuqtasidan o'tib startga qaytadi", "Keskin o'ng va chap burilishlarda tezlik va Kp nisbatini barqarorlashtiradi", "`eski_xato` o'zgaruvchisi orqali Differensial («D» — tormozlovchi) had qanday chayqalishni so'ndirishini tushunadi"],
     need: ["3D Robot Simulyatori (`Chiziq: murakkab trassa` maydoni) hamda EV3 roboti va egri-bugri trassa"],
-    plan: [["6", "Sinov: 15-darsdagi oddiy aylana dasturimizni «Murakkab trassa»ga qo'yamiz — o'tkir burilishda nima bo'ldi?"], ["10", "Muammoni yechish: 1) Quvvat va $K_p$ balansi; 2) PD-regulyator g'oyasi (`rul = Kp * xato + Kd * (xato - eski_xato)`)."], ["21", "Amaliyot: «Murakkab trassa»ni zabt etish va vaqt poygasi!"], ["4", "«Tartibga sol» o'yini."], ["4", "Natijalar tahlili va test."]],
-    tips: ["3D Simulyatorning **«Chiziq: murakkab trassa»** maydoni o'quvchiga haqiqiy muhandislik hissini beradi: oddiy aylanada `Quvvat = 45%, Kp = 1.0` a'lo ishlagan bo'lsa, murakkab trassadagi o'tkir zig-zag burchakda robot chiziqdan uchib chiqib ketadi!", "Yechim sifatida avval quvvatni `28–32%` ga tushirib, $K_p$ ni `1.4–1.6` ga ko'tarishni ko'rsating; ilg'or o'quvchilarga esa `Kd` (differensial) qo'shib tezlikni yana `40%` gacha oshirishni o'rgating!"],
+    plan: [["6", "Sinov: 15-darsdagi oddiy aylana dasturimizni «Murakkab trassa»ga qo'yamiz — o'tkir burilishda nima bo'ldi?"], ["10", "Muammoni yechish: 1) Quvvat va Kp balansi; 2) PD-regulyator g'oyasi (`rul = Kp * xato + Kd * (xato - eski_xato)`)."], ["21", "Amaliyot: «Murakkab trassa»ni zabt etish va vaqt poygasi!"], ["4", "«Tartibga sol» o'yini."], ["4", "Natijalar tahlili va test."]],
+    tips: ["3D Simulyatorning **«Chiziq: murakkab trassa»** maydoni o'quvchiga haqiqiy muhandislik hissini beradi: oddiy aylanada `Quvvat = 45%, Kp = 1.0` a'lo ishlagan bo'lsa, murakkab trassadagi o'tkir zig-zag burchakda robot chiziqdan uchib chiqib ketadi!", "Yechim sifatida avval quvvatni `28–32%` ga tushirib, Kp ni `1.4–1.6` ga ko'tarishni ko'rsating; ilg'or o'quvchilarga esa `Kd` (differensial) qo'shib tezlikni yana `40%` gacha oshirishni o'rgating!"],
     pt: "Amaliy ish: «Murakkab trassa chempioni»",
     steps: [
       "3D Robot Simulyatorini oching va **«Chiziq: murakkab trassa»** maydonini tanlang.",
       "Avval 15-darsdagi dasturingizni (`Quvvat 40%, Kp = 1.2`) ishga tushirib, robot aynan qaysi burilishda chiziqni yo'qotishini kuzating.",
-      "**1-bosqich (P-sozlash):** Quvvatni `30%` ga tushiring va $K_p$ koeffitsientini `1.4` ga oshiring — robot barcha o'tkir burilishlardan o'tib, 4 ta nuqtani bosib marraga yetganini tekshiring!",
+      "**1-bosqich (P-sozlash):** Quvvatni `30%` ga tushiring va Kp koeffitsientini `1.4` ga oshiring — robot barcha o'tkir burilishlardan o'tib, 4 ta nuqtani bosib marraga yetganini tekshiring!",
       "**2-bosqich (PD-regulyator — yuqori pilotaj!):** Ikki o'zgaruvchi oching: `xato` va `eski_xato = 0`.",
       "Sikl ichida: `xato = 50 - (3-port nur)` → `rul = (xato × 1.4) + ((xato - eski_xato) × 3.0)` → `Rul bilan yurish (rul, quvvat 38%)` → `eski_xato = xato`!",
       "PD-regulyator bilan robot chayqalishi qanday kamayganini va tezlik oshganini solishtiring!"
@@ -137,7 +137,7 @@ window.QOLLANMA.grades[7].lessons.push(
       ["Sikl oxirida `eski_xato = xato` yozish esdan chiqsa nima bo'ladi?", "`eski_xato` doim 0 ligicha qolib, D-qism oddiy P-qismga aylanib qoladi."]
     ],
     quiz: [
-      ["Keskin burilishda robot chiziqning tashqi tomoniga chiqib ketaversa birinchi nima qilinadi?", "Yurish quvvati pasaytiriladi va $K_p$ biroz oshiriladi", "Quvvat 100% ga ko'tariladi", "Rang datchigi uzib qo'yiladi"],
+      ["Keskin burilishda robot chiziqning tashqi tomoniga chiqib ketaversa birinchi nima qilinadi?", "Yurish quvvati pasaytiriladi va Kp biroz oshiriladi", "Quvvat 100% ga ko'tariladi", "Rang datchigi uzib qo'yiladi"],
       ["PD-regulyatordagi «D» (Differensial) qismining asosiy foydasi nima?", "Chayqalishni (tebranishni) so'ndiradi va kattaroq tezlikda barqarorlik beradi", "Tovush balandligini oshiradi", "Batareyani quvvatlaydi"],
       ["Siklning har aylanishida `eski_xato` qayerda yangilanishi kerak?", "Rul hisoblab berilgandan keyin, siklning eng oxirida (`eski_xato = xato`)", "Faqat dastur boshida bir marta", "Dastur tugagandan keyin"],
       ["`quvvat = 50 - |xato| * 0.5` formulasida `xato = -30` bo'lsa, quvvat nechaga teng bo'ladi?", "35% (chunki |-30| = 30, 50 - 15 = 35)", "65%", "0%"],
@@ -381,7 +381,7 @@ window.QOLLANMA.grades[7].lessons.push(
     },
     topic: [
       { e: "🥋", h: "Yapon milliy kurashidan — yuqori texnologiyali sportgacha", p: "1980-yillarning oxirida Yaponiyada Fujisoft kompaniyasi asos solgan Robot-Sumo bugun dunyodagi eng tomoshabop texnik sport turlaridan biridir! Yaponiyaning professional magnitli sumo robotlari ko'z ilg'amas 0.2 soniyada hujumga o'tadi.", q: "Maktab LEGO Sumo musobaqasida odatda vazn va o'lcham limiti qancha?", a: "Ko'pincha `20×20 sm` yoki `25×25 sm` o'lcham va `1000 gramm (1 kg)` vazn chegarasi qo'llaniladi." },
-      { e: "🛞", h: "Ishqalanish koeffitsienti ($F = \mu \cdot N$)", p: "Fizika darsidan ma'lum: polni tishlash kuchi shina materiali ($\mu$) va bosim kuchiga ($N$) bog'liq. Shinalar chang bo'lib qolsa robot muzda yurgandek sirpanadi — musobaqachilar har jang oldidan shinalarni nam salfetka yoki qog'oz skotchga tekkizib changdan tozalaydi!", q: "Yelim yoki yopishqoq modda surtishga ruxsat bormi?", a: "Yo'q! Maydonni ifloslantiruvchi har qanday yopishqoq modda qat'iyan taqiqlanadi." },
+      { e: "🛞", h: "Ishqalanish koeffitsienti (F = μ · N)", p: "Fizika darsidan ma'lum: polni tishlash kuchi shina materiali (μ) va bosim kuchiga (N) bog'liq. Shinalar chang bo'lib qolsa robot muzda yurgandek sirpanadi — musobaqachilar har jang oldidan shinalarni nam salfetka yoki qog'oz skotchga tekkizib changdan tozalaydi!", q: "Yelim yoki yopishqoq modda surtishga ruxsat bormi?", a: "Yo'q! Maydonni ifloslantiruvchi har qanday yopishqoq modda qat'iyan taqiqlanadi." },
       { e: "🧠", h: "Holatlar avtomati (State Machine)", p: "Sumo kodi — klassik **Finite State Machine** (Holatlar mashinasi): robot har lahzada 3 holatdan birida bo'ladi: `1) QUTQARISH (chegaradan qaytish)` → `2) HUJUM (raqibga intilish)` → `3) QIDIRUV (aylanib skanerlash)`.", q: "Qaysi holat eng yuqori ustuvorlikka (prioritetga) ega?", a: "`1) QUTQARISH` — avval ring ichida qolish, keyin hujum!" }
     ],
     prog: [
@@ -435,7 +435,7 @@ window.QOLLANMA.grades[7].lessons.push(
     },
     topic: [
       { e: "🏆", h: "Siz endi haqiqiy Robototexnika Muhandisisiz!", p: "Birinchi darsda qora va kulrang shtiftlarni ajratishdan boshlagan edingiz — bugun esa siz giroskop, ultratovush, proporsional-differensial regulyator va Python kodi bilan avtonom musobaqa robotlarini boshqaryapsiz!", q: "Eng kuchli robot siri qimmat detalda emas, nimada ekan?", a: "Puxta mexanika, toza matematik algoritm va ahil jamoaviy mehnatda!" },
-      { e: "🤝", h: "Jamoa — eng katta boylik", p: "Har bir a'zoning hissasi beqiyos: kimdir mustahkam shassi qurdi, kimdir $K_p$ koeffitsientini topdi, kimdir esa hal qiluvchi daqiqada giroskop simini tekshirib jamoani qutqardi.", q: "Taqdimotdan so'ng birinchi qilinadigan olijanob odat nima?", a: "Raqib jamoalarni qo'l siqib tabriklash va ustozga minnatdorchilik bildirish!" },
+      { e: "🤝", h: "Jamoa — eng katta boylik", p: "Har bir a'zoning hissasi beqiyos: kimdir mustahkam shassi qurdi, kimdir Kp koeffitsientini topdi, kimdir esa hal qiluvchi daqiqada giroskop simini tekshirib jamoani qutqardi.", q: "Taqdimotdan so'ng birinchi qilinadigan olijanob odat nima?", a: "Raqib jamoalarni qo'l siqib tabriklash va ustozga minnatdorchilik bildirish!" },
       { e: "🚀", h: "Keyingi bekat: Yuqori liga va Olimpiadalar!", p: "7-sinfda olgan MINDSTORMS EV3 va 3D Simulyator poydevoringiz bilan siz endi maktablararo WRO, FLL, RoboCup va muhandislik tanlovlarida ishonch bilan ishtirok eta olasiz!", q: "Yangi g'alabalarga tayyormisiz?", a: "Olg'a, yosh muhandislar!" }
     ],
     prog: [

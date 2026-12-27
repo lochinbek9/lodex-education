@@ -4,8 +4,8 @@
   const app = document.getElementById("app");
   const crumbs = document.getElementById("crumbs");
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  // Matn ichida `blok nomi` yozilsa, blok ko'rinishida chiqadi
-  const rich = (s) => esc(s).replace(/`([^`]+)`/g, '<span class="blk">$1</span>');
+  const rich = Games.rich;
+  const plain = (s) => String(s).replace(/`/g, "");   // brauzer sarlavhasi uchun
 
   const store = {
     get(k, d) { try { const v = localStorage.getItem("rq:" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -15,8 +15,8 @@
   const ytId = (s) => { const m = String(s).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/) || String(s).match(/^([\w-]{11})$/); return m ? m[1] : null; };
 
   const progHtml = (prog) => prog.map((c) => `<div class="chain"><div class="ct">${esc(c.t)}</div><div class="blocks">${c.b.map((x) => `<span class="pb pb-${x[0]}">${esc(x.slice(2))}</span>`).join("")}</div></div>`).join("");
-  const topicHtml = (t, big) => `<div class="tcard${big ? " big" : ""}${t.img ? " hasimg" : ""}"><div class="te">${t.e}</div><div><h3>${esc(t.h)}</h3><p>${rich(t.p)}</p>
-    ${t.q ? `<details class="think"><summary>🤔 O'ylab ko'r: ${esc(t.q)}</summary><p>${esc(t.a)}</p></details>` : ""}</div>
+  const topicHtml = (t, big) => `<div class="tcard${big ? " big" : ""}${t.img ? " hasimg" : ""}"><div class="te">${t.e}</div><div><h3>${rich(t.h)}</h3><p>${rich(t.p)}</p>
+    ${t.q ? `<details class="think"><summary>🤔 O'ylab ko'r: ${rich(t.q)}</summary><p>${rich(t.a)}</p></details>` : ""}</div>
     ${t.img ? `<figure class="timg"><img src="${imgUrl(t.img, big ? 960 : 480)}" alt="" loading="lazy" onerror="var c=this.closest('.tcard');c.classList.remove('hasimg');this.closest('figure').remove()"><a class="credit" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(t.img.f)}">${esc(t.img.a)} · ${esc(t.img.lic)}</a></figure>` : ""}</div>`;
 
   // Dars rasmi (Wikimedia Commons). Internet bo'lmasa yoki rasm ochilmasa, blok yashiriladi.
@@ -28,7 +28,7 @@
   let closeDeck = null;   // ochiq taqdimotni yopadi (sahifa almashganda route() chaqiradi)
   function present(gid, l, m) {
     const S = [];
-    S.push(`<div class="s-title"><div class="s-over">${esc(m.title)} · ${l.n}-dars</div><h1>${esc(l.t)}</h1></div>`);
+    S.push(`<div class="s-title"><div class="s-over">${esc(m.title)} · ${l.n}-dars</div><h1>${rich(l.t)}</h1></div>`);
     if (l.img) S.push(figHtml(l.img, "s-fig"));
     S.push(`<h2>Bugun darsda</h2><ul class="s-list">${l.out.map((x) => `<li>${rich(x)}</li>`).join("")}</ul>`);
     (l.topic || []).forEach((t) => S.push(topicHtml(t, true)));
@@ -41,7 +41,7 @@
     l.ask.forEach((q, i) => S.push(`<div class="s-over">Savol-javob · ${i + 1} / ${l.ask.length}</div><h2 class="s-q">${rich(q[0])}</h2><button class="btn primary s-rev">Javobni ko'rsatish</button><p class="s-ans" hidden>${rich(q[1])}</p>`));
     l.quiz.forEach((q, i) => {
       const opts = [q[1], q[2], q[3]].map((o, k) => ({ o, ok: k === 0 })).sort(() => Math.random() - 0.5);
-      S.push(`<div class="s-over">Test · ${i + 1} / ${l.quiz.length}</div><h2 class="s-q">${esc(q[0])}</h2><div class="opts s-opts">${opts.map((x, k) => `<button class="opt" data-ok="${x.ok ? 1 : 0}"><b>${"ABC"[k]}</b> ${esc(x.o)}</button>`).join("")}</div>`);
+      S.push(`<div class="s-over">Test · ${i + 1} / ${l.quiz.length}</div><h2 class="s-q">${rich(q[0])}</h2><div class="opts s-opts">${opts.map((x, k) => `<button class="opt" data-ok="${x.ok ? 1 : 0}"><b>${"ABC"[k]}</b> ${rich(x.o)}</button>`).join("")}</div>`);
     });
     S.push(`<h2>🏠 Uy vazifasi</h2><ul class="s-list">${l.hw.map((x) => `<li>${rich(x)}</li>`).join("")}</ul>`);
     S.push(`<div class="s-title"><div style="font-size:1.6em">👏</div><h1>Barakalla!</h1><p>To'plamni yig'ishtiramiz va keyingi darsda ko'rishamiz.</p></div>`);
@@ -133,7 +133,7 @@
           <div class="lessons">${g.lessons.filter((l) => l.mod === m.id).map((l) => `
             <a class="les" href="#/${gid}/${l.n}">
               <span class="num">${l.n}</span>
-              <span><span class="ttl">${esc(l.t)}</span><br><span class="wk">${Math.ceil(l.n / 2)}-hafta · ${l.n % 2 ? "1" : "2"}-dars</span></span>
+              <span><span class="ttl">${rich(l.t)}</span><br><span class="wk">${Math.ceil(l.n / 2)}-hafta · ${l.n % 2 ? "1" : "2"}-dars</span></span>
               <span class="done">${done.includes(l.n) ? "✓" : ""}</span>
             </a>`).join("")}</div>
         </section>`).join("")}`;
@@ -146,7 +146,7 @@
     const m = g.modules.find((x) => x.id === l.mod);
     const done = store.get(doneKey(gid), []);
     crumbs.innerHTML = `<a href="#/">Sinflar</a> › <a href="#/${gid}">${gid}-sinf</a> › ${n}-dars`;
-    document.title = `${n}-dars: ${l.t} — ${gid}-sinf`;
+    document.title = `${n}-dars: ${plain(l.t)} — ${gid}-sinf`;
     const tabs = [["reja", "📋 Dars rejasi"], ...(l.topic ? [["mavzu", "📖 Mavzu"]] : []), ["amaliy", "🛠 Amaliy qo'llanma"], ["savol", "💬 Savollar"], ["test", "✅ Test"], ["oyin", "🎮 O'yin"], ["video", "▶ Video"], ["uy", "🏠 Uy vazifasi"]];
     const simFields7 = { 8: "square", 9: "free", 12: "maze", 14: "oval", 15: "oval", 16: "oval", 19: "complex", 20: "color", 21: "cargo", 22: "oval&mode=pyedit", 23: "sumo", 24: "complex" };
     const simFields8 = { 1: "free", 2: "square", 3: "oval", 4: "complex", 5: "cargo", 6: "sumo", 7: "cargo", 8: "complex" };
@@ -158,7 +158,7 @@
     app.innerHTML = `
       <div style="--mc:var(--${m.color})">
       <div class="lhead"><div class="over">${esc(m.title)} · ${Math.ceil(n / 2)}-hafta · ${n}-dars · ${l.min || 45} daqiqa</div>
-        <h1>${esc(l.t)}</h1><p class="goal"><b>Maqsad:</b> ${esc(l.goal)}</p>
+        <h1>${rich(l.t)}</h1><p class="goal"><b>Maqsad:</b> ${rich(l.goal)}</p>
         <p class="noprint" style="margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px"><button class="btn primary" id="present">🖥 Taqdimotni boshlash</button>${simHref ? ` <a class="btn" target="_blank" rel="noopener" href="${simHref}">🤖 3D Simulyatorda sinash ↗</a>` : ""} <button class="btn" onclick="window.print()">🖨 Dars rejasini chop etish</button></p></div>
       <div class="tabs" role="tablist">${tabs.map((t, i) => `<button class="tab${i ? "" : " active"}" role="tab" data-tab="${t[0]}">${t[1]}</button>`).join("")}</div>
 
@@ -422,7 +422,7 @@
       if (p.k === "links") return `<div class="box"><h3>${esc(p.h)}</h3>${p.items.map((it) => `<a class="wd-link" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer"><b>📄 ${esc(it.t)}</b>${it.note ? ` <span class="pill">${esc(it.note)}</span>` : ""}<span>${rich(it.d)}</span></a>`).join("")}</div>`;
       if (p.k === "check") return `<div class="box"><h3>${esc(p.h)}</h3><div class="wd-check">${p.list.map((x, i) => {
         const key = `${p.id}:${i}`;
-        return `<label><input type="checkbox" data-key="${esc(key)}"${checked[key] ? " checked" : ""}> <span>${esc(x)}</span></label>`;
+        return `<label><input type="checkbox" data-key="${esc(key)}"${checked[key] ? " checked" : ""}> <span>${rich(x)}</span></label>`;
       }).join("")}</div><button class="btn wd-reset" data-group="${esc(p.id)}">Belgilarni tozalash</button></div>`;
       return "";
     };

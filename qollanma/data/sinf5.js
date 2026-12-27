@@ -415,7 +415,7 @@ window.QOLLANMA.grades[5] = {
       goal: "O'quvchilar 1-modulda o'rganilgan barcha mavzularni (shassi, g'ildiraklar, datchik ushlagichi, o'lchov asbobi va qulfli ulanishlar) birlashtirib, to'laqonli mobil robot korpusini yig'adi.",
       out: ["Shassi, ikki g'ildirak va datchik braketini bitta 3D sahnada yig'adi", "Barcha detallar bir-biriga mos tushishini o'lchovlar bilan tekshiradi", "Modelni 3D printerda chiqarishga (.STL) to'liq tayyorlaydi"],
       need: ["Kompyuterlar, internet, Tinkercad"],
-      plan: [["5", "1-modul cho'qqisi: bugun barcha detallarimizni bitta haqiqiy robot modeliga yig'amiz!"], ["8", "Yig'uv chizmasi: shassi $\\rightarrow$ motorlar joyi $\\rightarrow$ g'ildiraklar $\\rightarrow$ oldingi datchik ushlagichi $\\rightarrow$ batareya qopqog'i."], ["25", "Amaliy ish: Barcha qismlarni birlashtirish va sozlash."], ["4", "Virtual robotlar ko'rgazmasi."], ["3", "1-modul xulosasi."]],
+      plan: [["5", "1-modul cho'qqisi: bugun barcha detallarimizni bitta haqiqiy robot modeliga yig'amiz!"], ["8", "Yig'uv chizmasi: shassi → motorlar joyi → g'ildiraklar → oldingi datchik ushlagichi → batareya qopqog'i."], ["25", "Amaliy ish: Barcha qismlarni birlashtirish va sozlash."], ["4", "Virtual robotlar ko'rgazmasi."], ["3", "1-modul xulosasi."]],
       tips: ["Barcha detallarni bitta rangga aylantirmaslik uchun har bir detalni alohida guruhlab, rangini saqlab qoling («Multicolor»).", "O'quvchilarga robotning umumiy og'irlik markazini va g'ildiraklar erkin aylanadigan tirqishlar qolganini tekshirtiring."],
       pt: "Yakuniy loyiha: «Mening birinchi 3D roboti»",
       steps: [

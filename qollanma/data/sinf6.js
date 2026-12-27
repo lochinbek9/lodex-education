@@ -206,7 +206,7 @@ window.QOLLANMA.grades[6] = {
       out: ["Bir vaqtning o'zida 3 ta turli pinni `OUTPUT` rejimida ulaydi", "Haqiqiy svetofor ketma-ketligi algoritmini C++ kodiga aylantiradi", "Vaqt intervallarini (qizil — uzoq, sariq — qisqa) to'g'ri sozlaydi"],
       need: ["Kompyuterlar, Tinkercad Circuits"],
       plan: [["5", "Shahar ko'chalaridagi svetofor qanday tartibda ishlaydi? Nega sariq chiroq qisqa yonadi?"], ["8", "Sxema arxitekturasi: 3 ta LED, 3 ta 220 Om rezistor, umumiy GND liniyasi."], ["24", "Amaliy ish: Svetofor sxemasi va algoritmi."], ["4", "Viktorina va muhokama."], ["4", "Xulosa va test."]],
-      tips: ["Barcha LEDlarning katodlarini (manfiy oyoqlarini) bitta umumiy GND relsiga ulashni (umumiy yer) o'rgating — bu simlarni tejaydi va sxemani toza saqlaydi.", "Svetofor sikli: Qizil (3s) $\\rightarrow$ Qizil+Sariq (1s) $\\rightarrow$ Yashil (3s) $\\rightarrow$ Yashil miltillash (1s) $\\rightarrow$ Sariq (1s)."],
+      tips: ["Barcha LEDlarning katodlarini (manfiy oyoqlarini) bitta umumiy GND relsiga ulashni (umumiy yer) o'rgating — bu simlarni tejaydi va sxemani toza saqlaydi.", "Svetofor sikli: Qizil (3s) → Qizil+Sariq (1s) → Yashil (3s) → Yashil miltillash (1s) → Sariq (1s)."],
       pt: "Amaliy ish: «Aqlli shahar svetofori»",
       steps: [
         "Tinkercad Circuits'da Arduino Uno va kichik Breadboard qo'ying.",

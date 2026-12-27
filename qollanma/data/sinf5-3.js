@@ -61,7 +61,7 @@ window.QOLLANMA.grades[5].lessons.push(
     out: ["Servomotorning oddiy motordan farqini va burchakka burilishini tushuntiradi", "Blokli kodda «rotate servo on pin [9] to [burchak] degrees» blokidan foydalanadi", "Ochilib-yopiluvchi avtomat to'siq yoki robot panjasi modelini yaratadi"],
     need: ["Kompyuterlar, Tinkercad Circuits"],
     plan: [["6", "Robot qo'li biror buyumni olib o'rtaga qo'yishi uchun qanday motor kerak? Aniq burchakka burilish."], ["8", "Servomotor (SG90), 3 ta sim (GND, 5V, Signal), Tinkercad'dagi maxsus «rotate servo» bloki."], ["23", "Amaliy ish: «Bloklar bilan boshqariladigan avtomat darvoza»."], ["4", "«Tartibga sol» o'yini."], ["4", "Xulosa va test."]],
-    tips: ["Tinkercad Circuits'dagi tayyor «rotate servo on pin [9] to [90] degrees» bloki juda qulay — C++ dagi kabi murakkab kutubxonalar ulashni talab qilmaydi, barchasini o'zi bajaradi!", "Simlar rangini to'g'ri ulang: qora/jigarrang $\\rightarrow$ GND, qizil $\\rightarrow$ 5V, to'q sariq/sariq $\\rightarrow$ pin 9."],
+    tips: ["Tinkercad Circuits'dagi tayyor «rotate servo on pin [9] to [90] degrees» bloki juda qulay — C++ dagi kabi murakkab kutubxonalar ulashni talab qilmaydi, barchasini o'zi bajaradi!", "Simlar rangini to'g'ri ulang: qora/jigarrang → GND, qizil → 5V, to'q sariq/sariq → pin 9."],
     pt: "Amaliy ish: «Avtomat ochiluvchi darvoza»",
     steps: [
       "Tinkercad Circuits'da Arduino Uno va Breadboard qo'ying.",
@@ -120,7 +120,7 @@ window.QOLLANMA.grades[5].lessons.push(
     pt: "Amaliy ish: «To'siqdan ogohlantiruvchi radar»",
     steps: [
       "Tinkercad Circuits'da Arduino, Breadboard va HC-SR04 masofa sensorini qo'ying.",
-      "Datchik simlarini ulang: VCC $\\rightarrow$ 5V, GND $\\rightarrow$ GND, Trig $\\rightarrow$ pin 7, Echo $\\rightarrow$ pin 6.",
+      "Datchik simlarini ulang: VCC → 5V, GND → GND, Trig → pin 7, Echo → pin 6.",
       "Breadboardga bitta Qizil LED (pin 13) va Pyezo-buzzer (pin 8) qo'ying.",
       "«Code» oynasini oching:",
       "«Variables» (O'zgaruvchilar) bo'limiga kiring va «masofa» nomli yangi o'zgaruvchi oching.",
@@ -235,9 +235,9 @@ window.QOLLANMA.grades[5].lessons.push(
       "Tinkercad Circuits'da Arduino va bitta LED (13-pinda) sxemasini oching.",
       "«Code» menyusiga kiring va rejimlar ochiladigan ro'yxatdan «Blocks + Text» ni tanlang.",
       "Ekran ikkiga bo'linadi: chapda rangli bloklar, o'ngda haqiqiy C++ kodi!",
-      "Chapda `set pin [13] to HIGH` blokini joylang $\\rightarrow$ o'ng tomonda bir zumda `digitalWrite(13, HIGH);` paydo bo'ladi!",
-      "Chapda `wait [1] secs` blokini qo'ying $\\rightarrow$ o'ngda darhol `delay(1000);` paydo bo'ladi!",
-      "Datchik blokini qo'ying: `read digital pin [2]` $\\rightarrow$ o'ngda `digitalRead(2)` paydo bo'ladi!",
+      "Chapda `set pin [13] to HIGH` blokini joylang → o'ng tomonda bir zumda `digitalWrite(13, HIGH);` paydo bo'ladi!",
+      "Chapda `wait [1] secs` blokini qo'ying → o'ngda darhol `delay(1000);` paydo bo'ladi!",
+      "Datchik blokini qo'ying: `read digital pin [2]` → o'ngda `digitalRead(2)` paydo bo'ladi!",
       "C++ qoidalarini ko'rib chiqing: har bir buyruq oxirida nuqta-vergul (`;`) bor, bloklar esa jingalak qavslar `{ }` ichida turibdi.",
       "Simulyatsiyani yoqing: bloklar orqali yozilgan dastur xuddi haqiqiy C++ kodi kabi ishlaydi!"
     ],
@@ -281,7 +281,7 @@ window.QOLLANMA.grades[5].lessons.push(
     goal: "O'quvchilar yil davomida olgan bilimlarini (3D korpus loyihalash va blokli Arduino sxemotexnikasi) birlashtirib, o'zlarining mustaqil robot yoki aqlli qurilma loyihasi pasportini, 3D eskizini va sxema rejasini tuzadi.",
     out: ["O'z g'oyasining pasportini (nomi, vazifasi, foydasi) shakllantiradi", "3D korpus eskizini va kerakli elektronika komponentlari ro'yxatini yozadi", "Tinkercad 3D va Circuits loyihalarini reja bo'yicha boshlaydi"],
     need: ["A4 qog'ozlar, rangli qalamlar, daftarlar", "Tinkercad hisobi"],
-    plan: [["6", "Katta muhandislik yakuniy loyihasiga start! 5-sinfda o'rgangan 3D dizayn va elektronikani bitta ixtiroda birlashtiramiz."], ["10", "Dizayn-fikrlash: G'oya $\\rightarrow$ 3D korpus qismlari $\\rightarrow$ Elektron komponentlar $\\rightarrow$ Blokli algoritm."], ["22", "Mustaqil ijod: Loyiha pasportini to'ldirish va chizmalar chizish."], ["4", "Do'stlar oldida g'oyani taqdim etish (Pitch)."], ["3", "Xulosa va maslahatlar."]],
+    plan: [["6", "Katta muhandislik yakuniy loyihasiga start! 5-sinfda o'rgangan 3D dizayn va elektronikani bitta ixtiroda birlashtiramiz."], ["10", "Dizayn-fikrlash: G'oya → 3D korpus qismlari → Elektron komponentlar → Blokli algoritm."], ["22", "Mustaqil ijod: Loyiha pasportini to'ldirish va chizmalar chizish."], ["4", "Do'stlar oldida g'oyani taqdim etish (Pitch)."], ["3", "Xulosa va maslahatlar."]],
     tips: ["O'quvchilarga qiziqarli yo'nalishlar taklif qiling: «To'siqlardan qochuvchi 3D robot», «Avtomatlashtirilgan aqlli shlagbaum va nazorat punkti», «Musiqiy va chiroqli aqlli seyf», «Avtomat stol ventilyatori».", "Har bir o'quvchi ikkita qismni rejalashtirishi kerak: 1) Korpus (Tinkercad 3D), 2) Miya va sxema (Tinkercad Circuits)."],
     pt: "Amaliy ish: «Ixtiro pasportini loyihalash»",
     steps: [

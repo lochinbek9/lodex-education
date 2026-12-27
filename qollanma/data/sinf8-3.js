@@ -45,7 +45,7 @@ window.QOLLANMA.grades[8].lessons.push(
     },
     topic: [
       { e: "📱", h: "Har bir tugma ortida oddiy bitta harf yotadi!", p: "Telefoningizdagi chiroyli rul va gaz tugmali Bluetooth ilovasi aslida hech qanday sehr qilmaydi: siz «Oldinga» tugmasini bosib turganingizda u havodan sekundiga 10 marta oddiy `'F'` harfini (ASCII kod 70) yuboradi, barmog'ingizni olganingizda `'S'` yuboradi!", q: "O'zimiz ham MIT App Inventor da shunday telefon ilovasi yasay olamizmi?", a: "Ha! Bloklar yordamida 15 daqiqada o'z ismingiz yozilgan Android pult ilovasini yasash mumkin!" },
-      { e: "🛡", h: "3.3V va 5V kuchlanish bo'lgichi", p: "Arduino `5V` signal chiqaradi, ko'p simsiz chiplar (HC-05, ESP8266/ESP32) esa `3.3V` mantiqda ishlaydi. Ikki dona rezistor (`1 kΩ` va `2 kΩ`) `5V` ni aniq `3.33V` ga tushirib beradi: $5\text{V} \times \frac{2}{1+2} = 3.33\text{V}$!", q: "Modulning `TX` oyog'idan Arduinoning `RX` iga bo'lgich kerakmi?", a: "Yo'q, chunki Arduino 3.3V kirish signalini bemalol `HIGH` deb tushunadi!" }
+      { e: "🛡", h: "3.3V va 5V kuchlanish bo'lgichi", p: "Arduino `5V` signal chiqaradi, ko'p simsiz chiplar (HC-05, ESP8266/ESP32) esa `3.3V` mantiqda ishlaydi. Ikki dona rezistor (`1 kΩ` va `2 kΩ`) `5V` ni aniq `3.33V` ga tushirib beradi: 5 V × 2 / (1 + 2) = 3.33 V!", q: "Modulning `TX` oyog'idan Arduinoning `RX` iga bo'lgich kerakmi?", a: "Yo'q, chunki Arduino 3.3V kirish signalini bemalol `HIGH` deb tushunadi!" }
     ],
     prog: [{ t: "Bluetooth Buyruq Dekoderi", b: ["s:if (bt.available()) {", "v:  char c = bt.read();", "o:  if (c == 'F') tank(v, v);", "o:  else if (c == 'S') toxta();", "s:}"] }],
     video: [["fJWR7dBuc18", "Arduino Serial aloqa va masofadan boshqaruv asoslari"], ["dyjo_ggEtVU", "L298N orqali mashina harakatini boshqarish"]],
@@ -123,7 +123,7 @@ window.QOLLANMA.grades[8].lessons.push(
     ask: [
       ["ESP32 mikrokontrollerining Arduino Uno dan eng asosiy 3 ta ustunligi nima?", "1) Ichida tayyor Wi-Fi va Bluetooth bor; 2) Protsessori ~15 barobar tez (240 MGts, 2 yadroli); 3) Xotirasi ~250 barobar katta!"],
       ["ESP32 pinlari necha Volt mantiqiy kuchlanishda ishlaydi va nimadan ehtiyot bo'lish kerak?", "`3.3V` mantiqda ishlaydi — kirish pinlariga to'g'ridan-to'g'ri `5V` signal yuborish pinni kuydirishi mumkin!"],
-      ["ESP32 da `analogRead()` qanday oraliqda son qaytaradi va nega?", "`0` dan `4095` gacha (`12-bit`: $2^{12} = 4096$), ya'ni Arduino Uno (`0..1023`) dan 4 barobar aniqroq o'lchaydi!"],
+      ["ESP32 da `analogRead()` qanday oraliqda son qaytaradi va nega?", "`0` dan `4095` gacha (`12-bit`: 2¹² = 4096), ya'ni Arduino Uno (`0..1023`) dan 4 barobar aniqroq o'lchaydi!"],
       ["IoT qisqartmasi nimani anglatadi?", "Internet of Things — Buyumlar interneti (qurilma va robotlarning internet orqali ma'lumot almashishi)."]
     ],
     quiz: [

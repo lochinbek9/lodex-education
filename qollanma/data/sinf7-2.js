@@ -59,7 +59,7 @@ window.QOLLANMA.grades[7].lessons.push(
     goal: "O'quvchilar EV3 Ultratovush datchigi (`4-port`) qanday qilib tovush aks-sadosi orqali masofani o'lchashini tushunadi hamda devorga urilmasdan to'xtash va «masofa saqlovchi kruiz-kontrol» algoritmlarini yaratadi.",
     out: ["Ultratovush datchigini `4-port` ga ulab, masofani santimetrda (3–250 sm) o'qiydi", "To'siqqa 15 sm qolganda tegmasdan silliq to'xtaydigan tormoz tizimi tuzadi", "`Agar / aks holda` (`If / Else`) sharti bilan oldindagi qo'lga ergashuvchi (follow-me) robot yasaydi"],
     need: ["Driving Base roboti, EV3 Ultratovush datchigi (`4-port`), yoki 3D Robot Simulyatori"],
-    plan: [["6", "Qiyoslash: Ko'rshapalak va suvosti kemasi (sonar) qorong'ida qanday ko'radi? Tegish datchigidan ustunligi."], ["8", "Ultratovush datchigi fizikasi ($s = v \cdot t / 2$), o'lik zona (<3 sm) va 255 sm cheksizlik qiymati."], ["23", "Amaliy ish: Avtomatik favqulodda tormozlash va «Kuchukcha robot» (qo'l uzoqlashsa keladi, yaqinlashsa chekinadi)."], ["4", "«Saralash» o'yini."], ["4", "Test va muhokama."]],
+    plan: [["6", "Qiyoslash: Ko'rshapalak va suvosti kemasi (sonar) qorong'ida qanday ko'radi? Tegish datchigidan ustunligi."], ["8", "Ultratovush datchigi fizikasi (s = v · t / 2), o'lik zona (<3 sm) va 255 sm cheksizlik qiymati."], ["23", "Amaliy ish: Avtomatik favqulodda tormozlash va «Kuchukcha robot» (qo'l uzoqlashsa keladi, yaqinlashsa chekinadi)."], ["4", "«Saralash» o'yini."], ["4", "Test va muhokama."]],
     tips: ["Nima uchun datchikda `masofa = 15 sm` emas, har doim **`masofa < 15 sm`** (kichik) sharti yozilishini tushuntiring! Tez kelayotgan robot datchikni o'qigan lahzada 15.4 sm dan birdan 14.7 sm ga o'tib ketishi va aynan `15.0` ni ko'rmay devorga urilishi mumkin!", "3D Simulyatorda ham 4-portdagi masofa datchigidan chiqayotgan qizil o'lchov nurini ko'rsating: oldinda devor bo'lmasa u `255` qaytaradi."],
     pt: "Amaliy ish: «Avto-tormoz va Masofa saqlovchi robot»",
     steps: [
@@ -100,7 +100,7 @@ window.QOLLANMA.grades[7].lessons.push(
       ]
     },
     topic: [
-      { e: "🦇", h: "Tabiatdan ko'chirilgan texnologiya (Biomimikriya)", p: "Odam qulog'i 20 000 Gerts gacha tovushni eshitadi. EV3 datchigi esa 40 000 Gerts chastotali ultratovush yuboradi — biz uni eshitmaymiz, lekin datchik sekundomeri aks-sadoni mikrosoniya aniqligida o'lchab santimetrga aylantiradi!", q: "Nima uchun masofa formulasida vaqt 2 ga bo'linadi ($s = v \cdot t / 2$)?", a: "Chunki tovush to'siqqacha borib va yana datchikkacha qaytib kelib, masofani 2 marta bosib o'tadi!" },
+      { e: "🦇", h: "Tabiatdan ko'chirilgan texnologiya (Biomimikriya)", p: "Odam qulog'i 20 000 Gerts gacha tovushni eshitadi. EV3 datchigi esa 40 000 Gerts chastotali ultratovush yuboradi — biz uni eshitmaymiz, lekin datchik sekundomeri aks-sadoni mikrosoniya aniqligida o'lchab santimetrga aylantiradi!", q: "Nima uchun masofa formulasida vaqt 2 ga bo'linadi (s = v · t / 2)?", a: "Chunki tovush to'siqqacha borib va yana datchikkacha qaytib kelib, masofani 2 marta bosib o'tadi!" },
       { e: "🚗", h: "Adaptiv kruiz-kontrol (ACC)", p: "Zamonaviy elektromobillar va avtomobillarda haydovchi gazni bosmasa ham mashina oldindagi avtomobildan xavfsiz masofa saqlab o'zi tezlashadi va sekinlashadi — bugun siz yozgan «Kuchukcha» kodi aynan shu tizimning prototipidir!", q: "Ikki chegara (15 sm va 22 sm) orasidagi tinch zona nima uchun kerak?", a: "«O'lik zona» (histerezis) bo'lmasa, robot bitta chiziq ustida tiqirlab oldinga-orqaga titrab turaveradi." },
       { e: "📡", h: "Sinfda ikkita ultratovushli robot yonma-yon tursa-chi?", p: "Bir robot yuborgan ultratovushni qarshisidagi ikkinchi robot eshitib qolishi mumkin! EV3 da maxsus «Listen / Presence» (tinglash) rejimi ham bor — u boshqa ultratovushli robot borligini sezadi.", q: "Datchik polga qiyshayib qarab qolsa nima bo'ladi?", a: "Devor o'rniga oldindagi polni o'lchab, doim «to'siq yaqin!» deb to'xtab qolaveradi." }
     ],
@@ -113,7 +113,7 @@ window.QOLLANMA.grades[7].lessons.push(
   },
   {
     n: 11, mod: 2, t: "Giroskop datchigi (Gyro Sensor): xatosiz burilish va to'g'ri chiziqni ushlash",
-    goal: "O'quvchilar EV3 Giroskop datchigi (`2-port`) yordamida robotning haqiqiy burilish burchagini o'lchash, «Gyro drift» xatosining oldini olish, aniq $\pm 90^\circ$ burilish hamda turtkiga qaramay kursni to'g'ri ushlab yurishni o'rganadi.",
+    goal: "O'quvchilar EV3 Giroskop datchigi (`2-port`) yordamida robotning haqiqiy burilish burchagini o'lchash, «Gyro drift» xatosining oldini olish, aniq ±90° burilish hamda turtkiga qaramay kursni to'g'ri ushlab yurishni o'rganadi.",
     out: ["Giroskopni `2-port` ga qimirlatmasdan ulaydi va «drift» yo'qligini tekshiradi", "Giroskop yordamida inersiyani hisobga olib aniq 90° va -90° ga buriladi", "Tashqaridan turtki berilganda ham o'z yo'nalishiga qaytuvchi «kompas-kurs» algoritmini yozadi"],
     need: ["Driving Base roboti, EV3 Giroskop datchigi (`2-port`), yoki 3D Robot Simulyatori"],
     plan: [["7", "8-darsdagi muammoni eslaymiz: nega enkoder bilan 4 marta burilganda robot sirpanib adashdi? Giroskop qanday yordam beradi?"], ["9", "Giroskop oltin qoidasi (qimirlamaslik va drift), o'ngga `+`, chapga `-`, inersiya sabab `85°` da to'xtatish siri."], ["21", "Amaliyot: Giroskopli ideal kvadrat va «Qaysar robot» (qo'l bilan burib yuborsangiz ham yana `0°` kursga qaytadi!)."], ["4", "«Tartibga sol» o'yini."], ["4", "Savol-javob va test."]],
@@ -220,7 +220,7 @@ window.QOLLANMA.grades[7].lessons.push(
   {
     n: 13, mod: 2, t: "Rang va yorug'lik datchigi (Color Sensor): 3 xil ish rejimi va kalibrlash",
     goal: "O'quvchilar EV3 Rang datchigini (`3-port`) pastga qaratib o'rnatish qoidasini (5–12 mm balandlik), uning 3 ta rejimini (`Color`, `Reflected Light Intensity`, `Ambient Light`) hamda qora va oq sirtlarni o'lchab o'rtacha chegara (threshold) hisoblashni o'rganadi.",
-    out: ["Rang datchigini shassi oldiga polga tik va 8–10 mm balandlikda to'g'ri o'rnatadi", "Rang (`Color`) va Qaytgan nur (`Reflected Light`, 0–100%) rejimlarini amalda farqlaydi", "Qora chiziq va oq maydonni o'lchab, chegara formulasini $\text{Chegara} = (\text{Oq} + \text{Qora}) / 2$ hisoblaydi"],
+    out: ["Rang datchigini shassi oldiga polga tik va 8–10 mm balandlikda to'g'ri o'rnatadi", "Rang (`Color`) va Qaytgan nur (`Reflected Light`, 0–100%) rejimlarini amalda farqlaydi", "Qora chiziq va oq maydonni o'lchab, chegara formulasini Chegara = (Oq + Qora) / 2 hisoblaydi"],
     need: ["Driving Base roboti, EV3 Rang datchigi (`3-port`), oq maydon va qora chiziqli poligon, rangli kartochkalar"],
     plan: [["6", "Savol: Avtomatlashtirilgan pochta omborida robotlar qanday qilib poldagi chiziqlar va rangli stikerlar bo'yicha adashmay yuradi?"], ["10", "Rang datchigining 3 ta rejimi: Qizil chiroq (`Reflected`), Ko'k chiroq (`Ambient`), Uch rangli RGB chiroq (`Color`). Balandlik siri: 5–12 mm!"], ["21", "Amaliy ish: Qora chiziqda to'xtash, «Shtrix-kod» sanash va rangli belgilarni ovoz bilan aytuvchi robot!"], ["4", "«Saralash» o'yini."], ["4", "Xulosa va test."]],
     tips: ["Datchikni o'rnatishdagi oltin qoidani chizg'ich bilan tekshirtiring: datchik oynasi poldan **8–10 mm** (taxminan bitta LEGO balka qalinligi) balandda bo'lishi kerak! Polga ishqalansa ham, 3 sm tepada tursa ham noto'g'ri ishlaydi.", "Chiziq aniqlashda «Qora rangni ko'rsa» (`Color = Black`) emas, **«Qaytgan nur < Chegara» (`Reflected Light < 45%`)** rejimini ishlatishni qat'iy o'rgating — chunki chiziq chetida `Color` rejimi kulrangni ko'k yoki yashil deb adashtirib yuboradi!"],
@@ -228,7 +228,7 @@ window.QOLLANMA.grades[7].lessons.push(
     steps: [
       "Rang datchigini robotning old o'rta qismiga, oynasini tik pastga qaratib (poldan ~8 mm balandlikda) o'rnating va `3-port` ga ulang.",
       "EV3 `Port View` da `3-port` → `Col-Reflect` rejimini tanlang: robotni **qora chiziq** ustiga qo'yib sonni yozib oling (masalan, `8%`), keyin **oq maydon** ustiga qo'yib o'lchang (masalan, `82%`).",
-      "O'rtacha chegarani hisoblang: $(8 + 82) / 2 = 45\%$.",
+      "O'rtacha chegarani hisoblang: (8 + 82) / 2 = 45%.",
       "**1-mashq (Chiziqda to'xtash):** Robot oq maydondan oldinga yursin, `3-port qaytgan nur < 45%` bo'lishi bilan qora chiziq ustida taqqa to'xtasin!",
       "**2-mashq (Zebra chiziq sanagich):** Polga ketma-ket 3 ta qora lenta yopishtiring; robot ulardan o'tayotib har bir qora chiziqda «bip!» etsin va 3-chiziqda to'xtasin (maslahat: qorani ko'rgach, yana oqqa `> 55%` chiqishini ham kutish kerak!).",
       "**3-mashq (Rang bilimdoni):** Datchikni `Color` rejimiga o'tkazing: robot qizil belgi ustidan o'tsa «Red», yashilda «Green», sariqda «Yellow» deb ovoz chiqarsin!"
@@ -330,11 +330,11 @@ window.QOLLANMA.grades[7].lessons.push(
   },
   {
     n: 15, mod: 2, t: "Qora chiziq bo'ylab yurish (2-qism): Proporsional (P) regulyator",
-    goal: "O'quvchilar zamonaviy boshqaruv nazariyasining yuragi — Proporsional regulyator ($u = K_p \cdot e$) formulasini tushunib, chiziq bo'ylab ravon va yuqori tezlikda harakatlanuvchi musobaqa darajasidagi dastur yaratadi.",
-    out: ["Xatolik (`xato = nishon - yorug'lik`) ishorasi va miqdorini og'zaki hisoblay oladi", "`Rul = (50 - yorug'lik) × Kp` formulasini atigi bitta qatorda dasturlaydi", "3D Simulyatorda va EV3 da $K_p$ koeffitsientini sozlab, oldingi darsdagi vaqtni 1.5–2 barobar yaxshilaydi!"],
+    goal: "O'quvchilar zamonaviy boshqaruv nazariyasining yuragi — Proporsional regulyator (u = Kp · e) formulasini tushunib, chiziq bo'ylab ravon va yuqori tezlikda harakatlanuvchi musobaqa darajasidagi dastur yaratadi.",
+    out: ["Xatolik (`xato = nishon - yorug'lik`) ishorasi va miqdorini og'zaki hisoblay oladi", "`Rul = (50 - yorug'lik) × Kp` formulasini atigi bitta qatorda dasturlaydi", "3D Simulyatorda va EV3 da Kp koeffitsientini sozlab, oldingi darsdagi vaqtni 1.5–2 barobar yaxshilaydi!"],
     need: ["Driving Base roboti (`3-port` Rang datchigi), poligon va 3D Robot Simulyatori (`Chiziq: oddiy aylana`)"],
-    plan: [["8", "Muammo tahlili va kashfiyot: `Agar/Aks holda` siz, bitta matematik formula bilan ham to'g'ri yurish, ham yumshoq, ham keskin burilish mumkinmi?!"], ["9", "Proporsional qonun doskada: 3 ta nuqtani tekshiramiz — yorug'lik `50` (xato `0` → rul `0`!), yorug'lik `10` (qora → rul `+48`), yorug'lik `90` (oq → rul `-48`)."], ["20", "Amaliyot va poyga: 3D Simulyatorda va poligonda P-regulyatorni qurish, $K_p$ koeffitsientini (`0.5`, `1.2`, `3.0`) tajribada sinash!"], ["4", "«Juftini top» o'yini."], ["4", "Eng tez vaqt ko'rsatgan guruhlarni e'lon qilish va test."]],
-    tips: ["Doskada 3 ta misolni bolalarning o'ziga yechtiring (`nishon = 50`, `Kp = 1.2` deb olib): 1) `yorug'lik = 50` → `rul = 0` (chayqalmay to'ppa-to'g'ri uchadi!); 2) `yorug'lik = 40` → `rul = +12` (salgina o'ngga); 3) `yorug'lik = 10` → `rul = +48` (keskin o'ngga!). O'quvchilar bitta ko'paytirish amali `If/Else` dan qanchalik aqlli ekanini ko'rib hayratda qolishadi!", "$K_p$ juda kichik (`0.3`) bo'lsa robot burilishda «dangasa» bo'lib chiziqdan chiqib ketishini, juda katta (`3.5`) bo'lsa mast odamdek qattiq chayqalishini (tebranish / osillyatsiya) jonli ko'rsating."],
+    plan: [["8", "Muammo tahlili va kashfiyot: `Agar/Aks holda` siz, bitta matematik formula bilan ham to'g'ri yurish, ham yumshoq, ham keskin burilish mumkinmi?!"], ["9", "Proporsional qonun doskada: 3 ta nuqtani tekshiramiz — yorug'lik `50` (xato `0` → rul `0`!), yorug'lik `10` (qora → rul `+48`), yorug'lik `90` (oq → rul `-48`)."], ["20", "Amaliyot va poyga: 3D Simulyatorda va poligonda P-regulyatorni qurish, Kp koeffitsientini (`0.5`, `1.2`, `3.0`) tajribada sinash!"], ["4", "«Juftini top» o'yini."], ["4", "Eng tez vaqt ko'rsatgan guruhlarni e'lon qilish va test."]],
+    tips: ["Doskada 3 ta misolni bolalarning o'ziga yechtiring (`nishon = 50`, `Kp = 1.2` deb olib): 1) `yorug'lik = 50` → `rul = 0` (chayqalmay to'ppa-to'g'ri uchadi!); 2) `yorug'lik = 40` → `rul = +12` (salgina o'ngga); 3) `yorug'lik = 10` → `rul = +48` (keskin o'ngga!). O'quvchilar bitta ko'paytirish amali `If/Else` dan qanchalik aqlli ekanini ko'rib hayratda qolishadi!", "Kp juda kichik (`0.3`) bo'lsa robot burilishda «dangasa» bo'lib chiziqdan chiqib ketishini, juda katta (`3.5`) bo'lsa mast odamdek qattiq chayqalishini (tebranish / osillyatsiya) jonli ko'rsating."],
     pt: "Amaliy ish: «Poygachi P-regulyator»",
     steps: [
       "3D Simulyatorning **«Chiziq: oddiy aylana»** maydonini (yoki EV3 Classroom ni) oching.",
@@ -343,19 +343,19 @@ window.QOLLANMA.grades[7].lessons.push(
       "Matematika bo'limidan ayirish (`−`) va ko'paytirish (`×`) bloklarini olib, `Rul` uyasiga joylang: `(50 − 3-port qaytgan nur) × 1.2` (haqiqiy EV3 da `50` o'rniga o'z chegarangizni qo'ying).",
       "▶ Ishga tushiring! Robot to'g'ri chiziqda silliq ketishi va burilishda yengil qayrilishini kuzating — vaqtni kechagi zig-zag natijangiz bilan solishtiring!",
       "Tajriba o'tkazing: koeffitsientni `0.3` qilib ko'ring (nima bo'ldi?), keyin `3.0` qilib ko'ring (nima bo'ldi?).",
-      "Quvvat va $K_p$ ning eng uyg'un juftligini topib, aylanani **25–30 soniyadan tezroq** bosib o'ting!"
+      "Quvvat va Kp ning eng uyg'un juftligini topib, aylanani **25–30 soniyadan tezroq** bosib o'ting!"
     ],
     extra: ["3D Simulyatorda muharrir tepasidagi **«Ikkalasi»** (Bloklar + Python) yorlig'ini ochib, P-regulyator Pythonda atigi 3 qator kod ekanini ko'ring!", "Ikki datchikli P-regulyator formulasini o'ylab toping: `xato = chap_datchik - o'ng_datchik`!"],
     ask: [
       ["Proporsional boshqaruvda datchik aynan chegara (`50%`) ustida ketayotgan bo'lsa `Rul` nechaga teng bo'ladi?", "`50 - 50 = 0`, demak `Rul = 0` — robot chayqalmasdan to'g'ri oldinga yuradi!"],
-      ["Proporsional koeffitsient ($K_p$) juda kichik tanlansa robot o'zini qanday tutadi?", "Rul yetarlicha burilmay, burilishda chiziqdan to'g'riga chiqib ketadi."],
-      ["$K_p$ haddan tashqari katta tanlansa nima yuz beradi?", "Kichik xatoga ham haddan ortiq keskin burilib, kuchli tebranadi (chayqaladi) va chiziqni yo'qotishi mumkin."],
+      ["Proporsional koeffitsient (Kp) juda kichik tanlansa robot o'zini qanday tutadi?", "Rul yetarlicha burilmay, burilishda chiziqdan to'g'riga chiqib ketadi."],
+      ["Kp haddan tashqari katta tanlansa nima yuz beradi?", "Kichik xatoga ham haddan ortiq keskin burilib, kuchli tebranadi (chayqaladi) va chiziqni yo'qotishi mumkin."],
       ["Nima uchun bu usul «proporsional» deb ataladi?", "Chunki burilish kuchi (ta'sir) yo'l qo'yilgan xatolik miqdoriga to'g'ri proporsional!"]
     ],
     quiz: [
       ["`Rul = (50 - yorug'lik) × 1.5` formulasida yorug'lik `30%` bo'lsa, `Rul` nechaga teng chiqadi?", "+30", "-30", "0"],
       ["Xuddi shu formulada yorug'lik `70%` (oq tomonga o'tdi) bo'lsa, `Rul` nechaga teng bo'ladi?", "-30 (chapga qaytaradi)", "+30", "+105"],
-      ["Koeffitsient ($K_p$) haddan tashqari katta bo'lganda robotda qanday holat kuzatiladi?", "Kuchli chayqalish (tebranish)", "Joyida uxlab qolish", "G'ildirak aylanmay qolish"],
+      ["Koeffitsient (Kp) haddan tashqari katta bo'lganda robotda qanday holat kuzatiladi?", "Kuchli chayqalish (tebranish)", "Joyida uxlab qolish", "G'ildirak aylanmay qolish"],
       ["Proporsional regulyator releli (zig-zag) usuldan nimasi bilan ustun?", "To'g'ri joyda tekis va tez yuradi, xato katta bo'lgandagina kuchli buriladi", "Datchiksiz ishlaydi", "Faqat oq qog'ozda turadi"],
       ["Muhandislikda P-regulyatorning to'liq oilasi qaysi 3 harf bilan ataladi?", "PID-regulyator (Proporsional-Integral-Differensial)", "USB-regulyator", "LED-regulyator"]
     ],
@@ -374,7 +374,7 @@ window.QOLLANMA.grades[7].lessons.push(
     },
     topic: [
       { e: "🏎", h: "Boshqaruv nazariyasi shedevri: P-regulyator", p: "Siz hozirgina universitetlarda va aerokosmik sanoatda o'tiladigan Avtomatik Boshqaruv Nazariyasining asosiy qonunini amalda qo'lladingiz! Raketa dvigatelining og'ishi ham, konditsioner invertori ham, poyga robotlari ham aynan `Ta'sir = Kp × Xato` qonuni asosida ishlaydi.", q: "PID regulyatordagi «D» (Differensial) qismi keyinchalik nimaga yordam beradi?", a: "Tez o'zgarayotgan xatoni oldindan «tormozlab», chayqalishni so'ndiradi — 8-sinf va musobaqalarda buni Pythonda yozamiz!" },
-      { e: "⚖️", h: "Tezlik va Kp balansi", p: "Past tezlikda (30%) kichikroq $K_p$ (`1.0–1.2`) silliq ishlaydi. Tezlikni 50–60% ga ko'targanda esa burilishlarga ulgurish uchun ko'pincha boshqacha sozlash talab qilinadi.", q: "Qora chiziq juda ingichka bo'lsa tezlikni qanday tanlash kerak?", a: "Ehtiyotkorroq (pastroq), chunki katta tezlikda datchik ingichka chiziq ustidan sezmay sakrab o'tib ketishi mumkin!" },
+      { e: "⚖️", h: "Tezlik va Kp balansi", p: "Past tezlikda (30%) kichikroq Kp (`1.0–1.2`) silliq ishlaydi. Tezlikni 50–60% ga ko'targanda esa burilishlarga ulgurish uchun ko'pincha boshqacha sozlash talab qilinadi.", q: "Qora chiziq juda ingichka bo'lsa tezlikni qanday tanlash kerak?", a: "Ehtiyotkorroq (pastroq), chunki katta tezlikda datchik ingichka chiziq ustidan sezmay sakrab o'tib ketishi mumkin!" },
       { e: "👯", h: "Ikki rang datchigi bilan yanada tezroq!", p: "WRO chempionlari chiziqning ikki chetiga 2 ta rang datchigi o'rnatadi (`2-port` va `3-port`). Shunda chegara hisoblash ham kerak emas: `xato = chap_nur - o'ng_nur`! Ikkalasi oqda bo'lsa `80 - 80 = 0`, chap qoraga tegsa `10 - 80 = -70`!", q: "Ikki datchikli robot T-chorrahaga kelganda ikkala datchik nimani ko'radi?", a: "Ikkalasi ham baravar qora rangni ko'radi — chorrahani aniqlash juda osonlashadi!" }
     ],
     prog: [

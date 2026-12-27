@@ -6,6 +6,13 @@
 //   grid   — { type:"grid", levels:[{ map:["S..", ".#.", "..F"] }] }  S=start, F=marra, #=devor
 (function () {
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  // Matn ichida `blok nomi` blok ko'rinishida, **muhim so'z** qalin chiqadi. Blok ichidagi ** (Python darajasi) o'zgarmaydi
+  const rich = (s) => {
+    const blk = [];
+    return esc(s).replace(/`([^`]+)`/g, (_, x) => `\u0000${blk.push(x) - 1}\u0000`)
+      .replace(/\*\*(\S(?:.*?\S)??)\*\*/g, "<b>$1</b>")
+      .replace(/\u0000(\d+)\u0000/g, (_, i) => `<span class="blk">${blk[i]}</span>`);
+  };
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const h = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; };
 
@@ -36,14 +43,14 @@
       }
       const [q, right, ...wrong] = items[i];
       const opts = shuffle([right, ...wrong]);
-      body.innerHTML = `<div class="qz"><div class="qn">Savol ${i + 1} / ${items.length}</div><div class="qq">${esc(q)}</div><div class="opts"></div><div class="gstat"></div><button class="btn primary next" hidden>Keyingi →</button></div>`;
+      body.innerHTML = `<div class="qz"><div class="qn">Savol ${i + 1} / ${items.length}</div><div class="qq">${rich(q)}</div><div class="opts"></div><div class="gstat"></div><button class="btn primary next" hidden>Keyingi →</button></div>`;
       const box = body.querySelector(".opts"), st = body.querySelector(".gstat"), nx = body.querySelector(".next");
       opts.forEach((o) => {
-        const b = h(`<button class="opt">${esc(o)}</button>`);
+        const b = h(`<button class="opt">${rich(o)}</button>`);
         b.onclick = () => {
-          box.querySelectorAll("button").forEach((x) => { x.disabled = true; if (x.textContent === right) x.classList.add("right"); });
+          box.querySelectorAll("button").forEach((x, k) => { x.disabled = true; if (opts[k] === right) x.classList.add("right"); });
           if (o === right) { score++; st.textContent = "✅ To'g'ri!"; st.className = "gstat ok"; }
-          else { b.classList.add("wrong"); st.textContent = "❌ To'g'ri javob: " + right; st.className = "gstat bad"; }
+          else { b.classList.add("wrong"); st.innerHTML = "❌ To'g'ri javob: " + rich(right); st.className = "gstat bad"; }
           nx.hidden = false; nx.textContent = i === items.length - 1 ? "Natijani ko'rish" : "Keyingi →"; nx.focus();
         };
         box.appendChild(b);
@@ -60,7 +67,7 @@
     const it = body.querySelector(".sortitem"), st = body.querySelector(".gstat");
     const show = () => {
       if (i >= items.length) return win(body, `${items.length} tadan ${score} tasini birinchi urinishda to'g'ri topdingiz.`, () => ENG.sort(body, g, onDone), onDone, { score, total: items.length });
-      it.textContent = items[i][0];
+      it.innerHTML = rich(items[i][0]);
     };
     let first = true;
     body.querySelectorAll(".cats button").forEach((b, c) => {
@@ -104,11 +111,11 @@
     let sh = shuffle(g.steps.map((t, i) => ({ t, i })));
     if (sh.every((s, k) => s.i === k)) sh.reverse();
     sh.forEach((s) => {
-      const b = h(`<button>${esc(s.t)}</button>`);
+      const b = h(`<button>${rich(s.t)}</button>`);
       b.onclick = () => {
         if (b.classList.contains("picked")) return;
         if (s.i === next) {
-          next++; b.classList.add("picked"); b.textContent = next + ". " + s.t;
+          next++; b.classList.add("picked"); b.innerHTML = next + ". " + rich(s.t);
           st.textContent = "✅ To'g'ri!"; st.className = "gstat ok";
           if (next === g.steps.length) setTimeout(() => win(body, miss ? `Tartib topildi. Xatolar soni: ${miss}.` : "Bironta xatosiz!", () => ENG.order(body, g, onDone), onDone, { score: g.steps.length, total: g.steps.length }), 500);
         } else {
@@ -172,6 +179,7 @@
   };
 
   window.Games = {
+    rich,
     mount(el, g, onDone) {
       const [t, d] = TITLES[g.type];
       el.innerHTML = `<div class="game"><h3>${esc(g.title || t)}</h3><p class="gdesc">${esc(g.desc || d)}</p><div class="gbody"></div></div>`;
