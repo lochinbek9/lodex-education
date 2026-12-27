@@ -2,6 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
+/* index.html: saqlangan til yoki hisob bo'lsa, tayyor o'zbekcha HTML ilova ochilguncha ko'rsatilmaydi */
+.kutish #root { visibility: hidden; }
+
 @layer base {
   html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
   body { @apply bg-white text-ink font-sans; }

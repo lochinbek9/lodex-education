@@ -9,6 +9,8 @@
     { "source": "/qollanma", "destination": "/qollanma/", "permanent": false }
   ],
   "rewrites": [
-    { "source": "/((?!simulyator/|qollanma/|assets/|favicon).*)", "destination": "/index.html" }
+    { "source": "/(kirish|royxatdan-otish|kabinet)", "destination": "/app.html" },
+    { "source": "/kurslar/:slug/dars/:lesson", "destination": "/app.html" },
+    { "source": "/sertifikat/:slug", "destination": "/app.html" }
   ]
 }

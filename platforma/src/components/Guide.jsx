@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n/index.jsx';
 import { toHtml } from '../lessons/python/markdown.js';
 import NotFound from '../pages/NotFound.jsx';
+import { useText } from '../text.js';
 import Icon from './Icon.jsx';
 import { Spinner, useTitle } from './ui.jsx';
 
@@ -10,16 +11,9 @@ import { Spinner, useTitle } from './ui.jsx';
 export default function Guide({ slug, load, back, backTitle }) {
   const { t, courses } = useI18n();
   const course = slug && courses.find(c => c.slug === slug);
-  const [html, setHtml] = useState(null);
-  const [failed, setFailed] = useState(false);
+  const { text, failed } = useText(load, course && slug);
+  const html = useMemo(() => { let n = 0; return text && toHtml(text).replace(/<h2[^>]*>/g, () => `<h2 id="m${++n}">`); }, [text]);
   useTitle(course ? `${t('kids.guidesTitle')}: ${course.title}` : t('titles.notFound'));
-  useEffect(() => {
-    if (!course) return undefined;
-    let on = true;
-    setHtml(null); setFailed(false);
-    load(slug).then(md => { let n = 0; if (on) setHtml(toHtml(md).replace(/<h2[^>]*>/g, () => `<h2 id="m${++n}">`)); }).catch(() => on && setFailed(true));
-    return () => { on = false; };
-  }, [slug, !course]);
   // Matn keyin keladi: #m3 kabi havola bo'lsa, bo'limga shundan so'ng o'tiladi
   useEffect(() => { if (html && window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); }, [html]);
   if (!course) return <NotFound />;

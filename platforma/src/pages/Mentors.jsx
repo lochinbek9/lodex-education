@@ -70,3 +70,5 @@ export function MentorGuide() {
   const { t } = useI18n();
   return <Guide slug={MENTOR_GUIDES.includes(slug) && slug} load={loadMentorGuide} back="/mentorlar" backTitle={t('nav.mentors')} />;
 }
+
+MentorGuide.preload = ({ slug }) => loadMentorGuide(slug);

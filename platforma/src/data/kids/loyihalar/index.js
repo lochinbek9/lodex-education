@@ -1,3 +1,4 @@
+import { textLoader } from '../../../text.js';
 // "Sun'iy intellekt: 12 ta loyiha" kitobi. Matn shu papkadagi <slug>.md fayllarida.
 // PDF nusxasi: npm run book (public/kitoblar/ai-loyihalar.pdf)
 export const PROJECTS = [
@@ -17,4 +18,4 @@ export const PROJECTS = [
 export const BOOK = { title: "Sun'iy intellekt: 12 ta loyiha", file: 'ai-loyihalar' };
 
 const files = import.meta.glob('./*.md', { query: '?raw', import: 'default' });
-export const loadProject = slug => files[`./${slug}.md`]();
+export const loadProject = textLoader(slug => files[`./${slug}.md`]());

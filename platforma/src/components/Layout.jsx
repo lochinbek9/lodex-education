@@ -153,7 +153,13 @@ function Footer() {
 export default function Layout() {
   const { pathname, hash } = useLocation();
   // Hash bo'lsa, kerakli joyga sahifaning o'zi olib boradi
-  useEffect(() => { if (!hash) window.scrollTo(0, 0); }, [pathname, hash]);
+  // Birinchi ochilishda sahifa joyidan qo'zg'almaydi: matn HTML'da tayyor, o'quvchi uni o'qiy boshlagan bo'lishi mumkin
+  const first = useRef(pathname + hash);
+  useEffect(() => {
+    if (first.current === pathname + hash) return;
+    first.current = null;
+    if (!hash) window.scrollTo(0, 0);
+  }, [pathname, hash]);
   return (
     <div className="flex min-h-screen flex-col">
       <Header />

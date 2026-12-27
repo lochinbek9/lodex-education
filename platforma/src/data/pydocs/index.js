@@ -1,3 +1,4 @@
+import { textLoader } from '../../text.js';
 import { REQUIRES } from './requires.js';
 
 // "Python darslik" bo'limi: mavzular ro'yxati. Dars matnlari lessons/<slug>.md fayllarida, sahifa ochilganda yuklanadi.
@@ -94,7 +95,7 @@ export const SECTIONS = [
 export const TOPICS = SECTIONS.flatMap(s => s.topics.map(t => ({ ...t, section: s.title, sectionId: s.id })));
 
 const files = import.meta.glob('./lessons/*.md', { query: '?raw', import: 'default' });
-export const loadTopic = slug => files[`./lessons/${slug}.md`]();
+export const loadTopic = textLoader(slug => files[`./lessons/${slug}.md`]());
 
 // Bo'lim oxiridagi testlar: quiz/<bo'lim id>.md
 const quizzes = import.meta.glob('./quiz/*.md', { query: '?raw', import: 'default' });

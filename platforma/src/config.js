@@ -12,6 +12,9 @@ export const FOUNDER = { name: 'Lochinbek Dehkonov', photo: '/asoschi.jpg' };
 // Sayt manzili: sitemap.xml va havola ulashilgandagi ko'rinish uchun. Domen o'zgarsa, shu yerda yangilang
 export const SITE_URL = 'https://lodex-education.vercel.app';
 
+// Google Search Console bergan tasdiqlash kodi: <meta name="google-site-verification" content="SHU YER">. Maxfiy emas
+export const GOOGLE_VERIFY = '';
+
 export const LINKS = {
   simulator: '/simulyator/',
   mentorGuide: '/qollanma/',

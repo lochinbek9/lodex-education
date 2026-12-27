@@ -3,8 +3,10 @@ import path from 'node:path';
 import { createServer } from 'vite';
 import { lessonMeta } from './lesson-meta.js';
 
-// Google va Telegram botlari JavaScript'ni kutmaydi. Shuning uchun build oxirida har bir ochiq sahifa uchun
-// o'z sarlavhasi, tavsifi va rasmi bor HTML yoziladi, shuningdek robots.txt va sitemap.xml yaratiladi.
+// Telegram va ko'p qidiruv botlari JavaScript'ni kutmaydi. Shuning uchun build oxirida har bir ochiq sahifa uchun
+// o'z sarlavhasi, tavsifi va to'liq matni bor HTML yoziladi (src/prerender.jsx), shuningdek:
+//   app.html — kirish, kabinet va darslar uchun bo'sh qobiq (vercel.json), 404.html — mavjud bo'lmagan manzil,
+//   robots.txt va sitemap.xml.
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export function seo(root) {
@@ -14,10 +16,10 @@ export function seo(root) {
     apply: 'build',
     configResolved(c) { outDir = path.resolve(c.root, c.build.outDir); },
     async closeBundle() {
-      const server = await createServer({ root, configFile: false, plugins: [lessonMeta()], logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true } });
-      let brand, site, pages;
+      const server = await createServer({ root, configFile: false, plugins: [lessonMeta()], logLevel: 'error', appType: 'custom', esbuild: { jsx: 'automatic' }, resolve: { alias: { 'react-router-dom': 'react-router' } }, server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true } });
+      let brand, site, pages, founder, verify, bodies, missing;
       try {
-        const { BRAND, SITE_URL } = await server.ssrLoadModule('/src/config.js');
+        const { BRAND, SITE_URL, FOUNDER, GOOGLE_VERIFY } = await server.ssrLoadModule('/src/config.js');
         const { COURSES } = await server.ssrLoadModule('/src/data/courses.js');
         const { SECTIONS } = await server.ssrLoadModule('/src/data/pydocs/index.js');
         const { GUIDES } = await server.ssrLoadModule('/src/data/kids/books.js');
@@ -26,26 +28,52 @@ export function seo(root) {
         const { default: uz } = await server.ssrLoadModule('/src/i18n/uz.js');
         brand = `${BRAND.name} ${BRAND.suffix}`;
         site = SITE_URL;
+        founder = FOUNDER;
+        verify = GOOGLE_VERIFY;
         pages = [
           { url: '/', title: `${brand} — ${uz.meta.tagline}` },
           { url: '/kurslar', title: `${uz.titles.courses} — ${brand}`, text: uz.catalog.sub },
-          { url: '/biz-haqimizda', title: `${uz.titles.about} — ${brand}` },
-          ...COURSES.filter(c => c.status === 'open').map(c => ({ url: `/kurslar/${c.slug}`, title: `${c.title} — ${brand}`, text: c.subtitle })),
+          { url: '/biz-haqimizda', title: `${uz.titles.about} — ${brand}`, text: `${brand} haqida. ${uz.about.founderRole}: ${FOUNDER.name}. ${uz.about.founderJob}.` },
+          ...COURSES.filter(c => c.status === 'open').map(c => ({ url: `/kurslar/${c.slug}`, title: `${c.title} — ${brand}`, text: c.subtitle, course: c.title })),
           { url: '/bolalar', title: `${uz.tracks.bolalar.title} — ${brand}`, text: uz.kids.intro },
-          ...GUIDES.map(g => ({ url: `/bolalar/qollanma/${g}`, title: `${uz.kids.guidesTitle}: ${COURSES.find(c => c.slug === g).title} — ${brand}`, text: uz.kids.guidesText })),
+          ...GUIDES.map(g => ({ url: `/bolalar/qollanma/${g}`, title: `${uz.kids.guidesTitle}: ${COURSES.find(c => c.slug === g).title} — ${brand}`, text: `${COURSES.find(c => c.slug === g).title}. ${uz.kids.guidesText}` })),
           { url: '/bolalar/loyihalar', title: `${BOOK.title} — ${brand}`, text: uz.projects.intro },
           ...PROJECTS.map(p => ({ url: `/bolalar/loyihalar/${p.slug}`, title: `${p.title} — ${BOOK.title}`, text: p.about })),
           { url: '/mentorlar', title: `${uz.nav.mentors} — ${brand}`, text: uz.mentors.intro },
-          ...MENTOR_GUIDES.map(g => ({ url: `/mentorlar/qollanma/${g}`, title: `${uz.kids.guidesTitle}: ${COURSES.find(c => c.slug === g).title} — ${brand}`, text: uz.mentors.guideText })),
+          ...MENTOR_GUIDES.map(g => ({ url: `/mentorlar/qollanma/${g}`, title: `${uz.kids.guidesTitle}: ${COURSES.find(c => c.slug === g).title} — ${brand}`, text: `${COURSES.find(c => c.slug === g).title}. ${uz.mentors.guideText}` })),
           { url: '/python', title: `${uz.docs.title} — ${brand}`, text: uz.docs.intro },
           ...SECTIONS.flatMap(s => [
             ...s.topics.map(x => ({ url: `/python/${x.slug}`, title: `${x.title} — ${uz.docs.title} — ${brand}`, text: `${x.about}. O'zbekcha tushuntirish, brauzerda ishlaydigan misollar va mashqlar.` })),
             { url: `/python/test/${s.id}`, title: `${s.title}: bo'lim testi — ${uz.docs.title} — ${brand}`, text: `"${s.title}" bo'limi bo'yicha savollar, javoblar izohi bilan.` },
           ]),
         ];
+        const { render } = await server.ssrLoadModule('/src/prerender.jsx');
+        bodies = new Map();
+        for (const p of pages) bodies.set(p.url, await render(p.url));
+        missing = { title: `${uz.titles.notFound} — ${brand}`, body: await render('/404') };
       } finally { await server.close(); }
 
       const base = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+      // Matnda $ belgilari bor: almashtirish faqat funksiya orqali
+      const fill = (html, body) => {
+        if (!html.includes('<div id="root"></div>')) throw new Error('seo: index.html da bo\'sh #root topilmadi');
+        return html.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
+      };
+      const noindex = '<meta name="robots" content="noindex" />';
+      const org = { '@type': 'EducationalOrganization', '@id': `${site}/#org`, name: brand, url: `${site}/`, logo: `${site}/og.png`, founder: { '@id': `${site}/#asoschi` } };
+      const person = { '@type': 'Person', '@id': `${site}/#asoschi`, name: founder.name, image: site + founder.photo, url: `${site}/biz-haqimizda` };
+      const byUrl = new Map(pages.map(p => [p.url, p]));
+      const schema = p => {
+        if (p.url === '/') return [{ '@type': 'WebSite', name: brand, url: `${site}/`, inLanguage: 'uz', publisher: { '@id': org['@id'] } }, org, person];
+        if (p.url === '/biz-haqimizda') return [{ '@type': 'AboutPage', name: p.title, url: site + p.url, inLanguage: 'uz', mainEntity: { '@id': org['@id'] } }, org, person];
+        // Yo'l: bosh sahifa va sitemap'da bor yuqori bo'limlar
+        const parts = p.url.slice(1).split('/');
+        const path = parts.map((_, i) => `/${parts.slice(0, i + 1).join('/')}`).filter(u => byUrl.has(u));
+        const crumbs = [['/', brand], ...path.map(u => [u, byUrl.get(u).title.split(' — ')[0]])];
+        const out = [{ '@type': 'BreadcrumbList', itemListElement: crumbs.map(([u, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site + u })) }];
+        if (p.course) out.push({ '@type': 'Course', name: p.course, description: p.text, url: site + p.url, inLanguage: 'uz', provider: { '@type': 'EducationalOrganization', name: brand, url: `${site}/` } });
+        return out;
+      };
       const common = base.match(/<meta name="description" content="([^"]*)"/)[1];
       for (const p of pages) {
         const text = p.text ? esc(p.text) : common;
@@ -60,13 +88,16 @@ export function seo(root) {
           `<meta property="og:url" content="${site}${p.url}" />`,
           `<meta property="og:image" content="${site}/og.png" />`,
           `<meta name="twitter:card" content="summary_large_image" />`,
+          ...(p.url === '/' && verify ? [`<meta name="google-site-verification" content="${esc(verify)}" />`] : []),
+          `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': schema(p) }).replace(/</g, '\\u003c')}</script>`,
         ].join('\n    ');
         const html = base.replace(/\s*<meta name="description"[^>]*>/, '').replace(/<title>[^<]*<\/title>/, () => head);
         const file = path.join(outDir, p.url, 'index.html');
-        // Bosh sahifa zaxira sahifa ham bo'ladi (kabinet, darslar, 404): unga canonical yozilmaydi
         fs.mkdirSync(path.dirname(file), { recursive: true });
-        fs.writeFileSync(file, p.url === '/' ? html.replace(/\s*<link rel="canonical"[^>]*>/, '').replace(/\s*<meta property="og:url"[^>]*>/, '') : html);
+        fs.writeFileSync(file, fill(html, bodies.get(p.url)));
       }
+      fs.writeFileSync(path.join(outDir, 'app.html'), base.replace('</title>', () => `</title>\n    ${noindex}`));
+      fs.writeFileSync(path.join(outDir, '404.html'), fill(base.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(missing.title)}</title>\n    ${noindex}`), missing.body));
       const urls = [...pages.map(p => p.url), '/simulyator/', '/qollanma/'];
       fs.writeFileSync(path.join(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${site}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
       fs.writeFileSync(path.join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);

@@ -1,0 +1,72 @@
+import { lazy, Suspense, useState } from 'react';
+import { matchPath, Route, Routes } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext.jsx';
+import { I18nProvider } from './i18n/index.jsx';
+import Layout from './components/Layout.jsx';
+import { RequireAuth } from './components/ui.jsx';
+import Home from './pages/Home.jsx';
+import Catalog from './pages/Catalog.jsx';
+import Course from './pages/Course.jsx';
+import Lesson from './pages/Lesson.jsx';
+import { Login, Register } from './pages/Auth.jsx';
+import Dashboard from './pages/Dashboard.jsx';
+import Certificate from './pages/Certificate.jsx';
+import About from './pages/About.jsx';
+import NotFound from './pages/NotFound.jsx';
+
+// Alohida yuklanadigan sahifa: boshqa sahifalar og'irlashmaydi. Oldindan yuklangan bo'lsa (preload), darhol chiziladi
+function page(load, name = 'default') {
+  let ready = null;
+  const get = () => load().then(m => (ready = m[name]));
+  const Lazy = lazy(() => get().then(C => ({ default: C })));
+  function Page() {
+    const [Ready] = useState(() => ready);
+    return Ready ? <Ready /> : <Suspense fallback={null}><Lazy /></Suspense>;
+  }
+  Page.preload = async params => { await get(); await ready.preload?.(params); };
+  return Page;
+}
+
+const PAGES = [
+  ['python', page(() => import('./pages/PyDocs.jsx'))],
+  ['python/test/:section', page(() => import('./pages/PyQuiz.jsx'))],
+  ['python/:slug', page(() => import('./pages/PyDoc.jsx'))],
+  ['bolalar', page(() => import('./pages/Kids.jsx'))],
+  ['bolalar/qollanma/:slug', page(() => import('./pages/Kids.jsx'), 'KidsGuide')],
+  ['bolalar/loyihalar', page(() => import('./pages/Projects.jsx'))],
+  ['bolalar/loyihalar/:slug', page(() => import('./pages/Projects.jsx'), 'Project')],
+  ['mentorlar', page(() => import('./pages/Mentors.jsx'))],
+  ['mentorlar/qollanma/:slug', page(() => import('./pages/Mentors.jsx'), 'MentorGuide')],
+];
+
+// Shu manzildagi sahifaning kodi va matnini oldindan yuklaydi
+export async function preload(pathname) {
+  for (const [path, Page] of PAGES) {
+    const m = matchPath(`/${path}`, pathname);
+    if (m) { await Page.preload(m.params); return; }
+  }
+}
+
+export default function App() {
+  return (
+    <I18nProvider>
+      <AuthProvider>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<Home />} />
+            <Route path="kurslar" element={<Catalog />} />
+            <Route path="kurslar/:slug" element={<Course />} />
+            <Route path="kurslar/:slug/dars/:lessonId" element={<RequireAuth><Lesson /></RequireAuth>} />
+            <Route path="kirish" element={<Login />} />
+            <Route path="royxatdan-otish" element={<Register />} />
+            <Route path="kabinet" element={<RequireAuth><Dashboard /></RequireAuth>} />
+            <Route path="sertifikat/:slug" element={<RequireAuth><Certificate /></RequireAuth>} />
+            {PAGES.map(([path, Page]) => <Route key={path} path={path} element={<Page />} />)}
+            <Route path="biz-haqimizda" element={<About />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </AuthProvider>
+    </I18nProvider>
+  );
+}

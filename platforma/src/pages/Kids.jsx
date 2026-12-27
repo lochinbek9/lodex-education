@@ -82,3 +82,5 @@ export function KidsGuide() {
   const { t } = useI18n();
   return <Guide slug={GUIDES.includes(slug) && slug} load={loadGuide} back="/bolalar" backTitle={t('tracks.bolalar.title')} />;
 }
+
+KidsGuide.preload = ({ slug }) => loadGuide(slug);

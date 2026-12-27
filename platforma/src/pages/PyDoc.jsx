@@ -7,6 +7,7 @@ import { parseTopic } from '../data/pydocs/parse.js';
 import { QUIZ_PASS, doneTopics, markExercise, passedExercises, quizBest } from '../api/docs.js';
 import { read, remove, write } from '../api/client.js';
 import { useI18n } from '../i18n/index.jsx';
+import { useText } from '../text.js';
 import PyEditor from '../lessons/python/PyEditor.jsx';
 import RunResult from '../lessons/python/RunResult.jsx';
 import { highlightPython } from '../lessons/python/highlight.js';
@@ -198,19 +199,13 @@ export default function PyDoc() {
   const { t } = useI18n();
   const idx = TOPICS.findIndex(x => x.slug === slug);
   const meta = TOPICS[idx];
-  const [topic, setTopic] = useState(null);
-  const [failed, setFailed] = useState(false);
+  const { text, failed } = useText(loadTopic, meta?.slug);
+  const topic = useMemo(() => text && parseTopic(text), [text]);
   const [done, setDone] = useState(doneTopics);
   const [menu, setMenu] = useState(false);
   useTitle(meta ? `${meta.title} — ${t('docs.title')}` : t('titles.notFound'));
 
-  useEffect(() => {
-    if (!meta) return undefined;
-    let on = true;
-    setTopic(null); setFailed(false);
-    loadTopic(slug).then(raw => on && setTopic(parseTopic(raw))).catch(() => on && setFailed(true));
-    return () => { on = false; stopPython(); };
-  }, [slug, meta]);
+  useEffect(() => () => stopPython(), [slug]);
 
   if (!meta) return <NotFound />;
   const prev = TOPICS[idx - 1], next = TOPICS[idx + 1];
@@ -252,3 +247,5 @@ export default function PyDoc() {
     </div>
   );
 }
+
+PyDoc.preload = ({ slug }) => loadTopic(slug);

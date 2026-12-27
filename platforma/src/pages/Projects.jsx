@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { Spinner, useTitle } from '../components/ui.jsx';
@@ -7,20 +7,15 @@ import { parseProject } from '../data/kids/loyihalar/render.js';
 import { useI18n } from '../i18n/index.jsx';
 import RunBlock from '../lessons/python/RunBlock.jsx';
 import { stopPython } from '../lessons/python/runner.js';
+import { useText } from '../text.js';
 import NotFound from './NotFound.jsx';
 
 const pdf = `/kitoblar/${BOOK.file}.pdf`;
 
-function useText(slug) {
-  const [state, setState] = useState({});
-  useEffect(() => {
-    if (!slug) return undefined;
-    let on = true;
-    setState({});
-    loadProject(slug).then(md => on && setState({ doc: parseProject(md) })).catch(() => on && setState({ failed: true }));
-    return () => { on = false; };
-  }, [slug]);
-  return state;
+function useDoc(slug) {
+  const { text, failed } = useText(loadProject, slug);
+  const doc = useMemo(() => text && parseProject(text), [text]);
+  return { doc, failed };
 }
 
 function Status({ doc, failed }) {
@@ -34,7 +29,7 @@ const Html = ({ html }) => <div className="prose-lx" dangerouslySetInnerHTML={{ 
 // Kitob muqovasi va loyihalar ro'yxati
 export default function Projects() {
   const { t } = useI18n();
-  const { doc, failed } = useText('kirish');
+  const { doc, failed } = useDoc('kirish');
   useTitle(BOOK.title);
   return (
     <div className="container-lx py-10">
@@ -96,7 +91,7 @@ export function Project() {
   const { slug } = useParams();
   const { t } = useI18n();
   const i = PROJECTS.findIndex(p => p.slug === slug), p = PROJECTS[i];
-  const { doc, failed } = useText(p?.slug);
+  const { doc, failed } = useDoc(p?.slug);
   useTitle(p ? `${p.title} — ${BOOK.title}` : t('titles.notFound'));
   useEffect(() => () => stopPython(), [slug]);
   if (!p) return <NotFound />;
@@ -119,3 +114,6 @@ export function Project() {
     </div>
   );
 }
+
+Projects.preload = () => loadProject('kirish');
+Project.preload = ({ slug }) => loadProject(slug);
