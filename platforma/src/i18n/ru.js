@@ -169,6 +169,7 @@ export default {
     },
   },
   lesson: {
+    goal: 'Цель',
     types: { text: 'Текст', quiz: 'Тест', match: 'Интерактив', sim: 'Симулятор', code: 'Код', story: 'История', lab: 'Практика' },
     position: ({ i, n }) => `урок ${i} из ${n}`,
     done: 'Выполнено',

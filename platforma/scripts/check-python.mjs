@@ -35,6 +35,13 @@ for (const l of lessons) {
     for (const s of l.so) if (!s.title || !s.note) problems.push(`${l.id}: Stack Overflow savoli ${s.id} to'liq emas`);
   }
 }
+// Python va AI kurslarining har darsida o'z maqsadi bor, takrorlanmaydi
+const goals = new Map();
+for (const l of lessons.filter(x => /^(py|ai)\d+-/.test(x.id))) {
+  if (!l.goal || l.goal.length < 40 || l.goal.length > 170 || !l.goal.endsWith('.')) problems.push(`${l.id}: maqsad yo'q yoki uzunligi mos emas`);
+  if (goals.has(l.goal)) problems.push(`${l.id}: maqsad ${goals.get(l.goal)} bilan bir xil`);
+  goals.set(l.goal, l.id);
+}
 problems.push(...quizBalance(lessons.filter(l => l.type === 'quiz')));
 
 // Mentor qo'llanmalari: modullari, dars soni va mashg'ulotlar yig'indisi kursga mos, havolalari bor, kodlari yozilgan natijani beradi

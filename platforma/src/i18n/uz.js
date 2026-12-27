@@ -168,6 +168,7 @@ export default {
     },
   },
   lesson: {
+    goal: 'Maqsad',
     types: { text: 'Matn', quiz: 'Test', match: 'Interaktiv', sim: 'Simulyator', code: 'Kod', story: 'Hikoya', lab: 'Mashq' },
     position: ({ i, n }) => `${i}/${n}-dars`,
     done: 'Bajarilgan',

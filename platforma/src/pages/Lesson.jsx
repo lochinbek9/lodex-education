@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
+import { marked } from 'marked';
 import Icon from '../components/Icon.jsx';
 import { ProgressBar, Spinner, useTitle } from '../components/ui.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -148,6 +149,12 @@ export default function Lesson() {
               ? <Link to={`/sertifikat/${course.slug}`} className="btn-primary"><Icon name="award" className="h-4 w-4" />{t('lesson.cert')}</Link>
               : next && <Link to={`/kurslar/${course.slug}/dars/${next.id}`} className="btn-primary">{t('lesson.nextLesson')}<Icon name="arrowRight" className="h-4 w-4" /></Link>}
           </div>
+        )}
+
+        {full?.goal && (
+          <p className="mt-4 max-w-3xl border-l-4 border-brand-200 pl-4 leading-7 text-ink-soft">
+            <b className="text-ink">{t('lesson.goal')}:</b> <span className="[&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1 [&_code]:font-mono [&_code]:text-[0.9em]" dangerouslySetInnerHTML={{ __html: marked.parseInline(full.goal) }} />
+          </p>
         )}
 
         <div className="mt-6">
