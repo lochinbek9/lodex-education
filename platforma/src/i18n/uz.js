@@ -174,7 +174,7 @@ export default {
     why: "Dasturlash muhitini o'rnatish yangi boshlovchini ko'pincha birinchi kunidayoq to'xtatib qo'yadi, robot to'plami esa har kimga yetmaydi. Shuning uchun Python kodi, AI mashqlari va 3D robot simulyatori sahifaning o'zida ishlaydi: kompyuter yoki planshet va internet yetarli. O'rganilgan narsa haqiqiy ishga to'g'ridan-to'g'ri o'tadi: kod o'sha Python tilida, boshqaruv tamoyillari esa haqiqiy robotdagidek.",
     whatTitle: 'Platformada nimalar bor',
     what: [
-      "AI: ma'lumot tayyorlash va model o'qitish kursi, modulma-modul chiqadi",
+      "AI: ma'lumot tayyorlashdan til modellarigacha to'liq kurs, ikki yakuniy loyiha bilan",
       "Dasturlash: Python kursi va kasbga yo'naltirilgan 56 mavzuli darslik",
       'Robototexnika: 3D simulyator, EV3 va Arduino kurslari',
       "Mentorlar uchun 1–8-sinflar bo'yicha metodik qo'llanma",

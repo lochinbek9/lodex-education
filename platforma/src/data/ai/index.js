@@ -1,7 +1,7 @@
 import { lazyModules } from '../python/modules.js';
 
-// AI kursi bosqichma-bosqich chiqadi. Yangi modul: mN.md yozing (o'zi ulanadi) va nomini upcoming dan olib tashlang.
-// upcoming bo'sh bo'lmaguncha kurs tugallangan hisoblanmaydi va sertifikat berilmaydi.
+// Yangi modul: mN.md yozing (o'zi ulanadi). Va'da qilingan, hali chiqmagan modullarni upcoming ro'yxatiga yozsangiz,
+// u bo'shamaguncha kurs tugallangan hisoblanmaydi va sertifikat berilmaydi.
 export const AI = {
   slug: 'ai-noldan',
   track: 'ai',
@@ -14,7 +14,7 @@ export const AI = {
   icon: 'network',
   description: `Kurs mashinali o'qitishni tayyor kutubxona tugmasini bosish emas, uning ichida nima bo'layotganini tushunish orqali o'rgatadi. Avval algoritmni NumPy'da o'zingiz yozasiz, keyin kasbiy kutubxonalarga o'tasiz.
 
-Kod brauzerning o'zida ishlaydi: hech narsa o'rnatilmaydi, pullik xizmat yoki kalit kerak emas. Boshlash uchun Python asoslari (ro'yxat, sikl, funksiya) kifoya. Kurs modulma-modul chiqadi: dastlabki beshtasi ochiq, oxirgisi tayyorlanmoqda.`,
+Kod brauzerning o'zida ishlaydi: hech narsa o'rnatilmaydi, pullik xizmat yoki kalit kerak emas. Boshlash uchun Python asoslari (ro'yxat, sikl, funksiya) kifoya. Kurs ikki yakuniy loyiha va imtihon bilan tugaydi.`,
   outcomes: [
     "Jadval ma'lumotini tozalash va modelga tayyorlash",
     "Chiziqli regressiya va gradient tushishini noldan yozish",
@@ -32,13 +32,12 @@ Kod brauzerning o'zida ishlaydi: hech narsa o'rnatilmaydi, pullik xizmat yoki ka
     "O'zbekcha matnni tozalash, tasniflash va undan qidirish",
     "Tokenizator, attention va kichik transformerni noldan yozish",
     "Til modeli javobini tekshiradigan ishonchli dastur va RAG qidiruvini qurish",
+    "Vazifani biznes savolidan boshlab qo'yish, A/B sinov va bootstrap bilan natijani isbotlash",
+    "Modelni xizmatga aylantirish va ishlayotganda kuzatish",
     "scikit-learn'da tozalashdan bashoratgacha to'liq quvur qurish",
   ],
   modules: lazyModules('aim',
     import.meta.glob('./m*.md', { query: '?meta', import: 'default', eager: true }),
     import.meta.glob('./m*.md', { query: '?raw', import: 'default' }),
   ),
-  upcoming: [
-    'Yakuniy loyihalar va ishga tayyorgarlik',
-  ],
 };
