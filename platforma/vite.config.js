@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { seo } from './seo.js';
+import { lessonMeta } from './lesson-meta.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -46,6 +47,6 @@ function siblingApps() {
 }
 
 export default defineConfig({
-  plugins: [react(), siblingApps(), seo(here)],
+  plugins: [react(), lessonMeta(), siblingApps(), seo(here)],
   server: { port: 5173 },
 });

@@ -1,9 +1,6 @@
-import { parseModule } from '../python/parse.js';
-import m1 from './m1.md?raw';
-import m2 from './m2.md?raw';
-import m3 from './m3.md?raw';
+import { lazyModules } from '../python/modules.js';
 
-// AI kursi bosqichma-bosqich chiqadi. Yangi modul: mN.md yozing, shu yerga ulang va nomini upcoming dan olib tashlang.
+// AI kursi bosqichma-bosqich chiqadi. Yangi modul: mN.md yozing (o'zi ulanadi) va nomini upcoming dan olib tashlang.
 // upcoming bo'sh bo'lmaguncha kurs tugallangan hisoblanmaydi va sertifikat berilmaydi.
 export const AI = {
   slug: 'ai-noldan',
@@ -17,7 +14,7 @@ export const AI = {
   icon: 'network',
   description: `Kurs mashinali o'qitishni tayyor kutubxona tugmasini bosish emas, uning ichida nima bo'layotganini tushunish orqali o'rgatadi. Avval algoritmni NumPy'da o'zingiz yozasiz, keyin kasbiy kutubxonalarga o'tasiz.
 
-Kod brauzerning o'zida ishlaydi: hech narsa o'rnatilmaydi, pullik xizmat yoki kalit kerak emas. Boshlash uchun Python asoslari (ro'yxat, sikl, funksiya) kifoya. Kurs modulma-modul chiqadi: dastlabki uchtasi ochiq, qolganlari tayyorlanmoqda.`,
+Kod brauzerning o'zida ishlaydi: hech narsa o'rnatilmaydi, pullik xizmat yoki kalit kerak emas. Boshlash uchun Python asoslari (ro'yxat, sikl, funksiya) kifoya. Kurs modulma-modul chiqadi: dastlabki to'rttasi ochiq, qolganlari tayyorlanmoqda.`,
   outcomes: [
     "Jadval ma'lumotini tozalash va modelga tayyorlash",
     "Chiziqli regressiya va gradient tushishini noldan yozish",
@@ -30,11 +27,15 @@ Kod brauzerning o'zida ishlaydi: hech narsa o'rnatilmaydi, pullik xizmat yoki ka
     "Qaror daraxti, tasodifiy o'rmon va gradient boostingni qurish hamda sozlash",
     "Model nimaga tayanganini belgilar muhimligi bilan tushuntirish",
     "Javobsiz ma'lumotni k-means va PCA bilan tahlil qilish",
+    "Neyron tarmoq, orqaga tarqatish va Adamni NumPy'da noldan yozish",
+    "Qo'lda yozilgan raqamlarni taniydigan tarmoq qurish va uning zaif joyini topish",
     "scikit-learn'da tozalashdan bashoratgacha to'liq quvur qurish",
   ],
-  modules: [m1, m2, m3].map((raw, i) => parseModule(`aim${i + 1}`, raw)),
+  modules: lazyModules('aim',
+    import.meta.glob('./m*.md', { query: '?meta', import: 'default', eager: true }),
+    import.meta.glob('./m*.md', { query: '?raw', import: 'default' }),
+  ),
   upcoming: [
-    'Neyron tarmoqlar noldan',
     'Matn va til modellari',
     'Yakuniy loyihalar va ishga tayyorgarlik',
   ],

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createServer } from 'vite';
+import { lessonMeta } from './lesson-meta.js';
 
 // Google va Telegram botlari JavaScript'ni kutmaydi. Shuning uchun build oxirida har bir ochiq sahifa uchun
 // o'z sarlavhasi, tavsifi va rasmi bor HTML yoziladi, shuningdek robots.txt va sitemap.xml yaratiladi.
@@ -13,7 +14,7 @@ export function seo(root) {
     apply: 'build',
     configResolved(c) { outDir = path.resolve(c.root, c.build.outDir); },
     async closeBundle() {
-      const server = await createServer({ root, configFile: false, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true } });
+      const server = await createServer({ root, configFile: false, plugins: [lessonMeta()], logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true } });
       let brand, site, pages;
       try {
         const { BRAND, SITE_URL } = await server.ssrLoadModule('/src/config.js');

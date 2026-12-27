@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
-import { ProgressBar, useTitle } from '../components/ui.jsx';
+import { ProgressBar, Spinner, useTitle } from '../components/ui.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { courseLessons, LESSON_TYPE } from '../data/courses.js';
 import { useI18n } from '../i18n/index.jsx';
@@ -53,10 +53,19 @@ export default function Lesson() {
   const [busy, setBusy] = useState(false);
   const [justDone, setJustDone] = useState(false);
   const [menu, setMenu] = useState(false);
+  const [content, setContent] = useState(null);   // dars matni alohida yuklanadi: { id, lesson } yoki { id, failed }
   useTitle(lesson?.title);
 
   useEffect(() => { setJustDone(false); setMenu(false); }, [lessonId]);
   useEffect(() => { if (course) setProgress(getCourseProgress(user?.id, course)); }, [course, user, lessonId]);
+
+  // AI va Python darslari matni dars ochilganda keladi, qolgan kurslarniki kurs ichida
+  useEffect(() => {
+    if (!lesson?.load) return undefined;
+    let on = true;
+    lesson.load().then(l => on && setContent({ id: lesson.id, lesson: l })).catch(() => on && setContent({ id: lesson.id, failed: true }));
+    return () => { on = false; };
+  }, [lesson?.load]);
 
   const onComplete = useCallback(async result => {
     if (!course || !lesson) return;
@@ -74,6 +83,8 @@ export default function Lesson() {
   }
 
   const View = VIEWS[lesson.type];
+  const loaded = content?.id === lesson.id ? content : null;
+  const full = lesson.load ? loaded?.lesson : lesson;
   const done = progress.isDone(lesson.id);
   const rec = progress.lessons[lesson.id];
   const best = lesson.type === 'sim' ? rec?.time : rec?.score;
@@ -129,7 +140,9 @@ export default function Lesson() {
         )}
 
         <div className="mt-6">
-          <View key={lesson.id} lesson={lesson} done={done} best={best} onComplete={onComplete} busy={busy} />
+          {full && <View key={lesson.id} lesson={full} done={done} best={best} onComplete={onComplete} busy={busy} />}
+          {!full && !loaded?.failed && <p className="flex items-center gap-2 text-sm text-ink-mute"><Spinner className="h-4 w-4" />{t('common.loading')}…</p>}
+          {loaded?.failed && <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">{t('docs.loadError')} <button className="link" onClick={() => window.location.reload()}>{t('crash.reload')}</button></div>}
         </div>
 
         <div className="mt-10 flex items-center justify-between gap-4 border-t border-slate-200 pt-6">
