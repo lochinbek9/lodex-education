@@ -1,0 +1,57 @@
+// Python kursi modullari .md fayllarda yoziladi. Format:
+//   # Modul nomi
+//   === id | code|quiz | Dars nomi | daqiqa
+//   code: markdown matn, keyin "--- bo'lim" qismlari:
+//     task, starter, checks (Python assert), solution, hints ("- " bilan), stdin, so ("id | izoh")
+//   quiz: "? savol", keyin "- noto'g'ri" va "* to'g'ri" javoblar
+import SO_TITLES from './so-titles.json';
+
+const rows = s => (s || '').split('\n').map(x => x.trim()).filter(Boolean);
+
+function parseQuiz(text) {
+  const questions = [];
+  for (const line of rows(text)) {
+    const value = line.slice(1).trim();
+    if (line[0] === '?') { questions.push({ q: value, options: [], answer: -1 }); continue; }
+    const q = questions[questions.length - 1];
+    if (line[0] === '*') q.answer = q.options.length;
+    q.options.push(value);
+  }
+  return { passPercent: 60, questions };
+}
+
+function parseCode(text) {
+  const [body, ...rest] = text.split(/^--- (?=\w+$)/m);
+  const s = {};
+  for (const part of rest) {
+    const nl = part.indexOf('\n');
+    s[part.slice(0, nl).trim()] = part.slice(nl + 1).trim();
+  }
+  return {
+    body: body.trim(),
+    task: s.task,
+    starter: `${s.starter || ''}\n`,
+    checks: s.checks,
+    solution: s.solution,
+    stdin: s.stdin ?? null,
+    hints: rows(s.hints).map(x => x.replace(/^- /, '')),
+    so: rows(s.so).map(x => {
+      const [id, note] = x.split('|').map(y => y.trim());
+      return { id, note, title: SO_TITLES[id] };
+    }),
+  };
+}
+
+export function parseModule(id, raw) {
+  const [head, ...parts] = raw.split(/^=== /m);
+  return {
+    id,
+    title: head.replace(/^#\s*/, '').trim(),
+    lessons: parts.map(p => {
+      const nl = p.indexOf('\n');
+      const [lid, type, title, minutes] = p.slice(0, nl).split('|').map(x => x.trim());
+      const text = p.slice(nl + 1);
+      return { id: lid, type, title, minutes: Number(minutes), ...(type === 'quiz' ? parseQuiz(text) : parseCode(text)) };
+    }),
+  };
+}

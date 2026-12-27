@@ -19,6 +19,7 @@ export default function Course() {
   const p = getCourseProgress(user?.id, course);
   const hours = Math.max(1, Math.round(courseMinutes(course) / 60));
   const sims = lessons.filter(l => l.type === 'sim').length;
+  const codes = lessons.filter(l => l.type === 'code').length;
   const target = p.nextLesson || lessons[0];
   const lessonUrl = l => `/kurslar/${course.slug}/dars/${l.id}`;
 
@@ -45,6 +46,7 @@ export default function Course() {
                 <span className="flex items-center gap-1.5"><Icon name="layers" className="h-4 w-4 text-ink-mute" />{course.level}</span>
                 <span className="flex items-center gap-1.5"><Icon name="book" className="h-4 w-4 text-ink-mute" />{t('units.modulesLessons', { m: course.modules.length, l: lessons.length })}</span>
                 {sims > 0 && <span className="flex items-center gap-1.5"><Icon name="robot" className="h-4 w-4 text-ink-mute" />{t('units.simTasks', { n: sims })}</span>}
+                {codes > 0 && <span className="flex items-center gap-1.5"><Icon name="code" className="h-4 w-4 text-ink-mute" />{t('units.codeTasks', { n: codes })}</span>}
                 <span className="flex items-center gap-1.5"><Icon name="clock" className="h-4 w-4 text-ink-mute" />{t('units.hours', { n: hours })}</span>
               </div>
             </div>

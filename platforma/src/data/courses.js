@@ -1,9 +1,11 @@
 import RU from './courses.ru.js';
+import { PYTHON } from './python/index.js';
 
 // Kurslar mazmuni. Dars turlari:
 //   text  — markdown matn
 //   quiz  — test (o'tish bali: passPercent)
 //   match — juftini topish (chap ↔ o'ng)
+//   code  — Python topshirig'i: brauzerda yoziladi va tekshiriladi (python/*.md)
 //   sim   — simulyator topshirig'i (field = simulyator maydoni, natija avtomatik qaytadi)
 
 const VR = {
@@ -820,6 +822,7 @@ void tank(int chap, int ong) {
 
 export const COURSES = [
   VR,
+  PYTHON,
   EV3_PY,
   ARDUINO,
 ];
@@ -851,4 +854,5 @@ export const LESSON_TYPE = {
   quiz: { icon: 'check' },
   match: { icon: 'puzzle' },
   sim: { icon: 'robot' },
+  code: { icon: 'code' },
 };

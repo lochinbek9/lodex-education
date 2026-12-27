@@ -10,9 +10,10 @@ import TextLesson from '../lessons/TextLesson.jsx';
 import QuizLesson from '../lessons/QuizLesson.jsx';
 import MatchLesson from '../lessons/MatchLesson.jsx';
 import SimLesson from '../lessons/SimLesson.jsx';
+import CodeLesson from '../lessons/CodeLesson.jsx';
 import NotFound from './NotFound.jsx';
 
-const VIEWS = { text: TextLesson, quiz: QuizLesson, match: MatchLesson, sim: SimLesson };
+const VIEWS = { text: TextLesson, quiz: QuizLesson, match: MatchLesson, sim: SimLesson, code: CodeLesson };
 
 function Sidebar({ course, lessons, progress, current, onNavigate }) {
   return (

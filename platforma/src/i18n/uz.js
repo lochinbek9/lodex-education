@@ -7,6 +7,7 @@ export default {
     hours: ({ n }) => `≈ ${n} soat`,
     minutes: ({ n }) => `${n} daq`,
     simTasks: ({ n }) => `${n} ta simulyator topshirig'i`,
+    codeTasks: ({ n }) => `${n} ta kod topshirig'i`,
     modulesLessons: ({ m, l }) => `${m} modul, ${l} dars`,
   },
   common: { free: 'Bepul', soon: 'Tez kunda', progress: 'Jarayon', loading: 'Yuklanmoqda' },
@@ -61,7 +62,7 @@ export default {
     module: ({ n, title }) => `${n}-modul. ${title}`,
   },
   lesson: {
-    types: { text: 'Matn', quiz: 'Test', match: 'Interaktiv', sim: 'Simulyator' },
+    types: { text: 'Matn', quiz: 'Test', match: 'Interaktiv', sim: 'Simulyator', code: 'Kod' },
     position: ({ i, n }) => `${i}/${n}-dars`,
     done: 'Bajarilgan',
     courseDone: 'Kurs tugatildi! Tabriklaymiz!', lessonDone: 'Dars bajarildi!',
@@ -89,6 +90,17 @@ export default {
     retry: "dasturni o'zgartirib, qayta urinib ko'ring.",
     footnote: "Topshiriq bajarilishi bilan natija avtomatik saqlanadi va keyingi dars ochiladi. Alohida oynada bajarsangiz ham natija shu sahifaga yetib keladi.",
     langNote: '', frameTitle: ({ title }) => `Simulyator: ${title}`,
+  },
+  code: {
+    task: 'Topshiriq', editor: 'Python kod muharriri', run: 'Ishga tushirish', check: 'Tekshirish', stop: "To'xtatish", reset: 'Boshidan',
+    stdin: "Kirish ma'lumotlari (har bir input() bitta satr oladi)", output: 'Natija', noOutput: "Dastur hech narsa chiqarmadi. Natijani ko'rish uchun print() ishlating.",
+    loading: "Python yuklanmoqda. Birinchi marta biroz vaqt oladi…", running: 'Bajarilmoqda…',
+    passed: "To'g'ri! Topshiriq bajarildi.", failed: "Hali to'g'ri emas",
+    error: 'Dasturda xato', errorAt: ({ n }) => `${n}-satrda xato`,
+    timeout: "Dastur 10 soniyada tugamadi va to'xtatildi. Cheksiz sikl bormi? while shartini tekshiring.",
+    stopped: "Dastur to'xtatildi.", loadError: "Python yuklanmadi. Internetni tekshirib, qayta urinib ko'ring.",
+    solutionShow: "Yechimni ko'rish", solutionHide: 'Yechimni yopish',
+    soTitle: "Stack Overflow'da shu mavzu", soNote: "Asl savol va javoblar ingliz tilida. Mualliflari — Stack Overflow foydalanuvchilari (CC BY-SA).",
   },
   auth: {
     loginTitle: 'Hisobingizga kiring', loginSub: "O'qishni to'xtagan joyingizdan davom ettiring.",
@@ -121,7 +133,9 @@ export default {
   },
   cert: {
     back: 'Kabinetga qaytish', print: 'Chop etish / PDF', title: 'Sertifikat', intro: 'Ushbu sertifikat',
-    body: ({ course, n }) => `«${course}» kursini to'liq tugatgani, jumladan ${n} ta simulyator topshirig'ini muvaffaqiyatli bajargani uchun berildi.`,
+    body: ({ course, n }) => n > 0
+      ? `«${course}» kursini to'liq tugatgani, jumladan ${n} ta simulyator topshirig'ini muvaffaqiyatli bajargani uchun berildi.`
+      : `«${course}» kursining barcha nazariy, interaktiv va sinov darslarini muvaffaqiyatli tugatgani uchun berildi.`,
     date: 'Berilgan sana', number: 'Sertifikat raqami',
     demo: 'Demo versiya: sertifikatni onlayn tekshirish server qismi ulanganda ishlaydi.',
   },
