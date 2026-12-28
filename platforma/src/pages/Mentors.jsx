@@ -32,7 +32,7 @@ export default function Mentors() {
         </div>
       </section>
       <div className="container-lx divide-y divide-slate-200">
-        {TRACKS.map(track => {
+        {TRACKS.filter(track => MATERIALS[track.id]).map(track => {
           const { guides, more } = MATERIALS[track.id];
           return (
             <section key={track.id} id={track.id} aria-labelledby={`mentor-${track.id}`} className="grid scroll-mt-20 gap-6 py-10 lg:grid-cols-[18rem_1fr] lg:gap-10">

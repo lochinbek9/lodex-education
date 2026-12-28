@@ -1,50 +1,6 @@
 // Blockly bloklari (o'zbekcha) va JavaScript generatori.
 (function () {
   const M = Blockly.Msg;
-  // Standart bloklar uchun o'zbekcha matnlar
-  Object.assign(M, {
-    CONTROLS_REPEAT_TITLE: '%1 marta takrorlash',
-    CONTROLS_REPEAT_INPUT_DO: 'bajar',
-    CONTROLS_WHILEUNTIL_OPERATOR_WHILE: 'toki',
-    CONTROLS_WHILEUNTIL_OPERATOR_UNTIL: 'gacha takrorlash',
-    CONTROLS_WHILEUNTIL_INPUT_DO: 'bajar',
-    CONTROLS_IF_MSG_IF: 'agar',
-    CONTROLS_IF_MSG_THEN: 'unda',
-    CONTROLS_IF_MSG_ELSE: 'aks holda',
-    CONTROLS_IF_MSG_ELSEIF: 'aks holda agar',
-    CONTROLS_IF_IF_TITLE_IF: 'agar',
-    CONTROLS_IF_ELSEIF_TITLE_ELSEIF: 'aks holda agar',
-    CONTROLS_IF_ELSE_TITLE_ELSE: 'aks holda',
-    CONTROLS_FLOW_STATEMENTS_OPERATOR_BREAK: 'takrorlashdan chiqish',
-    CONTROLS_FLOW_STATEMENTS_OPERATOR_CONTINUE: 'keyingi qadamga o\'tish',
-    LOGIC_BOOLEAN_TRUE: 'rost',
-    LOGIC_BOOLEAN_FALSE: 'yolg\'on',
-    LOGIC_OPERATION_AND: 'va',
-    LOGIC_OPERATION_OR: 'yoki',
-    LOGIC_NEGATE_TITLE: '%1 emas',
-    MATH_CHANGE_TITLE: '%1 ni %2 ga o\'zgartirish',
-    VARIABLES_SET: '%1 = %2',
-    NEW_VARIABLE: 'O\'zgaruvchi yaratish…',
-    NEW_VARIABLE_TITLE: 'Yangi o\'zgaruvchi nomi:',
-    RENAME_VARIABLE: 'Nomini o\'zgartirish…',
-    DELETE_VARIABLE: '"%1" o\'zgaruvchini o\'chirish',
-    DELETE_BLOCK: 'Blokni o\'chirish',
-    DELETE_X_BLOCKS: '%1 ta blokni o\'chirish',
-    DUPLICATE_BLOCK: 'Nusxa olish',
-    ADD_COMMENT: 'Izoh qo\'shish',
-    REMOVE_COMMENT: 'Izohni o\'chirish',
-    UNDO: 'Bekor qilish',
-    REDO: 'Qaytarish',
-    CLEAN_UP: 'Bloklarni tartiblash',
-    COLLAPSE_BLOCK: 'Yig\'ish',
-    EXPAND_BLOCK: 'Yoyish',
-    DISABLE_BLOCK: 'O\'chirib qo\'yish',
-    ENABLE_BLOCK: 'Yoqish',
-    MATH_ABS: 'modul',
-    MATH_SINGLE_OP_ROOT: 'kvadrat ildiz',
-    MATH_ROUND_OPERATOR_ROUND: 'yaxlitlash',
-  });
-
   const C_MOVE = 210, C_SENSOR = 30, C_CTRL = 120, C_SCREEN = 290, C_EVENT = 50;
   // Sensor porti (EV3 kabi 1–4); qaysi portga nima ulangani "Ulanishlar" panelida
   const PORT_ARG = { type: 'field_dropdown', name: 'PORT', options: [['1-port', '1'], ['2-port', '2'], ['3-port', '3'], ['4-port', '4']] };
@@ -152,6 +108,21 @@
   F.sensor_timer = () => ['api.timer()', O.FUNCTION_CALL];
   F.screen_print = b => `api.print(${gen.valueToCode(b, 'TEXT', O.NONE) || "''"});\n`;
 
+  // O'z bloklari (funksiya): ichida kutish bo'lgani uchun async bo'ladi, chaqiruvi esa await bilan
+  const defOrig = F.procedures_defnoreturn, callOrig = F.procedures_callnoreturn;
+  F.procedures_defnoreturn = (b, g) => {
+    const out = defOrig(b, g);
+    for (const k in g.definitions_) g.definitions_[k] = g.definitions_[k].replace(/^function /m, 'async function ');
+    return out;
+  };
+  F.procedures_callnoreturn = (b, g) => 'await ' + callOrig(b, g);
+  // Start blokiga ulanmagan ta'riflar ham kodga kirishi kerak
+  window.defineOwnBlocks = (ws, g) => { for (const b of ws.getTopBlocks(true)) if (b.type === 'procedures_defnoreturn' && b.isEnabled()) g.blockToCode(b); };
+  window.ownBlocksFlyout = ws => [
+    { kind: 'block', type: 'procedures_defnoreturn', fields: { NAME: M.PROCEDURES_DEFNORETURN_PROCEDURE } },
+    ...Blockly.Procedures.allProcedures(ws)[0].map(([name, params]) => ({ kind: 'block', type: 'procedures_callnoreturn', extraState: { name, params } })),
+  ];
+
   const shadowNum = n => ({ shadow: { type: 'math_number', fields: { NUM: n } } });
 
   window.ROBOT_TOOLBOX = {
@@ -202,6 +173,7 @@
         { kind: 'block', type: 'math_random_int', inputs: { FROM: shadowNum(1), TO: shadowNum(100) } },
       ] },
       { kind: 'category', name: 'O\'zgaruvchilar', colour: '#a55b80', custom: 'VARIABLE' },
+      { kind: 'category', name: 'O\'z bloklarim', colour: '#995ba5', custom: 'OZ_BLOKLARIM' },
       { kind: 'category', name: 'Ekran', colour: C_SCREEN, contents: [
         { kind: 'block', type: 'screen_print', inputs: { TEXT: { shadow: { type: 'text', fields: { TEXT: 'Salom!' } } } } },
         { kind: 'block', type: 'text' },

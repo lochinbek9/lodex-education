@@ -10,9 +10,22 @@
     "test:python": "node scripts/check-python.mjs",
     "test:docs": "node scripts/check-docs.mjs",
     "test:kids": "node scripts/check-kids.mjs",
-    "book": "node scripts/build-book.mjs"
+    "test:word": "node scripts/check-word.mjs",
+    "book": "node scripts/build-book.mjs",
+    "test:arduino": "node scripts/check-arduino.mjs",
+    "test:robot": "node scripts/check-robot.mjs"
   },
   "dependencies": {
+    "@tiptap/core": "^3.35.3",
+    "@tiptap/extension-highlight": "^3.35.3",
+    "@tiptap/extension-table": "^3.35.3",
+    "@tiptap/extension-text-align": "^3.35.3",
+    "@tiptap/extension-text-style": "^3.35.3",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/react": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
+    "docx": "^9.21.0",
+    "fflate": "^0.8.4",
     "marked": "^14.1.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

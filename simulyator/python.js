@@ -54,6 +54,7 @@
     if (starts.length === 0) return '# "▶ Dastur boshlanganda" bloki yo\'q.\n# Uni "Boshqaruv" bo\'limidan qo\'shing — Python kodi shu yerda paydo bo\'ladi.\n';
     used = {}; usedMotors = new Set(); usedTimer = false; usedTurn = false;
     gen.init(workspace);
+    window.defineOwnBlocks(workspace, gen);
     let body = gen.blockToCode(starts[0]);
     body = gen.finish(body);           // o'zgaruvchilar va import qatorlarini qo'shadi
 

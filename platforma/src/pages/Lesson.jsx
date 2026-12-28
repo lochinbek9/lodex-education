@@ -18,7 +18,9 @@ import NotFound from './NotFound.jsx';
 // Bolalar darslari mashqlari faqat kerak bo'lganda yuklanadi
 const StoryLesson = lazy(() => import('../lessons/StoryLesson.jsx'));
 const LabLesson = lazy(() => import('../lessons/LabLesson.jsx'));
-const VIEWS = { text: TextLesson, quiz: QuizLesson, match: MatchLesson, sim: SimLesson, code: CodeLesson, story: StoryLesson, lab: LabLesson };
+const ArduinoLesson = lazy(() => import('../lessons/ArduinoLesson.jsx'));
+const WordLesson = lazy(() => import('../lessons/WordLesson.jsx'));
+const VIEWS = { text: TextLesson, quiz: QuizLesson, match: MatchLesson, sim: SimLesson, code: CodeLesson, story: StoryLesson, lab: LabLesson, arduino: ArduinoLesson, word: WordLesson };
 
 function Sidebar({ course, lessons, progress, current, onNavigate }) {
   const { t } = useI18n();
@@ -101,8 +103,8 @@ export default function Lesson() {
   const finished = !!progress.completedAt;
   // Kurs shu darsda tugaydi: keyingisi yo'q yoki qo'shimcha moduldan
   const isLast = !next || (!!course.optional?.includes(next.moduleId) && !course.optional.includes(lesson.moduleId));
-  // Simulyator darsida maydon kengroq bo'lishi uchun darslar ro'yxati yig'iladi
-  const wide = lesson.type === 'sim';
+  // Simulyator, Arduino stoli va Word darsida maydon kengroq bo'lishi uchun darslar ro'yxati yig'iladi
+  const wide = ['sim', 'arduino', 'word'].includes(lesson.type);
 
   return (
     <div className={`${wide ? 'mx-auto w-full max-w-7xl px-4 sm:px-6' : 'container-lx lg:grid-cols-[280px_1fr]'} grid gap-6 py-6 lg:py-8`}>

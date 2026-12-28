@@ -44,7 +44,7 @@ export default function Dashboard() {
   const started = open.filter(x => x.p.done > 0);
   const certs = open.filter(x => x.p.completedAt);
   const totalDone = open.reduce((s, x) => s + x.p.done, 0);
-  const tasks = open.reduce((s, x) => s + x.course.modules.flatMap(m => m.lessons).filter(l => ['sim', 'code', 'lab'].includes(l.type) && x.p.isDone(l.id)).length, 0);
+  const tasks = open.reduce((s, x) => s + x.course.modules.flatMap(m => m.lessons).filter(l => ['sim', 'code', 'lab', 'arduino'].includes(l.type) && x.p.isDone(l.id)).length, 0);
 
   return (
     <div className="container-lx py-10">

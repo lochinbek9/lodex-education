@@ -256,3 +256,6 @@ export const FIELDS = [
     ),
   },
 ];
+
+// mashqlar.js ham shu yordamchilardan foydalanadi
+export { OVAL, roundedRectTrack, blackLine, followLine, zone, startMark, num, blk, chain, print, program, forever, steer, moveFor, turn, stop, untilDistance };

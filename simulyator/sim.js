@@ -6,6 +6,7 @@ import * as RAPIER from 'rapier';
 import { PX } from './fields.js';
 
 export const FIELD = { w: 2.0, h: 1.4 };
+export const powerSpeed = power => power / 100 * MAX_V;
 
 // Robot o'lchamlari
 const BODY = { hx: 0.075, hy: 0.03, hz: 0.06 };
@@ -229,7 +230,7 @@ export class Sim {
       this.fieldBodies.push(body); this.fieldMeshes.push(mesh);
       this.boxes.push({ body, mesh, init: bx });
     }
-    const pts = field.task && field.task.type === 'checkpoints' ? field.task.points : [];
+    const pts = field.task?.points || [];
     pts.forEach((cp, i) => {
       const last = i === pts.length - 1;
       const m = new THREE.Mesh(new THREE.TorusGeometry(field.task.radius * 0.75, 0.006, 8, 40), new THREE.MeshBasicMaterial({ color: last ? 0x2da44e : 0x8250df, transparent: true, opacity: 0.75 }));
@@ -259,6 +260,7 @@ export class Sim {
     this.cpMeshes.forEach((_, i) => this.setCheckpointDone(i, false));
     this.prevYaw = this.yaw();
     this.gyroAngle = 0;
+    this.turned = 0;                    // startdan beri burilish, gradus (dastur nolga qaytara olmaydi)
     this.readSensors();
     this.syncMeshes();
   }
@@ -271,7 +273,7 @@ export class Sim {
   step(dt) {
     // Motor inertsiyasi: tezlik maqsadga silliq yaqinlashadi
     for (const p of ['B', 'C']) {
-      const target = Math.max(-100, Math.min(100, this.motor[p])) / 100 * MAX_V;
+      const target = Math.max(-100, Math.min(100, this.motor[p])) / 100 * MAX_V * (this.field.bias?.[p] ?? 1);
       this.vel[p] += (target - this.vel[p]) * Math.min(1, dt * 12);
       this.enc[p] += this.vel[p] * dt / (Math.PI * WHEEL_D) * 360;
     }
@@ -291,6 +293,7 @@ export class Sim {
     if (d > Math.PI) d -= 2 * Math.PI;
     if (d < -Math.PI) d += 2 * Math.PI;
     this.gyroAngle -= d * 180 / Math.PI;
+    this.turned -= d * 180 / Math.PI;
     this.prevYaw = ny;
     this.readSensors();
     for (const fn of this.listeners) fn(dt);
@@ -359,6 +362,18 @@ export class Sim {
 
   resetGyro() { this.gyroAngle = 0; }
   resetMotors() { this.enc.B = this.enc.C = 0; }
+
+  // Robot korpusi biror devorga tegib turibdimi (2 mm zaxira bilan): burilgan va to'g'ri to'rtburchaklar kesishuvi
+  touchesWall() {
+    const p = this.position(), yaw = this.yaw(), c = Math.abs(Math.cos(yaw)), s = Math.abs(Math.sin(yaw));
+    const hx = BODY.hx + 0.002, hz = BODY.hz + 0.002;
+    return [...this.borderWalls(), ...(this.field.walls || [])].some(w => {
+      const dx = w.x - p.x, dz = w.z - p.z;
+      const along = Math.abs(dx * Math.cos(yaw) - dz * Math.sin(yaw)), across = Math.abs(dx * Math.sin(yaw) + dz * Math.cos(yaw));
+      return Math.abs(dx) < w.hx + hx * c + hz * s && Math.abs(dz) < w.hz + hx * s + hz * c
+        && along < hx + w.hx * c + w.hz * s && across < hz + w.hx * s + w.hz * c;
+    });
+  }
 
   position() { const p = this.robot.translation(); return { x: p.x, z: p.z }; }
   speed() { return Math.abs(this.vel.B) + Math.abs(this.vel.C); }

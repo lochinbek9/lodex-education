@@ -17,7 +17,7 @@ export function moveGuestTo(userId) {
   try {
     for (const key of Object.keys(localStorage)) {
       // robot-sim-… — simulyator dasturlari (simulyator/app.js)
-      const m = key.match(/^(lodex:code|lodex:loyiha|robot-sim-program-v4|robot-sim-python-v2):mehmon:(.*)$/s);
+      const m = key.match(/^(lodex:code|lodex:loyiha|lodex:stol|robot-sim-program-v4|robot-sim-python-v2):mehmon:(.*)$/s);
       if (!m) continue;
       const own = `${m[1]}:${userId}:${m[2]}`;
       if (localStorage.getItem(own) != null) continue;

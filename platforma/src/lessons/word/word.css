@@ -1,0 +1,134 @@
+/* Word mashq oynasi. Varaq tungi rejimda ham oq (.yorug) */
+.w-btn { @apply inline-flex h-7 min-w-[1.75rem] items-center justify-center gap-0.5 rounded px-1 text-sm text-ink hover:bg-slate-200; }
+.w-btn[aria-pressed='true'] { @apply bg-brand-100 text-brand-800; }
+.w-btn.w-big { @apply h-[4.75rem] min-w-[4rem] max-w-[7rem] flex-col gap-0.5 px-2 text-xs leading-tight; }
+.w-btn.w-big:is([data-cmd='mailPrev'], [data-cmd='mailNext']) { @apply min-w-[2.75rem] px-1; }
+.w-select { @apply h-7 rounded border border-slate-300 bg-white px-1.5 text-xs text-ink; }
+.w-tab { @apply rounded-t-md px-3 py-1.5 text-[13px] text-ink-soft hover:bg-slate-200; }
+.w-tab-on { @apply bg-white font-semibold text-brand-700; }
+.w-menu { @apply absolute left-0 top-full z-30 mt-1 min-w-[10rem] rounded-lg border border-slate-200 bg-white p-1 shadow-lg; }
+.w-item { @apply block w-full whitespace-nowrap rounded px-2.5 py-1.5 text-left text-[13px] text-ink hover:bg-slate-100; }
+.w-dialog { @apply w-[26rem] max-w-[92vw] rounded-xl border border-slate-200 bg-white p-0 text-ink shadow-2xl; }
+.w-dialog::backdrop { background: rgb(15 23 42 / .35); }
+
+/* Yo'l ko'rsatish: keyingi bosiladigan joy */
+.w-hint { outline: 3px solid #f59e0b; outline-offset: 1px; border-radius: 6px; animation: w-puls 1.4s ease-in-out infinite; }
+@keyframes w-puls { 50% { outline-color: rgb(245 158 11 / .35); } }
+@media (prefers-reduced-motion: reduce) { .w-hint { animation: none; } }
+
+.w-area { @apply overflow-auto bg-slate-200 p-4; height: min(70vh, 46rem); }
+.w-page { position: relative; margin: 0 auto; background: #fff; color: #000; box-shadow: 0 1px 6px rgb(15 23 42 / .25); }
+.w-page .ProseMirror { min-height: 12cm; outline: none; box-shadow: none; font-family: Calibri, Carlito, Arial, sans-serif; font-size: 11pt; white-space: pre-wrap; overflow-wrap: anywhere; }
+.w-page .ProseMirror p { min-height: 1em; }
+.w-page ul { list-style: disc; padding-left: 1.27cm; margin: 0 0 8pt; }
+.w-page ol { list-style: decimal; padding-left: 1.27cm; margin: 0 0 8pt; }
+.w-page .ProseMirror li > p:not([data-style]) { margin: 0; }
+/* Ko'p darajali raqamlash: raqamni CSS sanagichi yozadi */
+.w-page ol[data-multi], .w-page ol[data-multi] ol { list-style: none; counter-reset: band; }
+.w-page ol[data-multi] ol { margin: 0; }
+.w-page ol[data-multi] li { counter-increment: band; position: relative; }
+.w-page ol[data-multi] li::before { content: counters(band, '.') '.'; position: absolute; left: -1.27cm; top: 0; line-height: 1.274; font-family: var(--n-font, Calibri), Carlito, Arial, sans-serif; font-size: var(--n-size, inherit); }
+.w-page ol:not([data-multi]) > li::marker { font-family: var(--n-font, inherit); font-size: var(--n-size, inherit); }
+.w-page ol[data-multi] ul > li { counter-increment: none; } .w-page ol[data-multi] ul > li::before { content: none; }
+/* Tab: enini tabs.js beradi, chizig'i to'ldiruvchi belgi */
+.w-tabch { display: inline-block; height: .8em; white-space: pre; box-sizing: border-box; position: relative; }
+.w-tabch[data-leader='dot'] { border-bottom: 1.6px dotted currentColor; } .w-tabch[data-leader='dash'] { border-bottom: 1.4px dashed currentColor; } .w-tabch[data-leader='line'] { border-bottom: 1px solid currentColor; }
+/* Yashirin belgilar */
+.w-page [data-signs] p > .w-tabch + br.ProseMirror-trailingBreak { display: none; }
+.w-page [data-signs] .w-sp { background: radial-gradient(circle, #2563eb 1.3px, transparent 1.6px) center 60% / 100% 100% no-repeat; }
+.w-page [data-signs] .w-tabch::before { content: '→'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #2563eb; line-height: 1; }
+.w-page [data-signs] p:not(:has(> br.ProseMirror-trailingBreak:only-child))::after { content: '¶'; color: #2563eb; font-weight: 400; position: absolute; text-indent: 0; }  /* joy egallamaydi: qator uzilishi o'zgarmasin */
+.w-page [data-signs] p:has(> br.ProseMirror-trailingBreak:only-child)::before { content: '¶'; color: #2563eb; font-weight: 400; position: absolute; }
+.w-paint .ProseMirror { cursor: copy; }
+
+.w-page table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 0 0 8pt; }
+.w-page td { border: 1px solid #000; padding: 1pt 5pt; vertical-align: top; position: relative; }
+.w-page .ProseMirror td > p:not([data-style]) { margin: 0; }
+.w-page table[data-borders='none'] td { border: 1px dashed #cbd5e1; }
+.w-page img { display: inline-block; vertical-align: bottom; max-width: 100%; }
+.w-page img.ProseMirror-selectednode, .w-page img.w-joy, .w-page .w-joy img { outline: 2px solid #2563eb; outline-offset: 2px; }
+.w-page .w-joy img, .w-page img.w-joy { outline-color: #f59e0b; }
+.w-page a { color: #0563c1; text-decoration: underline; }
+.w-page .w-toc { margin: 0 0 8pt; padding: 2pt 0; font-size: 11pt; }
+.w-page .w-toc.ProseMirror-selectednode { background: #e5e7eb; }
+.w-page .w-toc > div { display: flex; align-items: baseline; gap: 4px; line-height: 1.6; }
+.w-page .w-toc i { flex: 1; border-bottom: 1.5px dotted #000; }
+
+.w-field { border-radius: 2px; } .w-field.ProseMirror-selectednode, .w-page .w-ref.ProseMirror-selectednode { background: #cbd5e1; }
+/* Snoska: raqam sanagichdan, matni varaq tagida */
+.w-page .ProseMirror { counter-reset: snoska; }
+.w-page .w-ref { counter-increment: snoska; font-size: .65em; vertical-align: super; top: 0; line-height: 0; text-decoration: none; }
+.w-page .w-ref::after { content: counter(snoska); }
+.w-notes { margin-top: 14pt; padding-top: 4pt; font-size: 10pt; line-height: 1.2; position: relative; }
+.w-notes::before { content: ''; position: absolute; top: 0; left: 0; width: 5cm; border-top: 1px solid #000; }
+.w-notes label { display: flex; gap: 3px; align-items: flex-start; }
+.w-notes sup { top: 0; font-size: .65em; line-height: 1.4; min-width: .8em; }
+.w-notes textarea { flex: 1; resize: none; overflow: hidden; border: 0; padding: 0; background: transparent; color: #000; font: inherit; outline: none; border-radius: 2px; }
+.w-notes textarea:focus, .w-notes textarea:placeholder-shown { background: #eff6ff; box-shadow: 0 0 0 2px #bfdbfe; }
+/* Formula: satr ichida ixcham, alohida abzasda o'rtada; raqami o'ng chetda */
+.w-math math { font-family: 'Cambria Math', 'STIX Two Math', math; }
+.w-page .w-disp { text-indent: 0 !important; }
+.w-disp .w-math { display: block; position: relative; text-align: center; }
+.w-disp .w-math math { math-style: normal; font-size: 1.05em; }
+.w-math b { font-weight: 400; margin-left: .5em; } .w-disp .w-math b { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+.w-page .w-math.ProseMirror-selectednode { background: #dbeafe; }
+.w-page [data-signs] .w-nb { background: radial-gradient(circle, transparent 1.6px, #2563eb 1.8px, #2563eb 2.6px, transparent 2.8px) center 45% / 100% 100% no-repeat; }
+
+/* Kolontitul va sahifalar chegarasi. Matn, raqam va chekkalarni pages.js beradi */
+.w-band { position: absolute; left: var(--ml); right: var(--mr); height: .8cm; font-size: 11pt; font-family: Calibri, Carlito, Arial, sans-serif; color: #6b7280; }
+.w-header { top: min(1.1cm, calc(var(--mt) - .8cm)); }
+.w-footer { bottom: min(1.1cm, calc(var(--mb) - .8cm)); }
+.w-band b { position: absolute; top: 0; font-weight: 400; }
+.w-band b[data-at='c'] { left: 50%; transform: translateX(-50%); } .w-band b[data-at='r'] { right: 0; }
+.w-band-in { width: 100%; height: 100%; border: 0; border-bottom: 1px dashed #2563eb; background: #eff6ff; color: #000; font: inherit; outline: none; }
+.w-band-spot { z-index: 5; color: #000; }
+.w-band-tag { position: absolute; left: 0; bottom: 100%; white-space: nowrap; padding: 1px 8px; border-radius: 4px 4px 0 0; background: #2563eb; color: #fff; font-size: 9pt; }
+.w-band-on .ProseMirror { opacity: .5; }
+.w-page .w-break { display: block; margin: 0 calc(-1 * var(--mr)) 0 calc(-1 * var(--ml)); font-size: 11pt; font-family: Calibri, Carlito, Arial, sans-serif; color: #6b7280; user-select: none; }
+.w-page .w-break > span { display: block; position: relative; }
+.w-page .w-break.ProseMirror-selectednode .w-br-line { background: #dbeafe; }
+.w-br-line { height: 14pt; margin: 0 var(--pr) 0 var(--pl); background: linear-gradient(#94a3b8, #94a3b8) center / 100% 1px no-repeat; }
+.w-break[data-sec] .w-br-line { background: linear-gradient(#2563eb, #2563eb) center 45% / 100% 1px no-repeat, linear-gradient(#2563eb, #2563eb) center 65% / 100% 1px no-repeat; }
+.w-br-foot { height: max(var(--pb), 1.6cm); padding: calc(max(var(--pb), 1.6cm) - 1.5cm) var(--pr) 0 var(--pl); }
+.w-br-gap { height: 14px; background: #e2e8f0; box-shadow: inset 0 3px 4px -2px rgb(15 23 42 / .3); }
+.w-br-head { height: max(var(--qt), 1.6cm); padding: .8cm var(--qr) 0 var(--ql); }
+.w-br-foot::before { content: var(--foot); } .w-br-head::before { content: var(--head); }
+.w-br-foot::after, .w-br-head::after { position: absolute; }
+.w-break[data-f] .w-br-foot::after { content: var(--fn); } .w-break[data-h] .w-br-head::after { content: var(--hn); }
+.w-break[data-f='c'] .w-br-foot::after { left: calc(50% + (var(--pl) - var(--pr)) / 2); transform: translateX(-50%); } .w-break[data-h='c'] .w-br-head::after { left: calc(50% + (var(--ql) - var(--qr)) / 2); transform: translateX(-50%); }
+.w-break[data-f='r'] .w-br-foot::after { right: var(--pr); } .w-break[data-h='r'] .w-br-head::after { right: var(--qr); }
+
+.w-page td.w-joy { background: #fef3c7; }
+.w-page .w-joy { background: #fef3c7; box-shadow: 0 0 0 2px #f59e0b; border-radius: 2px; }
+
+/* Belgilangan joy: harf rangi o'zgarmaydi, foni ko'karadi. Sariq belgidan ustun turadi */
+.w-page td.selectedCell, .w-page .w-sel, .w-page .w-sel mark, .w-page .w-sel .w-joy, .w-page .w-joy .w-sel { background: #7fb0ff; }
+.w-page .ProseMirror ::selection { background: rgb(127 176 255 / .99); }
+/* Ustoz ko'rsatayotganda fonni faqat .w-sel beradi, brauzerning kulrang belgilashi ustiga tushmaydi */
+.w-page .ProseMirror[contenteditable='false'] ::selection { background: transparent; }
+
+/* Ustoz ko'rsatkichi. popover — dialog oynalaridan ham yuqorida turadi */
+.w-tutor { position: fixed; inset: auto; margin: 0; padding: 0; border: 0; background: none; overflow: visible; pointer-events: none; width: 0; height: 0; transition: left .55s ease-in-out, top .55s ease-in-out; }
+.w-tutor[data-drag] { transition: left .1s linear, top .1s linear; }
+.w-tutor .w-arrow { position: absolute; left: -5px; top: -3px; width: 36px; height: 36px; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .45)); transition: transform .12s; transform-origin: 15% 10%; }
+.w-tutor[data-tap] .w-arrow { transform: scale(.82); }
+/* Bosilgan payt: halqa yoyiladi; bosib turilganda halqa qoladi */
+.w-tutor[data-tap]::before, .w-tutor[data-drag]::after { content: ''; position: absolute; left: -20px; top: -20px; width: 40px; height: 40px; border-radius: 50%; border: 3px solid #2563eb; background: rgb(37 99 235 / .22); }
+.w-tutor[data-tap]::before { animation: w-click .45s ease-out; }
+@keyframes w-click { from { transform: scale(.3); } to { transform: none; } }
+.w-tutor-say { position: fixed; transform: translateX(-50%); width: max-content; max-width: 40rem; padding: .7rem 1.25rem; border-radius: .9rem; background: #1e3a8a; color: #fff; font-size: 1.125rem; font-weight: 600; line-height: 1.45; text-align: center; box-shadow: 0 6px 20px rgb(15 23 42 / .35); }
+@media (prefers-reduced-motion: reduce) { .w-tutor, .w-tutor .w-arrow { transition: none; } .w-tutor[data-tap]::before { animation: none; } }
+/* Qo'l harakati sahnasi (Touchpad.jsx) */
+.w-scene { display: block; overflow: hidden; }
+
+/* Tekshirish bo'limi: tuzatishlar, izohlar, imlo */
+.w-page ins[data-rev] { color: #1d4ed8; text-decoration: underline; } .w-page del[data-rev] { color: #1d4ed8; text-decoration: line-through; }
+.w-page ins[data-rev='me'], .w-page del[data-rev='me'] { color: #c00000; }
+.w-page [data-view='none'] ins[data-rev], .w-page [data-view='orig'] del[data-rev] { color: inherit; text-decoration: none; }
+.w-page [data-view='none'] del[data-rev], .w-page [data-view='orig'] ins[data-rev] { display: none; }
+.w-page .w-c { background: #fde68a; } .w-page .w-c-done, .w-page .w-c-done .w-c, .w-page .w-c .w-c-done { background: #e5e7eb; }
+.w-page .w-sel .w-c, .w-page .w-c .w-sel { background: #7fb0ff; }
+.w-typo { text-decoration: underline wavy #dc2626; text-decoration-skip-ink: none; text-underline-offset: 2px; }
+.w-merge { background: #e2e8f0; } .w-merge i { font-style: inherit; }
+.w-prev { background: none; } .w-prev i { display: none; } .w-prev::after { content: attr(data-v); }
+.w-wide { max-width: min(46rem, 94vw); width: 46rem; }

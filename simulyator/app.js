@@ -1,8 +1,10 @@
 // Ilova: Blockly muharriri, maydon tanlash, dasturni bajarish, topshiriq tekshiruvi.
-import { Sim } from './sim.js';
-import { FIELDS } from './fields.js';
+import { Sim, powerSpeed } from './sim.js';
+import { FIELDS as ASOSIY } from './fields.js';
+import { MASHQLAR } from './mashqlar.js';
 import { createPythonRunner } from './pyrunner.js';
 
+const FIELDS = [...ASOSIY, ...MASHQLAR];
 const $ = id => document.getElementById(id);
 const FIELD_KEY = 'robot-sim-field';
 const PORTS_KEY = 'robot-sim-ports';
@@ -39,7 +41,8 @@ const oldPython = id => (OLD_OK ? store.get(`robot-sim-python-v1:${id}`) : null)
 // Dars ichida namuna dastur (ko'pincha topshiriq yechimi) berilmaydi: dastur bo'sh boshlanadi
 const STARTER_BLOCKS = { blocks: { languageVersion: 0, blocks: [{ type: 'robot_start', x: 30, y: 30 }] } };
 const STARTER_PY = "# Topshiriqni bajaradigan dasturni shu yerga yozing.\nfrom robot import *\n\nrobot = Robot(left=Port.B, right=Port.C)\n";
-const startProgram = f => (LESSON && f.task ? STARTER_BLOCKS : f.example);
+// f.starter — dars ataylab beradigan boshlang'ich dastur (masalan, xatosi bor dastur)
+const startProgram = f => (LESSON && f.task ? f.starter || STARTER_BLOCKS : f.example);
 
 // ---------- Blockly ----------
 const DARK = Blockly.Theme.defineTheme('tungi', {
@@ -62,6 +65,7 @@ const workspace = Blockly.inject('blockly', {
   move: { scrollbars: true, drag: true, wheel: false },
 });
 
+workspace.registerToolboxCategoryCallback('OZ_BLOKLARIM', window.ownBlocksFlyout);
 window.addEventListener('themechange', () => workspace.setTheme(blocklyTheme()));
 
 let loading = false;
@@ -131,7 +135,7 @@ function ownOld(old, f, isExample) {
 }
 function loadPyFor(f) {
   pyLoading = true;
-  cm.setValue(store.get(PY_KEY(f.id)) ?? ownOld(oldPython(f.id), f, s => s === pythonFromExample(f)) ?? (LESSON && f.task ? STARTER_PY : pythonFromExample(f)));
+  cm.setValue(store.get(PY_KEY(f.id)) ?? ownOld(oldPython(f.id), f, s => s === pythonFromExample(f)) ?? (LESSON && f.task ? (f.starter ? editableHeader(pythonOf(f.starter, gyroPort())) : STARTER_PY) : pythonFromExample(f)));
   cm.clearHistory();
   pyLoading = false;
   clearPyMarks();
@@ -240,7 +244,12 @@ document.querySelectorAll('[data-cam]').forEach(b => b.addEventListener('click',
 
 // ---------- Maydon tanlash ----------
 const select = $('fieldSelect');
-for (const f of FIELDS) select.add(new Option(f.name, f.id));
+for (const [name, list] of [['Maydonlar', ASOSIY], ['Mashqlar', MASHQLAR]]) {
+  const group = document.createElement('optgroup');
+  group.label = name;
+  for (const f of list) group.append(new Option(f.name, f.id));
+  select.append(group);
+}
 select.value = field.id;
 
 function switchField(id) {
@@ -251,6 +260,8 @@ function switchField(id) {
   savePy();
   field = next;
   store.set(FIELD_KEY, field.id);
+  live = field;
+  variantNo = 0;
   sim.loadField(field);
   loadProgramFor(field);
   loadPyFor(field);
@@ -258,8 +269,22 @@ function switchField(id) {
 }
 select.addEventListener('change', () => { switchField(select.value); select.blur(); });
 
+// Dars xatoli dastur bilan boshlansa, uni istalgan payt qaytarib olish mumkin (namuna yechim emas)
+if (LESSON && field.starter) {
+  document.body.classList.add('boshlangich');
+  $('btnExample').textContent = 'Dastlabki dastur';
+  $('btnExample').title = 'Dars boshidagi dasturni qaytarish';
+}
+
 $('btnExample').addEventListener('click', () => {
   const py = editorMode === 'pyedit';
+  if (LESSON) {
+    if (!field.starter || !confirm('Joriy dastur dars boshidagi dastur bilan almashtiriladi. Davom etasizmi?')) return;
+    stopProgram('user');
+    if (py) cm.setValue(editableHeader(pythonOf(field.starter, gyroPort())));
+    else { loadState(field.starter); saveProgram(); }
+    return;
+  }
   if (!confirm(py ? 'Python muharriridagi kod shu maydonning namuna kodi bilan almashtiriladi. Davom etasizmi?'
                   : 'Joriy dastur shu maydonning namuna dasturi bilan almashtiriladi. Davom etasizmi?')) return;
   stopProgram('user');
@@ -269,20 +294,34 @@ $('btnExample').addEventListener('click', () => {
 });
 
 // ---------- Topshiriq ----------
-const task = { active: false, start: 0, progress: 0, done: false, stillSince: null };
+const task = { active: false, start: 0, progress: 0, done: false, stillSince: null, bumped: false, path: 0, last: null };
+// Hozirgi variant: ba'zi mashqlarda devor yoki chiziq har ishga tushirishda boshqa joyga ko'chadi
+let live = field;
+let variantNo = 0;
+// Bir necha sinovli topshiriq (task.rounds): dastur ketma-ket har xil variantda o'zi qayta ishga tushadi
+const series = { n: 0, time: 0, again: false };
+function nextVariant() {
+  if (!field.variants) return;
+  // Oldingisi takrorlanmaydi; ketma-ket sinovlarda hamma variant har xil bo'lishi uchun navbat bilan olinadi
+  const step = series.n ? 1 : 1 + Math.floor(Math.random() * (field.variants.length - 1));
+  variantNo = (variantNo + step) % field.variants.length;
+  live = { ...field, ...field.variants[variantNo] };
+  sim.loadField(live);
+}
 
 function showTask() {
   const t = field.task;
+  document.body.classList.toggle('ekran', !!t?.screen);   // darsda yashirin robot ekrani shu mashqqa kerak
   $('tTitle').textContent = t ? 'Topshiriq: ' + t.title : 'Erkin rejim';
   $('tText').textContent = t ? t.text : 'Bu maydonda topshiriq yo\'q: robotni bloklar yoki W A S D bilan sinab ko\'ring.';
-  $('tProgWrap').style.display = t && t.type !== 'stopInZone' ? '' : 'none';
+  $('tProgWrap').style.display = t && t.type !== 'stopInZone' && !(t.type === 'mission' && !t.points) ? '' : 'none';
   $('tProgLabel').textContent = t && t.type === 'boxes' ? 'Yuklar' : t && t.type === 'sumo' ? 'Raqiblar' : 'Nuqtalar';
 }
 
-function totalFor(t) { return t.type === 'checkpoints' ? t.points.length : (t.type === 'boxes' || t.type === 'sumo') ? t.count : 1; }
+function totalFor(t) { return t.points ? t.points.length : (t.type === 'boxes' || t.type === 'sumo') ? t.count : 1; }
 
 function resetTask() {
-  Object.assign(task, { active: false, start: 0, progress: 0, done: false, stillSince: null });
+  Object.assign(task, { active: false, start: 0, progress: 0, done: false, stillSince: null, bumped: false, path: 0, last: null });
   showTask();
   setStatus('Tayyor', '');
 }
@@ -296,22 +335,148 @@ function setStatus(text, cls) {
 const inZone = (p, z) => p.x >= z.x0 && p.x <= z.x1 && p.z >= z.z0 && p.z <= z.z1;
 
 function finish(ok, text) {
+  if (!ok && series.n) text = `${series.n + 1}-sinov: ${text}`;
   task.done = true;
   setStatus(text, ok ? 'ok' : 'bad');
   stopProgram(ok ? 'done' : 'timeout');
   // Platformaga natija: dars sahifasi (iframe ota-onasi) yoki simulyatorni ochgan oyna
-  const payload = { type: 'lodex-sim:result', field: field.id, ok, time: sim.time - task.start, text };
+  const payload = { type: 'lodex-sim:result', field: field.id, ok, time: sim.time - task.start + series.time, text };
   for (const w of [window.parent !== window ? window.parent : null, window.opener]) {
     if (w) { try { w.postMessage(payload, location.origin); } catch (e) { /* boshqa domen */ } }
   }
 }
 
+// ---------- 'mission' topshiriqlari (mashqlar.js) ----------
+// Dastur maqsadga yetsa ham, dars o'rgatayotgan blok ishlatilgan bo'lishi kerak
+const NEEDS = {
+  takror: { name: 'takrorlash', blocks: ['controls_repeat_ext', 'controls_whileUntil', 'robot_forever'], py: /\b(for|while)\b/ },
+  masofa: { name: 'masofa sensori', blocks: ['sensor_distance'], py: /\.distance\(/ },
+  tegish: { name: 'tegish sensori', blocks: ['sensor_touch'], py: /\.pressed\(/ },
+  rang: { name: 'rang sensori', blocks: ['sensor_color', 'sensor_color_is', 'sensor_reflected'], py: /\.(color|reflection)\(/ },
+  giroskop: { name: 'giroskop burchagi', blocks: ['sensor_gyro'], py: /\w\.angle\(/ },
+  taymer: { name: 'taymer', blocks: ['sensor_timer'], py: /Timer\(/ },
+  shart: { name: 'agar', blocks: ['controls_if'], py: /\bif\b/ },
+  ozgaruvchi: { name: 'o\'zgaruvchi', blocks: ['variables_set', 'math_change'], py: /\w\s*\+=|\b(\w+)\s*=\s*\(?\s*\1\b/ },
+  funksiya: { name: 'o\'z bloki', blocks: ['procedures_callnoreturn'], py: /\bdef\s/ },
+};
+const pySource = () => cm.getValue().replace(/#.*$/gm, '');
+function usedBlocks() {
+  const start = workspace.getTopBlocks(false).find(b => b.type === 'robot_start' && b.isEnabled());
+  const all = start?.getDescendants(false) || [];
+  if (all.some(b => b.type === 'procedures_callnoreturn')) {
+    for (const d of workspace.getTopBlocks(false)) if (d.type === 'procedures_defnoreturn') all.push(...d.getDescendants(false));
+  }
+  return new Set(all.filter(b => b.isEnabled()).map(b => b.type));
+}
+function missingNeed(t) {
+  const py = editorMode === 'pyedit' && pySource(), used = usedBlocks();
+  return (t.needs || []).map(id => NEEDS[id]).find(n => (py !== false ? !n.py.test(py) : !n.blocks.some(b => used.has(b))));
+}
+
+// Robot qimirlamagan: dastur bo'shmi yoki motor yoqilib, darhol tugab qolganmi
+function notMovedText() {
+  const py = editorMode === 'pyedit';
+  const on = py ? /\.(steer|tank)\(/.test(pySource()) : ['robot_move_steering', 'robot_move_tank'].some(b => usedBlocks().has(b));
+  if (on) return py ? 'Dastur motorlarni yoqdi-yu, darhol tugadi. Yurish davom etishi uchun undan keyin wait(...) yozing'
+    : 'Dastur motorlarni yoqdi-yu, darhol tugadi. Yurish davom etishi uchun undan keyin kutish blokini qo\'ying';
+  return py ? 'Robot joyidan qo\'zg\'almadi: dasturda harakat buyrug\'i bormi?'
+    : 'Robot joyidan qo\'zg\'almadi: harakat bloklari «Dastur boshlanganda» blokiga ulanganini tekshiring';
+}
+
+// Yakuniy shartlardan qaysi biri hali bajarilmaganini o'quvchiga tushunarli aytadi; hammasi joyida bo'lsa — null
+function missionGap(t) {
+  if (t.points && task.progress < t.points.length) return `robot ${task.progress + 1}-nuqtaga yetib bormadi`;
+  if (t.bump && !task.bumped) return 'tegish sensori devorga tegmadi';
+  if (t.survive) {
+    const left = Math.ceil(t.survive.secs - (sim.time - task.start));
+    if (left > 0) return `robot yana ${left} soniya yurishi kerak edi`;
+    if (task.path < t.survive.path) return `robot ${t.survive.secs} soniyada ${Math.round(task.path * 100)} sm yo'l bosdi, kamida ${t.survive.path * 100} sm kerak`;
+  }
+  if (t.boxIn && !inZone(sim.boxPositions()[t.boxIn.i], t.boxIn.zone)) return `yuk «${t.boxIn.name}» zonasida emas`;
+  const s = t.stop;
+  if (s?.zone) {
+    const p = s.by === 'sensor' ? sim.sensorPoint() : sim.position(), z = s.zone;
+    if (!inZone(p, z)) {
+      const cm = Math.hypot(Math.max(z.x0 - p.x, 0, p.x - z.x1), Math.max(z.z0 - p.z, 0, p.z - z.z1)) * 100;
+      return `«${s.name}» chegarasigacha ${s.by === 'sensor' ? 'rang sensoridan ' : ''}yana ${Math.max(1, Math.round(cm))} sm bor`;
+    }
+  }
+  if (s?.near) {
+    const p = sim.position(), cm = Math.hypot(p.x - s.near.x, p.z - s.near.z) * 100;
+    if (cm > s.near.max) return `robot ${s.near.name} yetib bormadi, orada ${Math.round(cm)} sm bor`;
+  }
+  if (s?.dist) {
+    const d = sim.sensors.distance;
+    if (d < s.dist[0] || d > s.dist[1]) return `devorgacha ${d.toFixed(1)} sm qoldi, kerakli masofa ${s.dist[0]}–${s.dist[1]} sm`;
+  }
+  if (s && s.heading != null) {
+    const off = ((sim.turned - s.heading) % 360 + 540) % 360 - 180;
+    if (Math.abs(off) > s.tol) return `robot kerakli tomonga qaramayapti: farq ${Math.abs(Math.round(off))}°`;
+  }
+  if (t.screen) {
+    const nums = $('screen').textContent.match(/-?\d+(\.\d+)?/g), p = sim.position(), st = live.start;
+    const real = Math.hypot(p.x - st.x, p.z - st.z) * 100;
+    if (!nums) return 'ekranga son chiqarilmadi';
+    if (Math.abs(Number(nums.at(-1)) - real) > t.screen.tol) return `ekranda ${Number(nums.at(-1)).toFixed(1)}, haqiqiy masofa esa ${real.toFixed(1)} sm`;
+  }
+  return null;
+}
+
+function nextRound(t, elapsed) {
+  series.n++;
+  series.time += elapsed;
+  series.again = true;
+  task.done = true;
+  stopProgram('done');
+  setStatus(`${series.n}/${t.rounds}-sinov o'tdi. Keyingisi boshlanmoqda…`, 'step');
+  const go = () => {
+    if (!series.again) return;
+    if (run) { requestAnimationFrame(go); return; }
+    runProgram(true);
+  };
+  setTimeout(go, 900);
+}
+
+function checkMission(t, elapsed) {
+  const p = sim.position();
+  const cp = t.points?.[task.progress];
+  if (t.noTouch && sim.touchesWall()) return finish(false, 'Robot to\'siqqa tegib ketdi');
+  if (t.maxPower && Math.max(Math.abs(sim.vel.B), Math.abs(sim.vel.C)) > powerSpeed(t.maxPower) + 0.004) return finish(false, `Quvvat ${t.maxPower}% dan oshib ketdi`);
+  if (t.straight && Math.abs(sim.turned) > t.straight) return finish(false, 'Bu topshiriqda robot burilmasligi kerak');
+  if (t.arc && cp && sim.vel.B * sim.vel.C < -0.0004) return finish(false, 'Yoy bo\'ylab o\'tishda robot joyida burilmasligi kerak: ikkala g\'ildirak ham oldinga aylansin');
+  if (t.bounds && !inZone(p, t.bounds)) return finish(false, `Robot ${t.bounds.name} o'tib ketdi`);
+  if (sim.sensors.touch) task.bumped = true;
+  if (task.last) task.path += Math.hypot(p.x - task.last.x, p.z - task.last.z);
+  task.last = p;
+  if (t.survive && elapsed >= t.survive.secs && task.path < t.survive.path) return finish(false, `Vaqt o'tdi, lekin ${missionGap(t)}`);
+  if (cp && Math.hypot(p.x - cp.x, p.z - cp.z) < t.radius) sim.setCheckpointDone(task.progress++, true);
+
+  if (sim.speed() >= 0.01) task.stillSince = null;
+  else task.stillSince ??= sim.time;
+  const still = task.stillSince == null ? 0 : sim.time - task.stillSince;
+  const gap = missionGap(t);
+  if (!gap && (!t.stop || still >= 1)) {
+    const need = missingNeed(t);
+    if (need) return finish(false, `Robot vazifani bajardi, lekin dasturda «${need.name}» ishlatilmagan`);
+    if (t.rounds && series.n + 1 < t.rounds) return nextRound(t, elapsed);
+    return finish(true, `Topshiriq bajarildi! Vaqt: ${(elapsed + series.time).toFixed(1)} s`);
+  }
+  // Dastur tugab, robot to'xtagan bo'lsa, vaqt tugashini kutmasdan sababini aytamiz
+  if (gap && !run && still >= 1.2) {
+    const moved = Math.hypot(p.x - live.start.x, p.z - live.start.z) > 0.01 || Math.abs(sim.turned) > 2 || task.progress > 0;
+    return finish(false, moved ? `Dastur tugadi, lekin ${gap}` : notMovedText());
+  }
+}
+
 sim.listeners.push(() => {
-  const t = field.task;
+  const t = live.task;
   if (!t || !task.active || task.done) return;
   const elapsed = sim.time - task.start;
 
-  if (t.type === 'checkpoints') {
+  if (t.type === 'mission') {
+    checkMission(t, elapsed);
+    if (task.done) return;
+  } else if (t.type === 'checkpoints') {
     const p = sim.position(), cp = t.points[task.progress];
     if (cp && Math.hypot(p.x - cp.x, p.z - cp.z) < t.radius) {
       sim.setCheckpointDone(task.progress, true);
@@ -451,17 +616,21 @@ function buildCode() {
   if (starts.length === 0) throw new Error('"▶ Dastur boshlanganda" bloki topilmadi. Uni "Boshqaruv" bo\'limidan qo\'shing.');
   if (starts.length > 1) throw new Error('"▶ Dastur boshlanganda" bloki faqat bitta bo\'lishi kerak.');
   gen.init(workspace);
+  window.defineOwnBlocks(workspace, gen);
   const body = gen.blockToCode(starts[0]);
   return gen.finish(body);
 }
 
-async function runProgram() {
+async function runProgram(nextInSeries = false) {
   if (run) return;
+  if (!nextInSeries) { series.n = 0; series.time = 0; }
+  series.again = false;
   if (editorMode === 'pyedit') return runPython();
   let code;
   try { code = buildCode(); }
   catch (e) { setStatus(e.message, 'bad'); return; }
 
+  nextVariant();
   resetAll();
   for (const b of workspace.getAllBlocks(false)) b.setWarningText(null);
   const ctx = { stopped: false, t0: sim.time, blockId: null };
@@ -482,7 +651,7 @@ async function runProgram() {
       screenPrint('PORT XATOSI');
       const blk = e.blockId && workspace.getBlockById(e.blockId);
       if (blk) { blk.setWarningText(e.message); blk.select(); workspace.centerOnBlock(blk.id); }
-    } else if (e !== STOP) { console.error(e); setStatus('Dasturda xato: ' + e.message, 'bad'); }
+    } else if (e !== STOP) { task.active = false; console.error(e); setStatus('Dasturda xato: ' + e.message, 'bad'); }
   } finally {
     sim.paused = false;
     stepResolve = null;
@@ -570,6 +739,7 @@ async function runPython() {
     return;
   }
 
+  nextVariant();
   resetAll();
   ctx.t0 = sim.time;
   pyCtx.current = ctx;
@@ -605,6 +775,7 @@ async function runPython() {
 }
 
 function stopProgram(reason) {
+  if (reason === 'user' && series.again) { series.again = false; setStatus('To\'xtatildi', ''); }
   if (reason === 'user' && task.active && !task.done) { task.active = false; setStatus('To\'xtatildi', ''); }
   if (!run) return;
   run.stopped = true;
@@ -625,7 +796,7 @@ function setButtons(running) {
   for (const s of wiringSelects) s.disabled = running;   // dastur ishlayotganda simlar o'zgarmaydi
 }
 
-$('btnRun').addEventListener('click', runProgram);
+$('btnRun').addEventListener('click', () => runProgram());
 $('btnStop').addEventListener('click', () => stopProgram('user'));
 $('btnReset').addEventListener('click', () => { stopProgram('user'); resetAll(); });
 
@@ -673,4 +844,4 @@ resetTask();
 updatePanel();
 
 // Sinov va xatolarni tekshirish uchun
-window.__sim = { sim, workspace, runProgram, stopProgram, switchField, task, FIELDS, loadExample: () => { loadState(field.example); saveProgram(); } };
+window.__sim = { sim, cm, setEditorMode, workspace, runProgram, stopProgram, switchField, task, FIELDS, loadExample: () => { loadState(field.example); saveProgram(); } };

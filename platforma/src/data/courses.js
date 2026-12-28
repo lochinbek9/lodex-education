@@ -1,6 +1,8 @@
 import RU from './courses.ru.js';
 import { AI } from './ai/index.js';
 import { PYTHON } from './python/index.js';
+import { WORD } from './ofis/index.js';
+import { MASHQ } from './robot/mashqlar.js';
 import { KIDS_7, KIDS_11, KIDS_14, KIDS_16 } from './kids/index.js';
 
 // Kurslar mazmuni. Dars turlari:
@@ -10,7 +12,8 @@ import { KIDS_7, KIDS_11, KIDS_14, KIDS_16 } from './kids/index.js';
 //   code  — Python topshirig'i: brauzerda yoziladi va tekshiriladi (python/*.md, ai/*.md)
 //   story — bolalar uchun hikoya: matn, suhbat va chizma (kids/*/*.md)
 //   lab   — interaktiv mashq, turi `kind` (lessons/labs/, kids/*/*.md)
-//   sim   — simulyator topshirig'i (field = simulyator maydoni, natija avtomatik qaytadi)
+//   word  — Word mashq oynasi: ko'rsatib o'tiladigan qadamlar va mustaqil ish (ofis/word.js)
+//   sim   — simulyator topshirig'i (field = simulyator maydoni, natija avtomatik qaytadi; body, guess, extra, real — ixtiyoriy)
 
 const VR = {
   slug: 'virtual-robototexnika',
@@ -25,10 +28,11 @@ const VR = {
   icon: 'robot',
   description: `Kurs davomida o'quvchi 3D simulyatordagi ikki g'ildirakli robotni dasturlaydi. Hech narsa o'rnatish shart emas: simulyator to'g'ridan-to'g'ri brauzerda ishlaydi.
 
-Avval robotni harakatlantirishni, keyin rang sensori, masofa sensori va giroskopdan foydalanishni o'rganasiz. Har moduldan keyin simulyatorda amaliy topshiriq bajariladi va natija avtomatik tekshiriladi. Kurs oxirida FLL va WRO uslubidagi musobaqa topshiriqlari bor.`,
+Avval robotni harakatlantirishni, keyin sensorlarni bittadan o'rganasiz. So'ng robot o'zi qaror qabul qiladi: shart, o'zgaruvchi va o'z bloklaringiz bilan chiziq bo'ylab yuradi, noma'lum labirintdan chiqadi. Har mashqda qisqa tushuntirish, oldindan taxmin va simulyatorda amaliy topshiriq bor, natija avtomatik tekshiriladi. Kurs oxirida FLL va WRO uslubidagi musobaqa topshiriqlari bor.`,
   outcomes: [
     "Robotni rul va ikki motor bilan aniq harakatlantirish",
     "Rang sensori bilan chiziq bo'ylab yuruvchi proporsional dastur yozish",
+    "Shart, o'zgaruvchi va o'z bloklari (funksiya) bilan qaror qabul qiladigan dastur tuzish",
     "Masofa sensori va giroskop yordamida labirintdan chiqish",
     "Musobaqa topshiriqlarini mustaqil rejalashtirish va bajarish",
   ],
@@ -73,6 +77,7 @@ Bloklar toifalarga bo'lingan:
 - **Sensorlar** — sensor qiymatlarini o'qish
 - **Boshqaruv** — takrorlash, kutish, shartlar
 - **Mantiq** va **Matematika** — solishtirish va hisoblash
+- **O'zgaruvchilar** va **O'z bloklarim** — qiymatni eslab qolish va yangi blok yasash (4-modulda o'rganamiz)
 - **Ekran** — robot ekraniga matn chiqarish
 
 ## Asosiy tugmalar
@@ -86,6 +91,8 @@ Dastur ishlamayotganda robotni klaviaturadagi **W A S D** tugmalari bilan boshqa
 
 > **Maslahat.** Dasturingiz kutilganidek ishlamasa, avval qadam-baqadam rejimni yoqing va sensor qiymatlarini pastki panelda kuzating.`,
         },
+        MASHQ.s1,
+        MASHQ.s2,
         {
           id: 'l3', type: 'quiz', title: 'Tanishuv testi', minutes: 5, passPercent: 60,
           questions: [
@@ -144,6 +151,9 @@ Manfiy qiymatlar xuddi shunday, faqat chapga.
             { left: 'Motorlarni to\'xtatish', right: 'Robot joyida qoladi' },
           ],
         },
+        MASHQ.s3,
+        MASHQ.s4,
+        MASHQ.s5,
         {
           id: 'l6', type: 'sim', title: 'Amaliyot: kvadrat chizish', minutes: 15, field: 'square',
           task: "Robot tomoni 50 sm bo'lgan kvadrat bo'ylab 1 → 2 → 3 → 4 burchaklardan o'tib, startga 60 soniya ichida qaytishi kerak.",
@@ -153,10 +163,21 @@ Manfiy qiymatlar xuddi shunday, faqat chapga.
             "Robot birinchi tomondan keyin chapga burilishi kerak: −90°.",
           ],
         },
+        MASHQ.s6,
+        MASHQ.s7,
+        MASHQ.s8,
       ],
     },
     {
-      id: 'm3', title: 'Sensorlar',
+      id: 'm5', title: 'Sensorlar bittadan',
+      lessons: [MASHQ.s9, MASHQ.s10, MASHQ.s11, MASHQ.s12, MASHQ.s13, MASHQ.s14],
+    },
+    {
+      id: 'm6', title: 'Qaror qabul qilish',
+      lessons: [MASHQ.s15, MASHQ.s16, MASHQ.s17, MASHQ.s18, MASHQ.s19],
+    },
+    {
+      id: 'm3', title: "Chiziq bo'ylab yurish",
       lessons: [
         {
           id: 'l7', type: 'text', title: "Rang sensori va chiziq bo'ylab yurish", minutes: 12,
@@ -184,6 +205,7 @@ rul  = xato × 1,2
 
 Bu hisob **Doimo takrorlash** ichida turadi va sekundiga o'nlab marta qayta bajariladi. **1,2** soni — *koeffitsient*. Katta bo'lsa robot chayqaladi, kichik bo'lsa burilishlarda chiziqdan chiqib ketadi. Uni o'zgartirib tajriba qiling.`,
         },
+        MASHQ.s20,
         {
           id: 'l8', type: 'sim', title: "Amaliyot: chiziq bo'ylab bir aylana", minutes: 15, field: 'oval',
           task: "Robot qora chiziq bo'ylab yurib, 4 ta nazorat nuqtasidan o'tib, startga 90 soniya ichida qaytishi kerak.",
@@ -193,6 +215,14 @@ Bu hisob **Doimo takrorlash** ichida turadi va sekundiga o'nlab marta qayta baja
             "Hisobni \"Doimo takrorlash\" bloki ichiga qo'ying.",
           ],
         },
+        MASHQ.s21,
+        MASHQ.s22,
+        MASHQ.s23,
+      ],
+    },
+    {
+      id: 'm7', title: 'Labirint',
+      lessons: [
         {
           id: 'l9', type: 'text', title: 'Masofa sensori va giroskop', minutes: 10,
           body: `## Masofa sensori (4-port)
@@ -226,6 +256,7 @@ Labirintda devorlar qaerda ekanini bilsak, dastur oddiy ketma-ketlik bo'ladi: *d
             "\"masofa sensori < 12 bo'lguncha kutish\" uchun \"… bo'lguncha kutish\" va solishtirish bloklarini birlashtiring.",
           ],
         },
+        MASHQ.s24,
         {
           id: 'l11', type: 'quiz', title: 'Sensorlar testi', minutes: 6, passPercent: 60,
           questions: [
@@ -266,6 +297,8 @@ Labirintda devorlar qaerda ekanini bilsak, dastur oddiy ketma-ketlik bo'ladi: *d
             "Giroskop bo'yicha burilish va vaqt bo'yicha yurish bloklarini birga ishlating.",
           ],
         },
+        MASHQ.s25,
+        MASHQ.s26,
         {
           id: 'l15', type: 'text', title: 'Keyingi qadam: Python', minutes: 8,
           body: `Tabriklaymiz — siz bloklar bilan robotni to'liq boshqarishni o'rgandingiz! Endi xuddi shu dasturlarni **Python** tilida yozib ko'rish vaqti.
@@ -546,6 +579,9 @@ while True:
   ],
 };
 
+// Virtual Arduino stoli darslari: matni dars ochilganda yuklanadi (arduino/stol.js)
+const stol = (id, title, minutes) => ({ id, type: 'arduino', title, minutes, load: () => import('./arduino/stol.js').then(m => ({ id, type: 'arduino', title, minutes, ...m.STOL[id] })) });
+
 const ARDUINO = {
   slug: 'arduino-asoslari',
   track: 'robototexnika',
@@ -563,7 +599,7 @@ const ARDUINO = {
 
 Keyin Arduino Uno platasi bilan tanishasiz: raqamli portlar, C++ dasturining tuzilishi va «aqlli svetofor» loyihasi. Uchinchi modulda analog signallar (ADC, 0–1023), PWM (0–255) va HC-SR04 ultratovush datchigi o'rganiladi. Oxirida SG90 servomotor va L298N drayveri yordamida avtonom mobil robot yig'iladi.
 
-Har bir modul nazariy dars, moslashtirish topshirig'i va testdan iborat. Amaliy qismni haqiqiy Arduino to'plamida yoki Tinkercad Circuits / Wokwi kabi onlayn simulyatorlarda bajarish mumkin.`,
+16 ta amaliy dars saytdagi virtual stolda o'tadi: sxemani breadboard'da yig'asiz, dasturni bloklarda yoki C++ da yozasiz, sayt ikkalasini ham tekshiradi. Oxirida o'zi yo'l topadigan robotni dasturlaysiz. Haqiqiy Arduino to'plami shart emas, lekin bo'lsa, o'sha dasturlar unda ham ishlaydi.`,
   outcomes: [
     "Om qonuni bilan hisoblash va breadboard'da xavfsiz elektr zanjiri yig'ish",
     "Arduino Uno raqamli portlarini C++ tilida boshqarish (LED, tugma, svetofor)",
@@ -612,6 +648,7 @@ Kerakli rezistorni Om qonuni bilan hisoblaymiz:
             { left: 'GND (Ground)', right: 'Sxemadagi barcha qismlar ulanadigan 0V umumiy minus' },
           ],
         },
+        stol('d1', 'Birinchi zanjir: LED va rezistor', 15),
         {
           id: 'a3', type: 'quiz', title: 'Sinov: Elektr zanjiri va xavfsizlik', minutes: 5, passPercent: 60,
           questions: [
@@ -681,6 +718,11 @@ void loop() {
             { left: 'delay(1000)', right: 'Mikrokontrollerni 1000 millisekund (1 s) kutdiradi' },
           ],
         },
+        stol('d2', 'Miltillash: birinchi dastur', 15),
+        stol('d3', 'Svetofor: uch chiroq navbati', 25),
+        stol('d4', "Tugma: dastur tashqi dunyoni o'qiydi", 20),
+        stol('d5', 'RGB LED: ranglarni aralashtirish', 20),
+        stol('d6', "Ovoz: eshik qo'ng'irog'i", 20),
         {
           id: 'a6', type: 'quiz', title: 'Sinov: Raqamli portlar va C++ sintaksisi', minutes: 5, passPercent: 60,
           questions: [
@@ -752,6 +794,12 @@ void loop() {
             { left: 'tone(6, 1000)', right: 'Pyezo-buzzerga 1000 Gers chastotali tovush chiqaradi' },
           ],
         },
+        stol('d7', "Potensiometr: 0 dan 1023 gacha", 20),
+        stol('d8', "Serial Monitor: dastur nimani ko'rayotgani", 15),
+        stol('d9', 'PWM: LED yorqinligini boshqarish', 20),
+        stol('d10', 'Tungi chiroq: fotorezistor', 25),
+        stol('d11', 'Masofa sensori: HC-SR04', 25),
+        stol('d12', 'Parkovka signali', 25),
         {
           id: 'a9', type: 'quiz', title: 'Sinov: ADC, PWM va Ultratovush hisoblari', minutes: 6, passPercent: 60,
           questions: [
@@ -817,6 +865,10 @@ void tank(int chap, int ong) {
             { left: 'Common GND ulanishi', right: 'Batareya minusi va Arduino GND portini yagona 0V nuqtaga birlashtiradi' },
           ],
         },
+        stol('d13', 'Servo: shlagbaum', 20),
+        stol('d14', 'Motorlar va L298N', 25),
+        stol('d15', "To'siqdan qochuvchi robot", 30),
+        stol('d16', "Yakuniy loyiha: qo'riqchi robot", 45),
         {
           id: 'a12', type: 'quiz', title: 'Yakuniy Arduino va Elektronika imtihoni', minutes: 7, passPercent: 60,
           questions: [
@@ -839,6 +891,7 @@ export const COURSES = [
   KIDS_14,
   KIDS_16,
   PYTHON,
+  WORD,
   VR,
   EV3_PY,
   ARDUINO,
@@ -874,4 +927,6 @@ export const LESSON_TYPE = {
   code: { icon: 'code' },
   story: { icon: 'book' },
   lab: { icon: 'sparkle' },
+  arduino: { icon: 'chip' },
+  word: { icon: 'doc' },
 };

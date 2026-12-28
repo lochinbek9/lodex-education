@@ -20,10 +20,11 @@ export function getCourseProgress(userId, course, openAll = false) {
     total: need.length,
     percent: need.length ? Math.round((done / need.length) * 100) : 0,
     isDone: id => !!p.lessons[id],
-    // Ketma-ket ochilish: oldingi darslarning hammasi tugagan bo'lsa ochiq
+    // Ketma-ket ochilish: oldingi dars tugagan bo'lsa ochiq. Kursga keyin yangi dars qo'shilsa,
+    // o'quvchi yetib borgan darslar qayta yopilmaydi: undan keyingi biror dars tugagan bo'lsa ham ochiq
     isUnlocked: id => {
       const i = lessons.findIndex(l => l.id === id);
-      return i >= 0 && (openAll || lessons.slice(0, i).every(l => p.lessons[l.id]));
+      return i >= 0 && (openAll || i === 0 || lessons.slice(i - 1).some(l => p.lessons[l.id]));
     },
     nextLesson: lessons.find(l => !p.lessons[l.id]) || null,
   };

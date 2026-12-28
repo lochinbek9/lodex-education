@@ -3,13 +3,14 @@ import { highlightPython } from './highlight.js';
 
 // Python muharriri: shaffof textarea ostida bo'yalgan nusxa turadi, ikkalasi birga suriladi.
 // Tab — 4 bo'sh joy, Enter — oldingi satr surilishini davom ettiradi, Ctrl/Cmd+Enter — ishga tushirish.
+// paintCode, opens va tab boshqa til (Arduino C++) uchun almashtiriladi.
 // className balandlikni beradi; berilmasa, muharrir kod uzunligiga moslashadi.
-export default function PyEditor({ value, onChange, onRun, label, className = '' }) {
+export default function PyEditor({ value, onChange, onRun, label, className = '', paintCode = highlightPython, opens = /:\s*$/, tab = '    ' }) {
   const area = useRef(null);
   const gutter = useRef(null);
   const paint = useRef(null);
   const lines = value.split('\n').length;
-  const html = useMemo(() => highlightPython(value), [value]);
+  const html = useMemo(() => paintCode(value), [value, paintCode]);
 
   const insert = text => {
     const el = area.current;
@@ -24,11 +25,11 @@ export default function PyEditor({ value, onChange, onRun, label, className = ''
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); onRun(); return; }
     // Esc muharrirdan chiqaradi: klaviatura bilan ishlaydiganlar Tab tuzog'ida qolmaydi
     if (e.key === 'Escape') { e.currentTarget.blur(); return; }
-    if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); insert('    '); return; }
+    if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); insert(tab); return; }
     if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
       const before = value.slice(0, e.currentTarget.selectionStart);
       const line = before.slice(before.lastIndexOf('\n') + 1);
-      const indent = line.match(/^ */)[0] + (/:\s*$/.test(line) ? '    ' : '');
+      const indent = line.match(/^ */)[0] + (opens.test(line) ? tab : '');
       if (indent) { e.preventDefault(); insert(`\n${indent}`); }
     }
   };
