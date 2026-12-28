@@ -7,7 +7,7 @@ import TaskShell from './TaskShell.jsx';
 
 // Simulyator iframe ichida ochiladi (embed rejimi). Topshiriq bajarilganda simulyator
 // postMessage orqali natija yuboradi: { type: 'lodex-sim:result', field, ok, time, text }.
-export default function SimLesson({ lesson, done, best, onComplete }) {
+export default function SimLesson({ lesson, explain, done, best, onComplete }) {
   const { t } = useI18n();
   const frame = useRef(null);
   const [last, setLast] = useState(null);
@@ -30,7 +30,7 @@ export default function SimLesson({ lesson, done, best, onComplete }) {
   const openFull = () => window.open(`${LINKS.simulator}?field=${encodeURIComponent(lesson.field)}${modeParam}&dars=1`, '_blank');
 
   return (
-    <TaskShell lesson={lesson} icon="robot" note={t('sim.langNote')} doneText={done && best != null && t('sim.doneBest', { t: formatNumber(best) })}
+    <TaskShell lesson={lesson} explain={explain} icon="robot" note={t('sim.langNote')} doneText={done && best != null && t('sim.doneBest', { t: formatNumber(best) })}
       actions={<button className="btn-ghost" onClick={openFull}><Icon name="external" className="h-4 w-4" />{t('sim.openFull')}</button>}>
       {last && !last.ok && (
         <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">

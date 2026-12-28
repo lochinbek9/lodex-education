@@ -12,6 +12,8 @@ import TextLesson from '../lessons/TextLesson.jsx';
 import QuizLesson from '../lessons/QuizLesson.jsx';
 import MatchLesson from '../lessons/MatchLesson.jsx';
 import SimLesson from '../lessons/SimLesson.jsx';
+import Explain from '../lessons/Explain.jsx';
+import { hasExplain } from '../data/izoh/index.js';
 import CodeLesson from '../lessons/CodeLesson.jsx';
 import NotFound from './NotFound.jsx';
 
@@ -160,7 +162,7 @@ export default function Lesson() {
         )}
 
         <div className="mt-6">
-          {full && <Suspense fallback={<Spinner className="h-5 w-5" />}><View key={lesson.id} lesson={full} done={done} best={best} onComplete={onComplete} busy={busy} /></Suspense>}
+          {full && <Suspense fallback={<Spinner className="h-5 w-5" />}><View key={lesson.id} explain={hasExplain(course, lesson) ? <Explain slug={course.slug} lesson={lesson} /> : null} lesson={full} done={done} best={best} onComplete={onComplete} busy={busy} /></Suspense>}
           {!full && !loaded?.failed && <p className="flex items-center gap-2 text-sm text-ink-mute"><Spinner className="h-4 w-4" />{t('common.loading')}…</p>}
           {loaded?.failed && <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">{t('docs.loadError')} <button className="link" onClick={() => window.location.reload()}>{t('crash.reload')}</button></div>}
         </div>

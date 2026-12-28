@@ -30,12 +30,13 @@ function Guess({ guess }) {
 
 // Simulyator va virtual stol darslarining umumiy qobig'i:
 // tushuntirish, taxmin, topshiriq, maslahatlar, ish maydoni (children) va «endi o'zgartirib ko'ring»
-export default function TaskShell({ lesson, icon, doneText, actions, note, realLabel, children }) {
+export default function TaskShell({ lesson, explain, icon, doneText, actions, note, realLabel, children }) {
   const { t } = useI18n();
   const [hints, setHints] = useState(0);
   return (
     <div>
       {lesson.body && <article className="prose-lx max-w-3xl" dangerouslySetInnerHTML={{ __html: wrapTables(marked.parse(lesson.body)) }} />}
+      {explain}
       {lesson.guess && <div className="max-w-3xl"><Guess guess={lesson.guess} /></div>}
       <div className={`grid gap-4 lg:grid-cols-[1fr_auto] ${lesson.body ? 'mt-8' : ''}`}>
         <div className="rounded-xl border border-brand-200 bg-brand-50/60 p-4">

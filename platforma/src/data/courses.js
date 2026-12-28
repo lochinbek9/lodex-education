@@ -292,7 +292,7 @@ Labirintda devorlar qaerda ekanini bilsak, dastur oddiy ketma-ketlik bo'ladi: *d
           id: 'l14', type: 'sim', title: 'Yuk tashish (FLL uslubida)', minutes: 25, field: 'cargo',
           task: "3 ta to'q sariq yukni ko'k BAZA zonasiga 120 soniya ichida itarib olib boring.",
           hints: [
-            "Namuna dastur faqat o'rtadagi yukni olib boradi — qolgan ikkitasi uchun yo'l rejasini qog'ozda chizing.",
+            "Avval o'rtadagi yukni olib boring: u robot bilan bir chiziqda. Qolgan ikkitasi uchun yo'l rejasini qog'ozda chizing.",
             "Har yukdan keyin startga qaytish shart emas: yukni bazaga itargach, orqaga chekinib, keyingisiga buriling.",
             "Giroskop bo'yicha burilish va vaqt bo'yicha yurish bloklarini birga ishlating.",
           ],
@@ -550,7 +550,7 @@ while True:
           id: 'p11', type: 'sim', mode: 'pyedit', title: 'FLL missiyasi (Python): 3 ta yukni BAZAga yig\'ish', minutes: 25, field: 'cargo',
           task: "Python funksiyalari yordamida maydondagi 3 ta to'q sariq yukni ko'k BAZA zonasiga 120 soniya ichida itarib kiriting.",
           hints: [
-            "Namuna kodni ko'rish uchun Python muharririda «Namuna dastur» tugmasini bosib 1-yuk qanday olib borilganini tahlil qiling.",
+            "1-yuk robot bilan bir chiziqda turibdi: robot.move_for(0, 50, 7) bilan uni burilmasdan BAZAgacha itaring.",
             "Har yukni BAZAga kiritgach robot.move_for(0, -45, 1.5) bilan orqaga chekining, aks holda burilganda yukni bazadan chiqarib yuborasiz.",
             "robot.turn(gradus) va robot.move_for(0, quvvat, soniya) juftliklaridan foydalanib qolgan 2 ta yukni ham BAZAga yo'naltiring.",
           ],
@@ -832,7 +832,7 @@ Servo radar;
 
 **L298N** drayveri kichik Arduino buyruqlarini olib, \`2 × 18650\` (\`7.4 V\`) akkumulyatorning katta kuchini ikkita motorga uzatadi va qutbni teskari almashtirib orqaga ham yurgizadi!
 
-> **Oltin qoida (Common GND):** Akkumulyatorning \`-\` simi L298N \`GND\` siga VA u yerdan bitta sim **Arduino \`GND\`** portiga **shartli ravishda** ulanishi kerak! Umumiy minussiz drayver Arduino signallarini sezmaydi.
+> **Oltin qoida (Common GND):** Akkumulyatorning \`-\` simi L298N \`GND\` siga VA u yerdan bitta sim **Arduino \`GND\`** portiga **albatta** ulanishi kerak! Umumiy minussiz drayver Arduino signallarini sezmaydi.
 
 ## 3. Avtonom robot uchun universal \`tank()\` funksiyasi
 

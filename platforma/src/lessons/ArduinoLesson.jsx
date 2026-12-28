@@ -24,7 +24,7 @@ function makeSound() {
   return { set(hz) { if (hz) osc.frequency.setValueAtTime(hz, ctx.currentTime); vol.gain.setTargetAtTime(hz ? 0.06 : 0, ctx.currentTime, 0.004); }, close() { ctx.close().catch(() => {}); } };
 }
 
-export default function ArduinoLesson({ lesson, done, onComplete }) {
+export default function ArduinoLesson({ lesson, explain, done, onComplete }) {
   const { t } = useI18n();
   const { user } = useAuth();
   const { desk } = lesson;
@@ -120,7 +120,7 @@ export default function ArduinoLesson({ lesson, done, onComplete }) {
   };
 
   return (
-    <TaskShell lesson={lesson} icon="chip" note={t('stol.langNote')} realLabel={t('stol.real')} doneText={done && t('stol.done')}>
+    <TaskShell lesson={lesson} explain={explain} icon="chip" note={t('stol.langNote')} realLabel={t('stol.real')} doneText={done && t('stol.done')}>
       <div className="mt-5 flex flex-wrap items-center gap-2">
         {live
           ? <button className="btn-secondary" onClick={stop}><Icon name="close" className="h-4 w-4" />{t('stol.off')}</button>

@@ -14,6 +14,7 @@
     "book": "node scripts/build-book.mjs",
     "test:arduino": "node scripts/check-arduino.mjs",
     "test:robot": "node scripts/check-robot.mjs",
+    "test:izoh": "node scripts/check-izoh.mjs",
     "test:ai": "node scripts/check-ai.mjs"
   },
   "dependencies": {

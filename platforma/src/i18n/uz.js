@@ -293,6 +293,10 @@ export default {
     footnote: "Topshiriq bajarilishi bilan natija avtomatik saqlanadi va keyingi dars ochiladi. Alohida oynada bajarsangiz ham natija shu sahifaga yetib keladi.",
     langNote: '', frameTitle: ({ title }) => `Simulyator: ${title}`,
   },
+  izoh: {
+    open: 'Tushunmadim', close: 'Izohni yopish', simple: 'Soddaroq aytganda', mistakes: "Ko'p uchraydigan xatolar", mixups: "Ko'p adashiladigan joylar",
+    failed: "Izoh yuklanmadi. Internetni tekshirib, tugmani qayta bosing.", langNote: '',
+  },
   stol: {
     box: 'Qismlar qutisi', undo: 'Bekor qilish', reset: 'Boshidan', flip: 'Oyoqlarini almashtirish', remove: "O'chirish", wire: 'Sim', board: 'Breadboard va Arduino Uno',
     parts: { led: 'LED', resistor: 'Rezistor', button: 'Tugma', rgb: 'RGB LED', buzzer: 'Buzzer', pot: 'Potensiometr', ldr: 'Fotorezistor', sonar: 'Masofa sensori', servo: 'Servo', l298: 'L298N va motorlar' },
