@@ -207,6 +207,16 @@ await test('NeuronAI', async () => {
   mode = 'ok'; clash = 1; assert.equal((await post()).end, 'ok'); assert.equal(clash, 0);
   process.env.AI_MONTHLY_SOM = '1'; assert.equal((await post()).error, 'budget'); delete process.env.AI_MONTHLY_SOM;
 });
+await test('Redis\'siz: faqat NeuronAI, limit xotirada', async () => {
+  const { KV_REST_API_URL: url, KV_REST_API_TOKEN: token, NEURONAI_API_KEY: key } = process.env;
+  delete process.env.KV_REST_API_URL; delete process.env.KV_REST_API_TOKEN;
+  assert.equal(await on(), true);
+  for (let i = 0; i < 20; i++) assert.equal((await post({ user: 'xotira' })).end, 'ok');
+  last = null; assert.equal((await post({ user: 'xotira' })).error, 'limit'); assert.equal(last, null); assert.equal(db.size, 0);
+  mode = '402'; assert.equal((await post({ user: 'xotira2' })).end, 'budget');
+  delete process.env.NEURONAI_API_KEY; assert.equal(await on(), false);
+  Object.assign(process.env, { KV_REST_API_URL: url, KV_REST_API_TOKEN: token, NEURONAI_API_KEY: key });
+});
 await test('dars bo\'yicha savol', async () => {
   process.env.AI_DAILY_PER_USER = '999';
   const q = o => post({ kind: 'ask', code: undefined, result: undefined, ...o }), said = () => last.body.messages[1].content;

@@ -17,7 +17,7 @@ const MAX = { code: 6000, result: 2000, body: 40000 };
 
 // Bir nechta kalit bo'lsa, birinchisi ishlaydi
 const provider = () => (process.env.NEURONAI_API_KEY ? 'neuron' : process.env.GOOGLE_GEMINI_KEY ? 'google' : process.env.ANTHROPIC_API_KEY ? 'anthropic' : null);
-const enabled = () => !!provider() && process.env.AI_OFF !== '1' && limitsReady();
+const enabled = () => !!provider() && process.env.AI_OFF !== '1' && limitsReady(provider());
 const json = (status, body) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 const fail = (status, error) => json(status, { error });
 

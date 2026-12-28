@@ -1,6 +1,7 @@
 // AI yordamchi limitlari: kunlik savollar soni va oylik xarajat (dollar yoki so'mning milliondan biri).
-// Hisob Redis'da (Upstash REST) turadi: Vercel funksiyalari orasida umumiy xotira yo'q.
-// Kompyuterda (VERCEL o'zgaruvchisi yo'q) oddiy xotira yetarli.
+// Redis (Upstash REST) ulangan bo'lsa, hisob aniq. Ulanmagan bo'lsa, u funksiya xotirasida turadi:
+// Vercel funksiyani qayta ishga tushirsa yoki nusxasini ko'paytirsa, noldan boshlanadi. Shuning uchun Redis'siz
+// faqat NeuronAI ishlaydi: uning kalitiga sarf chegarasi qo'yiladi va pulni o'sha himoya qiladi.
 import { createHash } from 'node:crypto';
 
 const DAY = 86400;
@@ -12,7 +13,7 @@ const store = () => {
   return url && token ? { url, token } : null;
 };
 
-export const limitsReady = () => !!store() || !process.env.VERCEL;
+export const limitsReady = provider => !!store() || !process.env.VERCEL || provider === 'neuron';
 
 const num = (name, fallback) => {
   const v = Number(process.env[name]);
