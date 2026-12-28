@@ -1,5 +1,5 @@
 import { read, write, delay } from './client.js';
-import { courseLessons } from '../data/courses.js';
+import { courseLessons, findCourse } from '../data/courses.js';
 
 // progress[userId][courseSlug] = { lessons: { [lessonId]: { at, score?, time? } }, startedAt, completedAt? }
 // Qo'shimcha (majburiy bo'lmagan) modullar foiz va sertifikatga kirmaydi
@@ -29,20 +29,40 @@ export function getCourseProgress(userId, course, openAll = false) {
   };
 }
 
+const isBetter = (result, prev) => !prev
+  || (result.score != null && (prev.score == null || result.score > prev.score))
+  || (result.time != null && (prev.time == null || result.time < prev.time));
+
+// Modullari hali chiqayotgan kurs (upcoming) tugallangan hisoblanmaydi
+function finishIfDone(cp, course) {
+  if (!cp.completedAt && !course.upcoming?.length && required(course).every(l => cp.lessons[l.id])) cp.completedAt = new Date().toISOString();
+}
+
+// Bir o'quvchi natijasini boshqasiga qo'shadi: har darsda yaxshirog'i qoladi, hech bir dars yo'qolmaydi
+export function mergeProgress(from, to) {
+  const { [from]: extra, ...data } = all();
+  if (!extra) return;
+  const mine = (data[to] ||= {});
+  for (const [slug, theirs] of Object.entries(extra)) {
+    const cp = mine[slug];
+    if (!cp) { mine[slug] = theirs; continue; }
+    for (const [id, r] of Object.entries(theirs.lessons)) if (isBetter(r, cp.lessons[id])) cp.lessons[id] = r;
+    cp.startedAt = [cp.startedAt, theirs.startedAt].filter(Boolean).sort()[0];
+    cp.completedAt ||= theirs.completedAt;
+    const course = findCourse(slug);
+    if (course) finishIfDone(cp, course);
+  }
+  write('progress', data);
+}
+
 export async function completeLesson(userId, course, lessonId, result = {}, openAll = false) {
   await delay(120);
   const data = all();
   const user = (data[userId] ||= {});
   const cp = (user[course.slug] ||= { lessons: {}, startedAt: new Date().toISOString() });
-  const prev = cp.lessons[lessonId];
   // Takroriy urinishda eng yaxshi natija saqlanadi
-  const better = !prev
-    || (result.score != null && (prev.score == null || result.score > prev.score))
-    || (result.time != null && (prev.time == null || result.time < prev.time));
-  if (better) cp.lessons[lessonId] = { at: new Date().toISOString(), ...result };
-  const lessons = required(course);
-  // Modullari hali chiqayotgan kurs (upcoming) tugallangan hisoblanmaydi
-  if (!cp.completedAt && !course.upcoming?.length && lessons.every(l => cp.lessons[l.id])) cp.completedAt = new Date().toISOString();
+  if (isBetter(result, cp.lessons[lessonId])) cp.lessons[lessonId] = { at: new Date().toISOString(), ...result };
+  finishIfDone(cp, course);
   write('progress', data);
   return getCourseProgress(userId, course, openAll);
 }

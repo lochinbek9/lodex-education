@@ -6,7 +6,8 @@
 .kutish #root { visibility: hidden; }
 
 @layer base {
-  html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+  /* scroll-behavior: smooth qo'yilmaydi: «Orqaga» bosilganda sahifa eski joyiga boshidan asta surilib borardi */
+  html { -webkit-font-smoothing: antialiased; }
   body { @apply bg-page text-ink font-sans; }
   /* Kod shriftidagi ligaturalar o'chiriladi: == va != aynan yozilganidek ko'rinishi kerak */
   code, pre, textarea, .font-mono { font-variant-ligatures: none; }

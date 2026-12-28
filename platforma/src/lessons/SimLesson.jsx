@@ -26,7 +26,7 @@ export default function SimLesson({ lesson, done, best, onComplete }) {
     return () => window.removeEventListener('message', onMsg);
   }, [lesson.field, onComplete]);
 
-  const openFull = () => window.open(`${LINKS.simulator}?field=${encodeURIComponent(lesson.field)}${modeParam}`, '_blank');
+  const openFull = () => window.open(`${LINKS.simulator}?field=${encodeURIComponent(lesson.field)}${modeParam}&dars=1`, '_blank');
 
   return (
     <div>

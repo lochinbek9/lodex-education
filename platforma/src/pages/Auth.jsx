@@ -32,6 +32,11 @@ function Field({ label, error, ...props }) {
   );
 }
 
+function MoveGuest({ checked, onChange }) {
+  const { t } = useI18n();
+  return <label className="flex gap-2.5 text-sm text-ink-soft"><input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-brand-600" checked={checked} onChange={e => onChange(e.target.checked)} />{t('auth.moveGuest')}</label>;
+}
+
 // Kirishdan keyin faqat sayt ichidagi sahifaga qaytariladi: "//" va "\" bilan tashqi saytga yo'naltirish taqiqlanadi
 const safeNext = n => (n && /^\/(?![\/\\])/.test(n) && !/[\\\s]/.test(n) ? n : '/kabinet');
 
@@ -46,6 +51,9 @@ export function Login() {
   const [params] = useSearchParams();
   const next = safeNext(params.get('next'));
   const [form, setForm] = useState({ email: '', password: '' });
+  const [guest] = useState(hasGuestProgress);
+  // Umumiy kompyuterda bu boshqa bolaning natijasi bo'lishi mumkin: o'quvchi o'zi belgilaydi
+  const [moveGuest, setMoveGuest] = useState(false);
   const [err, setErr] = useState(null);
   const [busy, setBusy] = useState(false);
   if (user) return <Navigate to={next} replace />;
@@ -53,7 +61,7 @@ export function Login() {
   const submit = async e => {
     e.preventDefault();
     setBusy(true); setErr(null);
-    try { await login(form); nav(next, { replace: true }); }
+    try { await login({ ...form, moveGuest: guest && moveGuest }); nav(next, { replace: true }); }
     catch (ex) { setErr({ field: ex.field, message: errText(t, ex) }); }
     finally { setBusy(false); }
   };
@@ -66,6 +74,7 @@ export function Login() {
         <Field id="email" label={t('auth.email')} type="email" autoComplete="email" value={form.email} onChange={set('email')} error={err?.field === 'email' && err.message} required />
         <Field id="password" label={t('auth.password')} type="password" autoComplete="current-password" value={form.password} onChange={set('password')} error={err?.field === 'password' && err.message} required />
         {err && !err.field && <p className="text-sm text-red-600">{err.message}</p>}
+        {guest && <MoveGuest checked={moveGuest} onChange={setMoveGuest} />}
         <button className="btn-primary w-full" disabled={busy}>{busy ? <Spinner className="h-4 w-4" /> : t('auth.loginBtn')}</button>
         <p className="text-center text-xs leading-5 text-ink-mute">{t('auth.demoNote')}</p>
       </form>
@@ -112,7 +121,7 @@ export function Register() {
         <Field id="name" label={t('auth.name')} autoComplete="name" value={form.name} onChange={set('name')} error={fe('name')} required />
         <Field id="email" label={t('auth.email')} type="email" autoComplete="email" value={form.email} onChange={set('email')} error={fe('email')} required />
         <Field id="password" label={t('auth.passwordHint')} type="password" autoComplete="new-password" value={form.password} onChange={set('password')} error={fe('password')} required />
-        {guest && <label className="flex gap-2.5 text-sm text-ink-soft"><input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-brand-600" checked={moveGuest} onChange={e => setMoveGuest(e.target.checked)} />{t('auth.moveGuest')}</label>}
+        {guest && <MoveGuest checked={moveGuest} onChange={setMoveGuest} />}
         <button className="btn-primary w-full" disabled={busy}>{busy ? <Spinner className="h-4 w-4" /> : t('auth.regBtn')}</button>
         <p className="text-center text-xs leading-5 text-ink-mute">{t('auth.demoNote')}</p>
       </form>

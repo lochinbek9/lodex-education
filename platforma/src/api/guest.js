@@ -1,4 +1,5 @@
 import { read, write } from './client.js';
+import { mergeProgress } from './progress.js';
 
 // 15 yoshgacha bo'lganlar kurslari (kursda guest: true) hisobsiz o'qiladi: natija shu brauzerda umumiy «mehmon» nomiga yoziladi
 export const GUEST = 'mehmon';
@@ -9,16 +10,18 @@ export const saveGuestName = name => write('guest', { name: name.trim() });
 
 export const hasGuestProgress = () => Object.keys(read('progress', {})[GUEST] || {}).length > 0;
 
-// Ro'yxatdan o'tganda mehmon natijasi va qoralamalari yangi hisobga ko'chadi
+// Ro'yxatdan o'tganda yoki kirganda mehmon natijasi va qoralamalari hisobga ko'chadi. Hisobning o'z qoralamasi ustidan yozilmaydi
 export function moveGuestTo(userId) {
-  const { [GUEST]: mine, ...rest } = read('progress', {});
-  if (!mine) return;
-  write('progress', { ...rest, [userId]: mine });
+  if (!hasGuestProgress()) return;
+  mergeProgress(GUEST, userId);
   try {
     for (const key of Object.keys(localStorage)) {
-      const m = key.match(/^lodex:(code|loyiha):mehmon:(.*)$/s);
+      // robot-sim-… — simulyator dasturlari (simulyator/app.js)
+      const m = key.match(/^(lodex:code|lodex:loyiha|robot-sim-program-v4|robot-sim-python-v2):mehmon:(.*)$/s);
       if (!m) continue;
-      localStorage.setItem(`lodex:${m[1]}:${userId}:${m[2]}`, localStorage.getItem(key));
+      const own = `${m[1]}:${userId}:${m[2]}`;
+      if (localStorage.getItem(own) != null) continue;
+      localStorage.setItem(own, localStorage.getItem(key));
       localStorage.removeItem(key);
     }
     localStorage.removeItem('lodex:guest');

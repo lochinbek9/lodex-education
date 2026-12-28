@@ -13,11 +13,12 @@ export function useTitle(title) {
   }, [title, tagline]);
 }
 
-export function Logo({ className = '' }) {
+// compact: juda tor telefonda brendning ikkinchi so'zi yashiriladi, aks holda tugma ostida qoladi
+export function Logo({ className = '', compact = false }) {
   return (
     <Link to="/" className={`flex items-center gap-2 font-extrabold tracking-tight text-ink ${className}`}>
       <img src="/favicon.svg" alt="" className="h-8 w-8" />
-      <span className="whitespace-nowrap text-lg">{BRAND.name}<span className="font-semibold text-brand-600"> {BRAND.suffix}</span></span>
+      <span className="whitespace-nowrap text-lg">{BRAND.name}<span className={`font-semibold text-brand-600 ${compact ? 'max-[359px]:hidden' : ''}`}> {BRAND.suffix}</span></span>
     </Link>
   );
 }

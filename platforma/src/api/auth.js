@@ -33,7 +33,7 @@ export async function register({ name, email, password, role, moveGuest }) {
   return publicUser(user);
 }
 
-export async function login({ email, password }) {
+export async function login({ email, password, moveGuest }) {
   await delay();
   email = (email || '').trim().toLowerCase();
   const user = read('users', {})[email];
@@ -43,6 +43,7 @@ export async function login({ email, password }) {
     throw new ApiError('badCredentials', 'password');
   }
   write('session', { userId: user.id, email });
+  if (moveGuest) moveGuestTo(user.id);
   return publicUser(user);
 }
 

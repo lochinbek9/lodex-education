@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { BRAND, LINKS } from '../config.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { TRACKS } from '../data/tracks.js';
@@ -88,7 +88,7 @@ function Header() {
   return (
     <header className="no-print sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur">
       <div className="container-lx flex h-16 items-center gap-2 sm:gap-4">
-        <Logo />
+        <Logo compact />
         <nav className="ml-2 hidden items-center gap-1 min-[1152px]:flex">{links}</nav>
         <div className="ml-auto flex items-center gap-2">
           <ThemeSwitch className="hidden min-[440px]:block" />
@@ -168,11 +168,13 @@ export default function Layout() {
   const { pathname, hash } = useLocation();
   // Hash bo'lsa, kerakli joyga sahifaning o'zi olib boradi
   // Birinchi ochilishda sahifa joyidan qo'zg'almaydi: matn HTML'da tayyor, o'quvchi uni o'qiy boshlagan bo'lishi mumkin
+  // «Orqaga» bosilganda ham: brauzer o'quvchini turgan joyiga o'zi qaytaradi
+  const type = useNavigationType();
   const first = useRef(pathname + hash);
   useEffect(() => {
     if (first.current === pathname + hash) return;
     first.current = null;
-    if (!hash) window.scrollTo(0, 0);
+    if (!hash && type !== 'POP') window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname, hash]);
   return (
     <div className="flex min-h-screen flex-col">

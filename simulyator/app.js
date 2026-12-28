@@ -4,7 +4,6 @@ import { FIELDS } from './fields.js';
 import { createPythonRunner } from './pyrunner.js';
 
 const $ = id => document.getElementById(id);
-const PROGRAM_KEY = id => `robot-sim-program-v3:${id}`;   // v3: sensor bloklarida port bor
 const FIELD_KEY = 'robot-sim-field';
 const PORTS_KEY = 'robot-sim-ports';
 const SENSOR_NAME = { touch: 'tegish sensori', color: 'rang sensori', gyro: 'giroskop', distance: 'masofa sensori' };
@@ -18,13 +17,29 @@ const store = {
 const params = new URLSearchParams(location.search);
 const EMBED = params.get('embed') === '1';
 const fieldFromUrl = FIELDS.find(f => f.id === params.get('field'));
+// Dars: platforma ichida (embed) yoki darsdan alohida oynada ochilgan (?dars=1). Maydon almashtirilmaydi, namuna berilmaydi
+const LESSON = EMBED || params.get('dars') === '1';
 if (EMBED) document.body.classList.add('embed');
+if (LESSON) document.body.classList.add('dars');
 let field = fieldFromUrl || FIELDS.find(f => f.id === store.get(FIELD_KEY)) || FIELDS.find(f => f.id === 'oval');
+
+// ---------- Saqlash ----------
+// Dastur har bir hisob uchun alohida, darsniki esa erkin rejimnikidan alohida saqlanadi: birovning ishi yoki namuna darsga o'tib qolmaydi.
+// Hisob — platformaning shu brauzerdagi sessiyasi, kirilmagan bo'lsa «mehmon» (platforma/src/api/guest.js shu kalitlarni hisobga ko'chiradi)
+const json = k => { try { return JSON.parse(store.get(k) || 'null'); } catch (e) { return null; } };
+const OWNER = json('lodex:session')?.userId || 'mehmon';
+const SCOPE = LESSON ? `${OWNER}:dars` : OWNER;
+const PROGRAM_KEY = id => `robot-sim-program-v4:${SCOPE}:${id}`;
+const PY_KEY = id => `robot-sim-python-v2:${SCOPE}:${id}`;
+// Eski kalitlar egasiz edi: egasi aniq, ya'ni brauzerda boshqa hisob bo'lmasagina olinadi
+const OLD_OK = Object.keys(json('lodex:users') || {}).length === (OWNER === 'mehmon' ? 0 : 1);
+const oldProgram = id => (OLD_OK ? json(`robot-sim-program-v3:${id}`) : null);
+const oldPython = id => (OLD_OK ? store.get(`robot-sim-python-v1:${id}`) : null);
 
 // Dars ichida namuna dastur (ko'pincha topshiriq yechimi) berilmaydi: dastur bo'sh boshlanadi
 const STARTER_BLOCKS = { blocks: { languageVersion: 0, blocks: [{ type: 'robot_start', x: 30, y: 30 }] } };
 const STARTER_PY = "# Topshiriqni bajaradigan dasturni shu yerga yozing.\nfrom robot import *\n\nrobot = Robot(left=Port.B, right=Port.C)\n";
-const startProgram = f => (EMBED && f.task ? STARTER_BLOCKS : f.example);
+const startProgram = f => (LESSON && f.task ? STARTER_BLOCKS : f.example);
 
 // ---------- Blockly ----------
 const DARK = Blockly.Theme.defineTheme('tungi', {
@@ -63,8 +78,7 @@ function loadState(state) {
 }
 
 function loadProgramFor(f) {
-  let state = null;
-  try { state = JSON.parse(store.get(PROGRAM_KEY(f.id)) || 'null'); } catch (e) { /* buzilgan */ }
+  const state = json(PROGRAM_KEY(f.id)) || ownOld(oldProgram(f.id), f, s => pythonOf(s) === pythonOf(f.example));
   try { loadState(state || startProgram(f)); } catch (e) { loadState(startProgram(f)); }
 }
 
@@ -92,7 +106,6 @@ workspace.addChangeListener(e => {
 });
 
 // ---------- Python muharriri ----------
-const PY_KEY = id => `robot-sim-python-v1:${id}`;
 let pyRunner = null;           // Pyodide bajaruvchisi, simulyator yuklangach yaratiladi
 let editorMode = 'blocks';
 const cm = CodeMirror($('pyeditCm'), {
@@ -105,14 +118,20 @@ let markedLine = null, errLine = null;
 // Bloklardan olingan kod muharrirda tahrirlanadi: sarlavha izohini almashtiramiz
 const editableHeader = code => code.replace(/^# Bu kod bloklardan avtomatik yaratilgan \(faqat o'qish uchun\)\./,
   "# Namuna kod: o'zgartiring va ▶ Ishga tushirish (yoki Ctrl+Enter) ni bosing.");
-function pythonFromExample(f) {
+function pythonOf(state, port = '2') {
   const ws = new Blockly.Workspace();
-  try { Blockly.serialization.workspaces.load(f.example, ws); return editableHeader(window.robotToPython(ws, { gyroPort: gyroPort() })); }
+  try { Blockly.serialization.workspaces.load(state, ws); return window.robotToPython(ws, { gyroPort: port }); }
   finally { ws.dispose(); }
+}
+const pythonFromExample = f => editableHeader(pythonOf(f.example, gyroPort()));
+// Eski saqlangan dastur namunaning o'zi bo'lsa, darsga olinmaydi: u topshiriqning yechimi
+function ownOld(old, f, isExample) {
+  if (!old || !LESSON || !f.task) return old;
+  try { return isExample(old) ? null : old; } catch (e) { return null; }
 }
 function loadPyFor(f) {
   pyLoading = true;
-  cm.setValue(store.get(PY_KEY(f.id)) ?? (EMBED && f.task ? STARTER_PY : pythonFromExample(f)));
+  cm.setValue(store.get(PY_KEY(f.id)) ?? ownOld(oldPython(f.id), f, s => s === pythonFromExample(f)) ?? (LESSON && f.task ? STARTER_PY : pythonFromExample(f)));
   cm.clearHistory();
   pyLoading = false;
   clearPyMarks();
