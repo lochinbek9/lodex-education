@@ -31,6 +31,7 @@
 
 /* Dars matni (markdown) */
 .prose-lx { @apply text-[15.5px] leading-7 text-ink-soft; }
+.prose-lx.ai-chat { @apply text-sm leading-6; }
 .prose-lx > * + * { @apply mt-4; }
 .prose-lx h2 { @apply mt-8 text-xl font-bold text-ink; }
 .prose-lx h3 { @apply mt-6 text-lg font-semibold text-ink; }

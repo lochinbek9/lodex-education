@@ -4,6 +4,9 @@
   "installCommand": "npm --prefix platforma ci",
   "buildCommand": "npm --prefix platforma run build",
   "outputDirectory": "platforma/dist",
+  "functions": {
+    "api/ai.mjs": { "maxDuration": 60, "includeFiles": "platforma/src/data/pydocs/lessons/*.md" }
+  },
   "redirects": [
     { "source": "/simulyator", "destination": "/simulyator/", "permanent": false },
     { "source": "/qollanma", "destination": "/qollanma/", "permanent": false }

@@ -42,3 +42,6 @@ export function parseTopic(raw) {
     })),
   };
 }
+
+// Darsning "## " sarlavhalari (kod ichidagi # izohlarsiz): AI ustozga qaysi joyi tushunarsizligi shu orqali aytiladi
+export const headings = text => [...text.split(/^--- task$/m)[0].replace(/^```[\s\S]*?^```$/gm, '').matchAll(/^## (.+)$/gm)].map(m => m[1].trim());

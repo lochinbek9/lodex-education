@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -46,7 +46,32 @@ function siblingApps() {
   };
 }
 
+// Kompyuterda /api/ai ni Vercel funksiyasi o'rniga dev-server bajaradi. Kalit .env.local dan olinadi.
+function aiApi() {
+  return {
+    name: 'ai-api',
+    configureServer(server) {
+      const env = loadEnv(server.config.mode, here, ['GOOGLE_GEMINI_KEY', 'ANTHROPIC_API_KEY', 'NEURONAI_', 'AI_']);
+      for (const [k, v] of Object.entries(env)) process.env[k] ??= v;
+      server.middlewares.use('/api/ai', async (req, res) => {
+        try {
+          const { default: handler } = await server.ssrLoadModule('/server/ai.js');
+          const body = req.method === 'GET' ? undefined : Buffer.concat(await req.toArray());
+          const out = await handler(new Request(`http://${req.headers.host}/api/ai`, { method: req.method, headers: req.headers, body }));
+          res.writeHead(out.status, Object.fromEntries(out.headers));
+          for await (const chunk of out.body) res.write(chunk);
+          res.end();
+        } catch (e) {
+          if (!res.headersSent) res.writeHead(500);
+          res.end();
+          if (!res.destroyed) server.config.logger.error(`/api/ai: ${e.stack}`);
+        }
+      });
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), lessonMeta(), siblingApps(), seo(here)],
+  plugins: [react(), lessonMeta(), siblingApps(), aiApi(), seo(here)],
   server: { port: 5173 },
 });

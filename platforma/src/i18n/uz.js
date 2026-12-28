@@ -275,6 +275,15 @@ export default {
       newPage: 'yangi sahifadan boshlanishi kerak', newPageOff: 'oldidagi sahifa uzilishi ortiqcha', merge: 'kataklarni birlashtirish kerak', mergeOff: 'jadvaldagi birlashtirilgan kataklar namunadagidek emas', picture: 'rasmlar soni', picAlign: 'rasmning tekislanishi', caption: 'rasm va jadval nomlari soni', picWidth: 'rasm eni (sm)', alt: "rasmning matnli ta'rifi", fill: "katakning bo'yalishi", borders: 'jadval chiziqlari', repeatHead: 'sarlavha qatorini takrorlash', colWidth: 'ustun eni (sm)', link: 'havola',
       margin: { top: 'yuqori hoshiya (sm)', bottom: 'pastki hoshiya (sm)', left: 'chap hoshiya (sm)', right: "o'ng hoshiya (sm)" },
     },
+    ai: {
+      title: "AI ustozdan so'rash", intro: "Word bo'yicha istalgan savolni yozing. Ustoz javob beradi, varaqda bajarib ko'rsatadi, keyin siz takrorlaysiz va u tekshiradi.", placeholder: "Masalan: qatorlar orasini qanday ochaman?", send: 'Yuborish', refused: "AI bu savolga javob bermadi. Savolni Word haqida boshqacharoq yozib ko'ring.",
+      consent: {
+        neuron: "Javobni NeuronAI xizmatidagi sun'iy intellekt (Gemma modeli) yozadi, u 18 yoshdan kattalar uchun. Savolingiz va mashq oynasidagi hujjat matni NeuronAI serveriga yuboriladi va u yerda saqlanib qolishi mumkin. Haqiqiy ism, telefon, pasport kabi shaxsiy ma'lumot yozmang.",
+        google: "Javobni Google Gemini sun'iy intellekti yozadi, u 18 yoshdan kattalar uchun. Savolingiz va mashq oynasidagi hujjat matni Google serveriga yuboriladi. Google ulardan mahsulotlarini yaxshilashda foydalanishi, ularni xodimlari o'qishi mumkin. Haqiqiy ism, telefon, pasport kabi shaxsiy ma'lumot yozmang.",
+        anthropic: "Javobni Claude sun'iy intellekti yozadi. Savolingiz va mashq oynasidagi hujjat matni Anthropic serveriga yuboriladi va u yerda 30 kungacha saqlanishi mumkin. Haqiqiy ism, telefon, pasport kabi shaxsiy ma'lumot yozmang.",
+      },
+      note: { neuron: "Siz sun'iy intellekt bilan yozishyapsiz, u xato qilishi mumkin. Savol va hujjat NeuronAI serveriga yuboriladi.", google: "Siz sun'iy intellekt bilan yozishyapsiz, u xato qilishi mumkin. Savol va hujjat Google serveriga yuboriladi.", anthropic: "Siz sun'iy intellekt bilan yozishyapsiz, u xato qilishi mumkin. Savol va hujjat Anthropic serveriga yuboriladi." },
+    },
   },
   sim: {
     guess: 'Avval taxmin qiling', guessRight: "To'g'ri.", guessWrong: 'Unday emas.', extra: "Endi o'zgartirib ko'ring.", real: "Haqiqiy robotingiz bo'lsa.",
@@ -330,6 +339,31 @@ export default {
     },
     moreTitle: 'Yana mashq qilish', moreCourse: 'Python: noldan murakkabgacha kursi', moreCourseText: 'testlar, uchta yakuniy loyiha va sertifikat.',
     credit: "Asoslar va Yuqori daraja mavzulari tartibi ochiq manbali saytdan olingan, matn va mashqlar o'zbek tilida qaytadan yozilgan. Manba:",
+  },
+  ai: {
+    title: 'AI yordamchi', error: 'Xatoni tushuntir', explain: 'Kodni tushuntir', hint: "Yo'l ko'rsat", close: 'Yopish',
+    consent: {
+      neuron: "Javobni NeuronAI xizmatidagi sun'iy intellekt (Gemma modeli) yozadi, bu yordamchi 18 yoshdan kattalar uchun. Savolingiz, shu oynadagi kod va uning natijasi NeuronAI serveriga yuboriladi va u yerda saqlanib qolishi mumkin. Parol, token, shaxsiy yoki maxfiy ma'lumot yozmang.",
+      google: "Javobni Google Gemini sun'iy intellekti yozadi, bu yordamchi 18 yoshdan kattalar uchun. Tugmani bosganingizda shu oynadagi kod va uning natijasi Google serveriga yuboriladi. Google ulardan o'z mahsulotlarini yaxshilashda foydalanishi, ularni xodimlari o'qishi mumkin. Kodga parol, token, shaxsiy yoki maxfiy ma'lumot yozmang.",
+      anthropic: "Javobni Claude sun'iy intellekti yozadi. Tugmani bosganingizda shu oynadagi kod va uning natijasi Anthropic serveriga yuboriladi va u yerda 30 kungacha saqlanishi mumkin. Kodga parol, token yoki shaxsiy ma'lumot yozmang.",
+    },
+    agree: 'Tushundim, yuborish', wait: 'Javob tayyorlanmoqda...',
+    note: {
+      neuron: "Siz sun'iy intellekt bilan ishlayapsiz, u xato qilishi mumkin: javobni kodni ishga tushirib tekshiring. Yozganlaringiz NeuronAI serveriga yuboriladi.",
+      google: "AI xato qilishi mumkin: javobni kodni ishga tushirib tekshiring. Kod Google serveriga yuboriladi.",
+      anthropic: "AI xato qilishi mumkin: javobni kodni ishga tushirib tekshiring. Kod Anthropic serveriga yuboriladi.",
+    },
+    end: {
+      loop: "AI javobda chalkashib ketdi, shuning uchun uni ko'rsatmadik. Savolni boshqacharoq yozib, qayta so'rang.",
+      cut: "Javob uzunlik chegarasida uzildi.", refused: "AI bu kod bo'yicha javob bermadi. Dars matni va maslahatlardan foydalaning.",
+      limit: "Bugungi savollar limiti tugadi. Ertaga yana so'rashingiz mumkin.", budget: "AI yordamchining umumiy limiti tugadi. Keyinroq urinib ko'ring.",
+      busy: "AI xizmati hozir band. Bir daqiqadan keyin qayta urinib ko'ring.", down: "Javob to'liq kelmadi. Internetni tekshirib, qayta urinib ko'ring.",
+      off: "AI yordamchi hozircha o'chirilgan.", bad: "So'rov qabul qilinmadi. Sahifani yangilab, qayta urinib ko'ring.", long: "Kod juda uzun. 6000 belgidan qisqaroq qismini qoldirib so'rang.",
+    },
+    tutor: {
+      open: 'AI ustoz', title: "AI ustozdan so'rash", intro: "Mavzuning qaysi joyi tushunarsiz? Tanlang, ustoz uni soddaroq va boshqa misol bilan tushuntiradi.", whole: 'Butun mavzuning asosiy fikri',
+      placeholder: 'Yoki savolingizni yozing', send: 'Yuborish', close: 'AI ustozni yopish', unclear: 'Tushunmadim: {s}', again: "Boshqa joyini so'rash", refused: "AI bu savolga javob bermadi. Savolni boshqacharoq yozib ko'ring.",
+    },
   },
   auth: {
     loginTitle: 'Hisobingizga kiring', loginSub: "O'qishni to'xtagan joyingizdan davom ettiring.",
@@ -401,6 +435,7 @@ export default {
     privacy: [
       "Ismingiz, emailingiz, test javoblaringiz va dars natijalaringiz faqat o'z brauzeringizda saqlanadi, bizga yuborilmaydi.",
       "Qaysi sahifalar ko'proq ochilishini bilish uchun Vercel Web Analytics xizmatidan foydalanamiz. U cookie ishlatmaydi. Xizmatga ochilgan sahifa manzili, qaysi saytdan kelingani, taxminiy joylashuv (davlat, shahar), qurilma va brauzer turi boradi. Ochilgan sahifalar kim ekaningiz bilan bog'lanmaydi.",
+      "AI ustozdan so'rasangiz, savolingiz va mashq oynasidagi kod yoki hujjat sun'iy intellekt xizmatiga yuboriladi. Birinchi savoldan oldin qaysi xizmatga borishini ko'rsatib, roziligingizni so'raymiz. Kunlik limitni hisoblash uchun IP manzil va brauzerning tasodifiy raqami xeshlangan holda 2 kungacha saqlanadi.",
       "Sanalishni istamasangiz, brauzer sozlamalarida «Kuzatilmasin» (Do Not Track) yoki Global Privacy Control belgisini yoqing: unda statistika umuman yuklanmaydi.",
     ],
     ctaCourses: "Kurslarni ko'rish", ctaSim: 'Simulyator',

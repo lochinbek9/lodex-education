@@ -13,13 +13,16 @@ import { cellsBetween, findText, place, placed, pocket, take } from './word/comm
 import { NAMES } from './word/ribbon.js';
 import { extensions, INPUT_RULES } from './word/schema.js';
 import WordEditor from './word/WordEditor.jsx';
+import { askAi } from '../api/ai.js';
+import AskTutor, { agreed, Consent, useProvider } from './word/AskTutor.jsx';
 import { saveFile } from './word/fayl.js';
 import { play } from './word/player.js';
 import { hush, speak, voiced, VOICES } from './word/ovoz.js';
 import { BigHow, TouchGuide, useDevice } from './word/Touchpad.jsx';
-import { aims, left, plan } from './word/tasks.js';
+import { aims, attempt, describe, diff, goalLeft, left, plan } from './word/tasks.js';
 import SelfCheck from './word/SelfCheck.jsx';
 import Exam from './word/Exam.jsx';
+import { Spinner } from '../components/ui.jsx';
 
 const LANG_KEY = 'lodex:word:til';   // o'quvchining Word'i qaysi tilda
 const read = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
@@ -93,6 +96,7 @@ function Practice({ device, onDevice, lesson, part, w, draft, onDraft, onReset, 
   const { t, lang } = useI18n();
   const data = lesson[part];
   const steps = data.steps;
+  const provider = useProvider();
   const [step, setStep] = useState(draft?.step ?? 0);
   const [items, setItems] = useState([]);       // mustaqil qism: har band bajarilganmi
   const [remind, setRemind] = useState(null);   // mustaqil qismda ustoz ko'rsatgan band
@@ -102,15 +106,20 @@ function Practice({ device, onDevice, lesson, part, w, draft, onDraft, onReset, 
   const [auto, setAuto] = useState(() => read(AUTO) !== false);
   const [demo, setDemo] = useState(null);       // { said: [], own } — ustoz hozir bajaryapti
   const [shown, setShown] = useState(false);    // shu qadam ko'rsatib bo'lindi
-  const [verdict, setVerdict] = useState(null); // tekshiruv xulosasi: { ok, lines }
+  const [verdict, setVerdict] = useState(null); // tekshiruv xulosasi: { ok, lines, ai, end }
+  const [trial, setTrial] = useState(null);     // AI ko'rsatganini takrorlash: { start, want }
+  const [log, setLog] = useState([]);
+  const [consent, setConsent] = useState(false);
   const acts = useRef({ ...NO_ACTS });   // fayl saqlandi, chop etish yuborildi
   const box = useRef(null);
   const stop = useRef(null);
+  const net = useRef(null);
+  const home = useRef(null);                    // sinov paytida dars hujjatining holati
   const known = useRef(new Set());              // katta rasmda ko'rsatib bo'lingan qo'l harakatlari
   const [how, setHow] = useState(null);         // o'quvchi o'zi ochgan katta rasm
   const live = useRef({});
   const turn = useRef(0);                       // nechanchi gap aytilyapti
-  live.current = { step, onDraft, onPartDone, passed, off: !!demo };
+  live.current = { step, onDraft, onPartDone, passed, off: !!demo || !!trial };
   const busy = useRef(false);
   const [voice, setVoice] = useState(() => { const v = read(VOICE); return v === false ? false : VOICES.includes(v) ? v : VOICES[0]; });
   const loud = (steps || [data]).every(x => voiced(plain(named(x.say, w))));
@@ -179,11 +188,11 @@ function Practice({ device, onDevice, lesson, part, w, draft, onDraft, onReset, 
     look();
     return () => { editor.off('transaction', onChange); clearTimeout(timer); };
   }, [editor, look]);
-  useEffect(() => () => { turn.current = -1; hush(); stop.current?.abort(new Error('yopildi')); }, []);
+  useEffect(() => () => { turn.current = -1; hush(); stop.current?.abort(new Error('yopildi')); net.current?.abort(); }, []);
 
   const over = steps && step >= steps.length;
   const now = useMemo(() => phase(steps ? steps[step] : remind != null ? data.items[remind] : null, second), [steps, step, remind, second, data]);
-  const joy = steps && !over && !passed && !demo ? now : null;
+  const joy = steps && !over && !passed && !demo && !trial ? now : null;
   useEffect(() => { if (editor && !editor.isDestroyed) { editor.view.dispatch(editor.state.tr.setMeta(joyKey, { step: joy })); look(); } }, [editor, joy]);
 
   // Ustoz namunani bajaradi, keyin hujjat (bekor qilish tarixi bilan birga) avvalgi holiga qaytadi
@@ -240,11 +249,51 @@ function Practice({ device, onDevice, lesson, part, w, draft, onDraft, onReset, 
     else if (steps[i]) tellWithHow(steps[i].say, steps[i]);
   };
 
+  const askServer = (q, onAnswer) => {
+    net.current?.abort();
+    const ctl = new AbortController();
+    net.current = ctl;
+    const { from, to } = editor.state.selection;
+    return askAi({ kind: 'word', lesson: lesson.id, part, step: steps ? (over ? null : step) : remind, w, lang, page: describe(editor.getJSON(), editor.state.doc.textBetween(from, to, ' ')), ...q, signal: ctl.signal, onAnswer })
+      .then(end => (ctl.signal.aborted ? null : end));
+  };
+  const explain = async lines => {
+    setVerdict(v => v && { ...v, end: null, wait: true });
+    const end = await askServer({ mode: 'review', left: lines.map(x => x.slice(0, 400)) }, a => setVerdict(v => v && { ...v, ai: a.say }));
+    if (end) setVerdict(v => v && { ...v, wait: false, end });
+  };
   const verify = () => {
     const doc = editor.getJSON();
-    const open = steps ? [now] : data.items.filter((_, i) => !items[i]);
-    const lines = open.slice(0, 4).flatMap(x => { const l = tell(left(doc, x), t, w).slice(0, 4); return l.length ? l : [plain(named(x.say, w))]; });
-    setVerdict({ ok: !lines.length, lines: [...new Set(lines)].slice(0, 8) });
+    let lines;
+    if (trial) lines = tell(goalLeft(trial.start, trial.want, doc), t, w);
+    else {
+      const open = steps ? [now] : data.items.filter((_, i) => !items[i]);
+      lines = open.slice(0, 4).flatMap(x => { const l = tell(left(doc, x), t, w).slice(0, 4); return l.length ? l : [plain(named(x.say, w))]; });
+      lines = [...new Set(lines)].slice(0, 8);
+    }
+    setVerdict({ ok: !lines.length, lines });
+    if (lines.length && provider && !trial) { if (agreed(provider)) explain(lines); else setConsent(true); }
+  };
+
+  const teach = async list => {
+    const start = editor.getJSON(), r = list.length && attempt(start, list);
+    if (!r) return;
+    if (await show(start, list, true) && diff(start, r.doc).length) { home.current = editor.state; busy.current = true; setTrial({ start, want: r.doc }); setVerdict(null); }
+  };
+  const back = () => { editor.view.updateState(home.current); home.current = null; busy.current = false; setTrial(null); setVerdict(null); editor.view.dispatch(editor.state.tr.setMeta('addToHistory', false)); };
+  const ask = async question => {
+    const history = log.filter(m => m.a).slice(-3).map(m => ({ q: m.q, a: m.a.say }));
+    const at = log.length;
+    const set = patch => setLog(l => l.map((m, i) => (i === at ? { ...m, ...patch } : m)));
+    setLog(l => [...l, { q: question }]);
+    let got = null;
+    const end = await askServer({ mode: 'ask', question, history }, a => { got = a; });
+    if (!end) { set({ end: 'down' }); return; }
+    // Reja avval ko'rinmas nusxada sinaladi: hujjatda yo'q matn yoki yaramas amal ko'rsatilmaydi
+    let list = got?.beats || [];
+    while (list.length && !attempt(editor.getJSON(), list)) list = list.slice(0, -1);
+    set({ a: got, end, list });
+    if (list.length && !busy.current) await teach(list);
   };
 
   const onSave = async (raw, kind) => {
@@ -264,7 +313,7 @@ function Practice({ device, onDevice, lesson, part, w, draft, onDraft, onReset, 
   const pick = now?.solve?.map(x => (Array.isArray(x) ? x : x.run)).find(x => x?.[0] === now.target)?.[1];
   const aim = pick?.id ?? pick;
   const first = now && firstOf(now);
-  const hint = demo || passed ? null : now && (!steps || ready) && !(remind != null && items[remind]) ? now.target : null;
+  const hint = demo || trial || passed ? null : now && (!steps || ready) && !(remind != null && items[remind]) ? now.target : null;
 
   return (
     <div className="mt-4 grid gap-4 lg:grid-cols-[19rem_minmax(0,1fr)]" ref={box}>
@@ -273,7 +322,7 @@ function Practice({ device, onDevice, lesson, part, w, draft, onDraft, onReset, 
           <div className="mb-3 flex items-center gap-2 text-xs">
             <button className="btn-ghost shrink-0 whitespace-nowrap px-1.5 py-1 text-xs" aria-pressed={!!voice} onClick={() => choose(voice ? false : VOICES[0])}><Icon name={voice ? 'sound' : 'mute'} className="h-4 w-4 shrink-0" />{t(voice ? 'word.voiceOn' : 'word.voiceOff')}</button>
             {voice && VOICES.length > 1 && <select className="w-select" aria-label={t('word.voice')} value={voice} onChange={e => choose(e.target.value)}>{VOICES.map(v => <option key={v} value={v}>{v[0].toUpperCase() + v.slice(1)}</option>)}</select>}
-            {voice && !demo && !over && <button className="btn-ghost shrink-0 whitespace-nowrap px-1.5 py-1 text-xs" onClick={() => tellWithHow(!steps ? data.say : passed ? now.why : now.say, steps && !passed ? now : null)}><Icon name="play" className="h-4 w-4" />{t('word.listen')}</button>}
+            {voice && !demo && !trial && !over && <button className="btn-ghost shrink-0 whitespace-nowrap px-1.5 py-1 text-xs" onClick={() => tellWithHow(!steps ? data.say : passed ? now.why : now.say, steps && !passed ? now : null)}><Icon name="play" className="h-4 w-4" />{t('word.listen')}</button>}
           </div>
         )}
         {demo ? (
@@ -282,6 +331,13 @@ function Practice({ device, onDevice, lesson, part, w, draft, onDraft, onReset, 
             {!demo.own && <p className="mt-1 text-xs text-ink-mute">{t('word.sample')}</p>}
 <p className="sr-only">{demo.said.at(-1)}</p>
             <button className="btn-secondary mt-4 w-full py-2" onClick={() => stop.current?.abort(new Error('to\'xtatildi'))}>{t('word.stop')}</button>
+          </div>
+        ) : trial ? (
+          <div aria-live="polite">
+            <div className="text-sm font-semibold text-brand-700">{t('word.trial')}</div>
+            <p className="mt-2 text-sm leading-6">{t('word.trialText')}</p>
+            <button className="btn-primary mt-3 w-full py-2" onClick={verify}>{t('word.check')}</button>
+            <button className="btn-secondary mt-2 w-full py-2" onClick={back}>{t('word.back')}</button>
           </div>
         ) : steps ? (
           <>
@@ -331,9 +387,15 @@ function Practice({ device, onDevice, lesson, part, w, draft, onDraft, onReset, 
         {verdict && !demo && (
           <div className={`mt-3 rounded-lg px-3 py-2 text-sm leading-6 ${verdict.ok ? 'bg-emerald-50 text-emerald-900' : 'bg-amber-50 text-amber-900'}`} role="status">
             {verdict.ok ? t('word.trialOk') : <><b>{t('word.left')}</b><ul className="mt-1 list-disc pl-4">{verdict.lines.map(x => <li key={x}>{x}</li>)}</ul></>}
+            {verdict.wait && !verdict.ai && <p className="mt-2 flex items-center gap-2"><Spinner className="h-4 w-4" />{t('ai.wait')}</p>}
+            {verdict.ai && <p className="mt-2 border-t border-amber-200 pt-2 text-ink"><Icon name="sparkle" className="mr-1 inline h-4 w-4 text-brand-600" />{verdict.ai}</p>}
+            {verdict.end && verdict.end !== 'ok' && <p className="mt-2 text-xs">{t(verdict.end === 'refused' ? 'word.ai.refused' : `ai.end.${verdict.end}`)}</p>}
           </div>
         )}
-        {!demo && <button className="btn-ghost mt-3 w-full py-1.5" onClick={onReset}><Icon name="refresh" className="h-4 w-4" />{t('word.reset')}</button>}
+        {verdict && consent && provider && <Consent provider={provider} t={t} onYes={() => { setConsent(false); explain(verdict.lines); }} onNo={() => setConsent(false)} />}
+
+        {!demo && <AskTutor provider={provider} t={t} log={log} disabled={!!demo || !!trial} onAsk={ask} onReplay={i => teach(log[i].list)} />}
+        {!demo && !trial && <button className="btn-ghost mt-3 w-full py-1.5" onClick={onReset}><Icon name="refresh" className="h-4 w-4" />{t('word.reset')}</button>}
       </div>
       <div className="relative min-w-0">
       <WordEditor editor={editor} w={w} t={t} busy={!!demo} onStop={() => stop.current?.abort(new Error('to\'xtatildi'))} hint={hint} field={hint ? now?.field : null} fileName={part === 'solo' ? t('word.fileSolo') : t('word.file')} onSave={onSave} onPrint={onPrint} onPdf={onPdf} onMerge={onMerge} aim={aim} />

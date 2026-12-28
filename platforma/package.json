@@ -13,9 +13,11 @@
     "test:word": "node scripts/check-word.mjs",
     "book": "node scripts/build-book.mjs",
     "test:arduino": "node scripts/check-arduino.mjs",
-    "test:robot": "node scripts/check-robot.mjs"
+    "test:robot": "node scripts/check-robot.mjs",
+    "test:ai": "node scripts/check-ai.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@tiptap/core": "^3.35.3",
     "@tiptap/extension-highlight": "^3.35.3",
     "@tiptap/extension-table": "^3.35.3",

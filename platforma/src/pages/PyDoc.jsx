@@ -8,6 +8,8 @@ import { QUIZ_PASS, doneTopics, markExercise, passedExercises, quizBest } from '
 import { read, remove, write } from '../api/client.js';
 import { useI18n } from '../i18n/index.jsx';
 import { useText } from '../text.js';
+import PyTutor from '../lessons/python/PyTutor.jsx';
+import AiHelp from '../lessons/python/AiHelp.jsx';
 import PyEditor from '../lessons/python/PyEditor.jsx';
 import RunResult from '../lessons/python/RunResult.jsx';
 import { highlightPython } from '../lessons/python/highlight.js';
@@ -69,7 +71,7 @@ function useRunner(id, active, setActive) {
     setActive(id); setStatus('loading'); setRes(null);
     const r = await runPython({ src, checks, stdin, onStart: () => alive.current && setStatus('running') });
     if (!alive.current) return null;
-    setActive(null); setStatus('idle'); setRes({ ...r, check: !!checks });
+    setActive(null); setStatus('idle'); setRes({ ...r, check: !!checks, src });
     return r;
   };
   return { status, res, setRes, run, mine: status !== 'idle', blocked: !!active };
@@ -80,7 +82,7 @@ function Busy({ status }) {
   return <p className="flex items-center gap-2 text-sm text-ink-mute"><Spinner className="h-4 w-4" />{t(status === 'loading' ? 'code.loading' : 'code.running')}</p>;
 }
 
-function Example({ part, id, active, setActive }) {
+function Example({ part, slug, id, active, setActive }) {
   const { t } = useI18n();
   const [code, setCode] = useState(part.code);
   const r = useRunner(id, active, setActive);
@@ -97,6 +99,7 @@ function Example({ part, id, active, setActive }) {
         </div>
       </div>
       <div aria-live="polite">{(r.mine || r.res) && <div className="mt-3">{r.mine ? <Busy status={r.status} /> : <RunResult res={r.res} />}</div>}</div>
+      <AiHelp className="mt-2" slug={slug} code={code} res={r.res} />
     </div>
   );
 }
@@ -132,6 +135,7 @@ function Exercise({ topic, slug, index, total, passed, active, setActive, onDone
         </div>
       </div>
       <div aria-live="polite">{(r.mine || r.res) && <div className="mt-4">{r.mine ? <Busy status={r.status} /> : <RunResult res={r.res} />}</div>}</div>
+      <AiHelp className="mt-2" slug={slug} exercise={index} code={code} res={r.res} />
 
       {topic.stdin != null && <div className="mt-4"><div className="label">{t('docs.stdin')}</div><pre className="overflow-auto rounded-xl bg-slate-100 p-4 font-mono text-[13.5px] leading-6 text-ink">{topic.stdin}</pre></div>}
       <div className="mt-4">
@@ -186,7 +190,7 @@ function Body({ topic, slug, onDone }) {
     <>
       {parts.map((p, i) => (p.type === 'md'
         ? <div key={i} className="prose-lx" dangerouslySetInnerHTML={{ __html: p.html }} />
-        : <Example key={i} id={i} part={p} active={active} setActive={setActive} />))}
+        : <Example key={i} id={i} part={p} slug={slug} active={active} setActive={setActive} />))}
       {topic.exercises.map((x, i) => (
         <Exercise key={i} topic={x} slug={slug} index={i} total={total} passed={passed.includes(i)} active={active} setActive={setActive} onDone={() => pass(i)} />
       ))}
@@ -230,6 +234,7 @@ export default function PyDoc() {
         <div className="mt-6">
           {failed && <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">{t('docs.loadError')} <button className="link" onClick={() => window.location.reload()}>{t('crash.reload')}</button></div>}
           {!topic && !failed && <Spinner />}
+          {topic && <PyTutor key={`ai-${slug}`} slug={slug} text={text} />}
           {topic && <Body key={slug} topic={topic} slug={slug} onDone={setDone} />}
         </div>
         {(!next || next.sectionId !== meta.sectionId) && (

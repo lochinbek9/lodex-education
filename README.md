@@ -16,6 +16,14 @@ AI kursi `platforma/src/data/ai/` da, Python kursi bilan bir xil formatda (`npm 
 
 Platforma dev rejimda va build'da simulyator hamda qo'llanmani o'z ichiga oladi: `http://localhost:5173/simulyator/` va `http://localhost:5173/qollanma/`.
 
+## AI ustoz
+
+"Python darslik"dagi "AI ustoz" oynasi, "Xatoni tushuntir", "Kodni tushuntir", "Yo'l ko'rsat" tugmalari va Word kursidagi "AI ustozdan so'rash" NeuronAI, Google Gemini yoki Claude API orqali ishlaydi (kalitlardan shu tartibda birinchisi). Brauzer `/api/ai` ga murojaat qiladi (`api/ai.mjs` -> `platforma/server/`), API kalit faqat serverda turadi. Kalit bo'lmasa, tugmalar ko'rinmaydi, qolgan sayt o'zgarishsiz ishlaydi.
+
+- Kompyuterda: `platforma/.env.local` ga `NEURONAI_API_KEY` (yoki `GOOGLE_GEMINI_KEY`, `ANTHROPIC_API_KEY`) ni yozing va dev-serverni qayta ishga tushiring.
+- Vercel'da: shu o'zgaruvchilardan biri va Marketplace'dan Upstash Redis (limitlar hisobi) kerak. Ikkalasi bo'lmaguncha ustoz o'chiq turadi. Sayt uchun alohida, sarf chegarasi qo'yilgan kalit oching.
+- Limitlar: `AI_DAILY_PER_USER` (20), `AI_DAILY_PER_IP` (100), `AI_DAILY_TOTAL` (300), `AI_MONTHLY_SOM` (NeuronAI uchun, 50000), `AI_MONTHLY_USD` (qolganlari uchun, 20). `AI_OFF=1` hammasini o'chiradi. Tekshiruv: `npm run test:ai` (soxta server bilan, pul sarflanmaydi).
+
 ## Deploy
 
 `platforma/` dan statik sayt yig'iladi:
@@ -24,6 +32,6 @@ Platforma dev rejimda va build'da simulyator hamda qo'llanmani o'z ichiga oladi:
 cd platforma && npm install && npm run build
 ```
 
-`platforma/dist/` papkasi istalgan statik hostingga joylanadi. Vercel uchun qo'shimcha sozlash kerak emas: repo ildizidagi `vercel.json` platformani o'rnatadi, build qiladi, `platforma/dist` ni beradi va SPA marshrutlarini sozlaydi (Vercel'da Root Directory bo'sh — repo ildizi — qoladi).
+`platforma/dist/` papkasi istalgan statik hostingga joylanadi. Bunda AI yordamchi ishlamaydi, u Vercel funksiyasini talab qiladi. Vercel uchun qo'shimcha sozlash kerak emas: repo ildizidagi `vercel.json` platformani o'rnatadi, build qiladi, `platforma/dist` ni beradi va SPA marshrutlarini sozlaydi (Vercel'da Root Directory bo'sh — repo ildizi — qoladi).
 
 Build oxirida `platforma/seo.js` har bir ochiq sahifa uchun sarlavha va tavsifli HTML, `robots.txt` va `sitemap.xml` yozadi. Domen o'zgarsa, `platforma/src/config.js` dagi `SITE_URL` ni hamda `simulyator/index.html` va `qollanma/index.html` dagi `og:image` manzilini yangilang.
