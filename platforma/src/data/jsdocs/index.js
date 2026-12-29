@@ -128,6 +128,46 @@ export const SECTIONS = [
       ['xato-klasslari', "O'z xato klasslaringiz", "Error ni kengaytirish va xatoni o'rash", 'custom-errors'],
     ],
   },
+  {
+    id: 'asinxron', title: 'Promise va async/await', about: "Javobi darhol kelmaydigan ishlar: tarmoq, taymer, fayl.",
+    topics: [
+      ['callback', 'Kirish: callback', "Asinxron ish, xatoni uzatish va ichma-ich callback muammosi", 'callbacks'],
+      ['promise', 'Promise', "Holatlar, resolve va reject, then, catch, finally", 'promise-basics'],
+      ['promise-zanjiri', 'Promise zanjiri', "then dan qaytgan qiymat keyingisiga qanday o'tadi", 'promise-chaining'],
+      ['promise-xatolari', 'Promise xatolari', "catch zanjirning qayerida turishi, ushlanmagan xato", 'promise-error-handling'],
+      ['promise-api', 'Promise API', "all, allSettled, race, any va qaysi biri qachon", 'promise-api'],
+      ['promisifikatsiya', 'Promisifikatsiya', "Callbackli funksiyani promise qaytaradigan qilish", 'promisify'],
+      ['mikrovazifalar', 'Mikrovazifalar', "Nega then darhol ishlamaydi va taymerdan oldin turadi", 'microtask-queue'],
+      ['async-await', 'async/await', "Asinxron kodni oddiy koddek yozish", 'async-await'],
+    ],
+  },
+  {
+    id: 'generatorlar', title: 'Generatorlar', about: "Qiymatlarni bittalab, kerak bo'lganda beradigan funksiyalar.",
+    topics: [
+      ['generator', 'Generatorlar', "function*, yield, tashqaridan qiymat yuborish", 'generators'],
+      ['asinxron-iterator', 'Asinxron iterator va generatorlar', "for await..of, sahifalab keladigan ma'lumot", 'async-iterators-generators'],
+    ],
+  },
+  {
+    id: 'modullar', title: 'Modullar', about: "Kodni fayllarga bo'lish va ular orasida almashish.",
+    topics: [
+      ['modul', 'Modullarga kirish', "import, export, o'z ko'rinish sohasi, bir marta bajarilish", 'modules-intro'],
+      ['export-import', 'Export va import', "Nomli va default eksport, qayta eksport", 'import-export'],
+      ['dinamik-import', 'Dinamik import', "Modulni faqat kerak bo'lganda yuklash", 'modules-dynamic-imports'],
+    ],
+  },
+  {
+    id: 'qoshimcha', title: "Qo'shimcha mavzular", about: "Kam uchraydigan, lekin kutubxonalar ichini tushunishga yordam beradigan imkoniyatlar.",
+    topics: [
+      ['proxy', 'Proxy va Reflect', "Obyekt ustidagi amallarni tutib, o'zgartirish", 'proxy'],
+      ['eval', 'eval', "Satrni kod sifatida bajarish va undan nega qochiladi", 'eval'],
+      ['karrying', 'Karrying', "f(a, b, c) ni f(a)(b)(c) ga aylantirish", 'currying-partials'],
+      ['havola-turi', 'Havola turi', "this qachon yo'qolishining ichki sababi", 'reference-type'],
+      ['bigint', 'BigInt', "Istalgan uzunlikdagi butun sonlar", 'bigint'],
+      ['unicode', 'Unicode va satrlar ichi', "Surrogat juftlik, normallashtirish, grafemalar", 'unicode'],
+      ['weakref', 'WeakRef va FinalizationRegistry', "Kuchsiz havola va tozalangandan keyingi xabar", 'weakref-finalizationregistry'],
+    ],
+  },
 ].map(s => ({ ...s, topics: s.topics.map(([slug, title, about, source]) => ({ slug, title, about, source: `https://javascript.info/${source}` })) }));
 
 export const TOPICS = SECTIONS.flatMap(s => s.topics.map(t => ({ ...t, section: s.title, sectionId: s.id })));
