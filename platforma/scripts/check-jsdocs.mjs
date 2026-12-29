@@ -9,6 +9,7 @@ import { Worker, isMainThread, parentPort, workerData } from 'node:worker_thread
 import { parseTopic } from '../src/data/pydocs/parse.js';
 import { parseQuiz } from '../src/data/pydocs/quiz.js';
 import { quizBalance } from './quiz-balance.mjs';
+import { runPages } from './browser.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = path.join(root, 'src/data/jsdocs');
@@ -50,13 +51,16 @@ const sections = fs.readFileSync(path.join(dir, 'index.js'), 'utf8').split(/^ {4
   .map(s => ({ id: s.slice(0, s.indexOf("'")), slugs: [...s.matchAll(/^ {6}\['([\w-]+)'/gm)].map(m => m[1]) }));
 const slugs = sections.flatMap(s => s.slugs);
 const files = fs.readdirSync(path.join(dir, 'lessons')).filter(f => f.endsWith('.md')).map(f => f.slice(0, -3));
-const problems = [], jobs = [];
+const problems = [], jobs = [], pageJobs = [];
 const read = f => fs.readFileSync(path.join(dir, f), 'utf8');
 if (new Set(slugs).size !== slugs.length) problems.push('index.js: takror slug');
 if (!only.length) {
   for (const s of slugs) if (!files.includes(s)) problems.push(`${s}: dars fayli yo'q`);
   for (const f of files) if (!slugs.includes(f)) problems.push(`${f}: index.js da yo'q`);
 }
+// Sahifa ishlari Chrome'da bajariladi. Misoldan keyingi «<!-- sinov: b.click() -->» izohi foydalanuvchi amallarini takrorlaydi
+const addPage = (what, code, lang, height, checks, check) => pageJobs.push({ id: pageJobs.length, what, code, lang, height, checks, check });
+const WATCH = drive => `__lodex.capture = null;\n${drive}\nawait kut(150);`;
 const add = (what, src, extra, check) => jobs.push({ id: jobs.length, what, src, stdin: '', ...extra, check });
 const topics = files.filter(f => !only.length || only.includes(f)).map(slug => ({ slug, raw: read(`lessons/${slug}.md`) })).map(x => ({ ...x, ...parseTopic(x.raw) }));
 const NO_EXERCISE = ['javascript-nima', 'manbalar', 'muharrirlar'];
@@ -64,22 +68,22 @@ let pages = 0, claims = 0;
 
 for (const x of topics) {
   if (!x.exercises.length && !NO_EXERCISE.includes(x.slug)) problems.push(`${x.slug}: mashq yo'q`);
-  for (const p of x.parts) {
+  for (const [k, p] of x.parts.entries()) {
     if (p.type === 'md') {
       if (/```(js|html) \S/.test(p.text)) problems.push(`${x.slug}: tanilmagan yoki yopilmagan misol`);
       for (const [, l] of p.text.matchAll(/\]\((\/[^)]+)\)/g)) if (!(l.startsWith('/javascript/') && slugs.includes(l.slice(12))) && !l.startsWith('/python')) problems.push(`${x.slug}: noto'g'ri havola ${l}`);
       continue;
     }
-    if (p.lang === 'html') { pages++; continue; }
-    if (p.page) pages++;
-    add(`${x.slug}: misol «${p.code.split('\n').find(l => l.trim() && !l.startsWith('//'))?.slice(0, 50)}»`, p.code, { stdin: p.stdin || '' }, r => {
+    const name = `${x.slug}: misol «${p.code.split('\n').find(l => l.trim() && !l.startsWith('//'))?.slice(0, 50)}»`;
+    // console.log(...); // natija — izoh:  chiziqchagacha bo'lgan qism haqiqiy natija bo'lishi shart
+    const verify = r => {
       if (r.timeout) return 'vaqtida tugamadi';
       if (p.error && !r.error) return 'xato kutilgan edi, chiqmadi';
       if (!p.error && r.error) return `kutilmagan xato: ${r.error.name}: ${r.error.msg} (${r.error.line}-satr)`;
-      // console.log(...); // natija — izoh:  chiziqchagacha bo'lgan qism haqiqiy natija bo'lishi shart
+      if (r.message) return r.message;
       const bad = [];
       for (const line of p.code.split('\n')) {
-        const m = line.match(/^\s*(?!\/\/).*\b(?:console\.\w+|alert)\(.*\);?\s*\/\/ (.+)$/);
+        const m = line.match(/^\s*(?!\/\/).*\b(?:console\.\w+|alert)\(.*\);?(?:\s*[})]+;?)*\s*\/\/ (.+)$/);
         if (!m || m[1].startsWith('— ')) continue;
         claims++;
         const want = m[1].split(' — ')[0].trim();
@@ -87,12 +91,24 @@ for (const x of topics) {
         if (!r.lines.some(l => l === want || l === `[alert] ${want}` || l.replace(/\s+/g, ' ') === want)) bad.push(want);
       }
       return bad.length ? `izohdagi natija topilmadi: ${bad.join(' | ')}  (chiqdi: ${r.lines.join(' | ').slice(0, 500)})` : null;
-    });
+    };
+    if (p.page) pages++;
+    if (p.lang === 'html') {
+      const drive = x.parts[k + 1]?.text?.match(/^\s*<!-- sinov: ([\s\S]*?) -->/)?.[1] || '';
+      addPage(name, p.code, 'html', p.height, WATCH(drive), verify);
+      continue;
+    }
+    add(name, p.code, { stdin: p.stdin || '' }, verify);
   }
   x.exercises.forEach((e, i) => {
     const name = `${x.slug} #${i + 1}`;
     for (const k of ['task', 'starter', 'checks', 'solution']) if (!e[k]) problems.push(`${name}: ${k} yo'q`);
     if (!e.hints.length) problems.push(`${name}: maslahat yo'q`);
+    if (e.page) {
+      addPage(`${name} yechim`, e.solution || '', 'html', e.page.height, e.checks || '', r => (r.timeout ? 'vaqtida tugamadi' : r.error ? `xato: ${r.error.name}: ${r.error.msg} (${r.error.line}-satr)` : r.passed ? null : r.message || "o'tmadi"));
+      addPage(`${name} boshlang'ich kod`, e.starter, 'html', e.page.height, e.checks || '', r => (r.passed ? "boshlang'ich kod tekshiruvdan o'tib ketdi" : /Tekshirish paytida xato/.test(r.message) ? `boshlang'ich kodda tushunarsiz xabar: ${r.message}` : null));
+      return;
+    }
     add(`${name} yechim`, e.solution || '', { checks: e.checks, stdin: e.stdin || '' }, r => {
       if (r.error) return `xato: ${r.error.name}: ${r.error.msg} (${r.error.line}-satr)`;
       if (!r.passed) return r.message || 'vaqtida tugamadi';
@@ -123,6 +139,9 @@ if (!only.length) for (const s of sections) {
   problems.push(...quizBalance([{ id: `test ${s.id}`, questions: qs.filter(q => !q.code && q.correct.length).map(q => ({ options: [q.correct[0], ...q.wrong], answer: 0 })) }]));
 }
 
+// Brauzer va ishchi oqimlar birga ishlaydi: ikkalasi ham asosan kutadi
+const browser = pageJobs.length ? runPages(fs.readFileSync(path.join(root, 'src/lessons/js/harness.js'), 'utf8'), pageJobs) : null;
+browser?.catch(() => {});
 const n = Math.min(Math.max(2, os.cpus().length - 2), 8);
 await Promise.all(Array.from({ length: n }, (_, k) => {
   const mine = jobs.filter((_, i) => i % n === k).map(({ check, ...j }) => j);
@@ -135,6 +154,12 @@ await Promise.all(Array.from({ length: n }, (_, k) => {
   });
 }));
 
+if (pageJobs.length) {
+  const done = await browser;
+  if (!done) problems.push("Chrome topilmadi: sahifa misollari tekshirilmadi (CHROME=/yo'l bilan ko'rsating)");
+  else for (const r of done) { const j = pageJobs[r.id], p = j.check(r); if (p) problems.push(`${j.what}: ${p}`); }
+}
+
 if (write) for (const x of topics) {
   if (!x.exercises.some(e => e.fresh != null)) continue;
   const parts = x.raw.split(/^(?=--- task$)/m);
@@ -146,4 +171,4 @@ if (write) for (const x of topics) {
   fs.writeFileSync(path.join(dir, 'lessons', `${x.slug}.md`), parts.join(''));
 }
 if (problems.length) { console.log(problems.join('\n')); console.log(`XATO: ${problems.length} ta`); process.exit(1); }
-console.log(`OK: ${topics.length} mavzu, ${jobs.length} dastur ishladi (${claims} natija izohi mos), ${pages} sahifa misoli, ${topics.reduce((a, x) => a + x.exercises.length, 0)} mashq, ${questions} test savoli`);
+console.log(`OK: ${topics.length} mavzu, ${jobs.length} dastur va brauzerda ${pageJobs.length} sahifa ishladi (${claims} natija izohi mos), ${pages} sahifa misoli, ${topics.reduce((a, x) => a + x.exercises.length, 0)} mashq, ${questions} test savoli`);

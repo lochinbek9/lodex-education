@@ -15,6 +15,6 @@ export const PY_BOOK = {
 const OPENS = /[{[(]\s*$|=>\s*$/;
 export const JS_BOOK = {
   lang: 'js', base: '/javascript', ns: 'jsdocs', source: { name: 'javascript.info', href: 'https://javascript.info/' },
-  ...js, store: docsStore('jsdocs'), run: runJs, stop: stopJs, paint: highlightJs,
+  ...js, store: docsStore('jsdocs'), run: runJs, stop: stopJs, paint: (code, lang) => (lang === 'html' ? highlightHtml : highlightJs)(code),
   editor: lang => ({ paintCode: lang === 'html' ? highlightHtml : highlightJs, opens: OPENS, tab: '  ' }),
 };

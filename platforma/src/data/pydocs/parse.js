@@ -39,6 +39,8 @@ export function parseTopic(raw) {
       starter: s.starter || '',
       expected: s.expected || '',
       stdin: s.stdin ?? null,
+      // "--- page" (ichida height=200): mashq kodi HTML sahifa, tekshiruv uning ichida o'tadi
+      page: s.page == null ? null : { height: Number(s.page.match(/height=(\d+)/)?.[1] || 160) },
       hints: (s.hints || '').split('\n').map(x => x.replace(/^- /, '').trim()).filter(Boolean),
     })),
   };

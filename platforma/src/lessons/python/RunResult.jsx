@@ -21,7 +21,7 @@ export default function RunResult({ res, lang }) {
           <code className="mt-1.5 block break-words font-mono text-xs text-red-700">{res.error.name}: {res.error.msg}</code>
         </div>
       )}
-      {(res.out || !res.error) && (
+      {!res.page && (res.out || !res.error) && (
         <div>
           <div className="label">{t('code.output')}</div>
           <pre className="max-h-72 overflow-auto rounded-xl bg-slate-100 p-4 font-mono text-[13.5px] leading-6 text-ink">{res.out || <span className="whitespace-normal text-ink-mute">{t(lang === 'js' ? 'jsdocs.noOutput' : 'code.noOutput')}</span>}</pre>

@@ -121,10 +121,16 @@ function Exercise({ topic, slug, index, total, passed, active, setActive, onDone
   const [code, setCode] = useState(() => read(key, null) ?? topic.starter);
   const [hints, setHints] = useState(0);
   const [solution, setSolution] = useState(false);
+  const [frame, setFrame] = useState(null);       // HTML mashq sahifasi: { code, n, check }
   const r = useRunner(id, active, setActive);
+  const lang = topic.page ? 'html' : undefined;
   const change = v => { setCode(v); write(key, v); };
-  const reset = () => { setCode(topic.starter); remove(key); r.setRes(null); };
+  const reset = () => { setCode(topic.starter); remove(key); r.setRes(null); setFrame(null); };
+  const show = check => setFrame(f => ({ code, n: (f?.n || 0) + 1, check }));
+  // Tekshiruv sahifani o'zgartirib qo'yadi, shuning uchun undan keyin sahifa toza holatda qayta ochiladi
+  const checked = res => { r.setRes({ ...res, check: true, page: true }); show(false); if (res.passed) onDone(); };
   const go = async check => {
+    if (topic.page) { r.setRes(null); show(check); return; }
     const out = await r.run({ src: code, checks: check ? topic.checks : '', stdin: topic.stdin ?? '' });
     if (check && out?.passed) onDone();
   };
@@ -136,7 +142,7 @@ function Exercise({ topic, slug, index, total, passed, active, setActive, onDone
       </h2>
       <div className="prose-lx mt-3" dangerouslySetInnerHTML={{ __html: toHtml(topic.task) }} />
       <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 shadow-card">
-        <PyEditor className="h-72 sm:h-80" value={code} onChange={change} onRun={() => go(false)} label={t(`${book.ns === 'docs' ? 'code' : book.ns}.editor`)} {...book.editor()} />
+        <PyEditor className="h-72 sm:h-80" value={code} onChange={change} onRun={() => go(false)} label={t(`${book.ns === 'docs' ? 'code' : book.ns}.editor`)} {...book.editor(lang)} />
         <div className="flex flex-wrap items-center gap-2 border-t border-slate-200 bg-slate-50 p-3">
           <button className="btn-secondary" onClick={() => go(false)} disabled={r.blocked}><Icon name="play" className="h-4 w-4" />{t('code.run')}</button>
           <button className="btn-primary" onClick={() => go(true)} disabled={r.blocked}><Icon name="check" className="h-4 w-4" />{t('code.check')}</button>
@@ -145,13 +151,14 @@ function Exercise({ topic, slug, index, total, passed, active, setActive, onDone
         </div>
       </div>
       <div aria-live="polite">{(r.mine || r.res) && <div className="mt-4">{r.mine ? <Busy status={r.status} /> : <RunResult res={r.res} lang={book.lang} />}</div>}</div>
+      {frame && <div className="relative mt-4"><PageFrame key={frame.n} code={frame.code} lang="html" height={topic.page.height} checks={frame.check ? topic.checks : ''} onResult={checked} /></div>}
       {book.ai && <AiHelp className="mt-2" slug={slug} exercise={index} code={code} res={r.res} />}
 
       {topic.stdin != null && <div className="mt-4"><div className="label">{t('docs.stdin')}</div><pre className="overflow-auto rounded-xl bg-slate-100 p-4 font-mono text-[13.5px] leading-6 text-ink">{topic.stdin}</pre></div>}
-      <div className="mt-4">
+      {(topic.expected || !topic.page) && <div className="mt-4">
         <div className="label">{t('docs.expected')}</div>
         <pre className="max-h-72 overflow-auto rounded-xl border border-dashed border-slate-300 p-4 font-mono text-[13.5px] leading-6 text-ink">{topic.expected}</pre>
-      </div>
+      </div>}
       <div className="mt-4 flex flex-wrap gap-2">
         <button className="btn-secondary" onClick={() => setHints(h => h + 1)} disabled={hints >= topic.hints.length}>
           <Icon name="bulb" className="h-4 w-4" />{hints === 0 ? t('sim.hintFirst') : hints < topic.hints.length ? t('sim.hintMore') : t('sim.hintNone')}
@@ -163,7 +170,7 @@ function Exercise({ topic, slug, index, total, passed, active, setActive, onDone
           {topic.hints.slice(0, hints).map((h, i) => <li key={i} className="flex gap-3 rounded-xl bg-amber-50 px-4 py-2.5 text-sm text-amber-900"><span className="font-bold">{i + 1}.</span><span>{h}</span></li>)}
         </ol>
       )}
-      {solution && <div className="prose-lx mt-4"><pre><code dangerouslySetInnerHTML={{ __html: book.paint(topic.solution) }} /></pre></div>}
+      {solution && <div className="prose-lx mt-4"><pre><code dangerouslySetInnerHTML={{ __html: book.paint(topic.solution, lang) }} /></pre></div>}
     </section>
   );
 }

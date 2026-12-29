@@ -168,6 +168,68 @@ export const SECTIONS = [
       ['weakref', 'WeakRef va FinalizationRegistry', "Kuchsiz havola va tozalangandan keyingi xabar", 'weakref-finalizationregistry'],
     ],
   },
+  {
+    id: 'hujjat', title: 'Brauzer: hujjat', about: "Sahifa elementlarini topish, o'qish va o'zgartirish.",
+    topics: [
+      ['brauzer-muhiti', 'Brauzer muhiti', "window, DOM, BOM va ularning standartlari", 'browser-environment'],
+      ['dom-daraxti', 'DOM daraxti', "HTML qanday qilib obyektlar daraxtiga aylanadi", 'dom-nodes'],
+      ['dom-boylab', "DOM bo'ylab yurish", "Ota, bola va qo'shni elementlar, jadvallar", 'dom-navigation'],
+      ['element-qidirish', 'Elementlarni topish', "querySelector, closest, matches va jonli to'plamlar", 'searching-elements-dom'],
+      ['tugun-xossalari', 'Tugun xossalari', "Klasslar iyerarxiyasi, innerHTML, textContent, hidden", 'basic-dom-node-properties'],
+      ['atribut-va-xossa', 'Atributlar va xossalar', "HTML'dagi yozuv va DOM obyekti farqi, data-*", 'dom-attributes-and-properties'],
+      ['hujjatni-ozgartirish', "Hujjatni o'zgartirish", "Element yaratish, qo'yish, ko'chirish, nusxalash", 'modifying-document'],
+      ['uslub-va-klass', 'Uslublar va klasslar', "classList, style, getComputedStyle", 'styles-and-classes'],
+      ['element-olchami', "Element o'lchami va aylantirish", "offset, client, scroll o'lchamlari", 'size-and-scroll'],
+      ['oyna-olchami', "Oyna o'lchami va aylantirish", "Ko'rinadigan maydon, sahifani surish, to'xtatib turish", 'size-and-scroll-window'],
+      ['koordinatalar', 'Koordinatalar', "getBoundingClientRect, oyna va hujjat koordinatalari", 'coordinates'],
+    ],
+  },
+  {
+    id: 'hodisalar', title: 'Hodisalarga kirish', about: "Foydalanuvchi amaliga javob beradigan sahifa.",
+    topics: [
+      ['hodisa-kirish', 'Brauzer hodisalari', "Ishlovchi qo'yishning uch yo'li, event obyekti", 'introduction-browser-events'],
+      ['kotarilish', "Ko'tarilish va cho'kish", "Hodisa bolalardan otalarga qanday o'tadi", 'bubbling-and-capturing'],
+      ['delegatsiya', 'Hodisalarni topshirish', "Yuzlab elementga bitta ishlovchi", 'event-delegation'],
+      ['standart-amal', 'Brauzerning standart amali', "preventDefault, passive, defaultPrevented", 'default-browser-action'],
+      ['ozimizning-hodisalar', "O'z hodisalarimiz", "CustomEvent, detail, dispatchEvent", 'dispatch-events'],
+    ],
+  },
+  {
+    id: 'interfeys-hodisalari', title: 'Interfeys hodisalari', about: "Sichqoncha, barmoq, klaviatura va aylantirish.",
+    topics: [
+      ['sichqoncha', 'Sichqoncha hodisalari', "Tugmalar, modifikatorlar, koordinatalar", 'mouse-events-basics'],
+      ['sichqoncha-harakati', 'Sichqoncha harakati', "mouseover va mouseenter, relatedTarget", 'mousemove-mouseover-mouseout-mouseenter-mouseleave'],
+      ['sudrash', 'Sudrab olib borish', "Elementni ushlash, surish va nishonga qo'yish", 'mouse-drag-and-drop'],
+      ['pointer', 'Pointer hodisalari', "Sichqoncha, barmoq va qalam uchun yagona hodisalar", 'pointer-events'],
+      ['klaviatura', 'Klaviatura', "keydown, keyup, key va code", 'keyboard-events'],
+      ['aylantirish', 'Aylantirish hodisasi', "scroll, cheksiz ro'yxat, kechiktirib yuklash", 'onscroll'],
+    ],
+  },
+  {
+    id: 'formalar', title: 'Formalar', about: "Ma'lumot kiritish, tekshirish va yuborish.",
+    topics: [
+      ['forma-elementlari', 'Forma elementlari', "form.elements, value, checked, select va option", 'form-elements'],
+      ['fokus', 'Fokus', "focus, blur, focusin, tabindex", 'focus-blur'],
+      ['ozgarish-hodisalari', "O'zgarish hodisalari", "change, input, cut, copy, paste", 'events-change-input'],
+      ['forma-yuborish', 'Formani yuborish', "submit hodisasi, submit() va requestSubmit()", 'forms-submit'],
+    ],
+  },
+  {
+    id: 'yuklanish', title: 'Hujjat va resurslar yuklanishi', about: "Sahifa qachon tayyor bo'ladi va skript uni qanday kutadi.",
+    topics: [
+      ['sahifa-hodisalari', 'Sahifa hayoti', "DOMContentLoaded, load, beforeunload, readyState", 'onload-ondomcontentloaded'],
+      ['async-defer', 'Skriptlar: async va defer', "Skript sahifani to'xtatib qo'ymasligi uchun", 'script-async-defer'],
+      ['resurs-yuklash', 'Resurs yuklanishi', "Rasm va skript uchun onload, onerror", 'onload-onerror'],
+    ],
+  },
+  {
+    id: 'brauzer-qoshimcha', title: "Brauzer: qo'shimcha", about: "O'zgarishlarni kuzatish, matnni belgilash va hodisalar sikli.",
+    topics: [
+      ['mutatsiya-kuzatuvchi', 'MutationObserver', "DOM o'zgarganda xabar olish", 'mutation-observer'],
+      ['belgilash', 'Selection va Range', "Belgilangan matn bilan ishlash", 'selection-range'],
+      ['hodisalar-sikli', 'Hodisalar sikli', "Makro va mikrovazifalar, og'ir ishni bo'laklash", 'event-loop'],
+    ],
+  },
 ].map(s => ({ ...s, topics: s.topics.map(([slug, title, about, source]) => ({ slug, title, about, source: `https://javascript.info/${source}` })) }));
 
 export const TOPICS = SECTIONS.flatMap(s => s.topics.map(t => ({ ...t, section: s.title, sectionId: s.id })));

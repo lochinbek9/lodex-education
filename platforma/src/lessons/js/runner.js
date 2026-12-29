@@ -1,5 +1,6 @@
 import harness from './harness.js?raw';
 import { explainError } from './errors.js';
+import { buildPage } from './page.js';
 
 // Har ishga tushirishda yangi worker: dastur toza holatdan boshlanadi, cheksiz sikl esa sahifani qotirmaydi.
 const LIMIT_MS = 10000;
@@ -63,14 +64,5 @@ const harnessChecks = src => `globalThis.__lodexChecks = async (tekshir, teng, u
 const withHint = e => ({ ...e, hint: explainError(e.name, e.msg) });
 export const stopJs = () => current?.stop();
 
-// Sahifa oynasi: kod alohida, saytdan ajratilgan iframe ichida ishlaydi (sandbox: saytning xotirasi va hisobiga kira olmaydi)
-const PAGE = `__lodex.post = m => parent.postMessage({ lodex: 1, ...m }, '*');
-addEventListener('error', e => { const d = e.error ? __lodex.describe(e.error) : { name: 'Error', msg: e.message }; __lodex.post({ t: 'error', error: { ...d, line: e.lineno - __LINES__ } }); });
-addEventListener('unhandledrejection', e => __lodex.post({ t: 'error', error: { ...__lodex.describe(e.reason), line: 0 } }));`;
-export function pageSource(code, lang) {
-  const doc = lang === 'html' ? code : `<script>\n${code.replace(/<\/script/gi, '<\\/script')}\n</script>`;
-  const make = n => `<!doctype html><meta charset="utf-8"><style>body{font:16px/1.5 system-ui,sans-serif;margin:12px;color:#0f172a;background:#fff}</style><script>${harness}\n${PAGE.replace('__LINES__', n)}</script>\n`;
-  const offset = make(0).split('\n').length - 1 + (lang === 'html' ? 0 : 1);
-  return make(offset) + doc.replace(/^\s*<!doctype html>/i, '');
-}
+export const pageSource = (code, lang, checks) => buildPage(harness, code, lang, checks);
 export { withHint };
