@@ -1,0 +1,48 @@
+// Sayt qidiruvi tekshiruvi: ro'yxat to'liqmi, havolalar mavjudmi va odatiy so'rovlarda kerakli natija yuqorida chiqadimi.
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createServer } from 'vite';
+import { lessonMeta } from '../lesson-meta.js';
+import { buildSearchIndex } from '../search-index.js';
+import { prepare, search } from '../src/search/engine.js';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const server = await createServer({ root, configFile: false, plugins: [lessonMeta()], logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true } });
+const load = f => server.ssrLoadModule(f);
+const errors = [];
+try {
+  const list = await buildSearchIndex(root, load);
+  const { COURSES } = await load('/src/data/courses.js');
+  const py = await load('/src/data/pydocs/index.js'), js = await load('/src/data/jsdocs/index.js');
+  const urls = new Set();
+  for (const e of list) {
+    if (!e.u || !e.t) errors.push(`manzili yoki sarlavhasi yo'q: ${JSON.stringify(e).slice(0, 120)}`);
+    if (/`|\*\*/.test(`${e.t}${e.c || ''}${e.a || ''}${(e.h || []).join('')}`)) errors.push(`matnda ortiqcha belgi: ${e.u} — ${e.t}`);
+    if (urls.has(e.u)) errors.push(`takror: ${e.u}`);
+    urls.add(e.u);
+  }
+  const need = [
+    ...COURSES.filter(c => c.status === 'open').flatMap(c => [`/kurslar/${c.slug}`, ...c.modules.flatMap(m => m.lessons.map(l => `/kurslar/${c.slug}/dars/${l.id}`))]),
+    ...py.TOPICS.map(x => `/python/${x.slug}`), ...js.TOPICS.map(x => `/javascript/${x.slug}`),
+  ];
+  for (const u of need) if (!urls.has(u)) errors.push(`ro'yxatda yo'q: ${u}`);
+
+  // [so'rov, birinchi N natija ichida shu manzil bo'lishi kerak, N]
+  const CASES = [
+    ['python', '/python', 3], ['python', '/kurslar/python-bolalar', 3], ['pyton', '/python', 3], ['питон', '/python', 5], ['word', '/kurslar/word-noldan', 1],
+    ['lambda', '/python/lambda', 1], ["ro'yxat", '/python/royxatlar', 2], ['royxatni', '/python/royxatlar', 3], ['RO‘YXATLAR', '/python/royxatlar', 1], ['рўйхат', '/python/royxatlar', 3],
+    ['sikl', '/python/sikllar', 2], ['цикл', '/python/sikllar', 3], ['fnuksiya', '/python/funksiyalar', 3], ['promise', '/javascript/promise', 1], ['async await', '/javascript/async-await', 1],
+    ['toshbaqa', '/kurslar/python-bolalar', 1], ['kitob', '/kitoblar/11-13.pdf', 10], ['simulyator', '/simulyator/', 1], ['maxfiylik', '/biz-haqimizda#maxfiylik', 1],
+    ['arduino', '/kurslar/arduino-asoslari', 1], ['6-sinf', '/qollanma/#/6', 1], ['neyron tarmoq', '/kurslar/si-11-13/dars/c4-5', 3], ['=>', '/javascript/strelkali-funksiyalar', 2], ['__init__', '/python/klasslar', 5],
+  ];
+  const items = prepare(list);
+  for (const [q, u, n] of CASES) {
+    const top = search(items, q).slice(0, n).map(x => x.item.u);
+    if (!top.includes(u)) errors.push(`«${q}»: ${u} birinchi ${n} ta ichida yo'q (${top.join(', ')})`);
+  }
+  for (const q of ['', ' ', 'a', 'qwertyz', '((']) { const n = search(items, q).length; if (n) errors.push(`«${q}»: natija bo'lmasligi kerak edi, ${n} ta chiqdi`); }
+  console.log(`Qidiruv: ${list.length} yozuv, ${CASES.length} so'rov`);
+} finally { await server.close(); }
+if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
+console.log('Hammasi joyida');
+process.exit(0);

@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useLocation } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { Spinner, useTitle } from '../components/ui.jsx';
 import { JS_BOOK, PY_BOOK } from '../data/books.js';
@@ -204,11 +204,14 @@ function Body({ topic, slug, onDone }) {
   const [passed, setPassed] = useState(() => passedExercises(slug));
   const total = topic.exercises.length;
   const pass = i => { const r = markExercise(slug, i, total); setPassed(r.passed); onDone(r.done); };
-  const parts = useMemo(() => topic.parts.map(p => (p.type === 'md' ? { ...p, html: toHtml(p.text) } : p)), [topic]);
+  // Bo'lim sarlavhalari raqamlanadi (#b1, #b2…): qidiruv to'g'ri bo'limga olib keladi
+  const parts = useMemo(() => { let n = 0; return topic.parts.map(p => (p.type === 'md' ? { ...p, html: toHtml(p.text).replace(/<h2>/g, () => `<h2 id="b${++n}">`) } : p)); }, [topic]);
+  const { hash, key } = useLocation();
+  useEffect(() => { if (/^#b\d+$/.test(hash)) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); }, [parts, hash, key]);
   return (
     <>
       {parts.map((p, i) => (p.type === 'md'
-        ? <div key={i} className="prose-lx" dangerouslySetInnerHTML={{ __html: p.html }} />
+        ? <div key={i} className="prose-lx [&_h2]:scroll-mt-20" dangerouslySetInnerHTML={{ __html: p.html }} />
         : <Example key={i} id={i} part={p} slug={slug} active={active} setActive={setActive} />))}
       {topic.exercises.map((x, i) => (
         <Exercise key={i} topic={x} slug={slug} index={i} total={total} passed={passed.includes(i)} active={active} setActive={setActive} onDone={() => pass(i)} />

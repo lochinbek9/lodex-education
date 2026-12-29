@@ -7,10 +7,11 @@ import { LANGS, useI18n } from '../i18n/index.jsx';
 import Icon from './Icon.jsx';
 import { Logo } from './ui.jsx';
 import { useTheme } from '../theme.js';
+import SearchButton from './SearchButton.jsx';
 import ErrorBoundary from './ErrorBoundary.jsx';
 
 const navClass = ({ isActive }) =>
-  `whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition ${isActive ? 'text-brand-700 bg-brand-50' : 'text-ink-soft hover:text-ink hover:bg-slate-100'}`;
+  `whitespace-nowrap rounded-lg px-2.5 py-2 min-[1216px]:px-2 text-sm font-medium transition ${isActive ? 'text-brand-700 bg-brand-50' : 'text-ink-soft hover:text-ink hover:bg-slate-100'}`;
 
 function LangSwitch({ className = '' }) {
   const { lang, setLang, t } = useI18n();
@@ -88,18 +89,19 @@ function Header() {
 
   return (
     <header className="no-print sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur">
-      <div className="container-lx flex h-16 items-center gap-2 sm:gap-4">
+      <div className="container-lx flex h-16 items-center gap-2 sm:gap-4 min-[1216px]:gap-2">
         <Logo compact />
-        <nav className="ml-2 hidden items-center gap-1 min-[1216px]:flex">{links}</nav>
-        <div className="ml-auto flex items-center gap-2">
+        <nav className="ml-2 hidden items-center gap-0.5 min-[1216px]:flex">{links}</nav>
+        <div className="ml-auto flex items-center sm:gap-2 min-[1216px]:gap-1">
+          <SearchButton />
           <ThemeSwitch className="hidden min-[440px]:block" />
-          <LangSwitch className="hidden sm:flex" />
+          <LangSwitch className="hidden md:flex" />
           {user ? (
             <UserMenu user={user} onLogout={doLogout} />
           ) : (
             <>
-              <Link to="/kirish" className="btn-ghost hidden sm:inline-flex">{t('nav.login')}</Link>
-              <Link to="/royxatdan-otish" className="btn-primary whitespace-nowrap px-3 sm:px-4">
+              <Link to="/kirish" className="btn-ghost hidden sm:inline-flex min-[1216px]:px-2">{t('nav.login')}</Link>
+              <Link to="/royxatdan-otish" className="btn-primary whitespace-nowrap px-3 sm:px-4 min-[1216px]:px-3">
                 <span className="hidden sm:inline">{t('nav.signup')}</span><span className="sm:hidden">{t('nav.signupShort')}</span>
               </Link>
             </>

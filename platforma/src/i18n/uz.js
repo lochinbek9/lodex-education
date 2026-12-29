@@ -18,6 +18,15 @@ export default {
     login: 'Kirish', signup: "Ro'yxatdan o'tish", signupShort: 'Boshlash', cabinet: 'Shaxsiy kabinet',
     logout: 'Chiqish', menu: 'Menyu', language: 'Til', dark: 'Tungi rejim',
   },
+  search: {
+    title: 'Qidiruv', placeholder: 'Kurs, dars yoki mavzu qidiring', close: 'Yopish', filter: 'Natijalarni saralash', results: 'Natijalar',
+    examples: "Kurs nomi, mavzu yoki kod buyrug'ini yozing. Masalan:", samples: ['lambda', 'neyron tarmoq', 'robot', 'jadval', 'toshbaqa', 'Promise', 'datchik'],
+    groups: { all: 'Hammasi', courses: 'Kurslar', lessons: 'Darslar', teachers: "O'qituvchilarga", other: 'Boshqa' },
+    kinds: { course: 'Kurs', lesson: 'Dars', topic: 'Mavzu', quiz: 'Test', project: 'Loyiha', guide: "O'qituvchi qo'llanmasi", plan: 'Sinf darsi ishlanmasi', book: 'Kitob', page: 'Sahifa' },
+    section: "Bo'lim", none: ({ q }) => `«${q}» bo'yicha hech narsa topilmadi. Boshqacha yozib ko'ring yoki so'zni qisqartiring.`,
+    account: "Ochish uchun hisobingizga kiring", locked: "Oldingi darslar tugagach ochiladi", more: ({ n }) => `Yana ${n} ta natija`, count: ({ n }) => `${n} ta natija`,
+    failed: "Qidiruv yuklanmadi. Internetni tekshirib, qayta urinib ko'ring.", retry: 'Qayta urinish', keys: '↑ ↓ tanlash · Enter ochish · Esc yopish',
+  },
   footer: {
     desc: "Sun'iy intellekt, dasturlash va robototexnikani o'zbek tilida, brauzerning o'zida o'rganish uchun onlayn platforma.",
     platform: 'Platforma', info: "Ma'lumot", courses: 'Kurslar', simulator: 'Robot simulyatori',

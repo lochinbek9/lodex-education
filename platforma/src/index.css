@@ -29,6 +29,9 @@
   .link { @apply font-medium text-brand-700 hover:text-brand-800 hover:underline; }
 }
 
+/* Qidiruv oynasi (components/Search.jsx) */
+.search-box::backdrop { background: rgb(15 23 42 / 0.55); }
+
 /* Dars matni (markdown) */
 .prose-lx { @apply text-[15.5px] leading-7 text-ink-soft; }
 .prose-lx.ai-chat { @apply text-sm leading-6; }

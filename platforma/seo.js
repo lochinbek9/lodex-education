@@ -2,11 +2,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createServer } from 'vite';
 import { lessonMeta } from './lesson-meta.js';
+import { buildSearchIndex } from './search-index.js';
 
 // Telegram va ko'p qidiruv botlari JavaScript'ni kutmaydi. Shuning uchun build oxirida har bir ochiq sahifa uchun
 // o'z sarlavhasi, tavsifi va to'liq matni bor HTML yoziladi (src/prerender.jsx), shuningdek:
 //   app.html — kirish, kabinet va darslar uchun bo'sh qobiq (vercel.json), 404.html — mavjud bo'lmagan manzil,
-//   robots.txt va sitemap.xml.
+//   robots.txt, sitemap.xml va qidiruv ro'yxati search.json (search-index.js).
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export function seo(root) {
@@ -17,7 +18,7 @@ export function seo(root) {
     configResolved(c) { outDir = path.resolve(c.root, c.build.outDir); },
     async closeBundle() {
       const server = await createServer({ root, configFile: false, plugins: [lessonMeta()], logLevel: 'error', appType: 'custom', esbuild: { jsx: 'automatic' }, resolve: { alias: { 'react-router-dom': 'react-router' } }, server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true } });
-      let brand, site, pages, founder, verify, bodies, missing;
+      let brand, site, pages, founder, verify, bodies, missing, search;
       try {
         const { BRAND, SITE_URL, FOUNDER, GOOGLE_VERIFY } = await server.ssrLoadModule('/src/config.js');
         const { COURSES } = await server.ssrLoadModule('/src/data/courses.js');
@@ -55,9 +56,11 @@ export function seo(root) {
         const { render } = await server.ssrLoadModule('/src/prerender.jsx');
         bodies = new Map();
         for (const p of pages) bodies.set(p.url, await render(p.url));
+        search = await buildSearchIndex(root, f => server.ssrLoadModule(f));
         missing = { title: `${uz.titles.notFound} — ${brand}`, body: await render('/404') };
       } finally { await server.close(); }
 
+      fs.writeFileSync(path.join(outDir, 'search.json'), JSON.stringify(search));
       const base = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
       // Matnda $ belgilari bor: almashtirish faqat funksiya orqali
       const fill = (html, body) => {

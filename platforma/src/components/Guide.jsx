@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useI18n } from '../i18n/index.jsx';
 import { toHtml } from '../lessons/python/markdown.js';
 import NotFound from '../pages/NotFound.jsx';
@@ -16,7 +16,8 @@ export default function Guide({ slug, load, back, backTitle }) {
   const html = useMemo(() => { let n = 0; return text && toHtml(text).replace(/<h2[^>]*>/g, () => `<h2 id="m${++n}">`); }, [text]);
   useTitle(course ? `${t('kids.guidesTitle')}: ${course.title}` : t('titles.notFound'));
   // Matn keyin keladi: #m3 kabi havola bo'lsa, bo'limga shundan so'ng o'tiladi
-  useEffect(() => { if (html && window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); }, [html]);
+  const { hash, key } = useLocation();
+  useEffect(() => { if (html && hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); }, [html, hash, key]);
   if (!course) return <NotFound />;
   const toc = [...(html || '').matchAll(/<h2 id="(m\d+)">(.*?)<\/h2>/g)];
   return (

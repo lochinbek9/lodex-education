@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { seo } from './seo.js';
+import { searchDev } from './search-index.js';
 import { lessonMeta } from './lesson-meta.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -72,6 +73,6 @@ function aiApi() {
 }
 
 export default defineConfig({
-  plugins: [react(), lessonMeta(), siblingApps(), aiApi(), seo(here)],
+  plugins: [react(), lessonMeta(), siblingApps(), aiApi(), searchDev(here), seo(here)],
   server: { port: 5173 },
 });

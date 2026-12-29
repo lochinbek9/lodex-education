@@ -12,6 +12,7 @@ const PATHS = {
   play: <path d="M7 5v14l11-7z" />,
   arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,
   arrowLeft: <path d="M19 12H5M11 6l-6 6 6 6" />,
+  search: <><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></>,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   sound: <path d="M4 10v4h4l5 4V6l-5 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11" />,
   mute: <path d="M4 10v4h4l5 4V6l-5 4zM17 10l4 4M21 10l-4 4" />,

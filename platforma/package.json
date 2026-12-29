@@ -17,7 +17,8 @@
     "test:arduino": "node scripts/check-arduino.mjs",
     "test:robot": "node scripts/check-robot.mjs",
     "test:izoh": "node scripts/check-izoh.mjs",
-    "test:ai": "node scripts/check-ai.mjs"
+    "test:ai": "node scripts/check-ai.mjs",
+    "test:search": "node scripts/check-search.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",

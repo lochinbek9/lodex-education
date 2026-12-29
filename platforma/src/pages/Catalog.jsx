@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import BookCard from '../components/BookCard.jsx';
 import CourseCard from '../components/CourseCard.jsx';
 import Icon from '../components/Icon.jsx';
+import { SearchField } from '../components/SearchButton.jsx';
 import TrackExtra from '../components/TrackExtra.jsx';
 import { useTitle } from '../components/ui.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -23,6 +24,7 @@ export default function Catalog() {
     <div className="container-lx py-12">
       <h1 className="text-3xl font-bold tracking-tight">{t('catalog.title')}</h1>
       <p className="mt-2 max-w-2xl text-ink-mute">{t('catalog.sub')} <Link to="/qayerdan-boshlayman" className="link">{t('path.title')}</Link></p>
+      <SearchField className="mt-6 max-w-2xl" />
       {TRACKS.map(tr => (
         <section key={tr.id} id={tr.id} className="scroll-mt-20 pt-12" aria-labelledby={`h-${tr.id}`}>
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-5">
