@@ -34,7 +34,7 @@ try {
     ['sikl', '/python/sikllar', 2], ['цикл', '/python/sikllar', 3], ['fnuksiya', '/python/funksiyalar', 3], ['promise', '/javascript/promise', 1], ['jadval html', '/html-css/jadvallar', 3], ['svg', '/html-css/svg', 2], ['async await', '/javascript/async-await', 1],
     ['toshbaqa', '/kurslar/python-bolalar', 1], ['kitob', '/kitoblar/11-13.pdf', 10], ['simulyator', '/simulyator/', 1], ['maxfiylik', '/biz-haqimizda#maxfiylik', 1],
     ['arduino', '/kurslar/arduino-asoslari', 1], ['6-sinf', '/qollanma/#/6', 1], ['neyron tarmoq', '/kurslar/si-11-13/dars/c4-5', 3], ['=>', '/javascript/strelkali-funksiyalar', 2], ['__init__', '/python/klasslar', 5],
-    ['z-index', '/html-css/qatlamlar', 1], ['selektor', '/html-css/selektorlar', 2], ['box-sizing', '/html-css/quti-modeli', 2],
+    ['flexbox', '/html-css/flex-asoslari', 4], ['grid', '/html-css/grid-asoslari', 5], ['tungi rejim', '/html-css/tungi-rejim', 3], ['media query', '/html-css/media-sorovlar', 3], ['container query', '/html-css/konteyner-sorovlari', 3], ['clamp', '/html-css/clamp', 1], ['z-index', '/html-css/qatlamlar', 1], ['selektor', '/html-css/selektorlar', 2], ['box-sizing', '/html-css/quti-modeli', 2],
   ];
   const items = prepare(list);
   for (const [q, u, n] of CASES) {

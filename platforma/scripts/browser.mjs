@@ -14,7 +14,7 @@ const TYPES = { '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/pn
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 // Brauzer ichida bajariladi: bitta sahifani ochib, chiqqan satrlar, xato va tekshiruv natijasini yig'adi
-const HOST = (src, sandbox, allow, height, limit) => new Promise(resolve => {
+const HOST = (src, sandbox, allow, height, limit, width) => new Promise(resolve => {
   const f = document.createElement('iframe');
   const r = { lines: [], error: null };
   const end = x => { removeEventListener('message', on); clearTimeout(t); f.remove(); resolve({ ...r, ...x }); };
@@ -28,7 +28,7 @@ const HOST = (src, sandbox, allow, height, limit) => new Promise(resolve => {
   addEventListener('message', on);
   f.setAttribute('sandbox', sandbox);
   f.allow = allow;
-  f.style.cssText = `width:640px;border:0;height:${height}px`;
+  f.style.cssText = `width:${width}px;border:0;height:${height}px`;
   document.body.append(f);
   // Saytdagi kabi: avval oyna joylashadi, keyin kod yuklanadi, aks holda skript o'lchamlarni 0 deb ko'radi
   setTimeout(() => { f.srcdoc = src; f.focus(); }, 40);
@@ -88,7 +88,7 @@ export async function runPages(harness, jobs, tabs = 6) {
       await send('Emulation.setFocusEmulationEnabled', { enabled: true }, sessionId);
       for (let i = 0; i < 50; i++) { if ((await send('Runtime.evaluate', { expression: "document.title === 'sinov' && !!document.body" }, sessionId)).result.value) break; await wait(50); }
       for (let j; (j = (k === 0 && solo.shift()) || queue.shift());) {
-        const args = (j.worker ? [`${harness}\n${WORKER_BOOT}`, j.code, j.checks, 10000] : [buildPage(harness, j.code, j.lang, j.checks, j.guard), SANDBOX, ALLOW, j.height, 10000]).map(x => JSON.stringify(x)).join(',');
+        const args = (j.worker ? [`${harness}\n${WORKER_BOOT}`, j.code, j.checks, 10000] : [buildPage(harness, j.code, j.lang, j.checks, j.guard), SANDBOX, ALLOW, j.height, 10000, j.width || 640]).map(x => JSON.stringify(x)).join(',');
         const { result, exceptionDetails } = await send('Runtime.evaluate', { expression: `(${j.worker ? WORK : HOST})(${args})`, awaitPromise: true, returnByValue: true }, sessionId);
         out.push({ id: j.id, ...(exceptionDetails ? { lines: [], error: { name: 'Error', msg: exceptionDetails.text, line: 0 } } : result.value) });
       }

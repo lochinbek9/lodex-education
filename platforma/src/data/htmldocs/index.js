@@ -79,6 +79,46 @@ export const SECTIONS = [
       ['float', 'float', "Matn aylanib o'tadigan rasm va flow-root", 'Learn_web_development/Core/CSS_layout/Floats'],
     ],
   },
+  {
+    id: 'css-flex', title: 'Flexbox', about: "Elementlarni bir qatorga yoki ustunga terish, bo'sh joyni taqsimlash va tekislash.",
+    topics: [
+      ['flex-asoslari', 'Flexbox asoslari', "Idish va bolalar, o'qlar, flex-direction, wrap, gap", 'Learn_web_development/Core/CSS_layout/Flexbox'],
+      ['flex-olchami', "O'lcham taqsimoti", "flex-grow, flex-shrink, flex-basis va min-width: 0", 'Web/CSS/Guides/Flexible_box_layout/Controlling_flex_item_ratios'],
+      ['flex-tekislash', 'Tekislash', "justify-content, align-items, align-self, margin: auto", 'Web/CSS/Guides/Flexible_box_layout/Aligning_items'],
+      ['flex-qoliplari', 'Tayyor qoliplar', "Menyu, kartochkalar, media obyekt, yopishqoq footer", 'Web/CSS/Guides/Flexible_box_layout/Use_cases'],
+    ],
+  },
+  {
+    id: 'css-grid', title: 'Grid', about: "Qator va ustunli to'r: sahifa skeletidan o'zi moslashadigan kartochkalargacha.",
+    topics: [
+      ['grid-asoslari', 'Grid asoslari', "Ustun va qatorlar, fr, repeat, minmax, gap", 'Learn_web_development/Core/CSS_layout/Grids'],
+      ['grid-joylashtirish', "To'rda joylashtirish", "Chiziqlar, span, o'zi joylashish, ustma-ust qo'yish", 'Web/CSS/Guides/Grid_layout/Line-based_placement'],
+      ['grid-maydonlar', 'Nomli maydonlar', "grid-template-areas bilan sahifani chizib yozish", 'Web/CSS/Guides/Grid_layout/Grid_template_areas'],
+      ['grid-moslashuvchan', "O'zi moslashadigan to'r", "auto-fit, auto-fill va minmax: @media siz kartochkalar", 'Web/CSS/Guides/Grid_layout/Common_grid_layouts'],
+      ['subgrid', 'Subgrid', "Turli kartochkalar ichidagi qismlarni bir chiziqqa tekislash", 'Web/CSS/Guides/Grid_layout/Subgrid'],
+    ],
+  },
+  {
+    id: 'css-moslashuv', title: 'Moslashuvchan dizayn', about: "Bitta sahifa telefon, planshet va monitorda birdek qulay bo'lsin.",
+    topics: [
+      ['viewport', 'Ekran va viewport', "Viewport tegi, CSS pikseli, zich ekran, moslashuv tartibi", 'Learn_web_development/Core/CSS_layout/Responsive_Design'],
+      ['media-sorovlar', "Media so'rovlar", "Media query: ekran eni, sichqoncha bormi, chop etish, oraliq yozuvi", 'Web/CSS/Guides/Media_queries/Using'],
+      ['mobile-first', 'Avval telefon', "Mobile-first tartib, uzilish nuqtasini (breakpoint) tanlash", 'Learn_web_development/Core/CSS_layout/Media_queries'],
+      ['clamp', "clamp() va silliq o'lchamlar", "min, max, clamp, silliq shrift va oraliq", 'Web/CSS/Reference/Values/clamp'],
+      ['konteyner-sorovlari', "Konteyner so'rovlari", "Container query: ekranga emas, o'z joyiga moslashadigan element", 'Web/CSS/Guides/Containment/Container_queries'],
+    ],
+  },
+  {
+    id: 'css-zamonaviy', title: 'Harakat va yangi imkoniyatlar', about: "O'zgaruvchilar, tungi rejim, animatsiya va katta loyihada tartib.",
+    topics: [
+      ['ozgaruvchilar', "CSS o'zgaruvchilari", "--nom, var(), zaxira qiymat, dizayn tokenlari", 'Web/CSS/Guides/Cascading_variables/Using_custom_properties'],
+      ['tungi-rejim', 'Tungi rejim', "prefers-color-scheme, color-scheme, light-dark(), tugma", 'Web/CSS/Reference/At-rules/@media/prefers-color-scheme'],
+      ['transform', 'transform', "Surish, burish, kattalashtirish, 3D va tartib", 'Web/CSS/Guides/Transforms/Using'],
+      ['otishlar', "O'tishlar", "transition, tezlik egri chizig'i, nimani harakatlantirish mumkin", 'Web/CSS/Guides/Transitions/Using'],
+      ['animatsiya', 'Animatsiya', "@keyframes, takrorlash, fill-mode va kam harakat rejimi", 'Web/CSS/Guides/Animations/Using'],
+      ['has-layer', ":has(), @layer va ichma-ich yozish", "Otani tanlash, qatlamli kaskad, zamonaviy yozuv", 'Web/CSS/Reference/Selectors/:has'],
+    ],
+  },
 ].map(s => ({ ...s, topics: s.topics.map(([slug, title, about, source]) => ({ slug, title, about, source: `https://developer.mozilla.org/en-US/docs/${source}` })) }));
 
 export const TOPICS = SECTIONS.flatMap(s => s.topics.map(t => ({ ...t, section: s.title, sectionId: s.id })));

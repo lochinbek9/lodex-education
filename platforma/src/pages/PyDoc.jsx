@@ -107,7 +107,7 @@ function Example({ part, slug, id, active, setActive }) {
         </div>
       </div>
       <div aria-live="polite">{(r.mine || r.res) && <div className="mt-3">{r.mine ? <Busy status={r.status} /> : <RunResult res={r.res} lang={book.lang} />}</div>}</div>
-      {page && <div className="relative mt-3"><PageFrame key={page.n} code={page.code} lang={part.lang} height={part.height} guard={book.guard} /></div>}
+      {page && <div className="relative mt-3"><PageFrame key={page.n} code={page.code} lang={part.lang} height={part.height} sized={part.sized} guard={book.guard} /></div>}
       {book.ai && <AiHelp className="mt-2" slug={slug} code={code} res={r.res} />}
     </div>
   );
@@ -151,7 +151,7 @@ function Exercise({ topic, slug, index, total, passed, active, setActive, onDone
         </div>
       </div>
       <div aria-live="polite">{(r.mine || r.res) && <div className="mt-4">{r.mine ? <Busy status={r.status} /> : <RunResult res={r.res} lang={book.lang} />}</div>}</div>
-      {frame && <div className="relative mt-4"><PageFrame key={frame.n} code={frame.code} lang="html" height={topic.page.height} checks={frame.check ? topic.checks : ''} onResult={checked} guard={book.guard} /></div>}
+      {frame && <div className="relative mt-4"><PageFrame key={frame.n} code={frame.code} lang="html" height={topic.page.height} sized={topic.page.sized} checks={frame.check ? topic.checks : ''} onResult={checked} guard={book.guard} /></div>}
       {book.ai && <AiHelp className="mt-2" slug={slug} exercise={index} code={code} res={r.res} />}
 
       {topic.stdin != null && <div className="mt-4"><div className="label">{t('docs.stdin')}</div><pre className="overflow-auto rounded-xl bg-slate-100 p-4 font-mono text-[13.5px] leading-6 text-ink">{topic.stdin}</pre></div>}

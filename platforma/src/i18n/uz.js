@@ -38,7 +38,7 @@ export default {
     open: "Yo'nalishni ochish",
     ai: { title: "Sun'iy intellekt", text: "Ma'lumot bilan ishlash, model o'qitish va baholash, keyin neyron tarmoqlar va til modellari." },
     bolalar: { title: "Bolalar uchun sun'iy intellekt darslari", text: "7 yoshdan 18 yoshgacha hikoya, o'yin, tajriba va loyihalar. O'qituvchi qo'llanmasi bilan.", extra: "Kitoblar va qo'llanmalar" },
-    dasturlash: { title: 'Dasturlash', text: "Bolalarga — toshbaqa bilan rasm chizib o'rganiladigan Python. Kattalarga — birinchi print() dan ish suhbatigacha to'liq Python kursi. HTML va CSS: sahifa tuzilishidan ranglar, shriftlar va joylashuvgacha. JavaScript: til asoslaridan brauzer, tarmoq va animatsiyagacha." },
+    dasturlash: { title: 'Dasturlash', text: "Bolalarga — toshbaqa bilan rasm chizib o'rganiladigan Python. Kattalarga — birinchi print() dan ish suhbatigacha to'liq Python kursi. HTML va CSS: sahifa tuzilishidan flexbox, grid va har ekranga moslashadigan dizayngacha. JavaScript: til asoslaridan brauzer, tarmoq va animatsiyagacha." },
     ofis: { title: 'Ofis dasturlari', text: "Word'da ariza, xat va jadvallarni to'g'ri rasmiylashtirish: mashq oynasi, qadamma-qadam ko'rsatma va avtomatik tekshiruv." },
     robototexnika: { title: 'Robototexnika', text: "Robotni bloklar va Python bilan boshqarish, datchiklar, musobaqa topshiriqlari va Arduino.", extra: 'Robot simulyatori' },
   },
@@ -151,7 +151,7 @@ export default {
       web: {
         who: "Sayt yasamoqchiman", want: 'Birinchi sahifadan jonli saytgacha', heading: "Sayt yasash: HTML'dan JavaScript'gacha",
         goal: "Oxirida to'g'ri tuzilgan, telefonda ham, klaviatura bilan ham ishlaydigan sahifa yozasiz va uni JavaScript bilan jonlantirasiz.",
-        steps: ["Sahifa tuzilishi, matn, rasm va formalar, keyin CSS: selektorlar, quti modeli, ranglar va joylashuv. 40 mavzu, har birida tekshiriladigan mashq. Flexbox va grid qismi tayyorlanmoqda. Hisobsiz ochiladi.", "Tildan boshlab sahifani boshqarish, hodisalar, tarmoq va animatsiyagacha: 175 mavzu. Hisobsiz ochiladi."],
+        steps: ["Sahifa tuzilishi, matn, rasm va formalar, keyin CSS: ranglar, joylashuv, flexbox, grid, telefonga moslash va animatsiya. 60 mavzu, har birida tekshiriladigan mashq. Amaliy loyihalar qismi tayyorlanmoqda. Hisobsiz ochiladi.", "Tildan boshlab sahifani boshqarish, hodisalar, tarmoq va animatsiyagacha: 175 mavzu. Hisobsiz ochiladi."],
         next: "Server va ma'lumotlar bazasi qiziqtirsa, Python kursi.",
       },
       ai: {
@@ -366,9 +366,10 @@ export default {
     credit: "Asoslar va Yuqori daraja mavzulari tartibi ochiq manbali saytdan olingan, matn va mashqlar o'zbek tilida qaytadan yozilgan. Manba:",
   },
   htmldocs: {
-    title: 'HTML va CSS', level: 'Noldan', cardText: "Sayt yasashning boshi: sahifa tuzilishi, rasm, jadval va formalar, keyin CSS bilan rang, shrift va joylashuv. Kodni o'zgartirsangiz, natija shu zahoti ko'rinadi.",
-    homeText: "Sayt yasash noldan: sahifa tuzilishi, matn va havolalar, rasm va video, jadval, formalar va qulaylik, keyin CSS: selektorlar, quti modeli, ranglar, shriftlar va joylashuv. Har mavzuda jonli misollar va avtomatik tekshiriladigan mashqlar bor. Hozir HTML va CSS asoslari ochiq, flexbox va grid qismi tayyorlanmoqda. Hisob ochish shart emas.",
-    intro: "Sayt yasashni noldan o'rganmoqchi bo'lgan kattalar uchun kurs. Dasturlashni bilish shart emas. Har mavzuda to'liq tushuntirish, shu sahifaning o'zida o'zgartirib ko'riladigan misollar va avtomatik tekshiriladigan mashqlar bor. Hozir HTML va CSS asoslari ochiq: 40 mavzu. Flexbox, grid va moslashuvchan dizayn qismi tayyorlanmoqda.",
+    width: { label: 'Oyna eni', phone: 'Telefon', tablet: 'Planshet', desktop: 'Kompyuter' },
+    title: 'HTML va CSS', level: 'Noldan', cardText: "Sayt yasashning boshi: sahifa tuzilishi, rasm, jadval va formalar, keyin CSS bilan rang, joylashuv, telefonga moslash va harakat. Kodni o'zgartirsangiz, natija shu zahoti ko'rinadi.",
+    homeText: "Sayt yasash noldan: sahifa tuzilishi, matn va havolalar, rasm va video, jadval, formalar va qulaylik, keyin CSS: selektorlar, ranglar, shriftlar, flexbox, grid, moslashuvchan dizayn, tungi rejim va animatsiya. Har mavzuda jonli misollar va avtomatik tekshiriladigan mashqlar bor. 60 mavzu ochiq, ish amaliyoti va loyihalar qismi tayyorlanmoqda. Hisob ochish shart emas.",
+    intro: "Sayt yasashni noldan o'rganmoqchi bo'lgan kattalar uchun kurs. Dasturlashni bilish shart emas. Har mavzuda to'liq tushuntirish, shu sahifaning o'zida o'zgartirib ko'riladigan misollar va avtomatik tekshiriladigan mashqlar bor. Hozir HTML, CSS asoslari va zamonaviy CSS ochiq: 60 mavzu. Ish amaliyoti va loyihalar qismi tayyorlanmoqda.",
     editor: 'HTML kod muharriri', original: 'Shu mavzu ingliz tilida, batafsil:',
     credit: "Matn, misol va mashqlar shu sayt uchun yozilgan. Atamalar va qoidalar ochiq hujjatlar bilan solishtirilgan:",
   },
@@ -468,7 +469,7 @@ export default {
     whatTitle: 'Platformada nimalar bor',
     what: [
       "AI: ma'lumot tayyorlashdan til modellarigacha to'liq kurs, ikki yakuniy loyiha bilan",
-      "Dasturlash: kasbga yo'naltirilgan 59 mavzuli Python kursi, 40 mavzuli HTML va CSS kursi va 175 mavzuli JavaScript darslik",
+      "Dasturlash: kasbga yo'naltirilgan 59 mavzuli Python kursi, 60 mavzuli HTML va CSS kursi va 175 mavzuli JavaScript darslik",
       'Robototexnika: 3D simulyator, EV3 va Arduino kurslari',
       "Mentorlar uchun har yo'nalish bo'yicha o'qituvchi qo'llanmalari",
     ],

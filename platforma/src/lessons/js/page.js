@@ -15,6 +15,26 @@ const hodisa = (el, tur, x = {}) => {
   const K = /^(click|dblclick|contextmenu|mouse)/.test(tur) ? MouseEvent : /^pointer/.test(tur) ? PointerEvent : /^key/.test(tur) ? KeyboardEvent : /^focus|^blur/.test(tur) ? FocusEvent : /^input$/.test(tur) ? InputEvent : Event;
   return el.dispatchEvent(new K(tur, { bubbles: !/^(focus|blur|mouseenter|mouseleave|pointerenter|pointerleave)$/.test(tur), cancelable: true, ...x }));
 };
+// oyna({ en, tungi, harakatKam }) — @media shartlarini berilgan oyna uchun hisoblaydi: tekshiruv qurilma eni va sozlamasiga bog'liq bo'lmaydi
+const asl = new Map();
+const oyna = async ({ en = innerWidth, tungi = false, harakatKam = false } = {}) => {
+  const px = v => parseFloat(v) * (/em$/.test(v) ? 16 : 1), N = '(-?[\\\\d.]+(?:px|r?em))';
+  const amal = { '<': (a, b) => a < b, '<=': (a, b) => a <= b, '>': (a, b) => a > b, '>=': (a, b) => a >= b };
+  const shart = f => {
+    let m;
+    if ((m = f.match(RegExp('^(min|max)-width: ?' + N + '$')))) return m[1] === 'min' ? en >= px(m[2]) : en <= px(m[2]);
+    if ((m = f.match(RegExp('^width ?([<>]=?) ?' + N + '$')))) return amal[m[1]](en, px(m[2]));
+    if ((m = f.match(RegExp('^' + N + ' ?(<=?) ?width ?(<=?) ?' + N + '$')))) return amal[m[2]](px(m[1]), en) && amal[m[3]](en, px(m[4]));
+    if ((m = f.match(/^prefers-color-scheme: ?(dark|light)$/))) return (m[1] === 'dark') === tungi;
+    if ((m = f.match(/^prefers-reduced-motion(?:: ?(reduce|no-preference))?$/))) return (m[1] !== 'no-preference') === harakatKam;
+    return matchMedia('(' + f + ')').matches;
+  };
+  const hisob = t => t.split(',').some(q => { try { return Function('return !!(' + q.replace(/\\(([^()]+)\\)/g, (_, f) => ' ' + shart(f.trim()) + ' ').replace(/\\b(only|screen|all)\\b/g, m => m === 'only' ? '' : 'true').replace(/\\bprint\\b/g, 'false').replace(/\\band\\b/g, '&&').replace(/\\bor\\b/g, '||').replace(/\\bnot\\b(.*)/g, '!($1)') + ')')(); } catch { return false; } });
+  const yur = rules => { for (const r of rules) { if (r instanceof CSSMediaRule) { if (!asl.has(r)) asl.set(r, r.media.mediaText); r.media.mediaText = hisob(asl.get(r)) ? 'all' : 'not all'; } if (r.cssRules) yur(r.cssRules); } };
+  for (const s of document.styleSheets) yur(s.cssRules);
+  document.documentElement.style.width = en === innerWidth ? '' : en + 'px';
+  await kut(30);
+};
 const sinov = async (tekshir, teng, ushla, chiqish) => {
 ${checks}
 };

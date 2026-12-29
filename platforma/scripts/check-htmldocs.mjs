@@ -1,5 +1,5 @@
 // "HTML va CSS" darsligini tekshiradi: misollar haqiqiy Chrome'da xatosiz ochiladi, HTML'i to'g'ri yozilgan, yechim o'tadi, boshlang'ich kod o'tmaydi.
-// Ishga tushirish: npm run test:html [slug...]
+// Ishga tushirish: npm run test:html [slug...]. Tezroq: `-- --qism=1/2` va `-- --qism=2/2` ni birga yuritish, har biri sahifalarning yarmini ochadi
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseTopic } from '../src/data/pydocs/parse.js';
@@ -57,7 +57,7 @@ function lint(code) {
 
 // CSS: har «xossa: qiymat» brauzer tushunadigan bo'lishi kerak. Ataylab xato qator oldida yoki yonida /* xato */ turadi
 const CSS_CHECK = `const cssXato = css => [...css.replace(/[^\\n]*\\/\\* xato[\\s\\S]*?\\*\\/[^\\n]*/g, '').replace(/\\/\\*[\\s\\S]*?\\*\\//g, '').replace(/@(font-face|property)[^{]*\\{[^}]*\\}/g, '').matchAll(/([{;]|^)\\s*([a-z-]+)\\s*:\\s*([^;{}]+?)\\s*(?=[;}]|$)/g)].filter(([, , k, v]) => !k.startsWith('--') && !CSS.supports(k, v.replace(/\\s*!important$/, ''))).map(([, , k, v]) => k + ': ' + v);`;
-const add = (what, code, height, checks, check) => jobs.push({ id: jobs.length, what, code, lang: 'html', height: height || 140, guard: true, checks, check });
+const add = (what, code, height, checks, check, width) => jobs.push({ id: jobs.length, width, what, code, lang: 'html', height: height || 140, guard: true, checks, check });
 const topics = files.filter(f => !only.length || only.includes(f)).map(slug => ({ slug, ...parseTopic(read(`lessons/${slug}.md`)) }));
 let claims = 0;
 for (const x of topics) {
@@ -76,14 +76,16 @@ for (const x of topics) {
     if (!p.bad) for (const e of lint(p.code)) problems.push(`${name}: ${e}`);
     // Misoldan keyingi «<!-- sinov: ... -->» foydalanuvchi amalini takrorlaydi va natijani tekshiradi
     const drive = x.parts[k + 1]?.text?.match(/^\s*<!-- sinov: ([\s\S]*?) -->/)?.[1] || '';
+    // en: oyna eni o'zgaradigan misol telefon va kompyuter enida ham sinaladi
+    for (const width of p.sized ? [360, 1100] : [640])
     // Rasm va video ham haqiqatan yuklanishi kerak, oyna balandligi esa mazmunga yetishi
-    add(name, p.code, p.height, `${CSS_CHECK}\n${p.bad ? '' : `for (const s of document.querySelectorAll('style:not([data-lodex])')) { const x = cssXato(s.textContent); tekshir(!x.length, 'CSS xato: ' + x.join(' | ')); }`}\nawait kut(250);\nfor (const i of document.images) tekshir(i.loading === "lazy" || (i.complete && i.naturalWidth > 0) || /fayl-yoq/.test(i.src), "rasm yuklanmadi: " + i.currentSrc);\nconst bor = document.documentElement.scrollHeight, oyna = innerHeight; tekshir(${p.bad || /scrollTop/.test(drive)} || bor <= oyna + 24, "mazmun oynaga sig'madi: " + bor + " > " + oyna);\n__lodex.capture = null;\n${drive}\nawait kut(60);`, r => {
+    add(name, p.code, p.height, `${CSS_CHECK}\n${p.bad ? '' : `for (const s of document.querySelectorAll('style:not([data-lodex])')) { const x = cssXato(s.textContent); tekshir(!x.length, 'CSS xato: ' + x.join(' | ')); }`}\nawait kut(250);\nfor (const i of document.images) tekshir(i.loading === "lazy" || (i.complete && i.naturalWidth > 0) || /fayl-yoq/.test(i.src), "rasm yuklanmadi: " + i.currentSrc);\nconst bor = document.documentElement.scrollHeight, oyna = innerHeight; tekshir(${p.bad || /scrollTop/.test(drive)} || bor <= oyna + 24, "mazmun oynaga sig'madi: " + bor + " > " + oyna);${p.sized && !p.bad ? ' tekshir(document.documentElement.scrollWidth <= innerWidth, innerWidth + " px da yonga suriladi");' : ''}\n__lodex.capture = null;\n${drive}\nawait kut(60);`, r => {
       if (r.timeout) return 'vaqtida tugamadi';
       if (!p.error && r.error) return `kutilmagan xato: ${r.error.name}: ${r.error.msg}`;
       if (r.message) return r.message;
       const bad = [...p.code.matchAll(/console\.log\(.*\);?.*?\/\/ (.+)$/gm)].map(m => m[1].split(' — ')[0].trim()).filter(w => { claims++; return !r.lines.includes(w); });
       return bad.length ? `izohdagi natija topilmadi: ${bad.join(' | ')} (chiqdi: ${r.lines.join(' | ').slice(0, 300)})` : null;
-    });
+    }, width);
   }
   x.exercises.forEach((e, i) => {
     const name = `${x.slug} #${i + 1}`;
@@ -120,8 +122,10 @@ for (const x of topics) for (const t of [...x.parts.filter(p => p.type === 'md')
 }
 
 const harness = ['harness.js', 'server.js'].map(f => fs.readFileSync(path.join(root, 'src/lessons/js', f), 'utf8')).join('\n');
-const done = await runPages(harness, jobs);
+const [qism, jami] = (process.argv.find(a => a.startsWith('--qism='))?.slice(7) || '1/1').split('/').map(Number);
+const mine = jobs.filter(j => j.id % jami === qism - 1), done = await runPages(harness, mine);
+if (done && done.length !== mine.length) problems.push(`${mine.length} sahifadan ${done.length} tasi ishladi`);
 if (!done) problems.push("Chrome topilmadi: misollar tekshirilmadi (CHROME=/yo'l bilan ko'rsating)");
 else for (const r of done) { const p = jobs[r.id].check(r); if (p) problems.push(`${jobs[r.id].what}: ${p}`); }
 if (problems.length) { console.log(problems.join('\n')); console.log(`XATO: ${problems.length} ta`); process.exit(1); }
-console.log(`OK: ${topics.length} mavzu, ${jobs.length} sahifa brauzerda ishladi (${claims} natija izohi), ${topics.reduce((a, x) => a + x.exercises.length, 0)} mashq, ${questions} test savoli`);
+console.log(`OK: ${topics.length} mavzu, ${mine.length} sahifa brauzerda ishladi (${claims} natija izohi), ${topics.reduce((a, x) => a + x.exercises.length, 0)} mashq, ${questions} test savoli`);
