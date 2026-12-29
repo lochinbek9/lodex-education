@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { Spinner, useTitle } from '../components/ui.jsx';
-import { SECTIONS, TOPICS, loadQuiz } from '../data/pydocs/index.js';
+import { JS_BOOK, PY_BOOK } from '../data/books.js';
 import { parseQuiz } from '../data/pydocs/quiz.js';
-import { QUIZ_PASS, quizBest, saveQuiz } from '../api/docs.js';
+import { QUIZ_PASS } from '../api/docs.js';
 import { useI18n } from '../i18n/index.jsx';
 import { toHtml, toInline } from '../lessons/python/markdown.js';
 import NotFound from './NotFound.jsx';
@@ -21,9 +21,9 @@ const prepare = raw => parseQuiz(raw).map(q => ({
   whyHtml: toInline(q.why),
   options: shuffle([...q.correct.map(text => ({ text, ok: true })), ...q.wrong.map(text => ({ text, ok: false }))]).map(o => ({ ...o, html: toInline(o.text) })),
 }));
-const titleOf = slug => TOPICS.find(x => x.slug === slug).title;
+const titleOf = (book, slug) => book.TOPICS.find(x => x.slug === slug).title;
 
-function Question({ q, i, chosen, onChoose, checked }) {
+function Question({ book, q, i, chosen, onChoose, checked }) {
   const { t } = useI18n();
   const right = q.options[chosen]?.ok;
   return (
@@ -48,7 +48,7 @@ function Question({ q, i, chosen, onChoose, checked }) {
           <div className="mt-4 border-t border-slate-200 pt-4 text-[15px] leading-7 text-ink-soft">
             <b className={right ? 'text-emerald-700' : 'text-red-700'}>{t(right ? 'docs.quiz.right' : 'docs.quiz.wrong')}</b>{' '}
             <span className="quiz-option" dangerouslySetInnerHTML={{ __html: q.whyHtml }} />{' '}
-            {!right && <Link className="link" to={`/python/${q.slug}`}>{t('docs.quiz.reread', { t: titleOf(q.slug) })}</Link>}
+            {!right && <Link className="link" to={`${book.base}/${q.slug}`}>{t('docs.quiz.reread', { t: titleOf(book, q.slug) })}</Link>}
           </div>
         )}
       </fieldset>
@@ -57,7 +57,8 @@ function Question({ q, i, chosen, onChoose, checked }) {
 }
 
 // Bo'lim testi: javoblar tekshirilgach har savolga izoh va qayta o'qiladigan mavzu ko'rsatiladi
-export default function PyQuiz() {
+export default function PyQuiz({ book = PY_BOOK }) {
+  const { SECTIONS, loadQuiz, ns } = book, { quizBest, saveQuiz } = book.store;
   const { section: id } = useParams();
   const { t } = useI18n();
   const section = SECTIONS.find(s => s.id === id);
@@ -68,7 +69,7 @@ export default function PyQuiz() {
   const [checked, setChecked] = useState(false);
   const [best, setBest] = useState(null);
   const summary = useRef(null);
-  useTitle(section ? `${t('docs.quiz.heading', { s: section.title })} — ${t('docs.title')}` : t('titles.notFound'));
+  useTitle(section ? `${t('docs.quiz.heading', { s: section.title })} — ${t(`${ns}.title`)}` : t('titles.notFound'));
 
   useEffect(() => {
     if (!section) return undefined;
@@ -94,7 +95,7 @@ export default function PyQuiz() {
   return (
     <div className="container-lx py-6 lg:py-8">
       <div className="mx-auto max-w-3xl">
-        <nav className="text-sm text-ink-mute"><Link to="/python" className="hover:text-ink">{t('docs.title')}</Link> <span className="mx-1">/</span> {section.title}</nav>
+        <nav className="text-sm text-ink-mute"><Link to={book.base} className="hover:text-ink">{t(`${ns}.title`)}</Link> <span className="mx-1">/</span> {section.title}</nav>
         <h1 className="mt-2 text-3xl font-bold tracking-tight">{t('docs.quiz.heading', { s: section.title })}</h1>
         {qs && <p className="mt-3 leading-7 text-ink-soft">{t('docs.quiz.intro', { n: qs.length, p: QUIZ_PASS })}{best != null && <> {t('docs.quiz.best', { p: best })}</>}</p>}
 
@@ -108,19 +109,19 @@ export default function PyQuiz() {
             {weak.length > 0 && (
               <div className="mt-3">
                 <div className="text-sm font-semibold">{t('docs.quiz.weak')}</div>
-                <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">{weak.map(s => <li key={s}><Link className="link" to={`/python/${s}`}>{titleOf(s)}</Link></li>)}</ul>
+                <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">{weak.map(s => <li key={s}><Link className="link" to={`${book.base}/${s}`}>{titleOf(book, s)}</Link></li>)}</ul>
               </div>
             )}
             <div className="mt-4 flex flex-wrap gap-2">
               <button className={passed ? 'btn-secondary' : 'btn-primary'} onClick={retry}><Icon name="refresh" className="h-4 w-4" />{t('docs.quiz.retry')}</button>
-              {passed && nextSection && <Link className="btn-primary" to={`/python/${nextSection.topics[0].slug}`}>{nextSection.title}<Icon name="arrowRight" className="h-4 w-4" /></Link>}
+              {passed && nextSection && <Link className="btn-primary" to={`${book.base}/${nextSection.topics[0].slug}`}>{nextSection.title}<Icon name="arrowRight" className="h-4 w-4" /></Link>}
             </div>
           </div>
         )}
 
         {qs && (
           <ol className="mt-6 space-y-6">
-            {qs.map((q, i) => <Question key={i} q={q} i={i} chosen={answers[i]} checked={checked} onChoose={j => setAnswers(a => ({ ...a, [i]: j }))} />)}
+            {qs.map((q, i) => <Question key={i} book={book} q={q} i={i} chosen={answers[i]} checked={checked} onChoose={j => setAnswers(a => ({ ...a, [i]: j }))} />)}
           </ol>
         )}
         {qs && !checked && (
@@ -133,3 +134,5 @@ export default function PyQuiz() {
     </div>
   );
 }
+
+export const JsQuiz = () => <PyQuiz book={JS_BOOK} />;

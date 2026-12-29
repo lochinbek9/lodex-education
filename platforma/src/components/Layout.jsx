@@ -79,6 +79,7 @@ function Header() {
     <>
       <NavLink to="/kurslar" className={navClass}>{t('nav.courses')}</NavLink>
       <NavLink to="/python" className={navClass}>{t('nav.python')}</NavLink>
+      <NavLink to="/javascript" className={navClass}>{t('nav.javascript')}</NavLink>
       <a href={LINKS.simulator} className={navClass({ isActive: false })}>{t('nav.simulator')}</a>
       <NavLink to="/mentorlar" className={navClass}>{t('nav.mentors')}</NavLink>
       <NavLink to="/biz-haqimizda" className={navClass}>{t('nav.about')}</NavLink>
@@ -140,6 +141,7 @@ function Footer() {
             <li><Link to="/qayerdan-boshlayman" className="hover:text-ink">{t('path.title')}</Link></li>
             <li><Link to="/kurslar" className="hover:text-ink">{t('footer.courses')}</Link></li>
             <li><Link to="/python" className="hover:text-ink">{t('docs.title')}</Link></li>
+            <li><Link to="/javascript" className="hover:text-ink">{t('jsdocs.title')}</Link></li>
             <li><a href={LINKS.simulator} className="hover:text-ink">{t('footer.simulator')}</a></li>
             <li><Link to="/mentorlar" className="hover:text-ink">{t('nav.mentors')}</Link></li>
           </ul>

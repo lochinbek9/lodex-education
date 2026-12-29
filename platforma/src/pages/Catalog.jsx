@@ -32,7 +32,7 @@ export default function Catalog() {
               </h2>
               <p className="mt-2 text-ink-mute">{t(`tracks.${tr.id}.text`)}</p>
             </div>
-            <TrackExtra track={tr} className="btn-secondary" />
+            {tr.extras && <div className="flex flex-wrap gap-3">{tr.extras.map(x => <TrackExtra key={x.label} item={x} className="btn-secondary" />)}</div>}
           </div>
           <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {courses.filter(c => c.track === tr.id).map(c => <CourseCard key={c.slug} course={c} progress={c.status === 'open' ? getCourseProgress(learnerId(user, c), c) : null} />)}

@@ -13,7 +13,7 @@ export default {
   },
   common: { free: 'Bepul', noAccount: 'Hisobsiz', soon: 'Tez kunda', progress: 'Jarayon', loading: 'Yuklanmoqda' },
   nav: {
-    courses: 'Kurslar', python: 'Python darslik', simulator: 'Simulyator', mentors: 'Mentorlar uchun', about: 'Biz haqimizda',
+    courses: 'Kurslar', python: 'Python', javascript: 'JavaScript', simulator: 'Simulyator', mentors: 'Mentorlar uchun', about: 'Biz haqimizda',
     login: 'Kirish', signup: "Ro'yxatdan o'tish", signupShort: 'Boshlash', cabinet: 'Shaxsiy kabinet',
     logout: 'Chiqish', menu: 'Menyu', language: 'Til', dark: 'Tungi rejim',
   },
@@ -28,7 +28,7 @@ export default {
     open: "Yo'nalishni ochish",
     ai: { title: "Sun'iy intellekt", text: "Ma'lumot bilan ishlash, model o'qitish va baholash, keyin neyron tarmoqlar va til modellari." },
     bolalar: { title: "Bolalar uchun sun'iy intellekt darslari", text: "7 yoshdan 18 yoshgacha hikoya, o'yin, tajriba va loyihalar. O'qituvchi qo'llanmasi bilan.", extra: "Kitoblar va qo'llanmalar" },
-    dasturlash: { title: 'Dasturlash', text: "Python: birinchi print() dan algoritmlar, SQL, FastAPI va ish suhbatigacha.", extra: 'Python darslik' },
+    dasturlash: { title: 'Dasturlash', text: "Python: birinchi print() dan algoritmlar, SQL, FastAPI va ish suhbatigacha. JavaScript: til asoslari va obyektlar." },
     ofis: { title: 'Ofis dasturlari', text: "Word'da ariza, xat va jadvallarni to'g'ri rasmiylashtirish: mashq oynasi, qadamma-qadam ko'rsatma va avtomatik tekshiruv." },
     robototexnika: { title: 'Robototexnika', text: "Robotni bloklar va Python bilan boshqarish, datchiklar, musobaqa topshiriqlari va Arduino.", extra: 'Robot simulyatori' },
   },
@@ -59,7 +59,7 @@ export default {
       robototexnika: "1–8-sinflar uchun dars rejalari, mashg'ulot ssenariylari, o'yinlar va WeDo ma'lumotnomasi.",
     },
     robotGuide: "Robototexnika: metodik qo'llanma", aiCourse: "AI kursi va yakuniy loyihalar", books: 'Kurslar va kitoblar (PDF)', projects: '12 ta loyiha kitobi',
-    pyCourse: 'Python kursi', pyDocs: "Python darslik va bo'lim testlari", robotCourses: 'Robototexnika kurslari', simulator: '3D robot simulyatori',
+    pyCourse: 'Python kursi', pyDocs: "Python darslik va bo'lim testlari", jsDocs: "JavaScript darslik va bo'lim testlari", robotCourses: 'Robototexnika kurslari', simulator: '3D robot simulyatori',
     knowTitle: 'Darsdan oldin bilib oling',
     know: [
       "Qo'llanmalar kirishsiz ochiladi va chop etsa bo'ladi. 15 yoshgacha bo'lganlar kurslari ham hisobsiz ochiladi, qolgan kurslar uchun o'quvchi ro'yxatdan o'tadi. Bir kompyuterda bir necha bola o'qisa, har biriga alohida hisob oching.",
@@ -343,6 +343,16 @@ export default {
     },
     moreTitle: 'Yana mashq qilish', moreCourse: 'Python: noldan murakkabgacha kursi', moreCourseText: 'testlar, uchta yakuniy loyiha va sertifikat.',
     credit: "Asoslar va Yuqori daraja mavzulari tartibi ochiq manbali saytdan olingan, matn va mashqlar o'zbek tilida qaytadan yozilgan. Manba:",
+  },
+  jsdocs: {
+    title: 'JavaScript darslik',
+    homeText: "Veb-dasturlash tili noldan: 36 ta mavzuda til asoslari, kod sifati va obyektlar. Kod shu sahifaning o'zida ishlaydi, mashqlar avtomatik tekshiriladi, har bo'lim oxirida test bor. Hisob ochish shart emas.",
+    intro: "Talabalar, o'qituvchilar va dasturlashni jiddiy o'rganmoqchi bo'lganlar uchun JavaScript qo'llanmasi. Har mavzuda to'liq tushuntirish, shu sahifaning o'zida ishlaydigan misollar va avtomatik tekshiriladigan mashqlar bor. Ro'yxatdan o'tish shart emas. Hozir til asoslari, kod sifati va obyektlar tayyor, keyingi bo'limlar qo'shib boriladi.",
+    editor: 'JavaScript kod muharriri', page: 'Kod natijasi: sahifa', original: 'Shu mavzu ingliz tilida, batafsil:',
+    noOutput: "Dastur hech narsa chiqarmadi. Natijani ko'rish uchun console.log() ishlating.",
+    timeout: "Dastur 10 soniyada tugamadi va to'xtatildi. Cheksiz sikl bormi? Shartini tekshiring.",
+    stopped: "Dastur to'xtatildi.", loadError: 'Brauzer kodni ishga tushira olmadi. Sahifani yangilang yoki boshqa brauzerda oching.',
+    credit: "Mavzular qamrovi va tartibi Ilya Kantorning ochiq qo'llanmasiga mos, matn, misol va mashqlar o'zbek tilida qaytadan yozilgan. Manba:",
   },
   ai: {
     title: 'AI yordamchi', error: 'Xatoni tushuntir', explain: 'Kodni tushuntir', hint: "Yo'l ko'rsat", close: 'Yopish',

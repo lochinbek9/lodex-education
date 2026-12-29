@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { Spinner, useTitle } from '../components/ui.jsx';
-import { SECTIONS, TOPICS, loadTopic } from '../data/pydocs/index.js';
+import { JS_BOOK, PY_BOOK } from '../data/books.js';
 import { parseTopic } from '../data/pydocs/parse.js';
-import { QUIZ_PASS, doneTopics, markExercise, passedExercises, quizBest } from '../api/docs.js';
+import { QUIZ_PASS } from '../api/docs.js';
 import { read, remove, write } from '../api/client.js';
 import { useI18n } from '../i18n/index.jsx';
 import { useText } from '../text.js';
@@ -12,12 +12,16 @@ import PyTutor from '../lessons/python/PyTutor.jsx';
 import AiHelp from '../lessons/python/AiHelp.jsx';
 import PyEditor from '../lessons/python/PyEditor.jsx';
 import RunResult from '../lessons/python/RunResult.jsx';
-import { highlightPython } from '../lessons/python/highlight.js';
 import { toHtml } from '../lessons/python/markdown.js';
-import { runPython, stopPython } from '../lessons/python/runner.js';
+import PageFrame from '../lessons/js/PageFrame.jsx';
 import NotFound from './NotFound.jsx';
 
+// Qaysi darslik ochiq: Python yoki JavaScript
+const Book = createContext(PY_BOOK);
+const useBook = () => useContext(Book);
+
 function Sidebar({ current, done }) {
+  const { SECTIONS, base, ns, store: { quizBest } } = useBook();
   const { t } = useI18n();
   const [q, setQ] = useState('');
   const active = useRef(null);
@@ -29,7 +33,7 @@ function Sidebar({ current, done }) {
   const hit = x => `${x.title} ${x.about} ${x.slug}`.toLowerCase().includes(q.trim().toLowerCase());
   const groups = SECTIONS.map(s => ({ ...s, topics: s.topics.filter(hit) })).filter(s => s.topics.length);
   return (
-    <nav aria-label={t('docs.title')}>
+    <nav aria-label={t(`${ns}.title`)}>
       <input type="search" className="input" value={q} onChange={e => setQ(e.target.value)} placeholder={t('docs.search')} aria-label={t('docs.search')} />
       {!groups.length && <p className="mt-4 text-sm text-ink-mute">{t('docs.nothing')}</p>}
       {groups.map(s => (
@@ -38,7 +42,7 @@ function Sidebar({ current, done }) {
           <ul className="mt-1.5">
             {s.topics.map(x => (
               <li key={x.slug}>
-                <Link ref={x.slug === current ? active : undefined} to={`/python/${x.slug}`} aria-current={x.slug === current ? 'page' : undefined}
+                <Link ref={x.slug === current ? active : undefined} to={`${base}/${x.slug}`} aria-current={x.slug === current ? 'page' : undefined}
                   className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm ${x.slug === current ? 'bg-brand-50 font-semibold text-brand-800' : 'text-ink-soft hover:bg-slate-100'}`}>
                   <span className="min-w-0 flex-1">{x.title}</span>
                   {done.includes(x.slug) && <Icon name="check" className="h-4 w-4 shrink-0 text-emerald-600" />}
@@ -47,7 +51,7 @@ function Sidebar({ current, done }) {
             ))}
             {!q.trim() && (
               <li>
-                <Link to={`/python/test/${s.id}`} className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm text-brand-700 hover:bg-slate-100">
+                <Link to={`${base}/test/${s.id}`} className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm text-brand-700 hover:bg-slate-100">
                   <span className="min-w-0 flex-1">{t('docs.quiz.title')}</span>
                   {quizBest(s.id) >= QUIZ_PASS && <Icon name="check" className="h-4 w-4 shrink-0 text-emerald-600" />}
                 </Link>
@@ -60,8 +64,9 @@ function Sidebar({ current, done }) {
   );
 }
 
-// Python bitta oqimda ishlaydi, shuning uchun bir vaqtda sahifada faqat bitta oyna ishga tushadi
+// Kod bitta oqimda ishlaydi, shuning uchun bir vaqtda sahifada faqat bitta oyna ishga tushadi
 function useRunner(id, active, setActive) {
+  const book = useBook();
   const [status, setStatus] = useState('idle');   // idle | loading | running
   const [res, setRes] = useState(null);
   const alive = useRef(true);
@@ -69,7 +74,7 @@ function useRunner(id, active, setActive) {
   const run = async ({ src, checks = '', stdin = '' }) => {
     if (active) return null;
     setActive(id); setStatus('loading'); setRes(null);
-    const r = await runPython({ src, checks, stdin, onStart: () => alive.current && setStatus('running') });
+    const r = await book.run({ src, checks, stdin, onStart: () => alive.current && setStatus('running') });
     if (!alive.current) return null;
     setActive(null); setStatus('idle'); setRes({ ...r, check: !!checks, src });
     return r;
@@ -79,34 +84,39 @@ function useRunner(id, active, setActive) {
 
 function Busy({ status }) {
   const { t } = useI18n();
-  return <p className="flex items-center gap-2 text-sm text-ink-mute"><Spinner className="h-4 w-4" />{t(status === 'loading' ? 'code.loading' : 'code.running')}</p>;
+  const { lang } = useBook();
+  return <p className="flex items-center gap-2 text-sm text-ink-mute"><Spinner className="h-4 w-4" />{t(status === 'loading' && lang === 'python' ? 'code.loading' : 'code.running')}</p>;
 }
 
 function Example({ part, slug, id, active, setActive }) {
   const { t } = useI18n();
+  const book = useBook();
+  const [page, setPage] = useState(null);         // sahifa oynasida ishlayotgan kod: { code, n }
   const [code, setCode] = useState(part.code);
   const r = useRunner(id, active, setActive);
-  const go = () => r.run({ src: code, stdin: part.stdin ?? '' });
+  const go = () => (part.page ? setPage(p => ({ code, n: (p?.n || 0) + 1 })) : r.run({ src: code, stdin: part.stdin ?? '' }));
   return (
     <div className="my-5">
       <div className="overflow-hidden rounded-xl border border-slate-200">
-        <PyEditor value={code} onChange={setCode} onRun={go} label={t('code.editor')} />
+        <PyEditor value={code} onChange={setCode} onRun={go} label={t(`${book.ns === 'docs' ? 'code' : book.ns}.editor`)} {...book.editor(part.lang)} />
         <div className="flex flex-wrap items-center gap-1 border-t border-slate-200 bg-slate-50 p-2">
           <button className="btn-secondary !py-1.5" onClick={go} disabled={r.blocked}><Icon name="play" className="h-4 w-4" />{t('code.run')}</button>
-          {r.mine && <button className="btn-ghost !py-1.5" onClick={stopPython}>{t('code.stop')}</button>}
-          {code !== part.code && !r.mine && <button className="btn-ghost !py-1.5" onClick={() => { setCode(part.code); r.setRes(null); }}><Icon name="refresh" className="h-4 w-4" />{t('code.reset')}</button>}
+          {r.mine && <button className="btn-ghost !py-1.5" onClick={book.stop}>{t('code.stop')}</button>}
+          {code !== part.code && !r.mine && <button className="btn-ghost !py-1.5" onClick={() => { setCode(part.code); r.setRes(null); setPage(null); }}><Icon name="refresh" className="h-4 w-4" />{t('code.reset')}</button>}
           {part.stdin != null && <span className="ml-auto px-2 text-xs text-ink-mute">{t('docs.stdin')}: <code className="font-mono">{part.stdin.split('\n').join(' ⏎ ')}</code></span>}
         </div>
       </div>
-      <div aria-live="polite">{(r.mine || r.res) && <div className="mt-3">{r.mine ? <Busy status={r.status} /> : <RunResult res={r.res} />}</div>}</div>
-      <AiHelp className="mt-2" slug={slug} code={code} res={r.res} />
+      <div aria-live="polite">{(r.mine || r.res) && <div className="mt-3">{r.mine ? <Busy status={r.status} /> : <RunResult res={r.res} lang={book.lang} />}</div>}</div>
+      {page && <div className="relative mt-3"><PageFrame key={page.n} code={page.code} lang={part.lang} height={part.height} /></div>}
+      {book.ai && <AiHelp className="mt-2" slug={slug} code={code} res={r.res} />}
     </div>
   );
 }
 
 function Exercise({ topic, slug, index, total, passed, active, setActive, onDone }) {
   const { t } = useI18n();
-  const key = `docs:code:${slug}${index ? `:${index}` : ''}`;
+  const book = useBook();
+  const key = `${book.store.id}:code:${slug}${index ? `:${index}` : ''}`;
   const id = index ? `mashq-${index + 1}` : 'mashq';
   const [code, setCode] = useState(() => read(key, null) ?? topic.starter);
   const [hints, setHints] = useState(0);
@@ -126,16 +136,16 @@ function Exercise({ topic, slug, index, total, passed, active, setActive, onDone
       </h2>
       <div className="prose-lx mt-3" dangerouslySetInnerHTML={{ __html: toHtml(topic.task) }} />
       <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 shadow-card">
-        <PyEditor className="h-72 sm:h-80" value={code} onChange={change} onRun={() => go(false)} label={t('code.editor')} />
+        <PyEditor className="h-72 sm:h-80" value={code} onChange={change} onRun={() => go(false)} label={t(`${book.ns === 'docs' ? 'code' : book.ns}.editor`)} {...book.editor()} />
         <div className="flex flex-wrap items-center gap-2 border-t border-slate-200 bg-slate-50 p-3">
           <button className="btn-secondary" onClick={() => go(false)} disabled={r.blocked}><Icon name="play" className="h-4 w-4" />{t('code.run')}</button>
           <button className="btn-primary" onClick={() => go(true)} disabled={r.blocked}><Icon name="check" className="h-4 w-4" />{t('code.check')}</button>
-          {r.mine && <button className="btn-ghost" onClick={stopPython}>{t('code.stop')}</button>}
+          {r.mine && <button className="btn-ghost" onClick={book.stop}>{t('code.stop')}</button>}
           <button className="btn-ghost sm:ml-auto" onClick={reset} disabled={r.mine}><Icon name="refresh" className="h-4 w-4" />{t('code.reset')}</button>
         </div>
       </div>
-      <div aria-live="polite">{(r.mine || r.res) && <div className="mt-4">{r.mine ? <Busy status={r.status} /> : <RunResult res={r.res} />}</div>}</div>
-      <AiHelp className="mt-2" slug={slug} exercise={index} code={code} res={r.res} />
+      <div aria-live="polite">{(r.mine || r.res) && <div className="mt-4">{r.mine ? <Busy status={r.status} /> : <RunResult res={r.res} lang={book.lang} />}</div>}</div>
+      {book.ai && <AiHelp className="mt-2" slug={slug} exercise={index} code={code} res={r.res} />}
 
       {topic.stdin != null && <div className="mt-4"><div className="label">{t('docs.stdin')}</div><pre className="overflow-auto rounded-xl bg-slate-100 p-4 font-mono text-[13.5px] leading-6 text-ink">{topic.stdin}</pre></div>}
       <div className="mt-4">
@@ -153,7 +163,7 @@ function Exercise({ topic, slug, index, total, passed, active, setActive, onDone
           {topic.hints.slice(0, hints).map((h, i) => <li key={i} className="flex gap-3 rounded-xl bg-amber-50 px-4 py-2.5 text-sm text-amber-900"><span className="font-bold">{i + 1}.</span><span>{h}</span></li>)}
         </ol>
       )}
-      {solution && <div className="prose-lx mt-4"><pre><code dangerouslySetInnerHTML={{ __html: highlightPython(topic.solution) }} /></pre></div>}
+      {solution && <div className="prose-lx mt-4"><pre><code dangerouslySetInnerHTML={{ __html: book.paint(topic.solution) }} /></pre></div>}
     </section>
   );
 }
@@ -161,9 +171,10 @@ function Exercise({ topic, slug, index, total, passed, active, setActive, onDone
 // Oldin o'tiladigan mavzular va shu darsda uchrab, keyinroq batafsil ochiladiganlari
 function Requires({ meta, done }) {
   const { t } = useI18n();
+  const { TOPICS, base } = useBook();
   const link = slug => (
     <li key={slug}>
-      <Link className="link" to={`/python/${slug}`}>{TOPICS.find(x => x.slug === slug).title}</Link>
+      <Link className="link" to={`${base}/${slug}`}>{TOPICS.find(x => x.slug === slug).title}</Link>
       {done.includes(slug) && <span className="ml-1 inline-block align-[-3px] text-emerald-600" title={t('docs.done')}><Icon name="check" className="h-4 w-4" /><span className="sr-only">{t('docs.done')}</span></span>}
     </li>
   );
@@ -181,6 +192,7 @@ function Requires({ meta, done }) {
 }
 
 function Body({ topic, slug, onDone }) {
+  const { store: { passedExercises, markExercise } } = useBook();
   const [active, setActive] = useState(null);
   const [passed, setPassed] = useState(() => passedExercises(slug));
   const total = topic.exercises.length;
@@ -198,23 +210,25 @@ function Body({ topic, slug, onDone }) {
   );
 }
 
-export default function PyDoc() {
+export default function PyDoc({ book = PY_BOOK }) {
+  const { TOPICS, base, ns, loadTopic } = book;
   const { slug } = useParams();
   const { t } = useI18n();
   const idx = TOPICS.findIndex(x => x.slug === slug);
   const meta = TOPICS[idx];
   const { text, failed } = useText(loadTopic, meta?.slug);
   const topic = useMemo(() => text && parseTopic(text), [text]);
-  const [done, setDone] = useState(doneTopics);
+  const [done, setDone] = useState(book.store.doneTopics);
   const [menu, setMenu] = useState(false);
-  useTitle(meta ? `${meta.title} — ${t('docs.title')}` : t('titles.notFound'));
+  useTitle(meta ? `${meta.title} — ${t(`${ns}.title`)}` : t('titles.notFound'));
 
-  useEffect(() => () => stopPython(), [slug]);
+  useEffect(() => () => book.stop(), [slug, book]);
 
   if (!meta) return <NotFound />;
   const prev = TOPICS[idx - 1], next = TOPICS[idx + 1];
 
   return (
+    <Book.Provider value={book}>
     <div className="container-lx grid gap-6 py-6 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-10 lg:py-8">
       <div>
         <button className="btn-secondary w-full lg:hidden" onClick={() => setMenu(m => !m)} aria-expanded={menu}><Icon name="menu" className="h-4 w-4" />{menu ? t('docs.listClose') : t('docs.listOpen')}</button>
@@ -224,34 +238,39 @@ export default function PyDoc() {
       </div>
 
       <article className="min-w-0 max-w-3xl">
-        <nav className="text-sm text-ink-mute"><Link to="/python" className="hover:text-ink">{t('docs.title')}</Link> <span className="mx-1">/</span> {meta.section}</nav>
+        <nav className="text-sm text-ink-mute"><Link to={base} className="hover:text-ink">{t(`${ns}.title`)}</Link> <span className="mx-1">/</span> {meta.section}</nav>
         <div className="mt-2 flex flex-wrap items-center gap-3">
           <h1 className="text-3xl font-bold tracking-tight">{meta.title}</h1>
           {done.includes(slug) && <span className="badge bg-emerald-50 text-emerald-700"><Icon name="check" className="h-3.5 w-3.5" />{t('docs.done')}</span>}
         </div>
         {t('docs.langNote') && <p className="mt-2 text-sm text-ink-mute">ⓘ {t('docs.langNote')}</p>}
-        <Requires meta={meta} done={done} />
+        {meta.need && <Requires meta={meta} done={done} />}
         <div className="mt-6">
           {failed && <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">{t('docs.loadError')} <button className="link" onClick={() => window.location.reload()}>{t('crash.reload')}</button></div>}
           {!topic && !failed && <Spinner />}
-          {topic && <PyTutor key={`ai-${slug}`} slug={slug} text={text} />}
+          {topic && book.ai && <PyTutor key={`ai-${slug}`} slug={slug} text={text} />}
           {topic && <Body key={slug} topic={topic} slug={slug} onDone={setDone} />}
         </div>
+        {meta.source && <p className="mt-12 text-sm text-ink-mute">{t(`${ns}.original`)} <a className="link" href={meta.source} target="_blank" rel="noreferrer">{book.source.name}</a></p>}
         {(!next || next.sectionId !== meta.sectionId) && (
           <div className="mt-12 rounded-xl border border-brand-200 bg-brand-50 p-5">
             <div className="font-bold text-ink">{t('docs.quiz.endTitle', { s: meta.section })}</div>
             <p className="mt-1 text-ink-soft">{t('docs.quiz.endText')}</p>
-            <Link to={`/python/test/${meta.sectionId}`} className="btn-primary mt-4">{t('docs.quiz.start')}<Icon name="arrowRight" className="h-4 w-4" /></Link>
+            <Link to={`${base}/test/${meta.sectionId}`} className="btn-primary mt-4">{t('docs.quiz.start')}<Icon name="arrowRight" className="h-4 w-4" /></Link>
           </div>
         )}
         <div className="mt-12 flex items-center justify-between gap-4 border-t border-slate-200 pt-6">
-          {prev ? <Link to={`/python/${prev.slug}`} className="btn-ghost"><Icon name="arrowLeft" className="h-4 w-4" />{prev.title}</Link> : <span />}
-          {next ? <Link to={`/python/${next.slug}`} className="btn-primary">{next.title}<Icon name="arrowRight" className="h-4 w-4" /></Link>
-            : <Link to="/kurslar/python-noldan" className="btn-primary">{t('docs.moreCourse')}<Icon name="arrowRight" className="h-4 w-4" /></Link>}
+          {prev ? <Link to={`${base}/${prev.slug}`} className="btn-ghost"><Icon name="arrowLeft" className="h-4 w-4" />{prev.title}</Link> : <span />}
+          {next ? <Link to={`${base}/${next.slug}`} className="btn-primary">{next.title}<Icon name="arrowRight" className="h-4 w-4" /></Link>
+            : book.course && <Link to={book.course} className="btn-primary">{t('docs.moreCourse')}<Icon name="arrowRight" className="h-4 w-4" /></Link>}
         </div>
       </article>
     </div>
+    </Book.Provider>
   );
 }
 
-PyDoc.preload = ({ slug }) => loadTopic(slug);
+PyDoc.preload = ({ slug }) => PY_BOOK.loadTopic(slug);
+
+export const JsDoc = () => <PyDoc book={JS_BOOK} />;
+JsDoc.preload = ({ slug }) => JS_BOOK.loadTopic(slug);

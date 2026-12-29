@@ -21,7 +21,8 @@ export function seo(root) {
       try {
         const { BRAND, SITE_URL, FOUNDER, GOOGLE_VERIFY } = await server.ssrLoadModule('/src/config.js');
         const { COURSES } = await server.ssrLoadModule('/src/data/courses.js');
-        const { SECTIONS } = await server.ssrLoadModule('/src/data/pydocs/index.js');
+        const { SECTIONS: PY } = await server.ssrLoadModule('/src/data/pydocs/index.js');
+        const { SECTIONS: JS } = await server.ssrLoadModule('/src/data/jsdocs/index.js');
         const { GUIDES } = await server.ssrLoadModule('/src/data/kids/books.js');
         const { BOOK, PROJECTS } = await server.ssrLoadModule('/src/data/kids/loyihalar/index.js');
         const { MENTOR_GUIDES } = await server.ssrLoadModule('/src/data/mentor/index.js');
@@ -42,10 +43,12 @@ export function seo(root) {
           ...PROJECTS.map(p => ({ url: `/bolalar/loyihalar/${p.slug}`, title: `${p.title} — ${BOOK.title}`, text: p.about })),
           { url: '/mentorlar', title: `${uz.nav.mentors} — ${brand}`, text: uz.mentors.intro },
           ...MENTOR_GUIDES.map(g => ({ url: `/mentorlar/qollanma/${g}`, title: `${uz.kids.guidesTitle}: ${COURSES.find(c => c.slug === g).title} — ${brand}`, text: `${COURSES.find(c => c.slug === g).title}. ${uz.mentors.guideText}` })),
-          { url: '/python', title: `${uz.docs.title} — ${brand}`, text: uz.docs.intro },
-          ...SECTIONS.flatMap(s => [
-            ...s.topics.map(x => ({ url: `/python/${x.slug}`, title: `${x.title} — ${uz.docs.title} — ${brand}`, text: `${x.about}. O'zbekcha tushuntirish, brauzerda ishlaydigan misollar va mashqlar.` })),
-            { url: `/python/test/${s.id}`, title: `${s.title}: bo'lim testi — ${uz.docs.title} — ${brand}`, text: `"${s.title}" bo'limi bo'yicha savollar, javoblar izohi bilan.` },
+          ...[['/python', uz.docs, PY], ['/javascript', uz.jsdocs, JS]].flatMap(([base, book, sections]) => [
+            { url: base, title: `${book.title} — ${brand}`, text: book.intro },
+            ...sections.flatMap(s => [
+              ...s.topics.map(x => ({ url: `${base}/${x.slug}`, title: `${x.title} — ${book.title} — ${brand}`, text: `${x.about}. O'zbekcha tushuntirish, brauzerda ishlaydigan misollar va mashqlar.` })),
+              { url: `${base}/test/${s.id}`, title: `${s.title}: bo'lim testi — ${book.title} — ${brand}`, text: `"${s.title}" bo'limi bo'yicha savollar, javoblar izohi bilan.` },
+            ]),
           ]),
         ];
         const { render } = await server.ssrLoadModule('/src/prerender.jsx');

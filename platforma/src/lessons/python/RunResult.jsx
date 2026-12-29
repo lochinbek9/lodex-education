@@ -2,10 +2,10 @@ import { useI18n } from '../../i18n/index.jsx';
 import Icon from '../../components/Icon.jsx';
 
 // Kod natijasi: tekshiruv xulosasi, xato tushuntirishi va dastur chiqargan matn
-export default function RunResult({ res }) {
+export default function RunResult({ res, lang }) {
   const { t } = useI18n();
   if (!res) return null;
-  if (res.kind !== 'result') return <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">{t(`code.${res.kind}`)}</p>;
+  if (res.kind !== 'result') return <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">{t(lang === 'js' ? `jsdocs.${res.kind}` : `code.${res.kind}`)}</p>;
   return (
     <div className="space-y-3">
       {res.check && !res.error && (
@@ -24,7 +24,7 @@ export default function RunResult({ res }) {
       {(res.out || !res.error) && (
         <div>
           <div className="label">{t('code.output')}</div>
-          <pre className="max-h-72 overflow-auto rounded-xl bg-slate-100 p-4 font-mono text-[13.5px] leading-6 text-ink">{res.out || <span className="whitespace-normal text-ink-mute">{t('code.noOutput')}</span>}</pre>
+          <pre className="max-h-72 overflow-auto rounded-xl bg-slate-100 p-4 font-mono text-[13.5px] leading-6 text-ink">{res.out || <span className="whitespace-normal text-ink-mute">{t(lang === 'js' ? 'jsdocs.noOutput' : 'code.noOutput')}</span>}</pre>
         </div>
       )}
     </div>

@@ -1,16 +1,17 @@
 // Dars formati: markdown matn, keyin mashq qismlari ("--- task", starter, checks, solution, expected, hints, stdin).
 // Bitta darsda bir nechta mashq bo'lishi mumkin: har bir "--- task" yangisini boshlaydi.
-// Matn ichida ```python run — ishga tushadigan oyna. Qo'shimcha belgilar:
-//   error — kod ataylab xato beradi;  stdin=Ali|12 — input() uchun satrlar
-const RUN = /^```python run([^\n]*)\n([\s\S]*?)^```$/gm;
+// Matn ichida ```python run (JavaScript darslikda ```js run, ```js page, ```html run) — ishga tushadigan oyna. Qo'shimcha belgilar:
+//   error — kod ataylab xato beradi;  stdin=Ali|12 — input() uchun satrlar;  height=200 — sahifa oynasining balandligi
+const RUN = /^```(python run|js run|js page|html run)([^\n]*)\n([\s\S]*?)^```$/gm;
 
 function split(body) {
   const out = [];
   let last = 0;
   for (const m of body.matchAll(RUN)) {
     if (body.slice(last, m.index).trim()) out.push({ type: 'md', text: body.slice(last, m.index) });
-    const stdin = m[1].match(/stdin=(\S+)/)?.[1];
-    out.push({ type: 'run', code: m[2].trimEnd(), error: /\berror\b/.test(m[1]), stdin: stdin ? stdin.split('|').join('\n') : null });
+    const [lang, how] = m[1].split(' '), stdin = m[2].match(/stdin=(\S+)/)?.[1];
+    out.push({ type: 'run', lang, code: m[3].trimEnd(), error: /\berror\b/.test(m[2]), stdin: stdin ? stdin.split('|').join('\n') : null,
+      ...(how === 'page' || lang === 'html' ? { page: true, height: Number(m[2].match(/height=(\d+)/)?.[1] || (lang === 'html' ? 140 : 0)) } : null) });
     last = m.index + m[0].length;
   }
   if (body.slice(last).trim()) out.push({ type: 'md', text: body.slice(last) });

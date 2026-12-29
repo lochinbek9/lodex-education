@@ -114,7 +114,7 @@ export default function Home() {
                       </Link>
                     </li>
                   ))}
-                  {tr.extra && <li><TrackExtra track={tr} className="flex items-center gap-2 py-2.5 font-medium hover:text-brand-700" /></li>}
+                  {tr.extras?.map(x => <li key={x.label}><TrackExtra item={x} className="flex items-center gap-2 py-2.5 font-medium hover:text-brand-700" /></li>)}
                 </ul>
                 <Link to={`/kurslar#${tr.id}`} className="link mt-4 inline-flex items-center gap-1 text-sm">{t('tracks.open')}<Icon name="arrowRight" className="h-4 w-4" /></Link>
               </div>
@@ -143,12 +143,14 @@ export default function Home() {
 
       <section className="pt-16">
         <div className="container-lx">
-          <div className="flex flex-wrap items-center justify-between gap-6 rounded-2xl bg-slate-900 p-8 text-white">
-            <div className="max-w-xl">
-              <h2 className="text-2xl font-bold tracking-tight">{t('docs.title')}</h2>
-              <p className="mt-2 leading-7 text-slate-300">{t('docs.homeText')}</p>
-            </div>
-            <Link to="/python" className="btn btn-lg bg-white text-ink hover:bg-slate-100">{t('docs.start')}<Icon name="arrowRight" className="h-4 w-4" /></Link>
+          <div className="grid gap-6 lg:grid-cols-2">
+            {[['docs', '/python'], ['jsdocs', '/javascript']].map(([ns, to]) => (
+              <div key={ns} className="flex flex-col items-start rounded-2xl bg-slate-900 p-8 text-white">
+                <h2 className="text-2xl font-bold tracking-tight">{t(`${ns}.title`)}</h2>
+                <p className="mb-6 mt-2 leading-7 text-slate-300">{t(`${ns}.homeText`)}</p>
+                <Link to={to} aria-label={`${t(`${ns}.title`)}: ${t('docs.start')}`} className="btn btn-lg mt-auto bg-white text-ink hover:bg-slate-100">{t('docs.start')}<Icon name="arrowRight" className="h-4 w-4" /></Link>
+              </div>
+            ))}
           </div>
         </div>
       </section>

@@ -1,10 +1,12 @@
 import { Marked } from 'marked';
 import { highlightPython } from './highlight.js';
+import { highlightHtml, highlightJs } from '../js/highlight.js';
 
+const PAINT = { python: highlightPython, js: highlightJs, html: highlightHtml };
 // Matn o'zimizniki (data/pydocs), tashqi foydalanuvchi kiritmasi emas
 const md = new Marked({
   gfm: true,
-  renderer: { code: ({ text, lang }) => (lang === 'python' ? `<pre><code>${highlightPython(text)}</code></pre>` : false) },
+  renderer: { code: ({ text, lang }) => (PAINT[lang] ? `<pre><code>${PAINT[lang](text)}</code></pre>` : false) },
 });
 
 // Keng jadval telefonda sahifani emas, o'zini yon tomonga suradi
