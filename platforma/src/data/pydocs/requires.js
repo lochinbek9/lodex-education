@@ -57,5 +57,8 @@ const R = {
   'ishga-tayyorlik': [['testlash', 'git', 'sql', 'fastapi'], []],
   'numpy': [['royxatlar', 'modullar'], []],
   'pandas': [['lambda', 'csv', 'numpy'], []],
+  'loyiha-robot-tili': [['argumentlar', 'xatolar', 'malumot-tuzilmalari'], []],
+  'loyiha-labirint': [['graflar'], []],
+  'loyiha-datchik': [['generatorlar', 'xatolar', 'tiplash', 'standart-tuzilmalar'], []],
 };
 export const REQUIRES = Object.fromEntries(Object.entries(R).map(([slug, [need, later]]) => [slug, { need, later }]));

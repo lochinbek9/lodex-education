@@ -27,6 +27,7 @@ export function seo(root) {
         const { BOOK, PROJECTS } = await server.ssrLoadModule('/src/data/kids/loyihalar/index.js');
         const { MENTOR_GUIDES } = await server.ssrLoadModule('/src/data/mentor/index.js');
         const { default: uz } = await server.ssrLoadModule('/src/i18n/uz.js');
+        const mentorTitle = g => (g === 'python' ? uz.docs.title : COURSES.find(c => c.slug === g).title);
         brand = `${BRAND.name} ${BRAND.suffix}`;
         site = SITE_URL;
         founder = FOUNDER;
@@ -42,12 +43,12 @@ export function seo(root) {
           { url: '/bolalar/loyihalar', title: `${BOOK.title} — ${brand}`, text: uz.projects.intro },
           ...PROJECTS.map(p => ({ url: `/bolalar/loyihalar/${p.slug}`, title: `${p.title} — ${BOOK.title}`, text: p.about })),
           { url: '/mentorlar', title: `${uz.nav.mentors} — ${brand}`, text: uz.mentors.intro },
-          ...MENTOR_GUIDES.map(g => ({ url: `/mentorlar/qollanma/${g}`, title: `${uz.kids.guidesTitle}: ${COURSES.find(c => c.slug === g).title} — ${brand}`, text: `${COURSES.find(c => c.slug === g).title}. ${uz.mentors.guideText}` })),
+          ...MENTOR_GUIDES.map(g => ({ url: `/mentorlar/qollanma/${g}`, title: `${uz.kids.guidesTitle}: ${mentorTitle(g)} — ${brand}`, text: `${mentorTitle(g)}. ${uz.mentors.guideText}` })),
           ...[['/python', uz.docs, PY], ['/javascript', uz.jsdocs, JS]].flatMap(([base, book, sections]) => [
             { url: base, title: `${book.title} — ${brand}`, text: book.intro },
             ...sections.flatMap(s => [
               ...s.topics.map(x => ({ url: `${base}/${x.slug}`, title: `${x.title} — ${book.title} — ${brand}`, text: `${x.about}. O'zbekcha tushuntirish, brauzerda ishlaydigan misollar va mashqlar.` })),
-              { url: `${base}/test/${s.id}`, title: `${s.title}: bo'lim testi — ${book.title} — ${brand}`, text: `"${s.title}" bo'limi bo'yicha savollar, javoblar izohi bilan.` },
+              { url: `${base}/test/${s.id}`, title: `${s.exam ? uz.docs.quiz.exam : `${s.title}: bo'lim testi`} — ${book.title} — ${brand}`, text: `${s.exam ? "Butun kurs" : `"${s.title}" bo'limi`} bo'yicha savollar, javoblar izohi bilan.` },
             ]),
           ]),
         ];

@@ -1,4 +1,4 @@
-// Python va AI kurslarini tekshiradi: har bir yechim topshiriqdan o'tishi, boshlang'ich kod esa o'tmasligi kerak.
+// AI kursi, bolalar kurslaridagi kod darslari va mentor qo'llanmalarini tekshiradi (Python kursi: npm run test:docs): har bir yechim topshiriqdan o'tishi, boshlang'ich kod esa o'tmasligi kerak.
 // Ishga tushirish: npm run test:python   (python3 >= 3.10, numpy va scikit-learn kerak)
 import fs from 'node:fs';
 import os from 'node:os';
@@ -16,7 +16,7 @@ const src = fs.readFileSync(path.join(dir, 'parse.js'), 'utf8')
 fs.writeFileSync(path.join(tmp, 'parse.mjs'), src);
 const { parseModule } = await import(path.join(tmp, 'parse.mjs'));
 
-const lessons = [dir, path.join(root, 'src/data/ai')].flatMap(d => fs.readdirSync(d).filter(f => /^m\d+\.md$/.test(f)).sort()
+const lessons = [path.join(root, 'src/data/ai')].flatMap(d => fs.readdirSync(d).filter(f => /^m\d+\.md$/.test(f)).sort()
   .flatMap(f => parseModule(f, fs.readFileSync(path.join(d, f), 'utf8')).lessons));
 // Bolalar kurslaridagi kod darslari ham shu yerda tekshiriladi (qolgan turlari check-kids.mjs da)
 const kids = path.join(root, 'src/data/kids');
@@ -35,9 +35,9 @@ for (const l of lessons) {
     for (const s of l.so) if (!s.title || !s.note) problems.push(`${l.id}: Stack Overflow savoli ${s.id} to'liq emas`);
   }
 }
-// Python va AI kurslarining har darsida o'z maqsadi bor, takrorlanmaydi
+// AI kursining har darsida o'z maqsadi bor, takrorlanmaydi
 const goals = new Map();
-for (const l of lessons.filter(x => /^(py|ai)\d+-/.test(x.id))) {
+for (const l of lessons.filter(x => /^ai\d+-/.test(x.id))) {
   if (!l.goal || l.goal.length < 40 || l.goal.length > 170 || !l.goal.endsWith('.')) problems.push(`${l.id}: maqsad yo'q yoki uzunligi mos emas`);
   if (goals.has(l.goal)) problems.push(`${l.id}: maqsad ${goals.get(l.goal)} bilan bir xil`);
   goals.set(l.goal, l.id);
@@ -47,12 +47,14 @@ problems.push(...quizBalance(lessons.filter(l => l.type === 'quiz')));
 // Mentor qo'llanmalari: modullari, dars soni va mashg'ulotlar yig'indisi kursga mos, havolalari bor, kodlari yozilgan natijani beradi
 const mavzular = new Set([...fs.readFileSync(path.join(root, 'src/data/pydocs/index.js'), 'utf8').matchAll(/^\s+\['([a-z0-9-]+)',/gm)].map(m => m[1]));
 let namuna = 0;
-for (const [slug, prefix] of [['python-noldan', 'py'], ['ai-noldan', 'ai']]) {
+for (const [slug, prefix] of [['python', 'py'], ['ai-noldan', 'ai']]) {
   const md = fs.readFileSync(path.join(root, `src/data/mentor/${slug}.md`), 'utf8');
   const err = m => problems.push(`mentor/${slug}: ${m}`);
-  const own = lessons.filter(l => new RegExp(`^${prefix}\\d+-`).test(l.id)), modules = new Set(own.map(l => l.id.split('-')[0])).size;
+  // Python kursi mavzulardan iborat: qo'llanmasi ulardan 8 bosqichli yo'l tuzadi
+  const py = slug === 'python', own = lessons.filter(l => new RegExp(`^${prefix}\\d+-`).test(l.id)), modules = py ? 8 : new Set(own.map(l => l.id.split('-')[0])).size;
   const [, m, d] = md.match(/Kursda (\d+) modul, (\d+) dars bor/) || [], [, meets] = md.match(/Reja (\d+) mashg'ulotga/) || [];
-  if (+m !== modules || +d !== own.length) err(`kursda ${modules} modul, ${own.length} dars bor`);
+  if (py) { if (+md.match(/Kursda (\d+) mavzu bor/)?.[1] !== mavzular.size) err(`kursda ${mavzular.size} mavzu bor`); }
+  else if (+m !== modules || +d !== own.length) err(`kursda ${modules} modul, ${own.length} dars bor`);
   const plan = [...md.matchAll(/^\| \d+\. [^|]+\| (\d+) \|/gm)].map(x => +x[1]);
   if (plan.length !== modules || plan.reduce((a, b) => a + b, 0) !== +meets) err("mashg'ulotlar jadvali umumiy songa mos emas");
   if ([...md.matchAll(/^## (\d+)\. /gm)].map(x => x[1]).join() !== Array.from({ length: modules }, (_, i) => i + 1).join()) err("bo'limlar modullarga mos emas");

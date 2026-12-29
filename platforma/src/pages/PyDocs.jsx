@@ -1,15 +1,49 @@
-import { Link } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { ProgressBar, useTitle } from '../components/ui.jsx';
 import { JS_BOOK, PY_BOOK } from '../data/books.js';
 import { QUIZ_PASS } from '../api/docs.js';
 import { useI18n } from '../i18n/index.jsx';
+import { importOldProjects } from '../api/old-python.js';
+import { useAuth } from '../context/AuthContext.jsx';
+
+// Sertifikat shartlari: nima topshirilgani va nima qolgani
+function Certificate({ book }) {
+  const { t } = useI18n();
+  const { hash } = useLocation();
+  const ref = useRef(null);
+  useEffect(() => { if (hash === '#sertifikat') ref.current?.scrollIntoView({ behavior: 'instant' }); }, [hash]);
+  const { completedAt, steps } = book.store.certificate(book.SECTIONS);
+  const to = s => `${book.base}/${s.kind === 'project' ? '' : 'test/'}${s.id}`;
+  return (
+    <section ref={ref} id="sertifikat" className="scroll-mt-20 rounded-2xl border border-brand-200 bg-brand-50 p-6" aria-labelledby="cert-h">
+      <h2 id="cert-h" className="flex items-center gap-2 text-xl font-bold"><Icon name="award" className="h-6 w-6 text-brand-700" />{t('cert.title')}</h2>
+      <p className="mt-2 max-w-2xl leading-7 text-ink-soft">{t(completedAt ? 'docs.certReady' : 'docs.certText', { p: QUIZ_PASS })}</p>
+      {completedAt
+        ? <Link to={`${book.base}/sertifikat`} className="btn-primary mt-4">{t('course.ctaCert')}<Icon name="arrowRight" className="h-4 w-4" /></Link>
+        : (
+          <ul className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+            {steps.map(s => (
+              <li key={s.kind + s.id} className="flex items-start gap-2">
+                <Icon name={s.done ? 'checkCircle' : 'lock'} className={`mt-0.5 h-5 w-5 shrink-0 ${s.done ? 'text-emerald-600' : 'text-slate-400'}`} />
+                <Link className="link" to={to(s)}>{s.kind === 'exam' ? t('docs.quiz.exam') : s.kind === 'quiz' ? t('docs.quiz.heading', { s: s.title }) : s.title}</Link>
+                {s.done && <span className="sr-only">{t('docs.done')}</span>}
+              </li>
+            ))}
+          </ul>
+        )}
+    </section>
+  );
+}
 
 // Darslik (Python yoki JavaScript): bosh sahifa va barcha mavzular ro'yxati
 export default function PyDocs({ book = PY_BOOK }) {
   const { base, ns, SECTIONS, TOPICS } = book, { doneTopics, quizBest } = book.store;
   const { t } = useI18n();
   useTitle(t(`${ns}.title`));
+  const { user } = useAuth();
+  if (book.cert && user) importOldProjects(user.id, book.store);
   const done = doneTopics();
   const count = TOPICS.filter(x => done.includes(x.slug)).length;
   const next = TOPICS.find(x => !done.includes(x.slug)) || TOPICS[0];
@@ -20,7 +54,6 @@ export default function PyDocs({ book = PY_BOOK }) {
         <div className="container-lx py-12">
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{t(`${ns}.title`)}</h1>
           <p className="mt-3 max-w-2xl leading-7 text-ink-soft">{t(`${ns}.intro`)}</p>
-          {book.course && <p className="mt-3 max-w-2xl leading-7 text-ink-soft">{t('docs.versus')} <Link className="link" to={book.course}>{t('docs.moreCourse')}</Link>.</p>}
           {t('docs.langNote') && <p className="mt-2 text-sm text-ink-mute">ⓘ {t('docs.langNote')}</p>}
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
             <Link to={`${base}/${next.slug}`} className="btn-primary btn-lg">{count ? t('docs.continue') : t('docs.start')}<Icon name="arrowRight" className="h-4 w-4" /></Link>
@@ -51,18 +84,13 @@ export default function PyDocs({ book = PY_BOOK }) {
               ))}
             </ul>
             <Link to={`${base}/test/${s.id}`} className="mt-4 inline-flex items-center gap-2 font-semibold text-brand-700 hover:text-brand-800">
-              {t('docs.quiz.title')}<Icon name="arrowRight" className="h-4 w-4" />
+              {t(s.exam ? 'docs.quiz.exam' : 'docs.quiz.title')}<Icon name="arrowRight" className="h-4 w-4" />
               {quizBest(s.id) != null && <span className={`badge ${quizBest(s.id) >= QUIZ_PASS ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-ink-mute'}`}>{quizBest(s.id)}%</span>}
             </Link>
           </section>
         ))}
 
-        {book.course && <section>
-          <h2 className="text-xl font-bold">{t('docs.moreTitle')}</h2>
-          <ul className="mt-4 space-y-3 text-ink-soft">
-            <li><Link className="link" to={book.course}>{t('docs.moreCourse')}</Link> — {t('docs.moreCourseText')}</li>
-          </ul>
-        </section>}
+        {book.cert && <Certificate book={book} />}
         <p className="border-t border-slate-200 pt-6 text-sm text-ink-mute">
           {t(`${ns}.credit`)} <a className="link" href={book.source.href} target="_blank" rel="noreferrer">{book.source.name}</a>
         </p>

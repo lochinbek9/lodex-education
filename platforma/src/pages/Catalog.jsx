@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import BookCard from '../components/BookCard.jsx';
 import CourseCard from '../components/CourseCard.jsx';
 import Icon from '../components/Icon.jsx';
 import TrackExtra from '../components/TrackExtra.jsx';
@@ -35,6 +36,7 @@ export default function Catalog() {
             {tr.extras && <div className="flex flex-wrap gap-3">{tr.extras.map(x => <TrackExtra key={x.label} item={x} className="btn-secondary" />)}</div>}
           </div>
           <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {tr.books?.map(b => <BookCard key={b.to} book={b} />)}
             {courses.filter(c => c.track === tr.id).map(c => <CourseCard key={c.slug} course={c} progress={c.status === 'open' ? getCourseProgress(learnerId(user, c), c) : null} />)}
           </div>
         </section>

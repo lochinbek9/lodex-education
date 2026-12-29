@@ -56,7 +56,10 @@ function parseLab(text) {
   return { body, kind, config: JSON.parse(config) };
 }
 
-const PARSERS = { quiz: parseQuiz, match: parseMatch, lab: parseLab, code: parseCode };
+// turtle — bolalar Python kursi (lessons/TurtleLesson.jsx): code bilan bir xil, chips — bosib qo'shiladigan buyruqlar
+const parseTurtle = text => ({ ...parseCode(text), chips: rows(text.match(/^--- chips\n([\s\S]*?)(?=^--- |$(?![\s\S]))/m)?.[1]) });
+
+const PARSERS = { turtle: parseTurtle, quiz: parseQuiz, match: parseMatch, lab: parseLab, code: parseCode };
 const parseText = text => ({ body: text.trim() });
 
 export function parseModule(id, raw) {

@@ -5,7 +5,10 @@ import { CourseIcon, EmptyState, ProgressBar, Spinner, useTitle } from '../compo
 import { LINKS } from '../config.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useI18n } from '../i18n/index.jsx';
-import { getCourseProgress } from '../api/progress.js';
+import { docsStore } from '../api/docs.js';
+import { archivedDate, getCourseProgress } from '../api/progress.js';
+import { ARCHIVE } from '../data/archive.js';
+import { TRACKS } from '../data/tracks.js';
 import { formatDate } from '../utils.js';
 
 function Profile() {
@@ -43,16 +46,24 @@ export default function Dashboard() {
   const open = courses.filter(c => c.status === 'open').map(c => ({ course: c, p: getCourseProgress(user.id, c) }));
   const started = open.filter(x => x.p.done > 0);
   const certs = open.filter(x => x.p.completedAt);
+  // Mavzulardan iborat kurslar va yopilgan kursda olingan sertifikatlar
+  const books = TRACKS.flatMap(x => x.books || []).map(b => ({ ...b, done: Math.min(docsStore(b.ns).doneTopics().length, b.topics) })).filter(b => b.done > 0);
+  const moreCerts = [
+    ...(docsStore('docs').savedCert() ? [{ to: '/python/sertifikat', title: t('docs.title'), at: docsStore('docs').savedCert() }] : []),
+    ...ARCHIVE.map(c => ({ to: `/sertifikat/${c.slug}`, title: c.title[lang], at: archivedDate(user.id, c.slug) })).filter(c => c.at),
+  ];
+  const certList = [...certs.map(({ course, p }) => ({ to: `/sertifikat/${course.slug}`, title: course.title, at: p.completedAt })), ...moreCerts];
+  const hasStarted = started.length + books.length > 0;
   const totalDone = open.reduce((s, x) => s + x.p.done, 0);
   const tasks = open.reduce((s, x) => s + x.course.modules.flatMap(m => m.lessons).filter(l => ['sim', 'code', 'lab', 'arduino'].includes(l.type) && x.p.isDone(l.id)).length, 0);
 
   return (
     <div className="container-lx py-10">
       <h1 className="text-3xl font-bold tracking-tight">{t('dash.hello', { name: user.name.split(' ')[0] })}</h1>
-      <p className="mt-1 text-ink-mute">{started.length ? t('dash.continue') : t('dash.startFirst')}</p>
+      <p className="mt-1 text-ink-mute">{hasStarted ? t('dash.continue') : t('dash.startFirst')}</p>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
-        {[['book', t('dash.stats')[0], totalDone], ['checkCircle', t('dash.stats')[1], tasks], ['award', t('dash.stats')[2], certs.length]].map(([ic, label, v]) => (
+        {[['book', t('dash.stats')[0], totalDone], ['checkCircle', t('dash.stats')[1], tasks], ['award', t('dash.stats')[2], certList.length]].map(([ic, label, v]) => (
           <div key={label} className="card flex items-center gap-4 p-5">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600"><Icon name={ic} /></div>
             <div><div className="text-2xl font-bold">{v}</div><div className="text-sm text-ink-mute">{label}</div></div>
@@ -65,10 +76,20 @@ export default function Dashboard() {
           <section>
             <div className="flex items-baseline justify-between gap-4">
               <h2 className="text-xl font-bold">{t('dash.myCourses')}</h2>
-              {started.length > 0 && <Link to="/kurslar" className="link text-sm">{t('dash.otherCourses')}</Link>}
+              {hasStarted && <Link to="/kurslar" className="link text-sm">{t('dash.otherCourses')}</Link>}
             </div>
             <div className="mt-4 space-y-4">
-              {!started.length && <EmptyState icon="book" title={t('dash.noCourses')} action={<Link to="/kurslar" className="btn-primary">{t('dash.pickCourse')}<Icon name="arrowRight" className="h-4 w-4" /></Link>}>{t('dash.noCoursesText')}</EmptyState>}
+              {books.map(b => (
+                <div key={b.to} className="card flex flex-col gap-5 p-5 sm:flex-row sm:items-center">
+                  <CourseIcon course={b} />
+                  <div className="min-w-0 flex-1">
+                    <Link to={b.to} className="font-semibold hover:text-brand-700">{t(`${b.ns}.title`)}</Link>
+                    <div className="mt-2 flex items-center gap-3"><ProgressBar percent={Math.round((b.done / b.topics) * 100)} className="max-w-xs" /><span className="text-xs font-medium text-ink-mute">{b.done}/{b.topics}</span></div>
+                  </div>
+                  <Link to={b.to} className="btn-primary">{t('dash.continueBtn')}<Icon name="arrowRight" className="h-4 w-4" /></Link>
+                </div>
+              ))}
+              {!hasStarted && <EmptyState icon="book" title={t('dash.noCourses')} action={<Link to="/kurslar" className="btn-primary">{t('dash.pickCourse')}<Icon name="arrowRight" className="h-4 w-4" /></Link>}>{t('dash.noCoursesText')}</EmptyState>}
               {started.map(({ course, p }) => (
                 <div key={course.slug} className="card flex flex-col gap-5 p-5 sm:flex-row sm:items-center">
                   <CourseIcon course={course} />
@@ -89,12 +110,12 @@ export default function Dashboard() {
           <section>
             <h2 className="text-xl font-bold">{t('dash.certs')}</h2>
             <div className="mt-4">
-              {certs.length ? (
+              {certList.length ? (
                 <div className="grid gap-4 sm:grid-cols-2">
-                  {certs.map(({ course, p }) => (
-                    <Link key={course.slug} to={`/sertifikat/${course.slug}`} className="card flex items-center gap-4 p-5 hover:border-brand-200">
+                  {certList.map(c => (
+                    <Link key={c.to} to={c.to} className="card flex items-center gap-4 p-5 hover:border-brand-200">
                       <Icon name="award" className="h-8 w-8 text-amber-500" />
-                      <div><div className="font-semibold">{course.title}</div><div className="text-xs text-ink-mute">{formatDate(p.completedAt, lang)}</div></div>
+                      <div><div className="font-semibold">{c.title}</div><div className="text-xs text-ink-mute">{formatDate(c.at, lang)}</div></div>
                     </Link>
                   ))}
                 </div>

@@ -107,6 +107,13 @@ export default function Home() {
                 <h3 className="mt-5 text-xl font-bold">{t(`tracks.${tr.id}.title`)}</h3>
                 <p className="mt-2 text-sm leading-6 text-ink-mute">{t(`tracks.${tr.id}.text`)}</p>
                 <ul className="mt-4 flex-1 divide-y divide-slate-100 border-t border-slate-100 text-sm">
+                  {tr.books?.map(b => (
+                    <li key={b.to}>
+                      <Link to={b.to} className="flex items-baseline justify-between gap-3 py-2.5 font-medium hover:text-brand-700">
+                        {t(`${b.ns}.title`)}<span className="shrink-0 text-xs font-normal text-ink-mute">{t('units.topics', { n: b.topics })}</span>
+                      </Link>
+                    </li>
+                  ))}
                   {courses.filter(c => c.track === tr.id).map(c => (
                     <li key={c.slug}>
                       <Link to={`/kurslar/${c.slug}`} className="flex items-baseline justify-between gap-3 py-2.5 font-medium hover:text-brand-700">

@@ -1,0 +1,25 @@
+// Bolalar Python kursi chizmalari. Toshbaqa (Toshvoy) turtle/stage.js dagi rasmga o'xshatib chizilgan
+import { COLORS } from './turtle/stage.js';
+
+export const T = 'font-family="inherit" text-anchor="middle"';
+export const mono = 'font-family="ui-monospace, Menlo, monospace" font-weight="700"';
+export const txt = (x, y, s, size = 14, extra = 'fill="#334155"') => `<text x="${x}" y="${y}" font-size="${size}" ${T} ${extra}>${s}</text>`;
+export const svg = (h, title, body) => `<svg viewBox="0 0 600 ${h}" role="img" aria-label="${title}">${body}</svg>`;
+export const toshbaqa = (x, y, dir = 0, k = 1, op = 1) => `<g transform="translate(${x} ${y}) rotate(${dir}) scale(${k})" opacity="${op}"><g fill="#65a30d"><ellipse cx="-10" cy="-7" rx="5" ry="3" transform="rotate(-34 -10 -7)"/><ellipse cx="10" cy="-7" rx="5" ry="3" transform="rotate(34 10 -7)"/><ellipse cx="-10" cy="8" rx="5" ry="3" transform="rotate(34 -10 8)"/><ellipse cx="10" cy="8" rx="5" ry="3" transform="rotate(-34 10 8)"/><ellipse cy="14" rx="1.8" ry="3.5"/></g><ellipse cy="-15" rx="5" ry="6" fill="#84cc16"/><circle cx="-2" cy="-17" r="1" fill="#14532d"/><circle cx="2" cy="-17" r="1" fill="#14532d"/><ellipse rx="10.5" ry="12" fill="#15803d"/><ellipse rx="8" ry="9.5" fill="#22c55e"/><circle r="3.5" fill="#1e293b"/></g>`;
+export const line = (x1, y1, x2, y2, c = '#1e293b', w = 4, extra = '') => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none" ${extra}/>`;
+// (x, y) atrofida yuqoridan d gradusga burilish yoyi
+export const arc = (x, y, r, d) => { const a = (d - 90) * Math.PI / 180, ex = x + r * Math.cos(a), ey = y + r * Math.sin(a), t = a + Math.PI / 2; const p = s => `${ex - 9 * Math.cos(t + s)} ${ey - 9 * Math.sin(t + s)}`; return `<path d="M${x} ${y - r}A${r} ${r} 0 ${d > 180 ? 1 : 0} 1 ${ex} ${ey}" stroke="#f97316" stroke-width="3" fill="none"/><path d="M${ex} ${ey}L${p(0.5)}L${p(-0.5)}z" fill="#f97316"/>`; };
+
+export const TOSH_FIGURES = {
+  'tosh-buyruq': svg(170, "Buyruq uch qismdan iborat: nomi, qavslar va ichidagi son", `<text x="300" y="82" font-size="42" text-anchor="middle" ${mono}><tspan fill="#2563eb">oldinga</tspan><tspan fill="#f97316">(</tspan><tspan fill="#16a34a">100</tspan><tspan fill="#f97316">)</tspan></text>`
+    + line(170, 98, 338, 98, '#2563eb', 3) + txt(250, 122, 'nomi: nima qilsin', 14, 'fill="#2563eb"') + line(376, 98, 434, 98, '#16a34a', 3) + txt(408, 122, 'son: qancha', 14, 'fill="#16a34a"') + txt(300, 155, "Qavslar har doim juft: birini ochsangiz, ikkinchisini yoping", 13)),
+  'tosh-burchak': svg(190, "Burilish burchaklari: 45, 90 va 180 gradus", [[45, 'ongga(45)', 'yarim burilish'], [90, 'ongga(90)', "to'g'ri burchak"], [180, 'ongga(180)', 'orqaga qaraydi']].map(([d, c, s], i) => { const x = 105 + i * 195; return toshbaqa(x, 85, 0, 1.5, 0.25) + toshbaqa(x, 85, d, 1.5) + arc(x, 85, 56, d) + `<text x="${x}" y="162" font-size="15" text-anchor="middle" ${mono} fill="#1e293b">${c}</text>` + txt(x, 182, s, 13); }).join('')),
+  'tosh-kvadrat': svg(230, "Kvadrat: to'rt marta yurib, to'rt marta o'ngga burilish", line(220, 190, 220, 40) + line(220, 40, 370, 40) + line(370, 40, 370, 190) + line(370, 190, 220, 190)
+    + [[220, 115, '1', -22, 5], [295, 40, '2', 0, -14], [370, 115, '3', 22, 5], [295, 190, '4', 0, 26]].map(([x, y, n, dx, dy]) => txt(x + dx, y + dy, n, 18, 'fill="#2563eb" font-weight="700"')).join('') + [[220, 40, 0], [370, 40, 90], [370, 190, 180], [220, 190, 270]].map(([x, y, d]) => `<g transform="rotate(${d} ${x} ${y})">${arc(x, y, 24, 90)}</g>`).join('')
+    + toshbaqa(220, 190, 0, 1.2) + txt(480, 100, "Har burchakda", 14) + txt(480, 122, 'ongga(90)', 15, `${mono} fill="#f97316"`) + txt(100, 100, "Har tomonda", 14) + txt(100, 122, 'oldinga(100)', 15, `${mono} fill="#2563eb"`)),
+  'tosh-rang': svg(150, 'Rang nomlari', Object.entries(COLORS).map(([n, c], i) => { const x = 50 + (i % 6) * 100, y = 34 + Math.floor(i / 6) * 72; return `<circle cx="${x}" cy="${y}" r="21" fill="${c}" stroke="#cbd5e1"/>` + txt(x, y + 38, n, 13); }).join('')),
+  'tosh-qalam': svg(170, "Qalam tushganda chiziq qoladi, ko'tarilganda qolmaydi", line(60, 60, 250, 60) + toshbaqa(262, 60, 90, 1.4) + `<text x="155" y="112" font-size="16" text-anchor="middle" ${mono} fill="#1e293b">tushir()</text>` + txt(155, 134, "yursa, chiziq qoladi", 14)
+    + line(350, 60, 530, 60, '#cbd5e1', 2, 'stroke-dasharray="3 9"') + toshbaqa(546, 60, 90, 1.5, 0.55) + `<text x="445" y="112" font-size="16" text-anchor="middle" ${mono} fill="#1e293b">kotar()</text>` + txt(445, 134, "yursa, iz qolmaydi", 14)),
+  'tosh-uy': svg(250, "Uy rejasi: devor kvadrat, tom uchburchak", `<rect x="225" y="110" width="120" height="120" fill="#facc15" stroke="#1e293b" stroke-width="4"/><path d="M225 110L285 6L345 110z" fill="#dc2626" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/>`
+    + toshbaqa(225, 230, 0, 1.1) + txt(110, 215, 'Boshlanish', 14) + line(150, 211, 200, 222, '#94a3b8', 2) + txt(445, 60, 'Tom: uch tomoni 150,', 14) + txt(445, 80, 'burilishi 120', 14) + txt(445, 165, "Devor: to'rt tomoni 150,", 14) + txt(445, 185, 'burilishi 90', 14)),
+};

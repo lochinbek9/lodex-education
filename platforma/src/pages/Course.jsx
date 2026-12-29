@@ -21,7 +21,7 @@ export default function Course() {
   const p = getCourseProgress(learnerId(user, course), course, user?.role === 'teacher');
   const hours = Math.max(1, Math.round(courseMinutes(course) / 60));
   const sims = lessons.filter(l => l.type === 'sim').length;
-  const codes = lessons.filter(l => l.type === 'code').length;
+  const codes = lessons.filter(l => l.type === 'code' || l.type === 'turtle').length;
   const canStudy = !!user || !!course.guest;
   const upcoming = course.upcoming || [];
   const extra = extraLessons(course);

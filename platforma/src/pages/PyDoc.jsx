@@ -52,7 +52,7 @@ function Sidebar({ current, done }) {
             {!q.trim() && (
               <li>
                 <Link to={`${base}/test/${s.id}`} className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm text-brand-700 hover:bg-slate-100">
-                  <span className="min-w-0 flex-1">{t('docs.quiz.title')}</span>
+                  <span className="min-w-0 flex-1">{t(s.exam ? 'docs.quiz.exam' : 'docs.quiz.title')}</span>
                   {quizBest(s.id) >= QUIZ_PASS && <Icon name="check" className="h-4 w-4 shrink-0 text-emerald-600" />}
                 </Link>
               </li>
@@ -262,14 +262,14 @@ export default function PyDoc({ book = PY_BOOK }) {
         {(!next || next.sectionId !== meta.sectionId) && (
           <div className="mt-12 rounded-xl border border-brand-200 bg-brand-50 p-5">
             <div className="font-bold text-ink">{t('docs.quiz.endTitle', { s: meta.section })}</div>
-            <p className="mt-1 text-ink-soft">{t('docs.quiz.endText')}</p>
-            <Link to={`${base}/test/${meta.sectionId}`} className="btn-primary mt-4">{t('docs.quiz.start')}<Icon name="arrowRight" className="h-4 w-4" /></Link>
+            <p className="mt-1 text-ink-soft">{t(meta.exam ? 'docs.quiz.examText' : 'docs.quiz.endText')}</p>
+            <Link to={`${base}/test/${meta.sectionId}`} className="btn-primary mt-4">{t(meta.exam ? 'docs.quiz.exam' : 'docs.quiz.start')}<Icon name="arrowRight" className="h-4 w-4" /></Link>
           </div>
         )}
         <div className="mt-12 flex items-center justify-between gap-4 border-t border-slate-200 pt-6">
           {prev ? <Link to={`${base}/${prev.slug}`} className="btn-ghost"><Icon name="arrowLeft" className="h-4 w-4" />{prev.title}</Link> : <span />}
           {next ? <Link to={`${base}/${next.slug}`} className="btn-primary">{next.title}<Icon name="arrowRight" className="h-4 w-4" /></Link>
-            : book.course && <Link to={book.course} className="btn-primary">{t('docs.moreCourse')}<Icon name="arrowRight" className="h-4 w-4" /></Link>}
+            : <span />}
         </div>
       </article>
     </div>

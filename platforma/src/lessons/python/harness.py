@@ -1,6 +1,6 @@
 # Dastur bajaruvchi: o'quvchi kodini ishga tushiradi, natijani yig'adi va topshiriqni tekshiradi.
 # Brauzerda Pyodide (pyWorker.js), testlarda oddiy Python (scripts/check-python.py) ishlatadi.
-import ast as _ast, importlib as _il, io as _io, os as _os, shutil as _sh, sys as _sys, traceback as _tb
+import ast as _ast, importlib as _il, io as _io, json as _json, os as _os, shutil as _sh, sys as _sys, traceback as _tb
 
 _MAX_OUT = 20000
 
@@ -117,16 +117,17 @@ def _restore(snap):
     _il.invalidate_caches()
 
 
-def run_code(src, checks='', stdin=''):
+# prelude — o'quvchi kodidan oldin shu nomlar fazosida bajariladigan kod (lessons/turtle/toshbaqa.py)
+def run_code(src, checks='', stdin='', prelude=''):
     _preload(src)
     snap = _snapshot()
     try:
-        return _run(src, checks, stdin)
+        return _run(src, checks, stdin, prelude)
     finally:
         _restore(snap)
 
 
-def _run(src, checks, stdin):
+def _run(src, checks, stdin, prelude):
     """Natija: {out, error, passed, message}. passed=None — tekshiruv bo'lmagan."""
     out = _Out()
     lines = iter(stdin.splitlines())
@@ -144,14 +145,31 @@ def _run(src, checks, stdin):
     _sys.stdout = _sys.stderr = out
     res = {'out': '', 'error': None, 'passed': None, 'message': ''}
     try:
+        if prelude:
+            ns['_stdin'] = stdin
+            exec(compile(prelude, 'toshbaqa.py', 'exec'), ns)
+        oldin, maslahat = ns.get('_oldin'), ns.get('_maslahat')
         try:
+            if oldin:
+                oldin(src)
             exec(compile(src, 'dastur.py', 'exec'), ns)
         except SystemExit:
             pass
         except BaseException as e:
-            res['error'] = _explain(e)
+            sorov = getattr(e, 'sorov', None)
+            if sorov:   # dastur javob kutyapti (toshbaqa.py)
+                res['sorov'] = _json.dumps(sorov)
+            else:
+                res['error'] = _explain(e)
+            if maslahat and not sorov:
+                res['error']['hint'] = maslahat(e, src) or res['error']['hint']
+                res['error']['line'] = res['error']['line'] or getattr(e, 'satr', None)
+        if prelude:
+            res['yol'] = _json.dumps(ns['_H']['yol'])
         res['out'] = out.getvalue()
-        if checks and not res['error']:
+        if checks and res.get('sorov'):
+            res['passed'], res['message'] = False, "Dastur kerakligidan ko'proq savol berdi. Savollar sonini va to'xtash shartini tekshiring."
+        elif checks and not res['error']:
             ns['_out'], ns['_src'] = res['out'], src
             try:
                 exec(compile(checks, 'tekshiruv.py', 'exec'), ns)

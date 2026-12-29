@@ -7,9 +7,9 @@ import { highlightPython } from '../lessons/python/highlight.js';
 import { runPython, stopPython } from '../lessons/python/runner.js';
 
 // Ikki darslik bitta sahifalardan foydalanadi (pages/PyDocs, PyDoc, PyQuiz). Farqi shu yerda.
-// ns — i18n bo'limi, course — davomi bo'lgan kurs, source — mavzular tartibi olingan sayt.
+// ns — i18n bo'limi, cert — sertifikat beriladi, source — mavzular tartibi olingan sayt.
 export const PY_BOOK = {
-  lang: 'python', base: '/python', ns: 'docs', ai: true, course: '/kurslar/python-noldan', source: { name: 'learnpython.org', href: 'https://www.learnpython.org/' },
+  lang: 'python', base: '/python', ns: 'docs', ai: true, cert: true, source: { name: 'learnpython.org', href: 'https://www.learnpython.org/' },
   ...py, store: docsStore('docs'), run: runPython, stop: stopPython, paint: highlightPython, editor: () => null,
 };
 const OPENS = /[{[(]\s*$|=>\s*$/;

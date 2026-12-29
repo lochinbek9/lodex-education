@@ -5,6 +5,7 @@ export default {
     lessons: ({ n }) => `${n} dars`,
     lessonsExtra: ({ n, x }) => `${n} dars + ${x} qo'shimcha`,
     modules: ({ n }) => `${n} modul`,
+    topics: ({ n }) => `${n} mavzu`,
     hours: ({ n }) => `≈ ${n} soat`,
     minutes: ({ n }) => `${n} daq`,
     simTasks: ({ n }) => `${n} ta simulyator topshirig'i`,
@@ -28,7 +29,7 @@ export default {
     open: "Yo'nalishni ochish",
     ai: { title: "Sun'iy intellekt", text: "Ma'lumot bilan ishlash, model o'qitish va baholash, keyin neyron tarmoqlar va til modellari." },
     bolalar: { title: "Bolalar uchun sun'iy intellekt darslari", text: "7 yoshdan 18 yoshgacha hikoya, o'yin, tajriba va loyihalar. O'qituvchi qo'llanmasi bilan.", extra: "Kitoblar va qo'llanmalar" },
-    dasturlash: { title: 'Dasturlash', text: "Python: birinchi print() dan algoritmlar, SQL, FastAPI va ish suhbatigacha. JavaScript: til asoslari va obyektlar." },
+    dasturlash: { title: 'Dasturlash', text: "Bolalarga — toshbaqa bilan rasm chizib o'rganiladigan Python. Kattalarga — birinchi print() dan ish suhbatigacha to'liq Python kursi. JavaScript: til asoslaridan brauzer, tarmoq va animatsiyagacha." },
     ofis: { title: 'Ofis dasturlari', text: "Word'da ariza, xat va jadvallarni to'g'ri rasmiylashtirish: mashq oynasi, qadamma-qadam ko'rsatma va avtomatik tekshiruv." },
     robototexnika: { title: 'Robototexnika', text: "Robotni bloklar va Python bilan boshqarish, datchiklar, musobaqa topshiriqlari va Arduino.", extra: 'Robot simulyatori' },
   },
@@ -59,7 +60,7 @@ export default {
       robototexnika: "1–8-sinflar uchun dars rejalari, mashg'ulot ssenariylari, o'yinlar va WeDo ma'lumotnomasi.",
     },
     robotGuide: "Robototexnika: metodik qo'llanma", aiCourse: "AI kursi va yakuniy loyihalar", books: 'Kurslar va kitoblar (PDF)', projects: '12 ta loyiha kitobi',
-    pyCourse: 'Python kursi', pyDocs: "Python darslik va bo'lim testlari", jsDocs: "JavaScript darslik va bo'lim testlari", robotCourses: 'Robototexnika kurslari', simulator: '3D robot simulyatori',
+    pyDocs: "Python kursi va bo'lim testlari", jsDocs: "JavaScript darslik va bo'lim testlari", robotCourses: 'Robototexnika kurslari', simulator: '3D robot simulyatori',
     knowTitle: 'Darsdan oldin bilib oling',
     know: [
       "Qo'llanmalar kirishsiz ochiladi va chop etsa bo'ladi. 15 yoshgacha bo'lganlar kurslari ham hisobsiz ochiladi, qolgan kurslar uchun o'quvchi ro'yxatdan o'tadi. Bir kompyuterda bir necha bola o'qisa, har biriga alohida hisob oching.",
@@ -102,7 +103,7 @@ export default {
     choose: "Yuqoridan bittasini tanlang yoki", all: "hamma kurslarni ko'ring",
     open: 'Ochish', review: "Yana ko'rish", needAccount: 'Bepul hisob kerak', nextTitle: 'Undan keyin:',
     time: ({ h, p, w }) => `Kurslar jami ≈ ${h} soat: haftasiga ${p} soatdan o'qilsa, taxminan ${w} hafta.`,
-    pages: { projects: '12 ta loyiha kitobi', docs: 'Python darslik', mentors: "Kurslar bo'yicha qo'llanmalar", kids: "Bolalar kurslari qo'llanmalari va kitoblari", robotGuide: "Robototexnika: metodik qo'llanma" },
+    pages: { projects: '12 ta loyiha kitobi', docs: 'Python kursi', mentors: "Kurslar bo'yicha qo'llanmalar", kids: "Bolalar kurslari qo'llanmalari va kitoblari", robotGuide: "Robototexnika: metodik qo'llanma" },
     items: {
       '7-10': {
         who: '7–10 yoshli bola', want: "Hikoya va o'yinlar bilan tanishish", heading: "7–10 yosh: hikoyadan birinchi modelgacha",
@@ -112,20 +113,20 @@ export default {
       '11-13': {
         who: '11–13 yoshli o\'quvchi', want: "AI, robot va o'z loyihasi", heading: "11–13 yosh: modeldan robotgacha",
         goal: "Oxirida o'quvchi modelni o'rgatib, xatosining sababini topadi, robotni chiziq bo'ylab yurgizadi va o'z loyihasini himoya qiladi.",
-        steps: ["Tajribalar bilan: ma'lumot, model, xato, deepfake va shaxsiy ma'lumot.", "3D robotni bloklar bilan dasturlash: harakat, sensorlar, labirint va musobaqa topshiriqlari.", "Tayyor loyihalarni o'zi yasaydi. Dastlabki beshtasi dasturlashsiz."],
+        steps: ["Tajribalar bilan: ma'lumot, model, xato, deepfake va shaxsiy ma'lumot.", "Buyruq yozib rasm chizadi, oxirida kichik o'yinlar yasaydi.", "3D robotni bloklar bilan dasturlash: harakat, sensorlar, labirint va musobaqa topshiriqlari.", "Tayyor loyihalarni o'zi yasaydi. Dastlabki beshtasi dasturlashsiz."],
         next: "14–15 yosh kursi yoki EV3 robotini Python'da dasturlash.",
       },
       '14-15': {
         who: '14–15 yoshli o\'quvchi', want: 'AI qanday qaror qilishini tushunish', heading: "14–15 yosh: neyrondan Python'gacha",
         goal: "Oxirida o'quvchi neyron qanday o'rganishini ko'rsatadi, modelni dalil bilan baholaydi va Python'da mustaqil dastur yozadi.",
-        steps: ["Neyronni sozlash, robotga mukofot tuzish, xato narxini hisoblash va loyiha himoyasi.", "Dasturlash noldan: o'zgaruvchidan uchta yakuniy loyihagacha.", "Python'dagi olti loyiha: kodni o'zi yozadi, sinaydi va qayerda adashishini topadi."],
+        steps: ["Neyronni sozlash, robotga mukofot tuzish, xato narxini hisoblash va loyiha himoyasi.", "Dasturlashni bilmasa, shundan boshlaydi: buyruqlar bilan rasm va o'yinlar. Bilsa, o'tkazib yuboradi.", "Kursning «Asoslar» bo'limi: o'zgaruvchidan klasslargacha. Keyingi loyihalar uchun shu yetadi.", "Python'dagi olti loyiha: kodni o'zi yozadi, sinaydi va qayerda adashishini topadi."],
         next: "16–18 yosh kursi, keyin «AI: noldan amaliyotgacha».",
       },
       '16-18': {
         who: '16–18 yoshli o\'quvchi', want: 'AI va dasturlashga jiddiy kirish', heading: "16–18 yosh: tushunishdan kasbgacha",
         goal: "Oxirida gradient tushish, tokenlar va adolat o'lchovlarini tushuntiradi, Python'da yozadi va modelni noldan quradi.",
-        steps: ["Tizimni ichidan tushunish: gradient tushish, tokenlar, adolat o'lchovlari va model kartasi.", "Python noldan: funksiya, class, algoritm va uchta loyiha. Bilsangiz, bu qadamni o'tkazib yuboring.", "Regressiyadan transformergacha algoritmlarni o'zi yozadi va ikki yakuniy loyiha qiladi."],
-        next: "Python darslikning ishga tayyorgarlik bo'limi.",
+        steps: ["Tizimni ichidan tushunish: gradient tushish, tokenlar, adolat o'lchovlari va model kartasi.", "«Asoslar» va «Yuqori daraja» bo'limlari, keyin istagancha chuqurroq. Bilsangiz, bu qadamni o'tkazib yuboring.", "Regressiyadan transformergacha algoritmlarni o'zi yozadi va ikki yakuniy loyiha qiladi."],
+        next: "Python kursining «Ishga tayyorlik» bo'limi.",
       },
       robot: {
         who: 'Robototexnika', want: "Robotni dasturlash va yig'ish", heading: "Robototexnika: simulyatordan haqiqiy robotgacha",
@@ -135,13 +136,13 @@ export default {
       python: {
         who: "Python'ni o'rganmoqchiman", want: 'Noldan ishga tayyorgarlikkacha', heading: "Python: noldan ishga tayyorgarlikkacha",
         goal: "Oxirida mustaqil dastur yozasiz, algoritm, SQL va API bilan ishlaysiz hamda ish suhbati savollariga tayyorlanasiz.",
-        steps: ["Bosqichma-bosqich: 33 ta tekshiriladigan topshiriq va uchta yakuniy loyiha.", "Chuqurlashtirish: algoritmlar, SQL, API, testlash va ishga tayyorgarlik. 56 mavzu, hisobsiz ochiladi."],
+        steps: ["59 mavzu, tekshiriladigan mashqlar bilan: til asoslari, algoritmlar, SQL, API, testlash va ishga tayyorgarlik. Oxirida uch loyiha, imtihon va sertifikat. Hisobsiz ochiladi."],
         next: "Ma'lumot va modellar qiziqtirsa, «AI: noldan amaliyotgacha».",
       },
       ai: {
         who: "AI bilan ishlamoqchiman", want: 'Modelni noldan qurish', heading: "Sun'iy intellekt: Python'dan modelgacha",
         goal: "Oxirida ma'lumotni tozalaysiz, modelni qurib halol baholaysiz va uni ishlaydigan xizmatga aylantirasiz.",
-        steps: ["AI kursi uchun Python asoslari kerak. Ro'yxat, sikl va funksiyani bilsangiz, bu qadamni o'tkazib yuboring.", "Regressiyadan neyron tarmoq va til modellarigacha: algoritmni o'zingiz yozasiz, oxirida ikki loyiha va imtihon."],
+        steps: ["AI kursi uchun Python asoslari kerak. Ro'yxat, sikl va funksiyani bilsangiz, «Asoslar» bo'limidan keyin davom eting.", "Regressiyadan neyron tarmoq va til modellarigacha: algoritmni o'zingiz yozasiz, oxirida ikki loyiha va imtihon."],
       },
       mentor: {
         who: "O'qituvchi yoki mentorman", want: 'Guruhda dars o\'tish', heading: "O'qituvchi va mentor uchun",
@@ -164,13 +165,13 @@ export default {
     extra: "Qo'shimcha", extraNote: 'Sertifikat uchun shart emas',
     certLocked: "Sertifikat hali tayyor emas: u kursning barcha darslari tugagach ochiladi.",
     notes: {
-      'ai-noldan': { text: "Bu kurs uchun Python asoslari kerak: ro'yxat, sikl va funksiya. Hali bilmasangiz, avval", link: 'Python kursidan boshlang', to: '/kurslar/python-noldan' },
-      'python-noldan': { text: "Kurs bosqichma-bosqich boradi: topshiriqlar, yakuniy loyihalar va sertifikat. Kerakli mavzuni tez topib o'qish uchun", link: 'Python darslik bor', to: '/python' },
+      'python-bolalar': { text: "15 yoshdan kattamisiz? Sizga mos kurs:", link: 'Python kattalar uchun', to: '/python' },
+      'ai-noldan': { text: "Bu kurs uchun Python asoslari kerak: ro'yxat, sikl va funksiya. Hali bilmasangiz, avval", link: 'Python kursidan boshlang', to: '/python' },
     },
   },
   lesson: {
     goal: 'Maqsad',
-    types: { text: 'Matn', quiz: 'Test', match: 'Interaktiv', sim: 'Simulyator', code: 'Kod', story: 'Hikoya', lab: 'Mashq', arduino: 'Virtual stol', word: 'Word mashqi' },
+    types: { text: 'Matn', quiz: 'Test', match: 'Interaktiv', sim: 'Simulyator', code: 'Kod', story: 'Hikoya', lab: 'Mashq', arduino: 'Virtual stol', word: 'Word mashqi', turtle: 'Chizamiz' },
     position: ({ i, n }) => `${i}/${n}-dars`,
     done: 'Bajarilgan',
     courseDone: 'Kurs tugatildi! Tabriklaymiz!', lessonDone: 'Dars bajarildi!',
@@ -322,18 +323,24 @@ export default {
     solutionShow: "Yechimni ko'rish", solutionHide: 'Yechimni yopish',
     soTitle: "Stack Overflow'da shu mavzu", soNote: "Asl savol va javoblar ingliz tilida. Mualliflari — Stack Overflow foydalanuvchilari (CC BY-SA).",
   },
+  turtle: {
+    task: 'Endi siz', run: 'Chizish', step: 'Qadam', stepHint: "Har bosganda bitta buyruq bajariladi", skip: 'Oxiriga', speed: 'Tezlik', speeds: { sekin: 'Sekin', orta: "O'rtacha", tez: 'Tez' },
+    goal: 'Namuna', goalLabel: 'Chizish kerak bo\'lgan namuna rasm', stage: 'Toshbaqa chizadigan maydon', chips: "Buyruq qo'shish", boxes: "O'zgaruvchilar", ask: 'Javobingiz', send: 'Yuborish',
+    now: ({ n }) => `Hozir ${n}-satr:`, outside: "Toshbaqa maydondan chiqib ketdi. Sonlarni kichikroq qilib ko'ring.",
+  },
   docs: {
-    title: 'Python darslik',
-    intro: "Talabalar, o'qituvchilar va dasturlashni jiddiy o'rganmoqchi bo'lganlar uchun to'liq Python qo'llanmasi: til asoslaridan algoritmlar, SQL, API, testlash va ishga tayyorgarlikkacha. Misollarning ko'pini shu sahifaning o'zida ishga tushirasiz, har dars oxirida esa avtomatik tekshiriladigan mashqlar bor. Ro'yxatdan o'tish shart emas.",
-    homeText: "Noldan ishga tayyorgarlikkacha 56 ta mavzu: til asoslari, chuqur Python, algoritmlar, SQL, API va testlash. Brauzerda ishlaydigan misollar va tekshiriladigan mashqlar bilan. Hisob ochish shart emas.",
-    versus: "Darslikda mavzularni istalgan tartibda, hisobsiz o'qiysiz. Bosqichma-bosqich o'qib, sertifikat olmoqchi bo'lsangiz:",
+    title: 'Python kursi', level: 'Noldan ishgacha', cardText: "Kattalar uchun to'liq kurs: til asoslari, algoritmlar, SQL, FastAPI, testlash va ish suhbati. Uch yakuniy loyiha, imtihon va sertifikat.",
+    intro: "Talabalar, o'qituvchilar va dasturlashni jiddiy o'rganmoqchi bo'lganlar uchun to'liq Python kursi: til asoslaridan algoritmlar, SQL, API, testlash va ishga tayyorgarlikkacha. Oxirida uch yakuniy loyiha, imtihon va sertifikat bor. Misollarning ko'pini shu sahifaning o'zida ishga tushirasiz, har dars oxirida esa avtomatik tekshiriladigan mashqlar bor. Ro'yxatdan o'tish shart emas.",
+    homeText: "Noldan ishga tayyorgarlikkacha 59 ta mavzu: til asoslari, chuqur Python, algoritmlar, SQL, API va testlash. Oxirida uch loyiha, imtihon va sertifikat. Hisob ochish shart emas.",
+    certText: ({ p }) => `Mavzularni istalgan tartibda o'qiysiz. Sertifikat uchun bo'lim testlari va yakuniy imtihonni kamida ${p}% bilan topshirib, uch loyihani bajaring:`,
+    certReady: "Hamma testlar, uch loyiha va yakuniy imtihon topshirildi. Sertifikatingiz tayyor.",
     langNote: '', start: "O'rganishni boshlash", continue: 'Davom ettirish', progress: ({ d, n }) => `${d}/${n} mavzu bajarildi`, done: 'Bajarilgan',
     search: 'Mavzu qidirish', nothing: "Bunday mavzu topilmadi. Boshqa so'z bilan qidirib ko'ring.",
     listOpen: "Mavzular ro'yxati", listClose: "Ro'yxatni yopish",
     exercise: 'Mashq', expected: 'Kutilgan natija', stdin: "Kirish ma'lumotlari", loadError: "Dars yuklanmadi. Internetni tekshiring.",
     need: 'Oldindan bilish kerak', later: "Keyin batafsil o'tiladi", needNone: "Oldindan hech narsa bilish shart emas.",
     quiz: {
-      title: "Bo'lim testi", heading: ({ s }) => `${s}: bo'lim testi`, question: ({ n }) => `${n}-savol`,
+      title: "Bo'lim testi", exam: 'Yakuniy imtihon', examText: "Endi butun kurs bo'yicha imtihon: 30 savol, har biriga izoh va qayta o'qiladigan mavzu ko'rsatiladi.", heading: ({ s }) => `${s}: bo'lim testi`, question: ({ n }) => `${n}-savol`,
       intro: ({ n, p }) => `${n} ta savol, o'tish uchun ${p}% kerak. Kodni ishga tushirmasdan, o'zingiz o'ylab javob bering. Urinishlar soni cheklanmagan.`,
       best: ({ p }) => `Eng yaxshi natijangiz: ${p}%.`,
       correct: "To'g'ri javob", right: "To'g'ri.", wrong: "Noto'g'ri.", reread: ({ t }) => `Qayta o'qish: ${t}`,
@@ -341,11 +348,10 @@ export default {
       weak: "Shu mavzularni qayta ko'rib chiqing:", retry: 'Qayta topshirish', start: 'Testni boshlash',
       endTitle: ({ s }) => `«${s}» bo'limi tugadi`, endText: "Bilimingizni sinab ko'ring: har savolga izoh va qayta o'qiladigan mavzu ko'rsatiladi.",
     },
-    moreTitle: 'Yana mashq qilish', moreCourse: 'Python: noldan murakkabgacha kursi', moreCourseText: 'testlar, uchta yakuniy loyiha va sertifikat.',
     credit: "Asoslar va Yuqori daraja mavzulari tartibi ochiq manbali saytdan olingan, matn va mashqlar o'zbek tilida qaytadan yozilgan. Manba:",
   },
   jsdocs: {
-    title: 'JavaScript darslik',
+    title: 'JavaScript darslik', level: 'Noldan yuqorigacha', cardText: "Til asoslaridan brauzer, tarmoq so'rovlari, animatsiya va regulyar ifodalargacha. Kod sahifaning o'zida ishlaydi.",
     homeText: "Veb-dasturlash tili noldan: 175 ta mavzuda til asoslari, funksiyalar, klasslar, async/await, keyin brauzer: DOM, formalar, tarmoq so'rovlari, ma'lumot saqlash, animatsiya, veb-komponentlar va regulyar ifodalar. Kod shu sahifaning o'zida ishlaydi, mashqlar avtomatik tekshiriladi, har bo'lim oxirida test bor. Hisob ochish shart emas.",
     intro: "Talabalar, o'qituvchilar va dasturlashni jiddiy o'rganmoqchi bo'lganlar uchun JavaScript qo'llanmasi. Har mavzuda to'liq tushuntirish, shu sahifaning o'zida ishlaydigan misollar va avtomatik tekshiriladigan mashqlar bor. Ro'yxatdan o'tish shart emas. Avval tilning o'zi o'rganiladi: asoslardan klasslar, async/await va modullargacha. Keyin brauzer: DOM, hodisalar, formalar, sahifa yuklanishi. Oxirida tarmoq so'rovlari, ma'lumot saqlash, animatsiya, veb-komponentlar va regulyar ifodalar.",
     editor: 'JavaScript kod muharriri', page: 'Kod natijasi: sahifa', original: 'Shu mavzu ingliz tilida, batafsil:',
@@ -416,6 +422,7 @@ export default {
     body: ({ course, n }) => n > 0
       ? `«${course}» kursini to'liq tugatgani, jumladan ${n} ta simulyator topshirig'ini muvaffaqiyatli bajargani uchun berildi.`
       : `«${course}» kursining barcha nazariy, interaktiv va sinov darslarini muvaffaqiyatli tugatgani uchun berildi.`,
+    bookBody: ({ course, n }) => `«${course}»ning ${n} ta bo'lim testi, uchta yakuniy loyihasi va imtihonini muvaffaqiyatli topshirgani uchun berildi.`,
     date: 'Berilgan sana', number: 'Sertifikat raqami',
     demo: 'Demo versiya: sertifikatni onlayn tekshirish server qismi ulanganda ishlaydi.',
   },
@@ -439,7 +446,7 @@ export default {
     whatTitle: 'Platformada nimalar bor',
     what: [
       "AI: ma'lumot tayyorlashdan til modellarigacha to'liq kurs, ikki yakuniy loyiha bilan",
-      "Dasturlash: Python kursi va kasbga yo'naltirilgan 56 mavzuli darslik",
+      "Dasturlash: kasbga yo'naltirilgan 59 mavzuli Python kursi va 175 mavzuli JavaScript darslik",
       'Robototexnika: 3D simulyator, EV3 va Arduino kurslari',
       "Mentorlar uchun har yo'nalish bo'yicha o'qituvchi qo'llanmalari",
     ],

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState } from 'react';
-import { matchPath, Route, Routes } from 'react-router-dom';
+import { matchPath, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { I18nProvider } from './i18n/index.jsx';
 import Layout from './components/Layout.jsx';
@@ -13,6 +13,7 @@ import Dashboard from './pages/Dashboard.jsx';
 import Certificate from './pages/Certificate.jsx';
 import About from './pages/About.jsx';
 import NotFound from './pages/NotFound.jsx';
+import { ARCHIVE } from './data/archive.js';
 
 // Alohida yuklanadigan sahifa: boshqa sahifalar og'irlashmaydi. Oldindan yuklangan bo'lsa (preload), darhol chiziladi
 function page(load, name = 'default') {
@@ -30,6 +31,7 @@ function page(load, name = 'default') {
 const PAGES = [
   ['qayerdan-boshlayman', page(() => import('./pages/Start.jsx'))],
   ['python', page(() => import('./pages/PyDocs.jsx'))],
+  ['python/sertifikat', page(() => import('./pages/BookCertificate.jsx'))],
   ['python/test/:section', page(() => import('./pages/PyQuiz.jsx'))],
   ['python/:slug', page(() => import('./pages/PyDoc.jsx'))],
   ['javascript', page(() => import('./pages/PyDocs.jsx'), 'JsDocs')],
@@ -59,6 +61,8 @@ export default function App() {
           <Route element={<Layout />}>
             <Route index element={<Home />} />
             <Route path="kurslar" element={<Catalog />} />
+            {ARCHIVE.flatMap(c => ['', '/dars/:lessonId'].map(x => <Route key={c.slug + x} path={`kurslar/${c.slug}${x}`} element={<Navigate to={c.to} replace />} />))}
+            <Route path="mentorlar/qollanma/python-noldan" element={<Navigate to="/mentorlar/qollanma/python" replace />} />
             <Route path="kurslar/:slug" element={<Course />} />
             <Route path="kurslar/:slug/dars/:lessonId" element={<CourseAuth><Lesson /></CourseAuth>} />
             <Route path="kirish" element={<Login />} />

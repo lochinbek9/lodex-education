@@ -90,7 +90,7 @@ function Header() {
     <header className="no-print sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur">
       <div className="container-lx flex h-16 items-center gap-2 sm:gap-4">
         <Logo compact />
-        <nav className="ml-2 hidden items-center gap-1 min-[1152px]:flex">{links}</nav>
+        <nav className="ml-2 hidden items-center gap-1 min-[1216px]:flex">{links}</nav>
         <div className="ml-auto flex items-center gap-2">
           <ThemeSwitch className="hidden min-[440px]:block" />
           <LangSwitch className="hidden sm:flex" />
@@ -104,13 +104,13 @@ function Header() {
               </Link>
             </>
           )}
-          <button className="btn-ghost px-2 min-[1152px]:hidden" onClick={() => setMobile(m => !m)} aria-label={t('nav.menu')}>
+          <button className="btn-ghost px-2 min-[1216px]:hidden" onClick={() => setMobile(m => !m)} aria-label={t('nav.menu')}>
             <Icon name={mobile ? 'close' : 'menu'} />
           </button>
         </div>
       </div>
       {mobile && (
-        <nav className="container-lx flex flex-col gap-1 border-t border-slate-100 pb-4 pt-2 min-[1152px]:hidden">
+        <nav className="container-lx flex flex-col gap-1 border-t border-slate-100 pb-4 pt-2 min-[1216px]:hidden">
           {links}
           {!user && <NavLink to="/kirish" className={navClass}>{t('nav.login')}</NavLink>}
           <div className="flex items-center gap-3 px-3 pt-2 text-sm text-ink-mute">{t('nav.language')}: <LangSwitch /><ThemeSwitch className="ml-auto min-[440px]:hidden" /></div>

@@ -20,7 +20,7 @@ function finish(result) {
 }
 
 // Natija: { kind: 'result', out, error, passed, message } yoki { kind: 'timeout' | 'stopped' | 'loadError' }
-export function runPython({ src, checks = '', stdin = '', onStart }) {
+export function runPython({ src, checks = '', stdin = '', prelude = '', onStart }) {
   if (pending) stop({ kind: 'stopped' });
   if (!worker) {
     worker = new Worker(new URL('./pyWorker.js', import.meta.url));
@@ -36,7 +36,7 @@ export function runPython({ src, checks = '', stdin = '', onStart }) {
   }
   return new Promise(resolve => {
     pending = { resolve, onStart, timer: null };
-    worker.postMessage({ harness, src, checks, stdin });
+    worker.postMessage({ harness, src, checks, stdin, prelude });
   });
 }
 

@@ -1,6 +1,6 @@
+import { PYTHON_BOLALAR } from './kidspy/index.js';
 import RU from './courses.ru.js';
 import { AI } from './ai/index.js';
-import { PYTHON } from './python/index.js';
 import { WORD } from './ofis/index.js';
 import { MASHQ } from './robot/mashqlar.js';
 import { KIDS_7, KIDS_11, KIDS_14, KIDS_16 } from './kids/index.js';
@@ -9,7 +9,7 @@ import { KIDS_7, KIDS_11, KIDS_14, KIDS_16 } from './kids/index.js';
 //   text  — markdown matn
 //   quiz  — test (o'tish bali: passPercent)
 //   match — juftini topish (chap ↔ o'ng)
-//   code  — Python topshirig'i: brauzerda yoziladi va tekshiriladi (python/*.md, ai/*.md)
+//   code  — Python topshirig'i: brauzerda yoziladi va tekshiriladi (ai/*.md, format: python/parse.js)
 //   story — bolalar uchun hikoya: matn, suhbat va chizma (kids/*/*.md)
 //   lab   — interaktiv mashq, turi `kind` (lessons/labs/, kids/*/*.md)
 //   word  — Word mashq oynasi: ko'rsatib o'tiladigan qadamlar va mustaqil ish (ofis/word.js)
@@ -890,7 +890,7 @@ export const COURSES = [
   KIDS_11,
   KIDS_14,
   KIDS_16,
-  PYTHON,
+  PYTHON_BOLALAR,
   WORD,
   VR,
   EV3_PY,
@@ -925,6 +925,7 @@ export const LESSON_TYPE = {
   match: { icon: 'puzzle' },
   sim: { icon: 'robot' },
   code: { icon: 'code' },
+  turtle: { icon: 'sparkle' },
   story: { icon: 'book' },
   lab: { icon: 'sparkle' },
   arduino: { icon: 'chip' },

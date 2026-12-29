@@ -1,8 +1,8 @@
-Bu qo'llanma «Python: noldan murakkabgacha» kursini guruhda o'tadigan mentor va o'qituvchi uchun. U darsni takrorlamaydi. Bu yerda mashg'ulot rejasi, jonli ko'rsatish uchun kodlar, o'quvchilar qoqiladigan joylar, muhokama savollari va baholash mezonlari bor.
+Bu qo'llanma Python kursini guruhda o'tadigan mentor va o'qituvchi uchun. U darsni takrorlamaydi. Bu yerda mashg'ulot rejasi, jonli ko'rsatish uchun kodlar, o'quvchilar qoqiladigan joylar, muhokama savollari va baholash mezonlari bor.
 
-Kursda 8 modul, 41 dars bor. Reja 24 mashg'ulotga, har biri 90 daqiqaga mo'ljallangan: haftasiga ikki marta o'tilsa, 12 hafta.
+Kursda 59 mavzu bor, guruhda hammasini ketma-ket o'tish shart emas. Bu qo'llanma ulardan 8 bosqichli yo'l tuzadi: til asoslari, kerakli murakkab mavzular va yakuniy loyiha. Har bosqich oxirida qaysi mavzular o'qilishi ko'rsatilgan. Reja 24 mashg'ulotga, har biri 90 daqiqaga mo'ljallangan: haftasiga ikki marta o'tilsa, 12 hafta. Qolgan bo'limlar (algoritmlar, SQL, FastAPI, NumPy) mustaqil o'qish yoki davomiy guruh uchun.
 
-| Modul | Mashg'ulot | Nima topshiriladi |
+| Bosqich | Mashg'ulot | Nima topshiriladi |
 | --- | --- | --- |
 | 1. Birinchi qadamlar | 2 | Vaqtni formatlaydigan dastur |
 | 2. Shart va takrorlash | 3 | Kiritishni tekshiradigan dastur |
@@ -34,25 +34,25 @@ Kursda 8 modul, 41 dars bor. Reja 24 mashg'ulotga, har biri 90 daqiqaga mo'ljall
 
 Dars oynasida yechim uch marta urinilgandan yoki hamma maslahat ochilgandan keyin ko'rinadi. Yechimni ko'rgan o'quvchi uni yopib, xotiradan qayta yozsin va har satr nima uchun kerakligini aytsin.
 
-**AI yordamchilar haqida.** Guruh bilan boshidanoq qoida kelishing. Ishlaydigan qoida: birinchi to'rt modulda AI kod yozmaydi, faqat xato xabarini tushuntiradi. Keyingi modullarda foydalanish mumkin, lekin himoyada har satr so'raladi. Tushuntirib bera olmagan kod topshirilmagan hisoblanadi.
+**AI yordamchilar haqida.** Guruh bilan boshidanoq qoida kelishing. Ishlaydigan qoida: birinchi to'rt bosqichda AI kod yozmaydi, faqat xato xabarini tushuntiradi. Keyingi bosqichlarda foydalanish mumkin, lekin himoyada har satr so'raladi. Tushuntirib bera olmagan kod topshirilmagan hisoblanadi.
 
 **Oldindan bilish kerak bo'lgan texnik narsalar**
 
-- O'quvchida darslar ketma-ket ochiladi, mentor hisobida esa hammasi ochiq. Kursni o'tishdan oldin kamida keyingi modulgacha topshiriqlarni o'zingiz yechib qo'ying.
-- Natijalar o'quvchining o'z brauzerida saqlanadi, sizga avtomatik ko'rinmaydi. Topshiriqni ekrandan yoki yuborilgan koddan qabul qiling. Umumiy kompyuterda har kim o'z hisobi bilan kirsin.
+- Kurs hisobsiz va to'liq ochiq, mavzularni istalgan tartibda o'tasiz. Har mashg'ulotdan oldin shu mavzudagi mashqlarni o'zingiz yechib qo'ying.
+- Natijalar o'quvchining o'z brauzerida saqlanadi, sizga avtomatik ko'rinmaydi. Topshiriqni ekrandan yoki yuborilgan koddan qabul qiling. Umumiy kompyuterda har o'quvchiga brauzerda alohida profil oching, aks holda natijalar aralashadi.
 - Birinchi ishga tushirishda Python internetdan yuklanadi. Mashg'ulotdan oldin har kompyuterda bitta dasturni ishga tushirib qo'ying.
-- [Python darslik](/python) kirishsiz, to'liq ochiq. Jonli ko'rsatish va takrorlash uchun shu qulay.
+- [Sertifikat](/python) uchun olti bo'lim testi, uch loyiha va yakuniy imtihon kerak. Bu rejadagi mavzular «Asoslar»ni to'liq, «Yuqori daraja»ni qisman qoplaydi, qolganini o'quvchi mustaqil o'qiydi. Buni guruhga boshidan ayting.
 
-**Bilimi har xil guruh.** Birinchi mashg'ulotda uch savol bering: sikl yozgansizmi, funksiya yozgansizmi, xatoni o'zingiz topganmisiz? Tajribalilarga dars topshirig'i o'rniga modul oxiridagi qo'shimcha topshiriqni bering. Ular boshlovchiga yordam bersin, lekin uning klaviaturasiga tegmasin.
+**Bilimi har xil guruh.** Birinchi mashg'ulotda uch savol bering: sikl yozgansizmi, funksiya yozgansizmi, xatoni o'zingiz topganmisiz? Tajribalilarga dars topshirig'i o'rniga bosqich oxiridagi qo'shimcha topshiriqni bering. Ular boshlovchiga yordam bersin, lekin uning klaviaturasiga tegmasin.
 
 ## 1. Birinchi qadamlar
 
-**Modul oxirida o'quvchi:** qiymat turini ayta oladi, kiritilgan matnni songa aylantiradi, natijani kerakli ko'rinishda chiqaradi.
+**Bosqich oxirida o'quvchi:** qiymat turini ayta oladi, kiritilgan matnni songa aylantiradi, natijani kerakli ko'rinishda chiqaradi.
 
 | Mashg'ulot | Darslar | Diqqat |
 | --- | --- | --- |
 | 1 | `print()`, o'zgaruvchilar va turlar, `input()` | `=` belgisi tenglik emas, qiymat berish |
-| 2 | Hisoblash va f-satrlar, modul testi | `/`, `//` va `%` farqi, kasr sonlar aniqligi |
+| 2 | Hisoblash va f-satrlar, takror | `/`, `//` va `%` farqi, kasr sonlar aniqligi |
 
 **Jonli ko'rsating.** Har satrdan oldin natijani so'rang:
 
@@ -101,19 +101,19 @@ print(f"{soat:02d}:{qoldiq // 60:02d}:{qoldiq % 60:02d}")
 02:15:30
 ```
 
-**Keyingi modulga o'tish sharti:** o'quvchi ikki son so'rab, ularning o'rtachasini ikki xona aniqlikda chiqaradigan dasturni yordamsiz, 10 daqiqada yozadi.
+**Keyingi bosqichga o'tish sharti:** o'quvchi ikki son so'rab, ularning o'rtachasini ikki xona aniqlikda chiqaradigan dasturni yordamsiz, 10 daqiqada yozadi.
 
-**Darslikdan:** [O'zgaruvchilar](/python/ozgaruvchilar), [Operatorlar](/python/operatorlar), [Matnni formatlash](/python/matn-formatlash).
+**Kurs mavzulari:** [O'zgaruvchilar](/python/ozgaruvchilar), [Operatorlar](/python/operatorlar), [Matnni formatlash](/python/matn-formatlash).
 
 ## 2. Shart va takrorlash
 
-**Modul oxirida o'quvchi:** shartlar tartibini asoslaydi, sikl qachon to'xtashini ko'rsatadi, `for` va `while` ni o'rniga qarab tanlaydi.
+**Bosqich oxirida o'quvchi:** shartlar tartibini asoslaydi, sikl qachon to'xtashini ko'rsatadi, `for` va `while` ni o'rniga qarab tanlaydi.
 
 | Mashg'ulot | Darslar | Diqqat |
 | --- | --- | --- |
 | 1 | Shartlar | Shartlar tartibi natijani o'zgartiradi |
 | 2 | `while`, `for` va `range` | Har siklda «nima o'zgaradi va qachon tugaydi?» |
-| 3 | Ichma-ich sikllar, modul testi | Jadval bo'yicha qo'lda yurib chiqish |
+| 3 | Ichma-ich sikllar, takror | Jadval bo'yicha qo'lda yurib chiqish |
 
 **Jonli ko'rsating.** Bu kod xatosiz ishlaydi, lekin javobi noto'g'ri. Guruh sababini topsin:
 
@@ -169,20 +169,20 @@ print(yil, round(pul))
 4 2073600
 ```
 
-**Keyingi modulga o'tish sharti:** o'quvchi begona siklni o'qib, ishga tushirmasdan natijasini aytadi va cheksiz siklning sababini topadi.
+**Keyingi bosqichga o'tish sharti:** o'quvchi begona siklni o'qib, ishga tushirmasdan natijasini aytadi va cheksiz siklning sababini topadi.
 
-**Darslikdan:** [Shartlar](/python/shartlar), [Sikllar](/python/sikllar).
+**Kurs mavzulari:** [Shartlar](/python/shartlar), [Sikllar](/python/sikllar).
 
 ## 3. Ma'lumot tuzilmalari
 
-**Modul oxirida o'quvchi:** masalaga qarab ro'yxat, lug'at, tuple yoki to'plamni tanlaydi, nusxa bilan havola farqini tushuntiradi.
+**Bosqich oxirida o'quvchi:** masalaga qarab ro'yxat, lug'at, tuple yoki to'plamni tanlaydi, nusxa bilan havola farqini tushuntiradi.
 
 | Mashg'ulot | Darslar | Diqqat |
 | --- | --- | --- |
 | 1 | Ro'yxat | Metod o'zini o'zgartiradimi yoki yangisini qaytaradimi |
 | 2 | Kesim va nusxa | Ikki nom, bitta ro'yxat |
 | 3 | Lug'at, tuple va set | Sanash usuli `get(k, 0) + 1` |
-| 4 | Comprehension, modul testi | Avval oddiy sikl, keyin qisqa yozuv |
+| 4 | Comprehension, takror | Avval oddiy sikl, keyin qisqa yozuv |
 
 **Jonli ko'rsating.** Kursdagi eng muhim namoyishlardan biri. Doskada ikki nomdan bitta ro'yxatga ikki strelka chizing:
 
@@ -241,21 +241,21 @@ print(tartib[:2])
 [('robot', 3), ('yurdi', 2)]
 ```
 
-`key` hali o'tilmagan bo'lsa, faqat eng ko'p uchragan bitta so'zni so'rang va 4-moduldan keyin topshiriqqa qayting.
+`key` hali o'tilmagan bo'lsa, faqat eng ko'p uchragan bitta so'zni so'rang va 4-bosqichdan keyin topshiriqqa qayting.
 
-**Keyingi modulga o'tish sharti:** o'quvchi `b = a` va `b = a.copy()` farqini chizib ko'rsatadi va lug'at bilan sanashni yoddan yozadi.
+**Keyingi bosqichga o'tish sharti:** o'quvchi `b = a` va `b = a.copy()` farqini chizib ko'rsatadi va lug'at bilan sanashni yoddan yozadi.
 
-**Darslikdan:** [Ro'yxatlar](/python/royxatlar), [Lug'atlar](/python/lugatlar), [To'plamlar](/python/toplamlar), [Ro'yxat ifodalari](/python/list-comprehension).
+**Kurs mavzulari:** [Ro'yxatlar](/python/royxatlar), [Lug'atlar](/python/lugatlar), [To'plamlar](/python/toplamlar), [Ro'yxat ifodalari](/python/list-comprehension).
 
 ## 4. Funksiyalar
 
-**Modul oxirida o'quvchi:** masalani kichik funksiyalarga bo'ladi, `return` va `print` ni aralashtirmaydi, ko'rinish sohasini tushuntiradi.
+**Bosqich oxirida o'quvchi:** masalani kichik funksiyalarga bo'ladi, `return` va `print` ni aralashtirmaydi, ko'rinish sohasini tushuntiradi.
 
 | Mashg'ulot | Darslar | Diqqat |
 | --- | --- | --- |
 | 1 | `def` va `return` | Funksiya qiymat qaytaradi, ekranga yozish boshqa ish |
 | 2 | `*args`, `**kwargs`, standart qiymat, ko'rinish sohasi | O'zgaruvchan standart qiymat tuzog'i |
-| 3 | `lambda` va saralash, modul testi | `key` funksiyasi har element uchun chaqiriladi |
+| 3 | `lambda` va saralash, takror | `key` funksiyasi har element uchun chaqiriladi |
 
 **Jonli ko'rsating.** Avval faqat birinchi qismni ishga tushiring va `None` qayerdan kelganini so'rang:
 
@@ -295,7 +295,7 @@ Oxirgi satr sababni ko'rsatadi: standart qiymat funksiya **yaratilganda** bir ma
 | Funksiya e'lon qilindi, hech narsa bo'lmadi | Chaqirilmagan | «Qaysi satr uni ishga tushiradi?» |
 | `sorted(a, key=f())` xato berdi | Funksiya berilish o'rniga chaqirilgan | «Qavs nimani anglatadi?» |
 
-**Refaktoring mashqi.** Guruhga 2-moduldagi 25–30 satrli dasturni bering. Vazifa: natijani o'zgartirmasdan uch funksiyaga bo'lish. Yaxshi belgi: funksiya nomi `va` so'zisiz aytiladi. «Hisoblaydi va chiqaradi» desa, bo'linmagan.
+**Refaktoring mashqi.** Guruhga 2-bosqichdagi 25–30 satrli dasturni bering. Vazifa: natijani o'zgartirmasdan uch funksiyaga bo'lish. Yaxshi belgi: funksiya nomi `va` so'zisiz aytiladi. «Hisoblaydi va chiqaradi» desa, bo'linmagan.
 
 **Muhokama**
 
@@ -304,19 +304,19 @@ Oxirgi satr sababni ko'rsatadi: standart qiymat funksiya **yaratilganda** bir ma
 
 **Qo'shimcha topshiriq.** `eng_kop(royxat, soni=1)` funksiyasini yozing: eng ko'p uchragan elementlarni ro'yxat qilib qaytarsin. Bo'sh ro'yxat, `soni` juda katta bo'lgan holat va tenglik uchun nima qaytishini **kod yozishdan oldin** kelishib oling. Baho aynan shu kelishuvga qo'yiladi.
 
-**Keyingi modulga o'tish sharti:** o'quvchi funksiyasiga kamida uchta `assert` yozadi, bittasi chekka holat uchun.
+**Keyingi bosqichga o'tish sharti:** o'quvchi funksiyasiga kamida uchta `assert` yozadi, bittasi chekka holat uchun.
 
-**Darslikdan:** [Funksiyalar](/python/funksiyalar), [Ko'p argumentli funksiyalar](/python/argumentlar), [Lambda](/python/lambda).
+**Kurs mavzulari:** [Funksiyalar](/python/funksiyalar), [Ko'p argumentli funksiyalar](/python/argumentlar), [Lambda](/python/lambda).
 
 ## 5. Xatolar, fayllar va modullar
 
-**Modul oxirida o'quvchi:** kutilgan xatoni aniq turi bilan ushlaydi, fayl va JSON bilan ishlaydi, vaqt oralig'ini to'g'ri hisoblaydi.
+**Bosqich oxirida o'quvchi:** kutilgan xatoni aniq turi bilan ushlaydi, fayl va JSON bilan ishlaydi, vaqt oralig'ini to'g'ri hisoblaydi.
 
 | Mashg'ulot | Darslar | Diqqat |
 | --- | --- | --- |
 | 1 | `try` va `except`, `raise` | Traceback pastdan yuqoriga o'qiladi |
 | 2 | Fayllar | `"w"` eski mazmunni darhol o'chiradi |
-| 3 | `json` va `datetime`, modul testi | Yarim tundan o'tgan vaqt |
+| 3 | `json` va `datetime`, takror | Yarim tundan o'tgan vaqt |
 
 **Jonli ko'rsating.** Yalang'och `except` haqiqiy xatoni qanday yashirishini ko'rsating. Kodda imlo xatosi bor, uni avval aytmang:
 
@@ -336,7 +336,7 @@ print(ortacha([10, 20, 30]))
 
 Endi `except:` ni `except ZeroDivisionError:` ga almashtiring. `NameError` ko'rinadi va xato bir daqiqada topiladi. Qoida: faqat nima qilishni bilgan xatoingizni ushlang.
 
-**Traceback o'qish mashqi.** Uch qavatli chaqiruvda xato beradigan kod tayyorlang. O'quvchi uch savolga javob beradi: xato turi nima, qaysi satrda, u yerga qanday kelindi. Shu ko'nikma keyingi hamma modullarda vaqtni tejaydi.
+**Traceback o'qish mashqi.** Uch qavatli chaqiruvda xato beradigan kod tayyorlang. O'quvchi uch savolga javob beradi: xato turi nima, qaysi satrda, u yerga qanday kelindi. Shu ko'nikma keyingi hamma bosqichlarda vaqtni tejaydi.
 
 **Qayerda qoqiladi**
 
@@ -374,19 +374,19 @@ print(hisobot(["non;4000", "sut", "tuz;ikki", "suv;3000"]))
 
 Muhokama qiling: nega bitta `except ValueError` ikki xil buzilishni ham ushladi? *(Bo'laklar soni mos kelmasa ham, matn songa aylanmasa ham `ValueError` chiqadi.)*
 
-**Keyingi modulga o'tish sharti:** o'quvchi begona tracebackdan xato turi, satri va sababini ikki daqiqada aytadi.
+**Keyingi bosqichga o'tish sharti:** o'quvchi begona tracebackdan xato turi, satri va sababini ikki daqiqada aytadi.
 
-**Darslikdan:** [Xatolarni ushlash](/python/xatolar), [Kiritish va chiqarish](/python/kiritish-chiqarish), [Sana va vaqt](/python/vaqt).
+**Kurs mavzulari:** [Xatolarni ushlash](/python/xatolar), [Kiritish va chiqarish](/python/kiritish-chiqarish), [Sana va vaqt](/python/vaqt).
 
 ## 6. Obyektga yo'naltirilgan dasturlash
 
-**Modul oxirida o'quvchi:** ma'lumot va u bilan ishlaydigan amallarni klassga yig'adi, merosni qachon ishlatmaslikni ham biladi.
+**Bosqich oxirida o'quvchi:** ma'lumot va u bilan ishlaydigan amallarni klassga yig'adi, merosni qachon ishlatmaslikni ham biladi.
 
 | Mashg'ulot | Darslar | Diqqat |
 | --- | --- | --- |
 | 1 | `class`, `__init__`, `self` | `self` aynan qaysi obyekt ekani |
 | 2 | `__str__`, `__repr__`, meros va `super()` | Meros «bir turi» degani, «ichida bor» degani emas |
-| 3 | `property`, `classmethod`, `staticmethod`, modul testi | Setter ichida pastki chiziqli nom |
+| 3 | `property`, `classmethod`, `staticmethod`, «Asoslar» bo'limi testi | Setter ichida pastki chiziqli nom |
 
 **Klassga ehtiyojdan boshlang.** Ta'rifdan boshlamang. Avval uchta motorni oddiy o'zgaruvchilar bilan yozdiring: `port1`, `quvvat1`, `port2`… To'rtinchi motor so'ralganda guruhning o'zi yaxshiroq usul izlaydi.
 
@@ -410,7 +410,7 @@ print(a.azolar is b.azolar)
 True
 ```
 
-Ro'yxat klassda bitta, hamma obyekt shuni ko'radi. Tuzatish: uni `__init__` ichida `self.azolar = []` qilib yaratish. Buni 3-moduldagi ikki strelka rasmiga bog'lang.
+Ro'yxat klassda bitta, hamma obyekt shuni ko'radi. Tuzatish: uni `__init__` ichida `self.azolar = []` qilib yaratish. Buni 3-bosqichdagi ikki strelka rasmiga bog'lang.
 
 **Qayerda qoqiladi**
 
@@ -430,21 +430,21 @@ Ro'yxat klassda bitta, hamma obyekt shuni ko'radi. Tuzatish: uni `__init__` ichi
 
 **Qo'shimcha topshiriq.** Kutubxona modeli: `Kitob`, `Oquvchi`, `Kutubxona`. Bitta kitob ikki kishiga berilmaydi, o'quvchida uchtadan ortiq kitob bo'lmaydi, har ikki holatda o'z xato turi chiqadi. Kod yozishdan oldin klasslar va metodlar ro'yxati qog'ozda ko'rsatiladi.
 
-**Keyingi modulga o'tish sharti:** o'quvchi `self` nima ekanini kod ustida ko'rsatadi va bitta masalada merosdan voz kechishni asoslaydi.
+**Keyingi bosqichga o'tish sharti:** o'quvchi `self` nima ekanini kod ustida ko'rsatadi va bitta masalada merosdan voz kechishni asoslaydi.
 
-**Darslikdan:** [Klasslar va obyektlar](/python/klasslar), [Obyekt modeli](/python/obyekt-modeli).
+**Kurs mavzulari:** [Klasslar va obyektlar](/python/klasslar), [Obyekt modeli](/python/obyekt-modeli).
 
 ## 7. Murakkab mavzular
 
-**Modul oxirida o'quvchi:** generator va dekorator qanday ishlashini chizib beradi, kodning tezligini o'lchamasdan ham taxmin qiladi.
+**Bosqich oxirida o'quvchi:** generator va dekorator qanday ishlashini chizib beradi, kodning tezligini o'lchamasdan ham taxmin qiladi.
 
 | Mashg'ulot | Darslar | Diqqat |
 | --- | --- | --- |
 | 1 | Generatorlar, kontekst menejerlari | Kod chaqirilganda emas, aylanganda bajariladi |
 | 2 | Dekoratorlar | Uch qavatli funksiyani ichkaridan o'qish |
-| 3 | Tur izohlari va `dataclass`, tezlik, modul testi | Murakkablik sekundda emas, o'sishda o'lchanadi |
+| 3 | Tur izohlari va `dataclass`, tezlik | Murakkablik sekundda emas, o'sishda o'lchanadi |
 
-Bu modul oldingilardan ancha qiyin. Guruh sekinlashsa, dekoratorlarga alohida mashg'ulot qo'shing va tur izohlarini uyga bering.
+Bu bosqich oldingilardan ancha qiyin. Guruh sekinlashsa, dekoratorlarga alohida mashg'ulot qo'shing va tur izohlarini uyga bering.
 
 **Jonli ko'rsating.** Bajarilish tartibini guruh bashorat qilsin:
 
@@ -530,25 +530,25 @@ print(kvadrat(3), kvadrat(4), kvadrat.soni, kvadrat.__name__)
 9 16 2 kvadrat
 ```
 
-**Keyingi modulga o'tish sharti:** o'quvchi oddiy dekoratorni namunasiz yozadi va ikki yechimdan qaysi biri katta ma'lumotda sekin bo'lishini asoslaydi.
+**Keyingi bosqichga o'tish sharti:** o'quvchi oddiy dekoratorni namunasiz yozadi va ikki yechimdan qaysi biri katta ma'lumotda sekin bo'lishini asoslaydi.
 
-**Darslikdan:** [Generatorlar](/python/generatorlar), [Dekoratorlar](/python/dekoratorlar), [Murakkablik](/python/murakkablik).
+**Kurs mavzulari:** [Generatorlar](/python/generatorlar), [Dekoratorlar](/python/dekoratorlar), [Murakkablik](/python/murakkablik). «Yuqori daraja» testi butun bo'lim bo'yicha, uni o'quvchi qolgan mavzularni o'qib bo'lgach topshiradi.
 
 ## 8. Yakuniy loyihalar
 
-Platformada uch loyiha bor: robot buyruqlari tili, labirintda eng qisqa yo'l va datchik ma'lumotlari tahlili. Hamma uchchalasini platformada yechadi. Himoyaga esa bittasini **kengaytirib** olib chiqadi: platformadagi yechim ochiq bo'lgani uchun uning o'zi himoya qilinmaydi.
+Kursda uch loyiha bor: [robot buyruqlari tili](/python/loyiha-robot-tili), [labirintda eng yaxshi yo'l](/python/loyiha-labirint) va [datchik ma'lumotlari tahlili](/python/loyiha-datchik). Har birida ikkita tekshiriladigan mashq bor, ikkinchisi qiyinroq. Uchala loyihani hamma yechadi. Himoyaga esa bittasini **kengaytirib** olib chiqadi: platformadagi yechim ochiq bo'lgani uchun uning o'zi himoya qilinmaydi.
 
 | Loyiha | Kengaytirish g'oyalari |
 | --- | --- |
-| Robot tili | Ichma-ich `TAKROR`, `AGAR DEVOR` sharti, dasturni fayldan o'qish |
-| Labirint | Har xil narxli kataklar, bir nechta maqsad, yo'lni ekranga chizish |
-| Datchik tahlili | Chetga chiqqan qiymatlarni topish, CSV hisobot, bir necha faylni birlashtirish |
+| Robot tili | O'zgaruvchilar, `AGAR DEVOR` sharti, dasturni fayldan o'qish |
+| Labirint | A* algoritmi, bir nechta maqsad, yo'lni ekranga chizish |
+| Datchik tahlili | Datchik jim qolgan vaqtni topish, CSV hisobot, bir necha faylni birlashtirish |
 
 | Mashg'ulot | Nima qilinadi |
 | --- | --- |
 | 1 | Loyihalarni yechish, kengaytirishni tanlash, bir sahifalik reja |
 | 2 | Kod va testlar, juftlikda bir-birining kodini o'qish |
-| 3 | Himoya: 5 daqiqa ko'rsatish, 5 daqiqa savol, yakuniy imtihon |
+| 3 | Himoya: 5 daqiqa ko'rsatish, 5 daqiqa savol |
 
 **Reja nimadan iborat:** kirish va chiqish namunasi, funksiyalar ro'yxati, uchta sinov holati. Rejasiz kod boshlanmaydi.
 
@@ -569,4 +569,4 @@ Platformada uch loyiha bor: robot buyruqlari tili, labirintda eng qisqa yo'l va 
 - Ma'lumot ming barobar oshsa, qaysi satr birinchi bo'lib sekinlashadi?
 - Shu funksiyaga yangi buyruq qo'shib bering. *(Besh daqiqalik jonli o'zgarish mustaqillikni eng aniq ko'rsatadi.)*
 
-**Keyingi yo'nalish.** Bitiruvchiga uch yo'l ko'rsating: [Python darslik](/python) dagi «Ishga tayyorlik» bo'limi (Git, testlash, SQL, FastAPI), «AI: noldan amaliyotgacha» kursi yoki robototexnika kurslari. Ish izlaydiganlar uchun navbatdagi qadam — GitHub'dagi bitta tugallangan, testli loyiha.
+**Keyingi yo'nalish.** Bitiruvchiga uch yo'l ko'rsating: shu kursdagi «Ishga tayyorlik» bo'limi (Git, testlash, SQL, FastAPI), «AI: noldan amaliyotgacha» kursi yoki robototexnika kurslari. Ish izlaydiganlar uchun navbatdagi qadam — GitHub'dagi bitta tugallangan, testli loyiha.

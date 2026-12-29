@@ -22,7 +22,8 @@ const StoryLesson = lazy(() => import('../lessons/StoryLesson.jsx'));
 const LabLesson = lazy(() => import('../lessons/LabLesson.jsx'));
 const ArduinoLesson = lazy(() => import('../lessons/ArduinoLesson.jsx'));
 const WordLesson = lazy(() => import('../lessons/WordLesson.jsx'));
-const VIEWS = { text: TextLesson, quiz: QuizLesson, match: MatchLesson, sim: SimLesson, code: CodeLesson, story: StoryLesson, lab: LabLesson, arduino: ArduinoLesson, word: WordLesson };
+const TurtleLesson = lazy(() => import('../lessons/TurtleLesson.jsx'));
+const VIEWS = { turtle: TurtleLesson, text: TextLesson, quiz: QuizLesson, match: MatchLesson, sim: SimLesson, code: CodeLesson, story: StoryLesson, lab: LabLesson, arduino: ArduinoLesson, word: WordLesson };
 
 function Sidebar({ course, lessons, progress, current, onNavigate }) {
   const { t } = useI18n();

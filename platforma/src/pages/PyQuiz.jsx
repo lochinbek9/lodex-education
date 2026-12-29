@@ -69,7 +69,8 @@ export default function PyQuiz({ book = PY_BOOK }) {
   const [checked, setChecked] = useState(false);
   const [best, setBest] = useState(null);
   const summary = useRef(null);
-  useTitle(section ? `${t('docs.quiz.heading', { s: section.title })} — ${t(`${ns}.title`)}` : t('titles.notFound'));
+  const heading = section && (section.exam ? t('docs.quiz.exam') : t('docs.quiz.heading', { s: section.title }));
+  useTitle(section ? `${heading} — ${t(`${ns}.title`)}` : t('titles.notFound'));
 
   useEffect(() => {
     if (!section) return undefined;
@@ -96,7 +97,7 @@ export default function PyQuiz({ book = PY_BOOK }) {
     <div className="container-lx py-6 lg:py-8">
       <div className="mx-auto max-w-3xl">
         <nav className="text-sm text-ink-mute"><Link to={book.base} className="hover:text-ink">{t(`${ns}.title`)}</Link> <span className="mx-1">/</span> {section.title}</nav>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight">{t('docs.quiz.heading', { s: section.title })}</h1>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight">{heading}</h1>
         {qs && <p className="mt-3 leading-7 text-ink-soft">{t('docs.quiz.intro', { n: qs.length, p: QUIZ_PASS })}{best != null && <> {t('docs.quiz.best', { p: best })}</>}</p>}
 
         {failed && <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">{t('docs.loadError')} <button className="link" onClick={() => window.location.reload()}>{t('crash.reload')}</button></div>}
@@ -114,6 +115,7 @@ export default function PyQuiz({ book = PY_BOOK }) {
             )}
             <div className="mt-4 flex flex-wrap gap-2">
               <button className={passed ? 'btn-secondary' : 'btn-primary'} onClick={retry}><Icon name="refresh" className="h-4 w-4" />{t('docs.quiz.retry')}</button>
+              {passed && !nextSection && book.cert && <Link className="btn-primary" to={`${book.base}#sertifikat`}>{t('cert.title')}<Icon name="arrowRight" className="h-4 w-4" /></Link>}
               {passed && nextSection && <Link className="btn-primary" to={`${book.base}/${nextSection.topics[0].slug}`}>{nextSection.title}<Icon name="arrowRight" className="h-4 w-4" /></Link>}
             </div>
           </div>

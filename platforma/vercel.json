@@ -1,7 +1,9 @@
 {
   "redirects": [
     { "source": "/simulyator", "destination": "/simulyator/", "permanent": false },
-    { "source": "/qollanma", "destination": "/qollanma/", "permanent": false }
+    { "source": "/qollanma", "destination": "/qollanma/", "permanent": false },
+    { "source": "/kurslar/python-noldan/:rest*", "destination": "/python", "permanent": true },
+    { "source": "/mentorlar/qollanma/python-noldan", "destination": "/mentorlar/qollanma/python", "permanent": true }
   ],
   "rewrites": [
     { "source": "/((?!simulyator/|qollanma/|assets/|favicon).*)", "destination": "/index.html" }

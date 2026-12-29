@@ -13,7 +13,7 @@ function load(harness) {
 }
 
 self.onmessage = async e => {
-  const { harness, src, checks, stdin } = e.data;
+  const { harness, src, checks, stdin, prelude } = e.data;
   let py;
   try {
     py = await load(harness);
@@ -32,7 +32,7 @@ self.onmessage = async e => {
   self.postMessage({ type: 'started' });
   try {
     const fn = py.globals.get('run_code');
-    const proxy = fn(src, checks, stdin);
+    const proxy = fn(src, checks, stdin, prelude || '');
     const result = proxy.toJs({ dict_converter: Object.fromEntries });
     proxy.destroy();
     fn.destroy();

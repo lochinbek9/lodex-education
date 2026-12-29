@@ -10,7 +10,8 @@ import { Spinner, useTitle } from './ui.jsx';
 // O'qituvchi qo'llanmasi: kirishsiz ochiq, chop etsa bo'ladi. slug — kurs nomi, bo'lmasa "topilmadi" sahifasi
 export default function Guide({ slug, load, back, backTitle }) {
   const { t, courses } = useI18n();
-  const course = slug && courses.find(c => c.slug === slug);
+  // Python kursi mavzulardan iborat, kurslar ro'yxatida emas
+  const course = slug === 'python' ? { title: t('docs.title'), to: '/python' } : slug && courses.find(c => c.slug === slug);
   const { text, failed } = useText(load, course && slug);
   const html = useMemo(() => { let n = 0; return text && toHtml(text).replace(/<h2[^>]*>/g, () => `<h2 id="m${++n}">`); }, [text]);
   useTitle(course ? `${t('kids.guidesTitle')}: ${course.title}` : t('titles.notFound'));
@@ -25,7 +26,7 @@ export default function Guide({ slug, load, back, backTitle }) {
         <p className="mt-4 text-sm font-semibold text-brand-700">{t('kids.guidesTitle')}</p>
         <h1 className="mt-1 text-3xl font-bold tracking-tight">{course.title}</h1>
         <div className="no-print mt-5 flex flex-wrap gap-3">
-          <Link to={`/kurslar/${slug}`} className="btn-primary">{t('kids.openCourse')}<Icon name="arrowRight" className="h-4 w-4" /></Link>
+          <Link to={course.to || `/kurslar/${slug}`} className="btn-primary">{t('kids.openCourse')}<Icon name="arrowRight" className="h-4 w-4" /></Link>
           <button className="btn-secondary" onClick={() => window.print()} disabled={!html}><Icon name="printer" className="h-4 w-4" />{t('kids.print')}</button>
         </div>
         {failed && <p role="alert" className="mt-6 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">{t('docs.loadError')}</p>}

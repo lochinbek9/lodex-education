@@ -1,4 +1,4 @@
-// "Python darslik" bo'limini tekshiradi: har bir misol ishlashi, yechim o'tishi, boshlang'ich kod o'tmasligi kerak.
+// Python kursini (/python) tekshiradi: har bir misol ishlashi, yechim o'tishi, boshlang'ich kod o'tmasligi kerak.
 // Ishga tushirish: npm run test:docs   (python3 >= 3.12; numpy, pandas, pytest, fastapi, httpx kerak)
 //   --write — "Kutilgan natija" qismlarini yechim natijasidan qayta yozadi
 import fs from 'node:fs';
@@ -14,13 +14,15 @@ import { REQUIRES } from '../src/data/pydocs/requires.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = path.join(root, 'src/data/pydocs');
 const sections = fs.readFileSync(path.join(dir, 'index.js'), 'utf8').split(/^ {4}id: '/m).slice(1)
-  .map(s => ({ id: s.slice(0, s.indexOf("'")), slugs: [...s.matchAll(/^ {6}\['([\w-]+)'/gm)].map(m => m[1]) }));
+  .map(s => ({ id: s.slice(0, s.indexOf("'")), exam: /exam: true/.test(s), slugs: [...s.matchAll(/^ {6}\['([\w-]+)'/gm)].map(m => m[1]) }));
 const slugs = sections.flatMap(s => s.slugs);
 const files = fs.readdirSync(path.join(dir, 'lessons')).map(f => f.replace(/\.md$/, ''));
 const problems = [];
 for (const s of slugs) if (!files.includes(s)) problems.push(`${s}: dars fayli yo'q`);
 for (const f of files) if (!slugs.includes(f)) problems.push(`${f}: index.js da yo'q`);
 
+const card = Number(fs.readFileSync(path.join(root, 'src/data/tracks.js'), 'utf8').match(/ns: 'docs', topics: (\d+)/)?.[1]);
+if (card !== slugs.length) problems.push(`tracks.js: kartochkada ${card} mavzu, aslida ${slugs.length}`);
 const topics = slugs.filter(s => files.includes(s)).map(slug => ({ slug, raw: fs.readFileSync(path.join(dir, 'lessons', `${slug}.md`), 'utf8') }))
   .map(x => ({ ...x, ...parseTopic(x.raw) }));
 for (const x of topics) {
@@ -49,9 +51,11 @@ const quiz = sections.flatMap(s => {
   const file = path.join(dir, 'quiz', `${s.id}.md`);
   if (!fs.existsSync(file)) { problems.push(`${s.id}: bo'lim testi yo'q`); return []; }
   const qs = parseQuiz(fs.readFileSync(file, 'utf8')).map((q, i) => ({ ...q, name: `test ${s.id} #${i + 1}` }));
-  for (const x of s.slugs) if (!qs.some(q => q.slug === x)) problems.push(`test ${s.id}: "${x}" bo'yicha savol yo'q`);
+  // Yakuniy imtihon butun kursdan so'raydi: har bo'limdan savol bo'lishi kerak
+  if (s.exam) { for (const o of sections) if (!o.exam && !qs.some(q => o.slugs.includes(q.slug))) problems.push(`imtihon: "${o.id}" bo'limidan savol yo'q`); }
+  else for (const x of s.slugs) if (!qs.some(q => q.slug === x)) problems.push(`test ${s.id}: "${x}" bo'yicha savol yo'q`);
   for (const q of qs) {
-    if (!s.slugs.includes(q.slug)) problems.push(`${q.name}: "${q.slug}" bu bo'limda yo'q`);
+    if (!(s.exam ? slugs : s.slugs).includes(q.slug)) problems.push(`${q.name}: "${q.slug}" bu bo'limda yo'q`);
     if (!q.question || !q.why) problems.push(`${q.name}: savol matni yoki izoh yo'q`);
     if (q.correct.length !== 1 || new Set([...q.correct, ...q.wrong]).size !== 4) problems.push(`${q.name}: 1 ta to'g'ri va 3 ta har xil noto'g'ri variant kerak`);
   }

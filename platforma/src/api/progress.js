@@ -68,6 +68,10 @@ export async function completeLesson(userId, course, lessonId, result = {}, open
   return getCourseProgress(userId, course, openAll);
 }
 
+// Yopilgan kursni (data/archive.js) o'z vaqtida tugatganlar sanasi va tugatilgan darslari
+export const archivedDate = (userId, slug) => all()[userId]?.[slug]?.completedAt || null;
+export const archivedLessons = (userId, slug) => all()[userId]?.[slug]?.lessons || {};
+
 // Sertifikat raqami: foydalanuvchi + kurs + tugatish sanasidan barqaror kod
 export function certificateId(userId, course, completedAt) {
   const s = `${userId}|${course.slug}|${completedAt}`;

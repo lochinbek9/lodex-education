@@ -1,4 +1,7 @@
 // Bolalar darslari uchun o'zimiz chizgan sodda chizmalar (SVG)
+import { TOSH_FIGURES } from './figures-tosh.js';
+import { TOSH_FIGURES2 } from './figures-tosh2.js';
+
 const T = 'font-family="inherit" text-anchor="middle"';
 const lines = (text, x, y, size = 14, extra = '') => { const a = text.split('\n'); return a.map((l, i) => `<text x="${x}" y="${y + (i - (a.length - 1) / 2) * (size + 4) + size / 3}" font-size="${size}" ${T} ${extra}>${l}</text>`).join(''); };
 const box = (x, y, w, h, text, fill = '#ede9fe', color = '#4c1d95', size = 14) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${fill}"/>${lines(text, x + w / 2, y + h / 2, size, `fill="${color}" font-weight="600"`)}`;
@@ -9,6 +12,8 @@ const dots = (x, ys, c) => ys.map(y => `<circle cx="${x}" cy="${y}" r="13" fill=
 const net = () => { const a = [50, 95, 140, 185], b = [40, 80, 120, 160, 200], c = [95, 145]; const L = (x1, p, x2, q) => p.flatMap(y1 => q.map(y2 => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#c4b5fd" stroke-width="1.2"/>`)).join(''); return svg(250, "Neyron tarmoq: kirish, yashirin va chiqish qatlamlari", L(130, a, 300, b) + L(300, b, 470, c) + dots(130, a, '#38bdf8') + dots(300, b, '#8b5cf6') + dots(470, c, '#f59e0b') + lines('rang, shakl,\nband…', 55, 118, 13) + lines('olma', 520, 95, 14) + lines('nok', 520, 145, 14) + lines('Kirish', 130, 230) + lines('Yashirin qatlam', 300, 230) + lines('Chiqish', 470, 230)); };
 
 export const FIGURES = {
+  ...TOSH_FIGURES,
+  ...TOSH_FIGURES2,
   algoritm: flow("Algoritmning uch qismi", ['Kirish\nnima berildi?', 'Qadamlar\nnima qilinadi?', 'Natija\nnima chiqdi?'], ['#e0f2fe', '#ede9fe', '#fef3c7']),
   zanjir: flow("Ma'lumotdan qarorgacha", ["Ma'lumot", 'Tahlil', 'Taxmin', 'Mezon', 'Qaror', 'Kuzatuv'], ['#e0f2fe', '#ede9fe', '#ede9fe', '#fef3c7', '#dcfce7', '#fee2e2']),
   ovoz: flow('Ovozli yordamchi qadamlari', ['Ovoz', 'Matn', "Ma'nosini\ntopish", 'Javob\nmatni', 'Ovoz'], ['#e0f2fe', '#ede9fe', '#ede9fe', '#ede9fe', '#e0f2fe']),

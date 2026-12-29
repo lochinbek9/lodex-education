@@ -13,7 +13,7 @@ const guide = slug => ({ slug, to: `/mentorlar/qollanma/${slug}` });
 const MATERIALS = {
   ai: { guides: [guide('ai-noldan')], more: [{ key: 'aiCourse', to: '/kurslar/ai-noldan' }] },
   bolalar: { guides: GUIDES.map(slug => ({ slug, to: `/bolalar/qollanma/${slug}` })), more: [{ key: 'projects', to: '/bolalar/loyihalar' }, { key: 'books', to: '/bolalar' }] },
-  dasturlash: { guides: [guide('python-noldan')], more: [{ key: 'pyCourse', to: '/kurslar/python-noldan' }, { key: 'pyDocs', to: '/python' }, { key: 'jsDocs', to: '/javascript' }] },
+  dasturlash: { guides: [{ ...guide('python'), title: 'docs.title' }], more: [{ key: 'pyDocs', to: '/python' }, { key: 'jsDocs', to: '/javascript' }] },
   robototexnika: { guides: [{ key: 'robotGuide', href: LINKS.mentorGuide }], more: [{ key: 'robotCourses', to: '/kurslar#robototexnika' }, { key: 'simulator', href: LINKS.simulator }] },
 };
 
@@ -46,7 +46,7 @@ export default function Mentors() {
                 <ul className={`mt-3 grid gap-3 ${guides.length > 1 ? 'sm:grid-cols-2' : ''}`}>
                   {guides.map(g => (
                     <li key={g.slug || g.key}><Go item={g} className="card flex h-full items-center gap-3 p-5 font-semibold hover:text-brand-700">
-                      <Icon name="book" className="h-5 w-5 shrink-0 text-brand-600" /><span className="min-w-0 flex-1">{g.slug ? courses.find(c => c.slug === g.slug).title : t(`mentors.${g.key}`)}</span><Icon name="arrowRight" className="h-4 w-4 shrink-0" />
+                      <Icon name="book" className="h-5 w-5 shrink-0 text-brand-600" /><span className="min-w-0 flex-1">{g.title ? t(g.title) : g.slug ? courses.find(c => c.slug === g.slug).title : t(`mentors.${g.key}`)}</span><Icon name="arrowRight" className="h-4 w-4 shrink-0" />
                     </Go></li>
                   ))}
                 </ul>

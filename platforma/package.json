@@ -11,6 +11,7 @@
     "test:docs": "node scripts/check-docs.mjs",
     "test:jsdocs": "node scripts/check-jsdocs.mjs",
     "test:kids": "node scripts/check-kids.mjs",
+    "test:bolalar": "node scripts/check-bolalar.mjs",
     "test:word": "node scripts/check-word.mjs",
     "book": "node scripts/build-book.mjs",
     "test:arduino": "node scripts/check-arduino.mjs",

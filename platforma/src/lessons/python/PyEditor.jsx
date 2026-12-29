@@ -1,11 +1,12 @@
-import { useMemo, useRef } from 'react';
+import { useEffect, useImperativeHandle, useMemo, useRef } from 'react';
 import { highlightPython } from './highlight.js';
 
 // Python muharriri: shaffof textarea ostida bo'yalgan nusxa turadi, ikkalasi birga suriladi.
 // Tab — 4 bo'sh joy, Enter — oldingi satr surilishini davom ettiradi, Ctrl/Cmd+Enter — ishga tushirish.
 // paintCode, opens va tab boshqa til (Arduino C++) uchun almashtiriladi.
+// activeLine — hozir bajarilayotgan satr, api.addLine(matn) — kursor turgan satrdan keyin yangi satr qo'shadi.
 // className balandlikni beradi; berilmasa, muharrir kod uzunligiga moslashadi.
-export default function PyEditor({ value, onChange, onRun, label, className = '', paintCode = highlightPython, opens = /:\s*$/, tab = '    ' }) {
+export default function PyEditor({ value, onChange, onRun, label, className = '', paintCode = highlightPython, opens = /:\s*$/, tab = '    ', activeLine, api }) {
   const area = useRef(null);
   const gutter = useRef(null);
   const paint = useRef(null);
@@ -21,6 +22,19 @@ export default function PyEditor({ value, onChange, onRun, label, className = ''
       onChange(el.value);
     }
   };
+  useImperativeHandle(api, () => ({
+    addLine: text => {
+      const el = area.current, end = value.indexOf('\n', el.selectionEnd), at = end < 0 ? value.length : end;
+      const start = value.lastIndexOf('\n', at - 1) + 1, line = value.slice(start, at);
+      el.focus({ preventScroll: true });
+      el.setSelectionRange(at, at);
+      // «:» dan keyin ichkariga, else/elif esa bir pog'ona tashqariga
+      let gap = line.match(/^ */)[0].length;
+      if (opens.test(line)) gap += tab.length;
+      else if (/^(else|elif)\b/.test(text)) gap = Math.max(0, gap - tab.length);
+      insert(line.trim() ? `\n${' '.repeat(gap)}${text}` : text);
+    },
+  }));
   const onKeyDown = e => {
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); onRun(); return; }
     // Esc muharrirdan chiqaradi: klaviatura bilan ishlaydiganlar Tab tuzog'ida qolmaydi
@@ -33,6 +47,11 @@ export default function PyEditor({ value, onChange, onRun, label, className = ''
       if (indent) { e.preventDefault(); insert(`\n${indent}`); }
     }
   };
+  // Bajarilayotgan satr ko'rinmay qolsa, muharrir o'zi suriladi
+  useEffect(() => {
+    const el = area.current, y = (activeLine - 1) * 24;
+    if (activeLine && (y < el.scrollTop || y > el.scrollTop + el.clientHeight - 48)) el.scrollTop = y - el.clientHeight / 3;
+  }, [activeLine]);
   const onScroll = e => {
     const { scrollTop, scrollLeft } = e.currentTarget;
     gutter.current.scrollTop = scrollTop;
@@ -43,7 +62,7 @@ export default function PyEditor({ value, onChange, onRun, label, className = ''
     <div className={`flex bg-slate-900 font-mono text-[13.5px] leading-6 focus-within:ring-2 focus-within:ring-inset focus-within:ring-brand-500 ${className}`}
       style={className ? undefined : { height: `${lines * 24 + 40}px` }}>
       <div ref={gutter} aria-hidden="true" className="w-11 shrink-0 select-none overflow-hidden py-3 pr-2 text-right text-slate-500">
-        {Array.from({ length: lines }, (_, i) => <div key={i}>{i + 1}</div>)}
+        {Array.from({ length: lines }, (_, i) => <div key={i} className={i + 1 === activeLine ? 'bg-amber-400 font-bold text-[#0f172a]' : ''}>{i + 1}</div>)}
         <div className="h-8" />
       </div>
       <div className="relative min-w-0 flex-1 overflow-hidden">
