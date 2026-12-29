@@ -21,6 +21,6 @@ export const JS_BOOK = {
   editor: lang => ({ paintCode: lang === 'html' ? highlightHtml : highlightJs, opens: OPENS, tab: '  ' }),
 };
 export const HTML_BOOK = {
-  lang: 'html', base: '/html-css', ns: 'htmldocs', guard: true, source: { name: 'developer.mozilla.org', href: 'https://developer.mozilla.org/en-US/docs/Learn_web_development' },
+  lang: 'html', base: '/html-css', ns: 'htmldocs', guard: true, cert: true, source: { name: 'developer.mozilla.org', href: 'https://developer.mozilla.org/en-US/docs/Learn_web_development' },
   ...html, store: docsStore('htmldocs'), run: runJs, stop: stopJs, paint: highlightHtml, editor: () => ({ paintCode: highlightHtml, opens: /<[a-z][\w-]*(\s[^<>]*)?>\s*$|\{\s*$/i, tab: '  ' }),
 };

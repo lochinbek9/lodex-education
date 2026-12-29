@@ -9,7 +9,7 @@ export const TRACKS = [
   { id: 'dasturlash', icon: 'code', color: 'from-sky-600 to-emerald-500', books: [
     // topics — mavzular soni: test:docs, test:html va test:jsdocs ro'yxatga mosligini tekshiradi
     { to: '/python', ns: 'docs', topics: 59, icon: 'code', color: 'from-sky-600 to-emerald-500' },
-    { to: '/html-css', ns: 'htmldocs', topics: 60, icon: 'layers', color: 'from-rose-500 to-indigo-600' },
+    { to: '/html-css', ns: 'htmldocs', topics: 70, icon: 'layers', color: 'from-rose-500 to-indigo-600' },
     { to: '/javascript', ns: 'jsdocs', topics: 175, icon: 'code', color: 'from-amber-500 to-orange-600' },
   ] },
   { id: 'ofis', icon: 'doc', color: 'from-blue-700 to-cyan-500' },

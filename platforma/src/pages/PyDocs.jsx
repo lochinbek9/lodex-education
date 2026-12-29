@@ -19,7 +19,7 @@ function Certificate({ book }) {
   return (
     <section ref={ref} id="sertifikat" className="scroll-mt-20 rounded-2xl border border-brand-200 bg-brand-50 p-6" aria-labelledby="cert-h">
       <h2 id="cert-h" className="flex items-center gap-2 text-xl font-bold"><Icon name="award" className="h-6 w-6 text-brand-700" />{t('cert.title')}</h2>
-      <p className="mt-2 max-w-2xl leading-7 text-ink-soft">{t(completedAt ? 'docs.certReady' : 'docs.certText', { p: QUIZ_PASS })}</p>
+      <p className="mt-2 max-w-2xl leading-7 text-ink-soft">{t(completedAt ? 'docs.certReady' : 'docs.certText', { p: QUIZ_PASS, k: book.SECTIONS.find(s => s.exam).topics.length })}</p>
       {completedAt
         ? <Link to={`${book.base}/sertifikat`} className="btn-primary mt-4">{t('course.ctaCert')}<Icon name="arrowRight" className="h-4 w-4" /></Link>
         : (
@@ -43,7 +43,7 @@ export default function PyDocs({ book = PY_BOOK }) {
   const { t } = useI18n();
   useTitle(t(`${ns}.title`));
   const { user } = useAuth();
-  if (book.cert && user) importOldProjects(user.id, book.store);
+  if (book.ns === 'docs' && user) importOldProjects(user.id, book.store);
   const done = doneTopics();
   const count = TOPICS.filter(x => done.includes(x.slug)).length;
   const next = TOPICS.find(x => !done.includes(x.slug)) || TOPICS[0];

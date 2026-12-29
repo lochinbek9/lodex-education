@@ -39,6 +39,7 @@ const PAGES = [
   ['javascript/:slug', page(() => import('./pages/PyDoc.jsx'), 'JsDoc')],
   ['html-css', page(() => import('./pages/PyDocs.jsx'), 'HtmlDocs')],
   ['html-css/test/:section', page(() => import('./pages/PyQuiz.jsx'), 'HtmlQuiz')],
+  ['html-css/sertifikat', page(() => import('./pages/BookCertificate.jsx'), 'HtmlCertificate')],
   ['html-css/:slug', page(() => import('./pages/PyDoc.jsx'), 'HtmlDoc')],
   ['bolalar', page(() => import('./pages/Kids.jsx'))],
   ['bolalar/qollanma/:slug', page(() => import('./pages/Kids.jsx'), 'KidsGuide')],

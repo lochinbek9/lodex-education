@@ -17,6 +17,7 @@
     { "source": "/(kirish|royxatdan-otish|kabinet)", "destination": "/app.html" },
     { "source": "/kurslar/:slug/dars/:lesson", "destination": "/app.html" },
     { "source": "/sertifikat/:slug", "destination": "/app.html" },
-    { "source": "/python/sertifikat", "destination": "/app.html" }
+    { "source": "/python/sertifikat", "destination": "/app.html" },
+    { "source": "/html-css/sertifikat", "destination": "/app.html" }
   ]
 }

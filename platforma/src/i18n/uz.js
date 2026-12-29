@@ -151,7 +151,7 @@ export default {
       web: {
         who: "Sayt yasamoqchiman", want: 'Birinchi sahifadan jonli saytgacha', heading: "Sayt yasash: HTML'dan JavaScript'gacha",
         goal: "Oxirida to'g'ri tuzilgan, telefonda ham, klaviatura bilan ham ishlaydigan sahifa yozasiz va uni JavaScript bilan jonlantirasiz.",
-        steps: ["Sahifa tuzilishi, matn, rasm va formalar, keyin CSS: ranglar, joylashuv, flexbox, grid, telefonga moslash va animatsiya. 60 mavzu, har birida tekshiriladigan mashq. Amaliy loyihalar qismi tayyorlanmoqda. Hisobsiz ochiladi.", "Tildan boshlab sahifani boshqarish, hodisalar, tarmoq va animatsiyagacha: 175 mavzu. Hisobsiz ochiladi."],
+        steps: ["Sahifa tuzilishi, matn, rasm va formalar, keyin CSS: ranglar, joylashuv, flexbox, grid, telefonga moslash, animatsiya va saytni internetga joylash. 70 mavzu, har birida tekshiriladigan mashq, oxirida to'rt loyiha, imtihon va sertifikat. Hisobsiz ochiladi.", "Tildan boshlab sahifani boshqarish, hodisalar, tarmoq va animatsiyagacha: 175 mavzu. Hisobsiz ochiladi."],
         next: "Server va ma'lumotlar bazasi qiziqtirsa, Python kursi.",
       },
       ai: {
@@ -347,8 +347,8 @@ export default {
     title: 'Python kursi', level: 'Noldan ishgacha', cardText: "Kattalar uchun to'liq kurs: til asoslari, algoritmlar, SQL, FastAPI, testlash va ish suhbati. Uch yakuniy loyiha, imtihon va sertifikat.",
     intro: "Talabalar, o'qituvchilar va dasturlashni jiddiy o'rganmoqchi bo'lganlar uchun to'liq Python kursi: til asoslaridan algoritmlar, SQL, API, testlash va ishga tayyorgarlikkacha. Oxirida uch yakuniy loyiha, imtihon va sertifikat bor. Misollarning ko'pini shu sahifaning o'zida ishga tushirasiz, har dars oxirida esa avtomatik tekshiriladigan mashqlar bor. Ro'yxatdan o'tish shart emas.",
     homeText: "Noldan ishga tayyorgarlikkacha 59 ta mavzu: til asoslari, chuqur Python, algoritmlar, SQL, API va testlash. Oxirida uch loyiha, imtihon va sertifikat. Hisob ochish shart emas.",
-    certText: ({ p }) => `Mavzularni istalgan tartibda o'qiysiz. Sertifikat uchun bo'lim testlari va yakuniy imtihonni kamida ${p}% bilan topshirib, uch loyihani bajaring:`,
-    certReady: "Hamma testlar, uch loyiha va yakuniy imtihon topshirildi. Sertifikatingiz tayyor.",
+    certText: ({ p, k }) => `Mavzularni istalgan tartibda o'qiysiz. Sertifikat uchun bo'lim testlari va yakuniy imtihonni kamida ${p}% bilan topshirib, ${k} ta loyihani bajaring:`,
+    certReady: ({ k }) => `Hamma testlar, ${k} ta loyiha va yakuniy imtihon topshirildi. Sertifikatingiz tayyor.`,
     langNote: '', start: "O'rganishni boshlash", continue: 'Davom ettirish', progress: ({ d, n }) => `${d}/${n} mavzu bajarildi`, done: 'Bajarilgan',
     search: 'Mavzu qidirish', nothing: "Bunday mavzu topilmadi. Boshqa so'z bilan qidirib ko'ring.",
     listOpen: "Mavzular ro'yxati", listClose: "Ro'yxatni yopish",
@@ -368,8 +368,8 @@ export default {
   htmldocs: {
     width: { label: 'Oyna eni', phone: 'Telefon', tablet: 'Planshet', desktop: 'Kompyuter' },
     title: 'HTML va CSS', level: 'Noldan', cardText: "Sayt yasashning boshi: sahifa tuzilishi, rasm, jadval va formalar, keyin CSS bilan rang, joylashuv, telefonga moslash va harakat. Kodni o'zgartirsangiz, natija shu zahoti ko'rinadi.",
-    homeText: "Sayt yasash noldan: sahifa tuzilishi, matn va havolalar, rasm va video, jadval, formalar va qulaylik, keyin CSS: selektorlar, ranglar, shriftlar, flexbox, grid, moslashuvchan dizayn, tungi rejim va animatsiya. Har mavzuda jonli misollar va avtomatik tekshiriladigan mashqlar bor. 60 mavzu ochiq, ish amaliyoti va loyihalar qismi tayyorlanmoqda. Hisob ochish shart emas.",
-    intro: "Sayt yasashni noldan o'rganmoqchi bo'lgan kattalar uchun kurs. Dasturlashni bilish shart emas. Har mavzuda to'liq tushuntirish, shu sahifaning o'zida o'zgartirib ko'riladigan misollar va avtomatik tekshiriladigan mashqlar bor. Hozir HTML, CSS asoslari va zamonaviy CSS ochiq: 60 mavzu. Ish amaliyoti va loyihalar qismi tayyorlanmoqda.",
+    homeText: "Sayt yasash noldan: sahifa tuzilishi, matn va havolalar, rasm va video, jadval, formalar va qulaylik, keyin CSS: selektorlar, ranglar, shriftlar, flexbox, grid, moslashuvchan dizayn, tungi rejim va animatsiya. Oxirida ish amaliyoti: BEM, Sass va Tailwind, sahifa tezligi, xato topish, GitHub Pages'ga joylash. 70 mavzuda jonli misollar va avtomatik tekshiriladigan mashqlar, to'rt yakuniy loyiha, imtihon va sertifikat bor. O'qish uchun hisob ochish shart emas.",
+    intro: "Sayt yasashni noldan o'rganmoqchi bo'lgan kattalar uchun kurs. Dasturlashni bilish shart emas. Har mavzuda to'liq tushuntirish, shu sahifaning o'zida o'zgartirib ko'riladigan misollar va avtomatik tekshiriladigan mashqlar bor. Jami 70 mavzu: HTML, CSS asoslari, zamonaviy CSS, ish amaliyoti va to'rt yakuniy loyiha. Hammasini tugatganlar imtihon topshirib, sertifikat oladi.",
     editor: 'HTML kod muharriri', original: 'Shu mavzu ingliz tilida, batafsil:',
     credit: "Matn, misol va mashqlar shu sayt uchun yozilgan. Atamalar va qoidalar ochiq hujjatlar bilan solishtirilgan:",
   },
@@ -445,7 +445,7 @@ export default {
     body: ({ course, n }) => n > 0
       ? `«${course}» kursini to'liq tugatgani, jumladan ${n} ta simulyator topshirig'ini muvaffaqiyatli bajargani uchun berildi.`
       : `«${course}» kursining barcha nazariy, interaktiv va sinov darslarini muvaffaqiyatli tugatgani uchun berildi.`,
-    bookBody: ({ course, n }) => `«${course}»ning ${n} ta bo'lim testi, uchta yakuniy loyihasi va imtihonini muvaffaqiyatli topshirgani uchun berildi.`,
+    bookBody: ({ course, n, k }) => `«${course}»ning ${n} ta bo'lim testi, ${k} ta yakuniy loyihasi va imtihonini muvaffaqiyatli topshirgani uchun berildi.`,
     date: 'Berilgan sana', number: 'Sertifikat raqami',
     demo: 'Demo versiya: sertifikatni onlayn tekshirish server qismi ulanganda ishlaydi.',
   },
@@ -469,7 +469,7 @@ export default {
     whatTitle: 'Platformada nimalar bor',
     what: [
       "AI: ma'lumot tayyorlashdan til modellarigacha to'liq kurs, ikki yakuniy loyiha bilan",
-      "Dasturlash: kasbga yo'naltirilgan 59 mavzuli Python kursi, 60 mavzuli HTML va CSS kursi va 175 mavzuli JavaScript darslik",
+      "Dasturlash: kasbga yo'naltirilgan 59 mavzuli Python kursi, 70 mavzuli, to'rt loyihali HTML va CSS kursi va 175 mavzuli JavaScript darslik",
       'Robototexnika: 3D simulyator, EV3 va Arduino kurslari',
       "Mentorlar uchun har yo'nalish bo'yicha o'qituvchi qo'llanmalari",
     ],

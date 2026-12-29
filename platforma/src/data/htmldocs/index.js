@@ -119,9 +119,30 @@ export const SECTIONS = [
       ['has-layer', ":has(), @layer va ichma-ich yozish", "Otani tanlash, qatlamli kaskad, zamonaviy yozuv", 'Web/CSS/Reference/Selectors/:has'],
     ],
   },
+  {
+    id: 'amaliyot', title: 'Ish amaliyoti', about: "Jamoada yoziladigan kod: nomlash, asboblar, tezlik, xato topish va saytni internetga chiqarish.",
+    topics: [
+      ['bem', 'Klasslarni nomlash: BEM', "Blok, element, modifikator va o'zgartirsa bo'ladigan CSS", 'Learn_web_development/Core/Styling_basics/Organizing'],
+      ['sass-tailwind', 'Sass va Tailwind', "Preprotsessor, utilita klasslar, qaysi birini qachon tanlash", 'Learn_web_development/Core/Styling_basics/Organizing'],
+      ['sayt-tezligi', 'Sahifa tezligi', "Core Web Vitals (LCP, INP, CLS): rasm, shrift, skript va sakraydigan sahifa", 'Learn_web_development/Extensions/Performance'],
+      ['css-xatolari', 'CSS xatosini topish', "CSS debug: belgidan sababga, tekshirish tartibi, tuzoqlar, validator", 'Learn_web_development/Core/Styling_basics/Debugging_CSS'],
+      ['brauzer-mosligi', 'Brauzer mosligi', "Baseline, @supports, zaxira qiymat, prefikslar, Safari", 'Learn_web_development/Extensions/Testing'],
+      ['github-pages', 'Saytni joylash: GitHub Pages', "Fayl yo'llari, repozitoriy, domen, chiqarishdan oldingi ro'yxat", 'Learn_web_development/Getting_started/Your_first_website/Publishing_your_website'],
+    ],
+  },
+  {
+    // exam: bu bo'limning testi butun kurs bo'yicha yakuniy imtihon
+    id: 'html-loyihalar', title: 'Yakuniy loyihalar', about: "O'tilganlarni birlashtiradigan to'rtta sahifa va butun kurs bo'yicha imtihon.", exam: true,
+    topics: [
+      ['loyiha-portfolio', 'Loyiha 1: portfolio', "Oddiy matndan semantik, moslashuvchan shaxsiy sahifagacha", 'Learn_web_development/Core/Structuring_content/Structuring_documents'],
+      ['loyiha-mahsulot', 'Loyiha 2: mahsulot sahifasi', "Rasm va ma'lumot yonma-yon, tanlov formasi, xususiyatlar jadvali", 'Learn_web_development/Extensions/Forms/How_to_structure_a_web_form'],
+      ['loyiha-blog', 'Loyiha 3: blog maqolasi', "O'qishga qulay tipografika, mundarija, kod bloki, tungi rejim", 'Learn_web_development/Core/Text_styling/Typesetting_a_homepage'],
+      ['loyiha-panel', 'Loyiha 4: boshqaruv paneli', "Dashboard: yon menyu, ko'rsatkichlar, keng jadval va holat belgilari", 'Web/CSS/Guides/Grid_layout/Common_grid_layouts'],
+    ],
+  },
 ].map(s => ({ ...s, topics: s.topics.map(([slug, title, about, source]) => ({ slug, title, about, source: `https://developer.mozilla.org/en-US/docs/${source}` })) }));
 
-export const TOPICS = SECTIONS.flatMap(s => s.topics.map(t => ({ ...t, section: s.title, sectionId: s.id })));
+export const TOPICS = SECTIONS.flatMap(s => s.topics.map(t => ({ ...t, section: s.title, sectionId: s.id, exam: s.exam })));
 
 const files = import.meta.glob('./lessons/*.md', { query: '?raw', import: 'default' });
 export const loadTopic = textLoader(slug => files[`./lessons/${slug}.md`]());

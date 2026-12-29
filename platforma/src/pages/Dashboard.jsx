@@ -49,7 +49,7 @@ export default function Dashboard() {
   // Mavzulardan iborat kurslar va yopilgan kursda olingan sertifikatlar
   const books = TRACKS.flatMap(x => x.books || []).map(b => ({ ...b, done: Math.min(docsStore(b.ns).doneTopics().length, b.topics) })).filter(b => b.done > 0);
   const moreCerts = [
-    ...(docsStore('docs').savedCert() ? [{ to: '/python/sertifikat', title: t('docs.title'), at: docsStore('docs').savedCert() }] : []),
+    ...[['docs', '/python'], ['htmldocs', '/html-css']].map(([ns, base]) => ({ to: `${base}/sertifikat`, title: t(`${ns}.title`), at: docsStore(ns).savedCert() })).filter(c => c.at),
     ...ARCHIVE.map(c => ({ to: `/sertifikat/${c.slug}`, title: c.title[lang], at: archivedDate(user.id, c.slug) })).filter(c => c.at),
   ];
   const certList = [...certs.map(({ course, p }) => ({ to: `/sertifikat/${course.slug}`, title: course.title, at: p.completedAt })), ...moreCerts];
