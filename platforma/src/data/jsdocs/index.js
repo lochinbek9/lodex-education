@@ -60,6 +60,74 @@ export const SECTIONS = [
       ['obyekt-primitiv', 'Obyektni primitivga aylantirish', "Symbol.toPrimitive, toString, valueOf", 'object-toprimitive'],
     ],
   },
+  {
+    id: 'turlar', title: "Ma'lumot turlari", about: "Son, satr, massiv, Map, sana va JSON bilan ishlashning to'liq vositalari.",
+    topics: [
+      ['primitiv-metodlari', 'Primitivlarning metodlari', "Satr obyekt emas, lekin metodi bor: vaqtinchalik o'ram", 'primitives-methods'],
+      ['sonlar', 'Sonlar', "Yaxlitlash, sanoq sistemalari, aniqlik yo'qolishi, parseInt", 'number'],
+      ['satrlar', 'Satrlar', "Qidirish, kesish, taqqoslash, Unicode", 'string'],
+      ['massivlar', 'Massivlar', "push, pop, at, length va massivning ichki tuzilishi", 'array'],
+      ['massiv-metodlari', 'Massiv metodlari', "map, filter, reduce, sort, splice va find", 'array-methods'],
+      ['iteratorlar', "Aylanib chiqiladigan obyektlar", "Symbol.iterator, for..of ichida nima bo'ladi, Array.from", 'iterable'],
+      ['map-set', 'Map va Set', "Istalgan turdagi kalit va takrorlanmas qiymatlar", 'map-set'],
+      ['weakmap-weakset', 'WeakMap va WeakSet', "Obyekt bilan birga yo'qoladigan qo'shimcha ma'lumot", 'weakmap-weakset'],
+      ['keys-values-entries', 'Object.keys, values, entries', "Obyektni massiv metodlari bilan qayta ishlash", 'keys-values-entries'],
+      ['destrukturizatsiya', 'Destrukturizatsiya', "Massiv va obyektni o'zgaruvchilarga yoyish", 'destructuring-assignment'],
+      ['sana-vaqt', 'Sana va vaqt', "Date, oylarning noldan sanalishi, sana hisoblari", 'date'],
+      ['json', 'JSON', "stringify, parse, toJSON va nima yo'qoladi", 'json'],
+    ],
+  },
+  {
+    id: 'funksiya-chuqur', title: 'Funksiyalar: chuqur', about: "Rekursiya, yopilma, dekorator va bog'langan funksiyalar.",
+    topics: [
+      ['rekursiya', 'Rekursiya va stek', "O'zini chaqiradigan funksiya, bajarish konteksti, bog'langan ro'yxat", 'recursion'],
+      ['rest-spread', "Qolgan parametrlar va yoyish", "Uch nuqtaning ikki vazifasi, arguments", 'rest-parameters-spread'],
+      ['yopilma', "Ko'rinish sohasi va yopilma", "Leksik muhit va funksiyaning eslab qolishi", 'closure'],
+      ['eski-var', 'Eski "var"', "Blok chegarasini bilmaydi, yuqoriga ko'tariladi", 'var'],
+      ['global-obyekt', 'Global obyekt', "globalThis, window va polifil", 'global-object'],
+      ['funksiya-obyekti', 'Funksiya — obyekt', "name, length, o'z xossalari va nomli ifoda", 'function-object'],
+      ['new-function', '"new Function"', "Satrdan funksiya yaratish va uning xavfi", 'new-function'],
+      ['taymerlar', 'setTimeout va setInterval', "Rejalashtirish, bekor qilish, nol kechikish", 'settimeout-setinterval'],
+      ['dekoratorlar', 'Dekoratorlar, call va apply', "Funksiyani o'rab, unga imkoniyat qo'shish: kesh, debounce, throttle", 'call-apply-decorators'],
+      ['bind', "Funksiyani bog'lash: bind", "this ni mahkamlash va qisman qo'llash", 'bind'],
+      ['strelka-chuqur', 'Strelkali funksiyalar: chuqur', "this, arguments va super yo'qligi nima beradi", 'arrow-functions'],
+    ],
+  },
+  {
+    id: 'xossalar', title: 'Xossa sozlamalari', about: "Xossaning yashirin bayroqlari va hisoblanadigan xossalar.",
+    topics: [
+      ['xossa-bayroqlari', 'Xossa bayroqlari', "writable, enumerable, configurable va obyektni muzlatish", 'property-descriptors'],
+      ['getter-setter', 'Getter va setter', "O'qilganda hisoblanadigan, yozilganda tekshiriladigan xossa", 'property-accessors'],
+    ],
+  },
+  {
+    id: 'prototiplar', title: 'Prototiplar', about: "JavaScriptda meros qanday ishlaydi.",
+    topics: [
+      ['prototip-merosi', 'Prototip orqali meros', "[[Prototype]], topilmagan xossa qayerdan olinadi", 'prototype-inheritance'],
+      ['f-prototype', 'F.prototype', "Konstruktor yaratgan obyektlarning prototipi", 'function-prototype'],
+      ['ichki-prototiplar', "Tayyor prototiplar", "Array.prototype va metod qo'shish xavfi", 'native-prototypes'],
+      ['prototip-metodlari', "Prototip metodlari va __proto__siz obyekt", "Object.create, getPrototypeOf, sof lug'at", 'prototype-methods'],
+    ],
+  },
+  {
+    id: 'klasslar', title: 'Klasslar', about: "Obyektga yo'naltirilgan dasturlash: meros, maxfiy maydonlar, miksinlar.",
+    topics: [
+      ['klass', 'Klass asoslari', "constructor, metodlar, maydonlar va klass aslida nima", 'class'],
+      ['klass-merosi', 'Klass merosi', "extends, super va metodni qayta yozish", 'class-inheritance'],
+      ['statik', 'Statik xossa va metodlar', "Obyektga emas, klassning o'ziga tegishli", 'static-properties-methods'],
+      ['maxfiy-maydonlar', 'Himoyalangan va maxfiy maydonlar', "Inkapsulyatsiya: _maydon va #maydon", 'private-protected-properties-methods'],
+      ['ichki-klasslar', "Tayyor klasslarni kengaytirish", "Array va Map asosida o'z klassingiz", 'extend-natives'],
+      ['instanceof', 'Klassni tekshirish: instanceof', "Qanday ishlaydi va qachon aldaydi", 'instanceof'],
+      ['miksinlar', 'Miksinlar', "Bir nechta manbadan imkoniyat qo'shish", 'mixins'],
+    ],
+  },
+  {
+    id: 'xatolar', title: 'Xatolar bilan ishlash', about: "Dastur kutilmagan holatda ham to'g'ri davom etishi uchun.",
+    topics: [
+      ['try-catch', 'try..catch', "Xatoni ushlash, qayta tashlash va finally", 'try-catch'],
+      ['xato-klasslari', "O'z xato klasslaringiz", "Error ni kengaytirish va xatoni o'rash", 'custom-errors'],
+    ],
+  },
 ].map(s => ({ ...s, topics: s.topics.map(([slug, title, about, source]) => ({ slug, title, about, source: `https://javascript.info/${source}` })) }));
 
 export const TOPICS = SECTIONS.flatMap(s => s.topics.map(t => ({ ...t, section: s.title, sectionId: s.id })));

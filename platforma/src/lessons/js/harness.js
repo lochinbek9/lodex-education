@@ -126,7 +126,7 @@
   const asFn = f => (typeof f === 'function' ? f : () => (0, G.eval)(String(f)));
   G.setTimeout = function setTimeout(f, ms, ...a) { const id = nextId++; active.set(id, { real: setT(() => { active.delete(id); asFn(f).apply(G, a); }, ms), clear: clearT }); return id; };
   G.setInterval = function setInterval(f, ms, ...a) { const id = nextId++; active.set(id, { real: setI(() => asFn(f).apply(G, a), ms), clear: clearI }); return id; };
-  G.clearTimeout = function clearTimeout(id) { const x = active.get(id); if (x) { x.clear(x.real); active.delete(id); } };
+  G.clearTimeout = function clearTimeout(id) { const x = active.get(id); if (x) { const { clear, real } = x; clear(real); active.delete(id); } };
   G.clearInterval = function clearInterval(id) { G.clearTimeout(id); };
 
   // Dialoglar: workerda haqiqiy oyna ochib bo'lmaydi, javoblar oldindan berilgan satrlardan olinadi

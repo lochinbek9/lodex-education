@@ -19,8 +19,13 @@ if (!isMainThread) {
   let fail = null;
   process.on('uncaughtException', e => fail?.(e));
   process.on('unhandledRejection', e => fail?.(e));
+  // Brauzerda taymer funksiyalari begona this bilan chaqirilsa, xato beradi, Node'da esa yo'q. Farqni shu yerda ham sezish uchun
+  const browserTimers = Object.fromEntries(Object.entries({ setTimeout, clearTimeout, setInterval, clearInterval }).map(([name, f]) => [name, function (...a) {
+    if (this !== undefined) throw new TypeError('Illegal invocation');
+    return f(...a);
+  }]));
   const run = job => new Promise(resolve => {
-    const G = vm.createContext({ setTimeout, clearTimeout, setInterval, clearInterval, structuredClone, queueMicrotask, performance, URL, URLSearchParams, TextEncoder, TextDecoder, AbortController, Blob, btoa, atob });
+    const G = vm.createContext({ ...browserTimers, structuredClone, queueMicrotask, performance, URL, URLSearchParams, TextEncoder, TextDecoder, AbortController, Blob, btoa, atob });
     vm.runInContext('globalThis.self = globalThis;', G);
     vm.runInContext(harness, G);
     const H = G.__lodex;

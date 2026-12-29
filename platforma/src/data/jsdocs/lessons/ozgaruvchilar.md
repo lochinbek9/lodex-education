@@ -99,7 +99,7 @@ var eski = 1;
 console.log(ichki); // 2
 ```
 
-Yangi kodda ishlatilmaydi. Farqlari [Eski "var"](https://javascript.info/var) mavzusida batafsil ochiladi.
+Yangi kodda ishlatilmaydi. Farqlari [Eski "var"](/javascript/eski-var) mavzusida batafsil ochiladi.
 
 ## E'londan oldin foydalanish
 

@@ -346,8 +346,8 @@ export default {
   },
   jsdocs: {
     title: 'JavaScript darslik',
-    homeText: "Veb-dasturlash tili noldan: 36 ta mavzuda til asoslari, kod sifati va obyektlar. Kod shu sahifaning o'zida ishlaydi, mashqlar avtomatik tekshiriladi, har bo'lim oxirida test bor. Hisob ochish shart emas.",
-    intro: "Talabalar, o'qituvchilar va dasturlashni jiddiy o'rganmoqchi bo'lganlar uchun JavaScript qo'llanmasi. Har mavzuda to'liq tushuntirish, shu sahifaning o'zida ishlaydigan misollar va avtomatik tekshiriladigan mashqlar bor. Ro'yxatdan o'tish shart emas. Hozir til asoslari, kod sifati va obyektlar tayyor, keyingi bo'limlar qo'shib boriladi.",
+    homeText: "Veb-dasturlash tili noldan: 74 ta mavzuda til asoslari, massivlar, funksiyalar, prototiplar, klasslar va xatolar bilan ishlash. Kod shu sahifaning o'zida ishlaydi, mashqlar avtomatik tekshiriladi, har bo'lim oxirida test bor. Hisob ochish shart emas.",
+    intro: "Talabalar, o'qituvchilar va dasturlashni jiddiy o'rganmoqchi bo'lganlar uchun JavaScript qo'llanmasi. Har mavzuda to'liq tushuntirish, shu sahifaning o'zida ishlaydigan misollar va avtomatik tekshiriladigan mashqlar bor. Ro'yxatdan o'tish shart emas. Hozir tilning o'zi to'liq tayyor: asoslardan klasslar va xatolar bilan ishlashgacha. Asinxron kod va brauzer bo'limlari qo'shib boriladi.",
     editor: 'JavaScript kod muharriri', page: 'Kod natijasi: sahifa', original: 'Shu mavzu ingliz tilida, batafsil:',
     noOutput: "Dastur hech narsa chiqarmadi. Natijani ko'rish uchun console.log() ishlating.",
     timeout: "Dastur 10 soniyada tugamadi va to'xtatildi. Cheksiz sikl bormi? Shartini tekshiring.",
