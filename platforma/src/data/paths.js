@@ -2,6 +2,8 @@
 // Qadam — kurs slug'i yoki saytdagi boshqa sahifa: { to, key } (nomi path.pages.<key>), alohida ilova bo'lsa { href, key }
 import { LINKS } from '../config.js';
 
+const WEB = { to: '/html-css', key: 'htmldocs' };
+const JS = { to: '/javascript', key: 'jsdocs' };
 const PY = { to: '/python', key: 'docs' };
 
 export const PATHS = [
@@ -11,6 +13,7 @@ export const PATHS = [
   { id: '16-18', icon: 'network', steps: ['si-16-18', PY, 'ai-noldan'] },
   { id: 'robot', icon: 'robot', steps: ['virtual-robototexnika', 'python-robototexnika', 'arduino-asoslari'] },
   { id: 'python', icon: 'code', steps: [PY] },
+  { id: 'web', icon: 'layers', steps: [WEB, JS] },
   { id: 'ai', icon: 'layers', steps: [PY, 'ai-noldan'] },
   { id: 'mentor', icon: 'book', steps: [{ to: '/mentorlar', key: 'mentors' }, { to: '/bolalar', key: 'kids' }, { href: LINKS.mentorGuide, key: 'robotGuide' }] },
 ];

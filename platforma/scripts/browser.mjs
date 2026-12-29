@@ -9,6 +9,8 @@ import { ALLOW, SANDBOX, buildPage } from '../src/lessons/js/page.js';
 import { WORKER_BOOT } from '../src/lessons/js/worker.js';
 
 const PLACES = [process.env.CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser', 'C:/Program Files/Google/Chrome/Application/chrome.exe'];
+const PUBLIC = path.resolve(import.meta.dirname, '../public/darslik');
+const TYPES = { '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.webm': 'video/webm', '.mp4': 'video/mp4', '.wav': 'audio/wav' };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 // Brauzer ichida bajariladi: bitta sahifani ochib, chiqqan satrlar, xato va tekshiruv natijasini yig'adi
@@ -50,7 +52,12 @@ export async function runPages(harness, jobs, tabs = 6) {
   const exe = PLACES.find(p => p && fs.existsSync(p));
   if (!exe) return null;
   // about:blank ichidagi sandbox iframe Chrome'ni qulatadi, shuning uchun oddiy sahifa kerak
-  const server = http.createServer((q, a) => a.setHeader('content-type', 'text/html').end('<!doctype html><title>sinov</title><body>'));
+  const server = http.createServer((q, a) => {
+    // Darslikdagi rasm va video fayllari (public/darslik)
+    const name = q.url.match(/^\/darslik\/([\w.-]+)$/)?.[1], file = name && path.join(PUBLIC, name);
+    if (file && fs.existsSync(file)) return a.setHeader('content-type', TYPES[path.extname(file)] || 'application/octet-stream').end(fs.readFileSync(file));
+    return a.setHeader('content-type', 'text/html').end('<!doctype html><title>sinov</title><body>');
+  });
   await new Promise(ok => server.listen(0, '127.0.0.1', ok));
   const home = `http://127.0.0.1:${server.address().port}/`;
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'lodex-chrome-'));
@@ -81,7 +88,7 @@ export async function runPages(harness, jobs, tabs = 6) {
       await send('Emulation.setFocusEmulationEnabled', { enabled: true }, sessionId);
       for (let i = 0; i < 50; i++) { if ((await send('Runtime.evaluate', { expression: "document.title === 'sinov' && !!document.body" }, sessionId)).result.value) break; await wait(50); }
       for (let j; (j = (k === 0 && solo.shift()) || queue.shift());) {
-        const args = (j.worker ? [`${harness}\n${WORKER_BOOT}`, j.code, j.checks, 10000] : [buildPage(harness, j.code, j.lang, j.checks), SANDBOX, ALLOW, j.height, 10000]).map(x => JSON.stringify(x)).join(',');
+        const args = (j.worker ? [`${harness}\n${WORKER_BOOT}`, j.code, j.checks, 10000] : [buildPage(harness, j.code, j.lang, j.checks, j.guard), SANDBOX, ALLOW, j.height, 10000]).map(x => JSON.stringify(x)).join(',');
         const { result, exceptionDetails } = await send('Runtime.evaluate', { expression: `(${j.worker ? WORK : HOST})(${args})`, awaitPromise: true, returnByValue: true }, sessionId);
         out.push({ id: j.id, ...(exceptionDetails ? { lines: [], error: { name: 'Error', msg: exceptionDetails.text, line: 0 } } : result.value) });
       }

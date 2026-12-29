@@ -18,6 +18,7 @@
     "test:robot": "node scripts/check-robot.mjs",
     "test:izoh": "node scripts/check-izoh.mjs",
     "test:ai": "node scripts/check-ai.mjs",
+    "test:html": "node scripts/check-htmldocs.mjs",
     "test:search": "node scripts/check-search.mjs"
   },
   "dependencies": {

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { Spinner, useTitle } from '../components/ui.jsx';
-import { JS_BOOK, PY_BOOK } from '../data/books.js';
+import { HTML_BOOK, JS_BOOK, PY_BOOK } from '../data/books.js';
 import { parseQuiz } from '../data/pydocs/quiz.js';
 import { QUIZ_PASS } from '../api/docs.js';
 import { useI18n } from '../i18n/index.jsx';
@@ -138,3 +138,4 @@ export default function PyQuiz({ book = PY_BOOK }) {
 }
 
 export const JsQuiz = () => <PyQuiz book={JS_BOOK} />;
+export const HtmlQuiz = () => <PyQuiz book={HTML_BOOK} />;

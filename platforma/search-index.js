@@ -23,8 +23,8 @@ function classBook(dir) {
 
 // load — Vite'ning ssrLoadModule funksiyasi
 export async function buildSearchIndex(root, load) {
-  const [{ COURSES, localizeCourse }, py, js, { GUIDES, BOOKS, loadGuide }, projects, mentor, { headings }, { LINKS }, { default: uz }, { default: ru }] = await Promise.all(
-    ['data/courses.js', 'data/pydocs/index.js', 'data/jsdocs/index.js', 'data/kids/books.js', 'data/kids/loyihalar/index.js', 'data/mentor/index.js', 'data/pydocs/parse.js', 'config.js', 'i18n/uz.js', 'i18n/ru.js'].map(f => load(`/src/${f}`)));
+  const [{ COURSES, localizeCourse }, py, html, js, { GUIDES, BOOKS, loadGuide }, projects, mentor, { headings }, { LINKS }, { default: uz }, { default: ru }] = await Promise.all(
+    ['data/courses.js', 'data/pydocs/index.js', 'data/htmldocs/index.js', 'data/jsdocs/index.js', 'data/kids/books.js', 'data/kids/loyihalar/index.js', 'data/mentor/index.js', 'data/pydocs/parse.js', 'config.js', 'i18n/uz.js', 'i18n/ru.js'].map(f => load(`/src/${f}`)));
   const out = [];
   const add = e => {
     for (const [k, v] of Object.entries(e)) if (v == null || v === '' || (Array.isArray(v) && !v.length)) delete e[k];
@@ -56,7 +56,7 @@ export async function buildSearchIndex(root, load) {
     }
   }
 
-  for (const [base, book, ns] of [['/python', py, 'docs'], ['/javascript', js, 'jsdocs']]) {
+  for (const [base, book, ns] of [['/python', py, 'docs'], ['/html-css', html, 'htmldocs'], ['/javascript', js, 'jsdocs']]) {
     add({ u: base, k: 'course', t: uz[ns].title, tr: ru[ns].title, a: uz[ns].intro });
     for (const s of book.SECTIONS) {
       for (const x of s.topics) {

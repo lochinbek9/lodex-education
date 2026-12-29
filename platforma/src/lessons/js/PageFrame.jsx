@@ -8,7 +8,7 @@ const LIMIT_MS = 10000;
 
 // Kodni alohida ajratilgan sahifada ishlatadi: natija jonli qoladi, tugmalarini bosib ko'rish mumkin.
 // checks berilsa, sahifa ichida tekshiruv o'tadi va natijasi onResult ga keladi.
-export default function PageFrame({ code, lang, height, checks = '', onResult }) {
+export default function PageFrame({ code, lang, height, checks = '', onResult, guard = false }) {
   const { t } = useI18n();
   const frame = useRef(null);
   const report = useRef(onResult);
@@ -18,7 +18,7 @@ export default function PageFrame({ code, lang, height, checks = '', onResult })
   // Avval oyna joylashadi, keyin kod yuklanadi: aks holda skript sahifa o'lchamini 0 deb ko'rishi mumkin
   const [placed, setPlaced] = useState(false);
   useEffect(() => { const id = setTimeout(() => setPlaced(true), 40); return () => clearTimeout(id); }, []);
-  const src = useMemo(() => pageSource(code, lang, checks), [code, lang, checks]);
+  const src = useMemo(() => pageSource(code, lang, checks, guard), [code, lang, checks, guard]);
   useEffect(() => {
     let first = null;
     const timer = checks && setTimeout(() => report.current?.({ kind: 'timeout' }), LIMIT_MS);

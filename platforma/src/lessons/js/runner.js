@@ -46,5 +46,5 @@ const harnessChecks = src => `globalThis.__lodexChecks = async (tekshir, teng, u
 const withHint = e => ({ ...e, hint: explainError(e.name, e.msg) });
 export const stopJs = () => current?.stop();
 
-export const pageSource = (code, lang, checks) => buildPage(harness, code, lang, checks);
+export const pageSource = (code, lang, checks, guard) => buildPage(harness, code, lang, checks, guard);
 export { withHint };

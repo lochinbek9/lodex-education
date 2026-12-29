@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { ProgressBar, useTitle } from '../components/ui.jsx';
-import { JS_BOOK, PY_BOOK } from '../data/books.js';
+import { HTML_BOOK, JS_BOOK, PY_BOOK } from '../data/books.js';
 import { QUIZ_PASS } from '../api/docs.js';
 import { useI18n } from '../i18n/index.jsx';
 import { importOldProjects } from '../api/old-python.js';
@@ -37,7 +37,7 @@ function Certificate({ book }) {
   );
 }
 
-// Darslik (Python yoki JavaScript): bosh sahifa va barcha mavzular ro'yxati
+// Darslik (Python, HTML yoki JavaScript): bosh sahifa va barcha mavzular ro'yxati
 export default function PyDocs({ book = PY_BOOK }) {
   const { base, ns, SECTIONS, TOPICS } = book, { doneTopics, quizBest } = book.store;
   const { t } = useI18n();
@@ -100,3 +100,4 @@ export default function PyDocs({ book = PY_BOOK }) {
 }
 
 export const JsDocs = () => <PyDocs book={JS_BOOK} />;
+export const HtmlDocs = () => <PyDocs book={HTML_BOOK} />;

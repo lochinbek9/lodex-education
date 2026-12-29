@@ -5,7 +5,7 @@ import Icon from '../../components/Icon.jsx';
 export default function RunResult({ res, lang }) {
   const { t } = useI18n();
   if (!res) return null;
-  if (res.kind !== 'result') return <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">{t(lang === 'js' ? `jsdocs.${res.kind}` : `code.${res.kind}`)}</p>;
+  if (res.kind !== 'result') return <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">{t(lang && lang !== 'python' ? `jsdocs.${res.kind}` : `code.${res.kind}`)}</p>;
   return (
     <div className="space-y-3">
       {res.check && !res.error && (

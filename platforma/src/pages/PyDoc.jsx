@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState } from 
 import { Link, useParams, useLocation } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { Spinner, useTitle } from '../components/ui.jsx';
-import { JS_BOOK, PY_BOOK } from '../data/books.js';
+import { HTML_BOOK, JS_BOOK, PY_BOOK } from '../data/books.js';
 import { parseTopic } from '../data/pydocs/parse.js';
 import { QUIZ_PASS } from '../api/docs.js';
 import { read, remove, write } from '../api/client.js';
@@ -16,7 +16,7 @@ import { toHtml } from '../lessons/python/markdown.js';
 import PageFrame from '../lessons/js/PageFrame.jsx';
 import NotFound from './NotFound.jsx';
 
-// Qaysi darslik ochiq: Python yoki JavaScript
+// Qaysi darslik ochiq: Python, HTML yoki JavaScript
 const Book = createContext(PY_BOOK);
 const useBook = () => useContext(Book);
 
@@ -107,7 +107,7 @@ function Example({ part, slug, id, active, setActive }) {
         </div>
       </div>
       <div aria-live="polite">{(r.mine || r.res) && <div className="mt-3">{r.mine ? <Busy status={r.status} /> : <RunResult res={r.res} lang={book.lang} />}</div>}</div>
-      {page && <div className="relative mt-3"><PageFrame key={page.n} code={page.code} lang={part.lang} height={part.height} /></div>}
+      {page && <div className="relative mt-3"><PageFrame key={page.n} code={page.code} lang={part.lang} height={part.height} guard={book.guard} /></div>}
       {book.ai && <AiHelp className="mt-2" slug={slug} code={code} res={r.res} />}
     </div>
   );
@@ -151,7 +151,7 @@ function Exercise({ topic, slug, index, total, passed, active, setActive, onDone
         </div>
       </div>
       <div aria-live="polite">{(r.mine || r.res) && <div className="mt-4">{r.mine ? <Busy status={r.status} /> : <RunResult res={r.res} lang={book.lang} />}</div>}</div>
-      {frame && <div className="relative mt-4"><PageFrame key={frame.n} code={frame.code} lang="html" height={topic.page.height} checks={frame.check ? topic.checks : ''} onResult={checked} /></div>}
+      {frame && <div className="relative mt-4"><PageFrame key={frame.n} code={frame.code} lang="html" height={topic.page.height} checks={frame.check ? topic.checks : ''} onResult={checked} guard={book.guard} /></div>}
       {book.ai && <AiHelp className="mt-2" slug={slug} exercise={index} code={code} res={r.res} />}
 
       {topic.stdin != null && <div className="mt-4"><div className="label">{t('docs.stdin')}</div><pre className="overflow-auto rounded-xl bg-slate-100 p-4 font-mono text-[13.5px] leading-6 text-ink">{topic.stdin}</pre></div>}
@@ -284,3 +284,6 @@ PyDoc.preload = ({ slug }) => PY_BOOK.loadTopic(slug);
 
 export const JsDoc = () => <PyDoc book={JS_BOOK} />;
 JsDoc.preload = ({ slug }) => JS_BOOK.loadTopic(slug);
+
+export const HtmlDoc = () => <PyDoc book={HTML_BOOK} />;
+HtmlDoc.preload = ({ slug }) => HTML_BOOK.loadTopic(slug);

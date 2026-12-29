@@ -7,8 +7,9 @@ export const TRACKS = [
   { id: 'ai', icon: 'network', color: 'from-violet-600 to-fuchsia-500' },
   { id: 'bolalar', icon: 'sparkle', color: 'from-amber-500 to-pink-500', extras: [{ to: '/bolalar', label: 'tracks.bolalar.extra' }] },
   { id: 'dasturlash', icon: 'code', color: 'from-sky-600 to-emerald-500', books: [
-    // topics — mavzular soni: test:docs va test:jsdocs ro'yxatga mosligini tekshiradi
+    // topics — mavzular soni: test:docs, test:html va test:jsdocs ro'yxatga mosligini tekshiradi
     { to: '/python', ns: 'docs', topics: 59, icon: 'code', color: 'from-sky-600 to-emerald-500' },
+    { to: '/html-css', ns: 'htmldocs', topics: 20, icon: 'layers', color: 'from-rose-500 to-indigo-600' },
     { to: '/javascript', ns: 'jsdocs', topics: 175, icon: 'code', color: 'from-amber-500 to-orange-600' },
   ] },
   { id: 'ofis', icon: 'doc', color: 'from-blue-700 to-cyan-500' },

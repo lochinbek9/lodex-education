@@ -1,3 +1,4 @@
+import * as html from './htmldocs/index.js';
 import * as js from './jsdocs/index.js';
 import * as py from './pydocs/index.js';
 import { docsStore } from '../api/docs.js';
@@ -6,7 +7,8 @@ import { runJs, stopJs } from '../lessons/js/runner.js';
 import { highlightPython } from '../lessons/python/highlight.js';
 import { runPython, stopPython } from '../lessons/python/runner.js';
 
-// Ikki darslik bitta sahifalardan foydalanadi (pages/PyDocs, PyDoc, PyQuiz). Farqi shu yerda.
+// Uch darslik bitta sahifalardan foydalanadi (pages/PyDocs, PyDoc, PyQuiz). Farqi shu yerda.
+// guard — misoldagi havola va forma saytdan chiqib ketmaydi, nima yuborilgani sahifa ostida yoziladi (lessons/js/page.js).
 // ns — i18n bo'limi, cert — sertifikat beriladi, source — mavzular tartibi olingan sayt.
 export const PY_BOOK = {
   lang: 'python', base: '/python', ns: 'docs', ai: true, cert: true, source: { name: 'learnpython.org', href: 'https://www.learnpython.org/' },
@@ -17,4 +19,8 @@ export const JS_BOOK = {
   lang: 'js', base: '/javascript', ns: 'jsdocs', source: { name: 'javascript.info', href: 'https://javascript.info/' },
   ...js, store: docsStore('jsdocs'), run: runJs, stop: stopJs, paint: (code, lang) => (lang === 'html' ? highlightHtml : highlightJs)(code),
   editor: lang => ({ paintCode: lang === 'html' ? highlightHtml : highlightJs, opens: OPENS, tab: '  ' }),
+};
+export const HTML_BOOK = {
+  lang: 'html', base: '/html-css', ns: 'htmldocs', guard: true, source: { name: 'developer.mozilla.org', href: 'https://developer.mozilla.org/en-US/docs/Learn_web_development' },
+  ...html, store: docsStore('htmldocs'), run: runJs, stop: stopJs, paint: highlightHtml, editor: () => ({ paintCode: highlightHtml, opens: /<[a-z][\w-]*(\s[^<>]*)?>\s*$|\{\s*$/i, tab: '  ' }),
 };

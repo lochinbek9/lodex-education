@@ -38,7 +38,7 @@ export default {
     open: "Yo'nalishni ochish",
     ai: { title: "Sun'iy intellekt", text: "Ma'lumot bilan ishlash, model o'qitish va baholash, keyin neyron tarmoqlar va til modellari." },
     bolalar: { title: "Bolalar uchun sun'iy intellekt darslari", text: "7 yoshdan 18 yoshgacha hikoya, o'yin, tajriba va loyihalar. O'qituvchi qo'llanmasi bilan.", extra: "Kitoblar va qo'llanmalar" },
-    dasturlash: { title: 'Dasturlash', text: "Bolalarga — toshbaqa bilan rasm chizib o'rganiladigan Python. Kattalarga — birinchi print() dan ish suhbatigacha to'liq Python kursi. JavaScript: til asoslaridan brauzer, tarmoq va animatsiyagacha." },
+    dasturlash: { title: 'Dasturlash', text: "Bolalarga — toshbaqa bilan rasm chizib o'rganiladigan Python. Kattalarga — birinchi print() dan ish suhbatigacha to'liq Python kursi. HTML: sahifa tuzilishidan formalargacha. JavaScript: til asoslaridan brauzer, tarmoq va animatsiyagacha." },
     ofis: { title: 'Ofis dasturlari', text: "Word'da ariza, xat va jadvallarni to'g'ri rasmiylashtirish: mashq oynasi, qadamma-qadam ko'rsatma va avtomatik tekshiruv." },
     robototexnika: { title: 'Robototexnika', text: "Robotni bloklar va Python bilan boshqarish, datchiklar, musobaqa topshiriqlari va Arduino.", extra: 'Robot simulyatori' },
   },
@@ -69,7 +69,7 @@ export default {
       robototexnika: "1–8-sinflar uchun dars rejalari, mashg'ulot ssenariylari, o'yinlar va WeDo ma'lumotnomasi.",
     },
     robotGuide: "Robototexnika: metodik qo'llanma", aiCourse: "AI kursi va yakuniy loyihalar", books: 'Kurslar va kitoblar (PDF)', projects: '12 ta loyiha kitobi',
-    pyDocs: "Python kursi va bo'lim testlari", jsDocs: "JavaScript darslik va bo'lim testlari", robotCourses: 'Robototexnika kurslari', simulator: '3D robot simulyatori',
+    pyDocs: "Python kursi va bo'lim testlari", htmlDocs: "HTML va CSS darsligi va bo'lim testlari", jsDocs: "JavaScript darslik va bo'lim testlari", robotCourses: 'Robototexnika kurslari', simulator: '3D robot simulyatori',
     knowTitle: 'Darsdan oldin bilib oling',
     know: [
       "Qo'llanmalar kirishsiz ochiladi va chop etsa bo'ladi. 15 yoshgacha bo'lganlar kurslari ham hisobsiz ochiladi, qolgan kurslar uchun o'quvchi ro'yxatdan o'tadi. Bir kompyuterda bir necha bola o'qisa, har biriga alohida hisob oching.",
@@ -112,7 +112,7 @@ export default {
     choose: "Yuqoridan bittasini tanlang yoki", all: "hamma kurslarni ko'ring",
     open: 'Ochish', review: "Yana ko'rish", needAccount: 'Bepul hisob kerak', nextTitle: 'Undan keyin:',
     time: ({ h, p, w }) => `Kurslar jami ≈ ${h} soat: haftasiga ${p} soatdan o'qilsa, taxminan ${w} hafta.`,
-    pages: { projects: '12 ta loyiha kitobi', docs: 'Python kursi', mentors: "Kurslar bo'yicha qo'llanmalar", kids: "Bolalar kurslari qo'llanmalari va kitoblari", robotGuide: "Robototexnika: metodik qo'llanma" },
+    pages: { projects: '12 ta loyiha kitobi', docs: 'Python kursi', htmldocs: 'HTML va CSS kursi', jsdocs: 'JavaScript darslik', mentors: "Kurslar bo'yicha qo'llanmalar", kids: "Bolalar kurslari qo'llanmalari va kitoblari", robotGuide: "Robototexnika: metodik qo'llanma" },
     items: {
       '7-10': {
         who: '7–10 yoshli bola', want: "Hikoya va o'yinlar bilan tanishish", heading: "7–10 yosh: hikoyadan birinchi modelgacha",
@@ -147,6 +147,12 @@ export default {
         goal: "Oxirida mustaqil dastur yozasiz, algoritm, SQL va API bilan ishlaysiz hamda ish suhbati savollariga tayyorlanasiz.",
         steps: ["59 mavzu, tekshiriladigan mashqlar bilan: til asoslari, algoritmlar, SQL, API, testlash va ishga tayyorgarlik. Oxirida uch loyiha, imtihon va sertifikat. Hisobsiz ochiladi."],
         next: "Ma'lumot va modellar qiziqtirsa, «AI: noldan amaliyotgacha».",
+      },
+      web: {
+        who: "Sayt yasamoqchiman", want: 'Birinchi sahifadan jonli saytgacha', heading: "Sayt yasash: HTML'dan JavaScript'gacha",
+        goal: "Oxirida to'g'ri tuzilgan, telefonda ham, klaviatura bilan ham ishlaydigan sahifa yozasiz va uni JavaScript bilan jonlantirasiz.",
+        steps: ["Sahifa tuzilishi, matn, rasm, jadval, formalar va qulaylik: 20 mavzu, har birida tekshiriladigan mashq. CSS qismi tayyorlanmoqda. Hisobsiz ochiladi.", "Tildan boshlab sahifani boshqarish, hodisalar, tarmoq va animatsiyagacha: 175 mavzu. Hisobsiz ochiladi."],
+        next: "Server va ma'lumotlar bazasi qiziqtirsa, Python kursi.",
       },
       ai: {
         who: "AI bilan ishlamoqchiman", want: 'Modelni noldan qurish', heading: "Sun'iy intellekt: Python'dan modelgacha",
@@ -359,6 +365,13 @@ export default {
     },
     credit: "Asoslar va Yuqori daraja mavzulari tartibi ochiq manbali saytdan olingan, matn va mashqlar o'zbek tilida qaytadan yozilgan. Manba:",
   },
+  htmldocs: {
+    title: 'HTML va CSS', level: 'Noldan', cardText: "Sayt yasashning boshi: sahifa tuzilishi, matn, rasm, jadval, formalar va qulaylik. Kodni o'zgartirsangiz, natija shu zahoti ko'rinadi.",
+    homeText: "Sayt yasash noldan: sahifa tuzilishi, matn va havolalar, rasm va video, jadval, formalar, qulaylik va qidiruvga tayyorlash. Har mavzuda jonli misollar va avtomatik tekshiriladigan mashqlar bor. Hozir HTML qismi ochiq, CSS qismi tayyorlanmoqda. Hisob ochish shart emas.",
+    intro: "Sayt yasashni noldan o'rganmoqchi bo'lgan kattalar uchun kurs. Dasturlashni bilish shart emas. Har mavzuda to'liq tushuntirish, shu sahifaning o'zida o'zgartirib ko'riladigan misollar va avtomatik tekshiriladigan mashqlar bor. Hozir HTML qismi ochiq: sahifa tuzilishi, matn, media, jadval va formalar. CSS qismi tayyorlanmoqda.",
+    editor: 'HTML kod muharriri', original: 'Shu mavzu ingliz tilida, batafsil:',
+    credit: "Matn, misol va mashqlar shu sayt uchun yozilgan. Atamalar va qoidalar ochiq hujjatlar bilan solishtirilgan:",
+  },
   jsdocs: {
     title: 'JavaScript darslik', level: 'Noldan yuqorigacha', cardText: "Til asoslaridan brauzer, tarmoq so'rovlari, animatsiya va regulyar ifodalargacha. Kod sahifaning o'zida ishlaydi.",
     homeText: "Veb-dasturlash tili noldan: 175 ta mavzuda til asoslari, funksiyalar, klasslar, async/await, keyin brauzer: DOM, formalar, tarmoq so'rovlari, ma'lumot saqlash, animatsiya, veb-komponentlar va regulyar ifodalar. Kod shu sahifaning o'zida ishlaydi, mashqlar avtomatik tekshiriladi, har bo'lim oxirida test bor. Hisob ochish shart emas.",
@@ -455,7 +468,7 @@ export default {
     whatTitle: 'Platformada nimalar bor',
     what: [
       "AI: ma'lumot tayyorlashdan til modellarigacha to'liq kurs, ikki yakuniy loyiha bilan",
-      "Dasturlash: kasbga yo'naltirilgan 59 mavzuli Python kursi va 175 mavzuli JavaScript darslik",
+      "Dasturlash: kasbga yo'naltirilgan 59 mavzuli Python kursi, 20 mavzuli HTML qismi va 175 mavzuli JavaScript darslik",
       'Robototexnika: 3D simulyator, EV3 va Arduino kurslari',
       "Mentorlar uchun har yo'nalish bo'yicha o'qituvchi qo'llanmalari",
     ],

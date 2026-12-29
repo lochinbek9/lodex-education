@@ -13,7 +13,7 @@ const errors = [];
 try {
   const list = await buildSearchIndex(root, load);
   const { COURSES } = await load('/src/data/courses.js');
-  const py = await load('/src/data/pydocs/index.js'), js = await load('/src/data/jsdocs/index.js');
+  const py = await load('/src/data/pydocs/index.js'), html = await load('/src/data/htmldocs/index.js'), js = await load('/src/data/jsdocs/index.js');
   const urls = new Set();
   for (const e of list) {
     if (!e.u || !e.t) errors.push(`manzili yoki sarlavhasi yo'q: ${JSON.stringify(e).slice(0, 120)}`);
@@ -23,7 +23,7 @@ try {
   }
   const need = [
     ...COURSES.filter(c => c.status === 'open').flatMap(c => [`/kurslar/${c.slug}`, ...c.modules.flatMap(m => m.lessons.map(l => `/kurslar/${c.slug}/dars/${l.id}`))]),
-    ...py.TOPICS.map(x => `/python/${x.slug}`), ...js.TOPICS.map(x => `/javascript/${x.slug}`),
+    ...py.TOPICS.map(x => `/python/${x.slug}`), ...html.TOPICS.map(x => `/html-css/${x.slug}`), ...js.TOPICS.map(x => `/javascript/${x.slug}`),
   ];
   for (const u of need) if (!urls.has(u)) errors.push(`ro'yxatda yo'q: ${u}`);
 
@@ -31,7 +31,7 @@ try {
   const CASES = [
     ['python', '/python', 3], ['python', '/kurslar/python-bolalar', 3], ['pyton', '/python', 3], ['питон', '/python', 5], ['word', '/kurslar/word-noldan', 1],
     ['lambda', '/python/lambda', 1], ["ro'yxat", '/python/royxatlar', 2], ['royxatni', '/python/royxatlar', 3], ['RO‘YXATLAR', '/python/royxatlar', 1], ['рўйхат', '/python/royxatlar', 3],
-    ['sikl', '/python/sikllar', 2], ['цикл', '/python/sikllar', 3], ['fnuksiya', '/python/funksiyalar', 3], ['promise', '/javascript/promise', 1], ['async await', '/javascript/async-await', 1],
+    ['sikl', '/python/sikllar', 2], ['цикл', '/python/sikllar', 3], ['fnuksiya', '/python/funksiyalar', 3], ['promise', '/javascript/promise', 1], ['jadval html', '/html-css/jadvallar', 3], ['svg', '/html-css/svg', 2], ['async await', '/javascript/async-await', 1],
     ['toshbaqa', '/kurslar/python-bolalar', 1], ['kitob', '/kitoblar/11-13.pdf', 10], ['simulyator', '/simulyator/', 1], ['maxfiylik', '/biz-haqimizda#maxfiylik', 1],
     ['arduino', '/kurslar/arduino-asoslari', 1], ['6-sinf', '/qollanma/#/6', 1], ['neyron tarmoq', '/kurslar/si-11-13/dars/c4-5', 3], ['=>', '/javascript/strelkali-funksiyalar', 2], ['__init__', '/python/klasslar', 5],
   ];
