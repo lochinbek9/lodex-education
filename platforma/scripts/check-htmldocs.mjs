@@ -55,11 +55,16 @@ function lint(code) {
   return out;
 }
 
+// CSS: har «xossa: qiymat» brauzer tushunadigan bo'lishi kerak. Ataylab xato qator oldida yoki yonida /* xato */ turadi
+const CSS_CHECK = `const cssXato = css => [...css.replace(/[^\\n]*\\/\\* xato[\\s\\S]*?\\*\\/[^\\n]*/g, '').replace(/\\/\\*[\\s\\S]*?\\*\\//g, '').replace(/@(font-face|property)[^{]*\\{[^}]*\\}/g, '').matchAll(/([{;]|^)\\s*([a-z-]+)\\s*:\\s*([^;{}]+?)\\s*(?=[;}]|$)/g)].filter(([, , k, v]) => !k.startsWith('--') && !CSS.supports(k, v.replace(/\\s*!important$/, ''))).map(([, , k, v]) => k + ': ' + v);`;
 const add = (what, code, height, checks, check) => jobs.push({ id: jobs.length, what, code, lang: 'html', height: height || 140, guard: true, checks, check });
 const topics = files.filter(f => !only.length || only.includes(f)).map(slug => ({ slug, ...parseTopic(read(`lessons/${slug}.md`)) }));
 let claims = 0;
 for (const x of topics) {
   if (!x.exercises.length) problems.push(`${x.slug}: mashq yo'q`);
+  // Matndagi ```css parchalari ham tekshiriladi (qoida ichisiz yozilgan bo'lsa ham)
+  const css = x.parts.filter(p => p.type === 'md').flatMap(p => [...p.text.matchAll(/^```css\n([\s\S]*?)^```$/gm)].map(m => m[1]));
+  if (css.length) add(`${x.slug}: matndagi CSS`, '<p>x</p>', 0, `${CSS_CHECK}\nconst x = ${JSON.stringify(css)}.flatMap(cssXato); tekshir(!x.length, 'CSS xato: ' + x.join(' | '));`, r => r.message || (r.error ? r.error.msg : null));
   for (const [k, p] of x.parts.entries()) {
     if (p.type === 'md') {
       if (/```(js|html|css) \S/.test(p.text)) problems.push(`${x.slug}: tanilmagan yoki yopilmagan misol`);
@@ -72,7 +77,7 @@ for (const x of topics) {
     // Misoldan keyingi «<!-- sinov: ... -->» foydalanuvchi amalini takrorlaydi va natijani tekshiradi
     const drive = x.parts[k + 1]?.text?.match(/^\s*<!-- sinov: ([\s\S]*?) -->/)?.[1] || '';
     // Rasm va video ham haqiqatan yuklanishi kerak, oyna balandligi esa mazmunga yetishi
-    add(name, p.code, p.height, `await kut(250);\nfor (const i of document.images) tekshir(i.loading === "lazy" || (i.complete && i.naturalWidth > 0) || /fayl-yoq/.test(i.src), "rasm yuklanmadi: " + i.currentSrc);\nconst bor = document.documentElement.scrollHeight, oyna = innerHeight; tekshir(${p.bad || /scrollTop/.test(drive)} || bor <= oyna + 24, "mazmun oynaga sig'madi: " + bor + " > " + oyna);\n__lodex.capture = null;\n${drive}\nawait kut(60);`, r => {
+    add(name, p.code, p.height, `${CSS_CHECK}\n${p.bad ? '' : `for (const s of document.querySelectorAll('style:not([data-lodex])')) { const x = cssXato(s.textContent); tekshir(!x.length, 'CSS xato: ' + x.join(' | ')); }`}\nawait kut(250);\nfor (const i of document.images) tekshir(i.loading === "lazy" || (i.complete && i.naturalWidth > 0) || /fayl-yoq/.test(i.src), "rasm yuklanmadi: " + i.currentSrc);\nconst bor = document.documentElement.scrollHeight, oyna = innerHeight; tekshir(${p.bad || /scrollTop/.test(drive)} || bor <= oyna + 24, "mazmun oynaga sig'madi: " + bor + " > " + oyna);\n__lodex.capture = null;\n${drive}\nawait kut(60);`, r => {
       if (r.timeout) return 'vaqtida tugamadi';
       if (!p.error && r.error) return `kutilmagan xato: ${r.error.name}: ${r.error.msg}`;
       if (r.message) return r.message;

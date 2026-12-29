@@ -44,6 +44,41 @@ export const SECTIONS = [
       ['sahifa-malumoti', "Sahifa haqida ma'lumot", "title, description, Open Graph, favicon, canonical", 'Learn_web_development/Core/Structuring_content/Webpage_metadata'],
     ],
   },
+  {
+    id: 'css-qoidalar', title: 'CSS qoidalari', about: "Kerakli elementni tanlash va qaysi qoida yutishini oldindan bilish.",
+    topics: [
+      ['css-ulash', 'CSS ulash va qoida', "Selektor, xossa, qiymat, fayl ulash, xato qator", 'Learn_web_development/Core/Styling_basics/Getting_started'],
+      ['selektorlar', 'Selektorlar', "Klass, atribut, avlod, bola va qo'shni element", 'Learn_web_development/Core/Styling_basics/Basic_selectors'],
+      ['psevdoklasslar', 'Psevdoklasslar', ":hover, :focus-visible, :nth-child, :not, :is", 'Learn_web_development/Core/Styling_basics/Pseudo_classes_and_elements'],
+      ['psevdoelementlar', 'Psevdoelementlar', "::before, ::after, content, ::marker, ::placeholder", 'Web/CSS/Reference/Selectors/Pseudo-elements'],
+      ['kaskad', 'Kaskad va ustuvorlik', "Qaysi qoida yutadi, aniqlik hisobi, !important", 'Learn_web_development/Core/Styling_basics/Handling_conflicts'],
+      ['meros', 'Meros', "Nima o'tadi, nima o'tmaydi, inherit, initial, unset", 'Web/CSS/Guides/Cascade/Inheritance'],
+      ['birliklar', "O'lchov birliklari", "px, rem, em, %, ch, vw, dvh va calc()", 'Learn_web_development/Core/Styling_basics/Values_and_units'],
+    ],
+  },
+  {
+    id: 'css-quti', title: 'Quti va bezak', about: "Har element — quti. Uning o'lchami, oralig'i, rangi, shrifti va foni.",
+    topics: [
+      ['quti-modeli', 'Quti modeli', "content, padding, border, margin va box-sizing", 'Learn_web_development/Core/Styling_basics/Box_model'],
+      ['margin-birikishi', 'Margin birikishi', "Nega ikki oraliq bittaga aylanadi va uni qanday boshqarish", 'Web/CSS/Guides/Box_model/Margin_collapsing'],
+      ['display', 'display', "block, inline, inline-block, none va visibility", 'Web/CSS/Reference/Properties/display'],
+      ['ranglar', 'Ranglar', "hex, rgb, hsl, oklch, shaffoflik va kontrast", 'Web/CSS/Reference/Values/color_value'],
+      ['shriftlar', 'Shriftlar', "font-family zaxirasi, @font-face, font-display, qalinlik", 'Learn_web_development/Core/Text_styling/Web_fonts'],
+      ['matn-bezagi', 'Matn bezagi', "line-height, qator uzunligi, havola chizig'i, uch nuqta", 'Learn_web_development/Core/Text_styling/Fundamentals'],
+      ['fon-gradient', 'Fon va gradient', "background-size, position, bir necha qatlam, gradientlar", 'Web/CSS/Guides/Images/Using_gradients'],
+      ['chegara-soya', 'Chegara va soya', "border, border-radius, box-shadow, outline", 'Learn_web_development/Core/Styling_basics/Backgrounds_and_borders'],
+    ],
+  },
+  {
+    id: 'css-joylashuv', title: 'Joylashuv asoslari', about: "Brauzer qutilarni qanday teradi va element joyini qanday o'zgartirish mumkin.",
+    topics: [
+      ['oqim', 'Oddiy oqim', "Blok va qatorlar, kenglik va balandlik, max-width, markazga qo'yish", 'Web/CSS/Guides/Display/Block_and_inline_layout'],
+      ['position', 'position', "relative, absolute, fixed, sticky va tayanch element", 'Learn_web_development/Core/CSS_layout/Positioning'],
+      ['qatlamlar', 'Qatlamlar', "z-index va u nega ba'zan ishlamaydi", 'Web/CSS/Guides/Positioned_layout/Stacking_context'],
+      ['toshib-chiqish', 'Toshib chiqish', "overflow, uzun so'z, sahifaning yonga surilishi", 'Learn_web_development/Core/Styling_basics/Overflow'],
+      ['float', 'float', "Matn aylanib o'tadigan rasm va flow-root", 'Learn_web_development/Core/CSS_layout/Floats'],
+    ],
+  },
 ].map(s => ({ ...s, topics: s.topics.map(([slug, title, about, source]) => ({ slug, title, about, source: `https://developer.mozilla.org/en-US/docs/${source}` })) }));
 
 export const TOPICS = SECTIONS.flatMap(s => s.topics.map(t => ({ ...t, section: s.title, sectionId: s.id })));

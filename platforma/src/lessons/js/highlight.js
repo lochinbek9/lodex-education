@@ -29,12 +29,27 @@ export function highlightJs(code) {
   return html + esc(code.slice(last));
 }
 
+// CSS: izoh, satr, @qoida, xossa nomi, rang va o'lchov. { } ichida (xossa: qiymat) va tashqarisida (selektor) farqlanadi
+const CSS_TOKEN = /(\/\*[\s\S]*?(?:\*\/|$))|("[^"\n]*"?|'[^'\n]*'?)|(@[\w-]+)|(--[\w-]+|[a-z-]+)(?=\s*:(?!:)[^;{}]*(?:[;}]|$))|(#[0-9a-f]{3,8}\b|-?(?:\d*\.)?\d+(?:%|[a-z]+)?)|(!important)|([{}])|([\w-]+|\s+|[\s\S])/gi;
+export function highlightCss(code) {
+  let depth = 0;
+  return code.replace(CSS_TOKEN, (all, comment, string, at, prop, num, imp, brace) => {
+    if (brace) depth += brace === '{' ? 1 : -1;
+    if (comment) return span('text-slate-400 italic', all);
+    if (string) return span('text-emerald-300', all);
+    if (at || imp) return span('text-fuchsia-300', all);
+    if (depth > 0 && prop) return span('text-sky-300', all);
+    if (depth > 0 && num) return span('text-orange-300', all);
+    return esc(all);
+  });
+}
+
 export function highlightHtml(code) {
   return code.split(/(<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>|<\/?[a-zA-Z][^>]*>|<!DOCTYPE[^>]*>)/i).map(x => {
     if (/^<!--/.test(x)) return span('text-slate-400 italic', x);
     const s = x.match(/^(<script\b[^>]*>)([\s\S]*?)(<\/script>)$/i), c = x.match(/^(<style\b[^>]*>)([\s\S]*?)(<\/style>)$/i);
     if (s) return tag(s[1]) + highlightJs(s[2]) + tag(s[3]);
-    if (c) return tag(c[1]) + esc(c[2]) + tag(c[3]);
+    if (c) return tag(c[1]) + highlightCss(c[2]) + tag(c[3]);
     return x.startsWith('<') ? tag(x) : esc(x);
   }).join('');
 }

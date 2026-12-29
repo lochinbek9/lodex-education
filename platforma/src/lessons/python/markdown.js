@@ -1,8 +1,8 @@
 import { Marked } from 'marked';
 import { highlightPython } from './highlight.js';
-import { highlightHtml, highlightJs } from '../js/highlight.js';
+import { highlightCss, highlightHtml, highlightJs } from '../js/highlight.js';
 
-const PAINT = { python: highlightPython, js: highlightJs, html: highlightHtml };
+const PAINT = { python: highlightPython, js: highlightJs, html: highlightHtml, css: highlightCss };
 // Matn o'zimizniki (data/pydocs), tashqi foydalanuvchi kiritmasi emas
 const md = new Marked({
   gfm: true,
