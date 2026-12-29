@@ -138,10 +138,13 @@
   };
   H.show = show;
   H.describe = e => (e instanceof G.Error || tagOf(e) === 'Error' ? { name: e.name, msg: e.message } : { name: 'Uncaught', msg: show(e) });
-  // Barcha taymerlar tugaganda chaqiradi
-  H.idle = done => {
+  // Taymeri yo'q kutishlar (IndexedDB): funksiya chaqirilguncha dastur tugamagan hisoblanadi
+  H.hold = () => { const id = nextId++; active.set(id, { real: 0, clear: () => {} }); return () => active.delete(id); };
+  // Barcha taymerlar tugaganda chaqiradi. Fayl va javob tanasini o'qish taymersiz ketadi, bunday kodda sal uzoqroq kutiladi
+  H.idle = (done, code = '') => {
+    const io = /\b(fetch|Blob|File|Response|Request|\w*Stream|FormData|indexedDB|XMLHttpRequest)\b/.test(code);
     let calm = 0;
-    const look = () => { calm = active.size ? 0 : calm + 1; if (calm > 2) done(); else setT(look, active.size ? 8 : 0); };
+    const look = () => { calm = active.size ? 0 : calm + 1; if (calm > (io ? 12 : 2)) done(); else setT(look, active.size ? 8 : io ? 4 : 0); };
     setT(look, 0);
   };
 

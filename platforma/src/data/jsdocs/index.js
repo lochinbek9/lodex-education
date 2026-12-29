@@ -230,6 +230,90 @@ export const SECTIONS = [
       ['hodisalar-sikli', 'Hodisalar sikli', "Makro va mikrovazifalar, og'ir ishni bo'laklash", 'event-loop'],
     ],
   },
+  {
+    id: 'freymlar', title: 'Freymlar va oynalar', about: "Bir necha oyna va iframe bilan ishlash, ular orasidagi himoya.",
+    topics: [
+      ['popup-oyna', 'Yangi oyna ochish', "window.open, opener va brauzer cheklovlari", 'popup-windows'],
+      ['oynalararo-aloqa', 'Oynalararo aloqa', "Bir xil manba qoidasi, iframe va postMessage", 'cross-window-communication'],
+      ['clickjacking', 'Clickjacking hujumi', "Ko'rinmas freym va undan himoya", 'clickjacking'],
+    ],
+  },
+  {
+    id: 'binar', title: "Binar ma'lumot va fayllar", about: "Baytlar, matn kodlash, Blob va fayl o'qish.",
+    topics: [
+      ['arraybuffer', 'ArrayBuffer va binar massivlar', "Uint8Array, DataView, baytlar bilan ishlash", 'arraybuffer-binary-arrays'],
+      ['text-decoder', 'TextDecoder va TextEncoder', "Baytdan matnga va orqaga", 'text-decoder'],
+      ['blob', 'Blob', "Xotiradagi fayl, yuklab olish havolasi, base64", 'blob'],
+      ['fayl-oqish', "File va fayl o'qish", "input type=file, File, FileReader", 'file'],
+    ],
+  },
+  {
+    id: 'tarmoq', title: "Tarmoq so'rovlari", about: "Server bilan gaplashish: fetch, xatolar, jonli aloqa.",
+    topics: [
+      ['fetch', 'fetch', "So'rov, javob, JSON yuborish va xatoni ushlash", 'fetch'],
+      ['formdata', 'FormData', "Forma va fayllarni yuborish", 'formdata'],
+      ['fetch-jarayon', 'Yuklanish jarayoni', "Javobni qism-qism o'qish", 'fetch-progress'],
+      ['fetch-bekor', "So'rovni bekor qilish", "AbortController va muddat", 'fetch-abort'],
+      ['cors', 'Boshqa saytga so\'rov (CORS)', "Manba, ruxsat sarlavhalari, oldindan so'rov", 'fetch-crossorigin'],
+      ['fetch-sozlamalari', 'fetch sozlamalari', "cache, credentials, redirect, keepalive", 'fetch-api'],
+      ['url-obyekti', 'URL obyekti', "Manzilni qismlarga ajratish, searchParams", 'url'],
+      ['xmlhttprequest', 'XMLHttpRequest', "Eski kodda uchraydigan usul va yuborish jarayoni", 'xmlhttprequest'],
+      ['davomli-yuklash', 'Uzilgan yuklashni davom ettirish', "Katta faylni bo'laklab yuborish", 'resume-upload'],
+      ['uzoq-sorov', "Uzoq so'rov (long polling)", "Yangilikni kechikmasdan olishning sodda yo'li", 'long-polling'],
+      ['websocket', 'WebSocket', "Ikki tomonlama doimiy aloqa", 'websocket'],
+      ['server-hodisalari', 'Server yuboradigan hodisalar', "EventSource va bir tomonlama oqim", 'server-sent-events'],
+    ],
+  },
+  {
+    id: 'saqlash', title: "Brauzerda ma'lumot saqlash", about: "Cookie, localStorage va IndexedDB: qaysi biri qachon.",
+    topics: [
+      ['cookie', 'Cookie', "document.cookie, muddat, xavfsizlik sozlamalari", 'cookie'],
+      ['localstorage', 'localStorage va sessionStorage', "Kalit va qiymat saqlash, storage hodisasi", 'localstorage'],
+      ['indexeddb', 'IndexedDB', "Brauzer ichidagi haqiqiy baza", 'indexeddb'],
+    ],
+  },
+  {
+    id: 'animatsiya', title: 'Animatsiya', about: "CSS va JavaScript bilan silliq harakat.",
+    topics: [
+      ['bezye', 'Bezye egri chizig\'i', "Nazorat nuqtalari va harakat shakli", 'bezier-curve'],
+      ['css-animatsiya', 'CSS animatsiyalar', "transition, keyframes, transitionend", 'css-animations'],
+      ['js-animatsiya', 'JavaScript animatsiyalar', "requestAnimationFrame va vaqt funksiyalari", 'js-animation'],
+    ],
+  },
+  {
+    id: 'veb-komponentlar', title: 'Veb-komponentlar', about: "O'z HTML tegingizni yaratish.",
+    topics: [
+      ['komponent-kirish', 'Komponentlarga kirish', "Murakkab interfeysni bo'laklarga ajratish", 'webcomponents-intro'],
+      ['maxsus-elementlar', "O'z elementlarimiz", "customElements, hayot davri metodlari", 'custom-elements'],
+      ['shadow-dom', 'Shadow DOM', "Ichki tuzilmani ajratib qo'yish", 'shadow-dom'],
+      ['template-elementi', 'template elementi', "Tayyor HTML qolipi", 'template-element'],
+      ['slotlar', 'Slotlar', "Tashqaridan mazmun qabul qilish", 'slots-composition'],
+      ['shadow-uslub', 'Shadow DOM uslublari', ":host, ::slotted, CSS o'zgaruvchilari, ::part", 'shadow-dom-style'],
+      ['shadow-hodisa', 'Shadow DOM va hodisalar', "retargeting, composed, composedPath", 'shadow-dom-events'],
+    ],
+  },
+  {
+    id: 'regex', title: 'Regulyar ifodalar', about: "Matndan namuna bo'yicha qidirish, tekshirish va almashtirish.",
+    topics: [
+      ['regex-kirish', 'Namuna va bayroqlar', "RegExp yaratish, match, replace, test", 'regexp-introduction'],
+      ['belgi-sinflari', 'Belgi sinflari', "\\d, \\s, \\w, nuqta va ularning aksi", 'regexp-character-classes'],
+      ['regex-unicode', 'Unicode: u bayrog\'i', "\\p{...} bilan istalgan alifbo harflari", 'regexp-unicode'],
+      ['langarlar', 'Langarlar: ^ va $', "Satrning boshi va oxiri", 'regexp-anchors'],
+      ['kop-qator', "Ko'p qatorli rejim", "m bayrog'i bilan ^ va $", 'regexp-multiline-mode'],
+      ['soz-chegarasi', "So'z chegarasi: \\b", "Butun so'zni topish va o'zbekcha tutuq belgisi", 'regexp-boundary'],
+      ['ekranlash', 'Maxsus belgilarni ekranlash', "Teskari chiziq va new RegExp tuzog'i", 'regexp-escaping'],
+      ['toplamlar', "To'plamlar va oraliqlar", "[...], [^...] va a-z", 'regexp-character-sets-and-ranges'],
+      ['miqdor', 'Miqdor belgilari', "+, *, ? va {n,m}", 'regexp-quantifiers'],
+      ['ochkoz-dangasa', 'Ochko\'z va dangasa qidiruv', "Nega namuna keragidan ko'p oladi", 'regexp-greedy-and-lazy'],
+      ['guruhlar', 'Guruhlar', "Qavslar, nomli guruhlar, matchAll", 'regexp-groups'],
+      ['orqaga-havola', 'Orqaga havola', "\\1 va \\k<nom> bilan takrorni topish", 'regexp-backreferences'],
+      ['yoki', 'Tanlov: yoki', "| belgisi va uning chegarasi", 'regexp-alternation'],
+      ['oldinga-orqaga', 'Oldinga va orqaga qarash', "(?=...), (?!...), (?<=...), (?<!...)", 'regexp-lookahead-lookbehind'],
+      ['halokatli-qaytish', 'Halokatli qaytish', "Nega oddiy namuna brauzerni qotiradi", 'regexp-catastrophic-backtracking'],
+      ['yopishqoq', "Aniq joydan qidirish: y", "lastIndex va matnni bo'laklarga ajratish", 'regexp-sticky'],
+      ['regex-metodlari', 'RegExp va satr metodlari', "exec, test, split, replace funksiya bilan", 'regexp-methods'],
+    ],
+  },
 ].map(s => ({ ...s, topics: s.topics.map(([slug, title, about, source]) => ({ slug, title, about, source: `https://javascript.info/${source}` })) }));
 
 export const TOPICS = SECTIONS.flatMap(s => s.topics.map(t => ({ ...t, section: s.title, sectionId: s.id })));

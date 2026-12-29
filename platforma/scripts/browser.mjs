@@ -6,6 +6,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { ALLOW, SANDBOX, buildPage } from '../src/lessons/js/page.js';
+import { WORKER_BOOT } from '../src/lessons/js/worker.js';
 
 const PLACES = [process.env.CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser', 'C:/Program Files/Google/Chrome/Application/chrome.exe'];
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -29,6 +30,20 @@ const HOST = (src, sandbox, allow, height, limit) => new Promise(resolve => {
   document.body.append(f);
   // Saytdagi kabi: avval oyna joylashadi, keyin kod yuklanadi, aks holda skript o'lchamlarni 0 deb ko'radi
   setTimeout(() => { f.srcdoc = src; f.focus(); }, 40);
+});
+
+// Xuddi saytdagi runner.js kabi, lekin worker ichida: IndexedDB ishlatadigan dasturlar uchun
+const WORK = (boot, src, checks, limit) => new Promise(resolve => {
+  const url = x => URL.createObjectURL(new Blob([x], { type: 'text/javascript' }));
+  const w = new Worker(url(boot)), r = { lines: [], error: null };
+  const end = x => { clearTimeout(t); w.terminate(); resolve({ ...r, ...x }); };
+  const t = setTimeout(() => end({ timeout: true }), limit);
+  w.onmessage = ({ data }) => {
+    if (data.t === 'log') r.lines.push(data.text);
+    if (data.t === 'error') r.error ??= data.error;
+    if (data.t === 'done') end({ passed: data.passed, message: data.message });
+  };
+  w.postMessage({ url: url(src + '\n//# sourceURL=dastur.js'), checks: checks ? url('globalThis.__lodexChecks = async (tekshir, teng, ushla, chiqish, kod) => {\n' + checks + '\n};') : '', code: src, inputs: [] });
 });
 
 export async function runPages(harness, jobs, tabs = 6) {
@@ -57,16 +72,17 @@ export async function runPages(harness, jobs, tabs = 6) {
       else if (m.method === 'Page.javascriptDialogOpening') send('Page.handleJavaScriptDialog', { accept: true }, m.sessionId).catch(() => {});
     };
     ws.onclose = () => { for (const p of pending.values()) p.no(new Error('Chrome yopilib qoldi')); };
-    const queue = [...jobs], out = [];
-    await Promise.all(Array.from({ length: Math.min(tabs, jobs.length) }, async () => {
+    // Worker ishlari bitta brauzer xotirasini bo'lishadi, shuning uchun ular navbat bilan, birinchi oynada ishlaydi
+    const queue = jobs.filter(j => !j.solo), solo = jobs.filter(j => j.solo), out = [];
+    await Promise.all(Array.from({ length: Math.min(tabs, jobs.length) }, async (_, k) => {
       const { targetId } = await send('Target.createTarget', { url: home, newWindow: true });
       const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
       await send('Page.enable', {}, sessionId);
       await send('Emulation.setFocusEmulationEnabled', { enabled: true }, sessionId);
       for (let i = 0; i < 50; i++) { if ((await send('Runtime.evaluate', { expression: "document.title === 'sinov' && !!document.body" }, sessionId)).result.value) break; await wait(50); }
-      for (let j; (j = queue.shift());) {
-        const args = [buildPage(harness, j.code, j.lang, j.checks), SANDBOX, ALLOW, j.height, 10000].map(x => JSON.stringify(x)).join(',');
-        const { result, exceptionDetails } = await send('Runtime.evaluate', { expression: `(${HOST})(${args})`, awaitPromise: true, returnByValue: true }, sessionId);
+      for (let j; (j = (k === 0 && solo.shift()) || queue.shift());) {
+        const args = (j.worker ? [`${harness}\n${WORKER_BOOT}`, j.code, j.checks, 10000] : [buildPage(harness, j.code, j.lang, j.checks), SANDBOX, ALLOW, j.height, 10000]).map(x => JSON.stringify(x)).join(',');
+        const { result, exceptionDetails } = await send('Runtime.evaluate', { expression: `(${j.worker ? WORK : HOST})(${args})`, awaitPromise: true, returnByValue: true }, sessionId);
         out.push({ id: j.id, ...(exceptionDetails ? { lines: [], error: { name: 'Error', msg: exceptionDetails.text, line: 0 } } : result.value) });
       }
     }));

@@ -346,8 +346,8 @@ export default {
   },
   jsdocs: {
     title: 'JavaScript darslik',
-    homeText: "Veb-dasturlash tili noldan: 126 ta mavzuda til asoslari, funksiyalar, klasslar, async/await, keyin sahifa bilan ishlash: DOM, hodisalar va formalar. Kod shu sahifaning o'zida ishlaydi, mashqlar avtomatik tekshiriladi, har bo'lim oxirida test bor. Hisob ochish shart emas.",
-    intro: "Talabalar, o'qituvchilar va dasturlashni jiddiy o'rganmoqchi bo'lganlar uchun JavaScript qo'llanmasi. Har mavzuda to'liq tushuntirish, shu sahifaning o'zida ishlaydigan misollar va avtomatik tekshiriladigan mashqlar bor. Ro'yxatdan o'tish shart emas. Avval tilning o'zi o'rganiladi: asoslardan klasslar, async/await va modullargacha. Keyin brauzer: DOM, hodisalar, formalar va sahifa yuklanishi. Tarmoq, saqlash va animatsiya bo'limlari qo'shib boriladi.",
+    homeText: "Veb-dasturlash tili noldan: 175 ta mavzuda til asoslari, funksiyalar, klasslar, async/await, keyin brauzer: DOM, formalar, tarmoq so'rovlari, ma'lumot saqlash, animatsiya, veb-komponentlar va regulyar ifodalar. Kod shu sahifaning o'zida ishlaydi, mashqlar avtomatik tekshiriladi, har bo'lim oxirida test bor. Hisob ochish shart emas.",
+    intro: "Talabalar, o'qituvchilar va dasturlashni jiddiy o'rganmoqchi bo'lganlar uchun JavaScript qo'llanmasi. Har mavzuda to'liq tushuntirish, shu sahifaning o'zida ishlaydigan misollar va avtomatik tekshiriladigan mashqlar bor. Ro'yxatdan o'tish shart emas. Avval tilning o'zi o'rganiladi: asoslardan klasslar, async/await va modullargacha. Keyin brauzer: DOM, hodisalar, formalar, sahifa yuklanishi. Oxirida tarmoq so'rovlari, ma'lumot saqlash, animatsiya, veb-komponentlar va regulyar ifodalar.",
     editor: 'JavaScript kod muharriri', page: 'Kod natijasi: sahifa', original: 'Shu mavzu ingliz tilida, batafsil:',
     noOutput: "Dastur hech narsa chiqarmadi. Natijani ko'rish uchun console.log() ishlating.",
     timeout: "Dastur 10 soniyada tugamadi va to'xtatildi. Cheksiz sikl bormi? Shartini tekshiring.",

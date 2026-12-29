@@ -1,6 +1,6 @@
 // Sahifa oynasining manbasi. Sayt (iframe) va test:jsdocs (haqiqiy brauzer) uchun bitta.
 // Kod alohida, saytdan ajratilgan iframe ichida ishlaydi (sandbox: saytning xotirasi va hisobiga kira olmaydi).
-export const SANDBOX = 'allow-scripts allow-modals allow-forms';
+export const SANDBOX = 'allow-scripts allow-modals allow-forms allow-popups';
 // Chrome ajratilgan iframe ichidagi focus() ni shu ruxsatsiz bajarmaydi
 export const ALLOW = 'focus-without-user-activation *';
 const safe = s => s.replace(/<\/script/gi, '<\\/script');

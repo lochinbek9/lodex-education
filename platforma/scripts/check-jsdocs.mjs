@@ -14,9 +14,11 @@ import { runPages } from './browser.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = path.join(root, 'src/data/jsdocs');
 
+const readHarness = () => ['harness.js', 'server.js'].map(f => fs.readFileSync(path.join(root, 'src/lessons/js', f), 'utf8')).join('\n');
+
 // ---- ishchi oqim: har bir dasturni toza muhitda, brauzerdagi kabi oddiy skript qilib ishlatadi
 if (!isMainThread) {
-  const harness = fs.readFileSync(path.join(root, 'src/lessons/js/harness.js'), 'utf8');
+  const harness = readHarness();
   let fail = null;
   process.on('uncaughtException', e => fail?.(e));
   process.on('unhandledRejection', e => fail?.(e));
@@ -26,7 +28,7 @@ if (!isMainThread) {
     return f(...a);
   }]));
   const run = job => new Promise(resolve => {
-    const G = vm.createContext({ ...browserTimers, structuredClone, queueMicrotask, performance, URL, URLSearchParams, TextEncoder, TextDecoder, AbortController, Blob, btoa, atob });
+    const G = vm.createContext({ ...browserTimers, structuredClone, queueMicrotask, performance, URL, URLSearchParams, TextEncoder, TextDecoder, AbortController, AbortSignal, Blob, File, FormData, Headers, Request, Response, ReadableStream, WritableStream, TransformStream, TextDecoderStream, CompressionStream, DecompressionStream, EventTarget, Event, DOMException, crypto, btoa, atob });
     vm.runInContext('globalThis.self = globalThis;', G);
     vm.runInContext(harness, G);
     const H = G.__lodex;
@@ -39,7 +41,7 @@ if (!isMainThread) {
       if (!job.checks || error) return end({});
       try { vm.runInContext(H.wrapChecks(job.checks), G, { filename: 'tekshiruv.js' }); } catch (e) { return end({ passed: false, message: `checks sintaksisi: ${e.message}` }); }
       end(await H.check(G.__lodexChecks, job.src));
-    });
+    }, job.src + (job.checks || ''));
     try { vm.runInContext(job.src, G, { filename: 'dastur.js', timeout: 4000 }); } catch (e) { if (e?.code === 'ERR_SCRIPT_EXECUTION_TIMEOUT') end({ timeout: true }); else fail(e); }
   });
   for (const job of workerData) parentPort.postMessage({ id: job.id, ...(await run(job)) });
@@ -60,8 +62,10 @@ if (!only.length) {
 }
 // Sahifa ishlari Chrome'da bajariladi. Misoldan keyingi «<!-- sinov: b.click() -->» izohi foydalanuvchi amallarini takrorlaydi
 const addPage = (what, code, lang, height, checks, check) => pageJobs.push({ id: pageJobs.length, what, code, lang, height, checks, check });
-const WATCH = drive => `__lodex.capture = null;\n${drive}\nawait kut(150);`;
-const add = (what, src, extra, check) => jobs.push({ id: jobs.length, what, src, stdin: '', ...extra, check });
+const WATCH = (drive, src) => `__lodex.capture = null;\n${drive}\nawait kut(${/requestAnimationFrame|\.animate\(|animation:|transition:/.test(src) ? 900 : 150});`;
+// IndexedDB Node'da yo'q: bunday dasturlar ham Chrome'da, saytdagi kabi worker ichida ishlaydi. --brauzer: hammasi Chrome'da
+const inChrome = (src, extra) => process.argv.includes('--brauzer') && !extra.stdin || /\bindexedDB\b/.test(src + (extra.checks || ''));
+const add = (what, src, extra, check) => (inChrome(src, extra) ? pageJobs : jobs).push(inChrome(src, extra) ? { id: pageJobs.length, what, code: src, worker: true, solo: /\bindexedDB\b/.test(src + (extra.checks || '')), checks: extra.checks || '', check: r => check({ ...r, out: (r.lines || []).join('\n') }) } : { id: jobs.length, what, src, stdin: '', ...extra, check });
 const topics = files.filter(f => !only.length || only.includes(f)).map(slug => ({ slug, raw: read(`lessons/${slug}.md`) })).map(x => ({ ...x, ...parseTopic(x.raw) }));
 const NO_EXERCISE = ['javascript-nima', 'manbalar', 'muharrirlar'];
 let pages = 0, claims = 0;
@@ -95,7 +99,7 @@ for (const x of topics) {
     if (p.page) pages++;
     if (p.lang === 'html') {
       const drive = x.parts[k + 1]?.text?.match(/^\s*<!-- sinov: ([\s\S]*?) -->/)?.[1] || '';
-      addPage(name, p.code, 'html', p.height, WATCH(drive), verify);
+      addPage(name, p.code, 'html', p.height, WATCH(drive, p.code), verify);
       continue;
     }
     add(name, p.code, { stdin: p.stdin || '' }, verify);
@@ -140,7 +144,7 @@ if (!only.length) for (const s of sections) {
 }
 
 // Brauzer va ishchi oqimlar birga ishlaydi: ikkalasi ham asosan kutadi
-const browser = pageJobs.length ? runPages(fs.readFileSync(path.join(root, 'src/lessons/js/harness.js'), 'utf8'), pageJobs) : null;
+const browser = pageJobs.length ? runPages(readHarness(), pageJobs) : null;
 browser?.catch(() => {});
 const n = Math.min(Math.max(2, os.cpus().length - 2), 8);
 await Promise.all(Array.from({ length: n }, (_, k) => {

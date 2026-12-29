@@ -1,33 +1,15 @@
-import harness from './harness.js?raw';
+import base from './harness.js?raw';
+import server from './server.js?raw';
 import { explainError } from './errors.js';
 import { buildPage } from './page.js';
+import { WORKER_BOOT as BOOT } from './worker.js';
 
 // Har ishga tushirishda yangi worker: dastur toza holatdan boshlanadi, cheksiz sikl esa sahifani qotirmaydi.
+const harness = `${base}\n${server}`;
 const LIMIT_MS = 10000;
 const NAME = /dastur\.js/;
 let current = null;
 
-const BOOT = `
-self.addEventListener('error', e => { e.preventDefault(); self.__fail(e.error, e.message, e.lineno); });
-self.addEventListener('unhandledrejection', e => { e.preventDefault(); const m = String(e.reason && e.reason.stack || '').match(/blob:[^)\\s]*:(\\d+):\\d+/); self.__fail(e.reason, '', m ? +m[1] : 0); });
-self.__fail = (err, message, line) => {
-  if (self.__failed) return; self.__failed = true;
-  const d = err === undefined || err === null ? { name: (message.match(/(\\w*Error)/) || ['', 'Error'])[1], msg: message.replace(/^Uncaught /, '').replace(/^\\w*Error: /, '') } : __lodex.describe(err);
-  self.__post({ t: 'error', error: { ...d, line } });
-};
-self.__post = self.postMessage.bind(self);
-__lodex.post = self.__post;
-self.onmessage = ({ data }) => {
-  self.onmessage = null;
-  __lodex.fakeDialogs(data.inputs);
-  __lodex.idle(async () => {
-    if (!data.checks || self.__failed) { self.__post({ t: 'done' }); return; }
-    importScripts(data.checks);
-    self.__post({ t: 'done', ...(await __lodex.check(self.__lodexChecks, data.code)) });
-  });
-  self.__post({ t: 'started' });
-  importScripts(data.url);
-};`;
 
 const blob = s => URL.createObjectURL(new Blob([s], { type: 'text/javascript' }));
 
