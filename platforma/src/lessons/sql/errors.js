@@ -40,6 +40,15 @@ export function explain(msg, { tables, src }) {
   if ((m = msg.match(/^wrong number of arguments to function (.+?)\(\)/))) return `${m[1]}() ga berilgan qiymatlar soni noto'g'ri.`;
   if (/row value misused/.test(msg)) return "Bir necha qiymat ortiqcha qavsga olingan yoki bitta qiymat kerak joyda ro'yxat turibdi.";
   if (/sub-select returns/.test(msg)) return "Qavs ichidagi so'rov bu yerda faqat bitta ustun qaytarishi kerak.";
+  if (/do not have the same number of result columns/.test(msg)) return "UNION, INTERSECT yoki EXCEPT ning ikkala tomonida ustunlar soni bir xil bo'lishi kerak.";
+  if ((m = msg.match(/^table (\S+) has (\d+) columns? but (\d+) values? (?:were|was) supplied/))) return `${m[1]} jadvalida ${m[2]} ta ustun bor, siz ${m[3]} ta qiymat berdingiz. Ustunlar ro'yxatini yozing: INSERT INTO ${m[1]} (ustun, …) VALUES (…).`;
+  if ((m = msg.match(/^(\d+) values for (\d+) columns/))) return `${m[2]} ta ustun sanalgan, qiymat esa ${m[1]} ta.`;
+  if ((m = msg.match(/^table (\S+) has no column named (\S+)/))) { const yes = near(m[2], tables[m[1]] || []); return `${m[1]} jadvalida «${m[2]}» ustuni yo'q.${yes ? ` «${yes}» demoqchi bo'ldingizmi?` : ''}`; }
+  if (/^misuse of window function/.test(msg)) return "OVER li funksiya bu yerda ishlamaydi: u WHERE, GROUP BY va HAVING dan keyin hisoblanadi. Uni WITH yoki ichki so'rovga olib, tashqarida saralang.";
+  if (/^cannot start a transaction within a transaction/.test(msg)) return 'Tranzaksiya allaqachon ochiq. Avval COMMIT yoki ROLLBACK yozing.';
+  if (/^cannot (commit|rollback) - no transaction is active/.test(msg)) return "Ochiq tranzaksiya yo'q: oldin BEGIN yozilmagan.";
+  if (/^circular reference/.test(msg)) return "So'rov o'ziga ishora qilyapti. Rekursiya kerak bo'lsa, WITH RECURSIVE va UNION ALL yozing.";
+  if (/^ON CONFLICT clause does not match/.test(msg)) return "ON CONFLICT dagi ustun kalit yoki UNIQUE bo'lishi kerak.";
   if (/^UNIQUE constraint failed/.test(msg)) return "Bunday qiymatli qator allaqachon bor, takrorlab bo'lmaydi.";
   if ((m = msg.match(/^NOT NULL constraint failed: (.+)$/))) return `${last(m[1])} bo'sh qolishi mumkin emas.`;
   if (/^FOREIGN KEY constraint failed/.test(msg)) return "Bog'langan jadvalda bunday qator yo'q yoki unga boshqa qatorlar bog'langan.";

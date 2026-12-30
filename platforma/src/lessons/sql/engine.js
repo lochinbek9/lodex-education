@@ -50,7 +50,12 @@ function notes(src, names) {
   const known = new Set([...names, ...[...code.matchAll(/\bas\s+"([^"]+)"/gi)].map(m => m[1].toLowerCase())]);
   const dq = [...code.matchAll(/"([^"]*)"/g)].map(m => m[1]).find(x => !known.has(x.toLowerCase()));
   if (dq != null) out.push(`"${dq}" ikkitalik qo'shtirnoqda. SQL'da matn bittalikda yoziladi: '${dq}'. Ikkitalik qo'shtirnoq ustun nomi uchun, PostgreSQL bu yerda xato beradi.`);
-  if (/(=|<>|!=)\s*null\b/i.test(code)) out.push("NULL bilan = yoki <> solishtiruvi hech qachon rost bo'lmaydi. IS NULL yoki IS NOT NULL yozing.");
+  // UPDATE … SET ustun = NULL to'g'ri yozuv: u solishtirish emas
+  if (/(=|<>|!=)\s*null\b/i.test(code.replace(/\bset\b[^;]*?(?=\bwhere\b|;|$)/gi, ''))) out.push("NULL bilan = yoki <> solishtiruvi hech qachon rost bo'lmaydi. IS NULL yoki IS NOT NULL yozing.");
+  for (const s of code.split(';')) {
+    const m = s.match(/^\s*(update|delete)\b/i);
+    if (m && !/\bwhere\b/i.test(s)) out.push(`${m[1].toUpperCase()} da WHERE yo'q: jadvaldagi hamma qator ${/update/i.test(m[1]) ? "o'zgaradi" : "o'chadi"}. Haqiqiy bazada bu ko'pincha falokat.`);
+  }
   return out;
 }
 
@@ -62,12 +67,14 @@ const line = r => `(${r.map(show).join(', ')})`;
 // Tekshiruv sozlamalari ("--- checks"): har satrda bittadan.
 //   tartib             — qatorlar tartibi ham mos bo'lsin
 //   nomlar             — ustun nomlari ham mos bo'lsin
+//   keyin <SELECT …>   — natija o'rniga kod bajarilgandan keyingi baza holati solishtiriladi (INSERT, UPDATE, DELETE mashqlari)
 //   kerak <regex> :: xabar    — kodda shu yozuv bo'lsin;   mumkinemas <regex> :: xabar — bo'lmasin
 export function parseChecks(text) {
   const o = { must: [] };
   for (const l of text.split('\n').map(x => x.trim()).filter(Boolean)) {
     const m = l.match(/^(kerak|mumkinemas) (.+?) :: (.+)$/);
     if (m) o.must.push({ re: new RegExp(m[2], 'i'), want: m[1] === 'kerak', msg: m[3] });
+    else if (l.startsWith('keyin ')) o.keyin = l.slice(6);
     else if (l === 'tartib' || l === 'nomlar') o[l] = true;
     else throw new Error(`tushunarsiz tekshiruv: ${l}`);
   }
@@ -88,19 +95,25 @@ function compare(got, want, o) {
 }
 
 export function runSql(SQL, { src, solution, checks = '' }) {
-  const open = more => { const db = new SQL.Database(); db.run(SEED); if (more) db.run(more); return db; };
-  const on = (code, more) => { const db = open(more); try { return execute(db, code); } finally { db.close(); } };
+  const open = more => { const db = new SQL.Database(); db.run('PRAGMA foreign_keys = ON'); db.run(SEED); if (more) db.run(more); return db; };
+  // after — kod bajarilgandan keyin shu bazaning o'zida ishlaydigan SELECT: natijasi oxirgi jadval bo'lib qo'shiladi
+  const on = (code, more, after) => {
+    const db = open(more);
+    try { const r = execute(db, code); if (after && !r.error) r.tables.push(...execute(db, after).tables); return r; } finally { db.close(); }
+  };
   const db = open();
   const names = new Set(Object.entries(schema(db)).flat(2).map(x => x.toLowerCase()));
   db.close();
-  const first = on(src);
+  const o = solution == null ? {} : parseChecks(checks);
+  const first = on(src, null, o.keyin);
   const res = { ...first, notes: notes(src, names) };
   if (solution == null || first.error) return res;
-  const o = parseChecks(checks), fail = message => ({ ...res, passed: false, message });
+  const fail = message => ({ ...res, passed: false, message });
   const got = first.tables.filter(t => t.columns).at(-1);
+  if (o.keyin && first.tables.length < 2) return fail("Hech qanday buyruq bajarilmadi.");
   if (!got) return fail("So'rov yozilmagan: natija qaytaradigan SELECT kerak.");
   for (const more of [null, VARIANT]) {
-    const mine = more ? on(src, more) : first, want = on(solution, more).tables.filter(t => t.columns).at(-1);
+    const mine = more ? on(src, more, o.keyin) : first, want = on(solution, more, o.keyin).tables.filter(t => t.columns).at(-1);
     const bad = mine.error ? mine.error.msg : compare(mine.tables.filter(t => t.columns).at(-1), want, o);
     if (bad) return fail(more ? `Hozirgi ma'lumotda to'g'ri, lekin bazaga yangi qatorlar qo'shilganda natija xato chiqadi. Javobni qo'lda yozib qo'ymang, shartni to'liq yozing. ${bad}` : bad);
     if (!more) { const code = bare(src).replace(/\s+/g, ' '); for (const m of o.must) if (m.re.test(code) !== m.want) return fail(m.msg); }

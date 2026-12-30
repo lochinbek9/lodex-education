@@ -74,7 +74,7 @@ Bir telefonga ikki mijoz yozilganmi, bitta buyurtma ikki marta kiritilganmi — 
 
 ## Hech kim yo'q guruh
 
-«Bir marta ham buyurtma bermagan mijozlar» savoliga `HAVING COUNT(*) = 0` javob bermaydi: `buyurtmalar` da bunday mijozning **qatori yo'q**, demak guruhi ham yo'q. Bu savol ikki jadvalni solishtirishni talab qiladi, uni 2-bosqichda yechamiz.
+«Bir marta ham buyurtma bermagan mijozlar» savoliga `HAVING COUNT(*) = 0` javob bermaydi: `buyurtmalar` da bunday mijozning **qatori yo'q**, demak guruhi ham yo'q. Bu savol ikki jadvalni solishtirishni talab qiladi, u [LEFT JOIN](/sql/left-join) mavzusida yechiladi.
 
 ## Bitta guruh ustida
 

@@ -72,13 +72,18 @@ for (const slug of files.filter(f => !only.length || only.includes(f))) {
     let s;
     try { s = run(x.solution); } catch (e) { problems.push(`${what}: ${e.message}`); continue; }
     if (!s.passed) { problems.push(`${what} yechim: ${s.error?.msg || s.message}`); continue; }
+    // Teng qiymatlarda tartib tasodifiy bo'lmasin: qatorlar teskari o'qilganda ham yechim o'tishi kerak
+    const rev = runSql(SQL, { src: `PRAGMA reverse_unordered_selects(1); ${x.solution}`, solution: x.solution, checks: (x.checks || '').replace(/^(kerak|mumkinemas) .*$/gm, '') });
+    if (!rev.passed) problems.push(`${what}: tartib tasodifga bog'liq: ${rev.error?.msg || rev.message}`);
     const st = run(x.starter);
     if (st.passed) problems.push(`${what}: boshlang'ich kod o'tib ketdi`);
     if (st.error && !st.error.hint) problems.push(`${what} boshlang'ich: izohsiz xato ${st.error.msg}`);
     const res = final(s);
-    if (run(fake(res)).passed) problems.push(`${what}: qo'lda yozilgan javob o'tib ketdi`);
+    if (!/^keyin /m.test(x.checks || '') && run(fake(res)).passed) problems.push(`${what}: qo'lda yozilgan javob o'tib ketdi`);
     if (!res.total) problems.push(`${what}: natija bo'sh`);
-    if (/\btartib/.test(x.checks || '') !== /order by/i.test(x.solution.split(/\)\s*$/)[0]) && !/tartibsiz/.test(x.task)) problems.push(`${what}: "tartib" va ORDER BY mos emas`);
+    let top = x.solution; while (/\([^()]*\)/.test(top)) top = top.replace(/\([^()]*\)/g, '');
+    const keyin = /^keyin /m.test(x.checks || '');
+    if (!keyin && /\btartib/.test(x.checks || '') !== /order by/i.test(top)) problems.push(`${what}: "tartib" va ORDER BY mos emas`);
     if (x.hints.length < 2) problems.push(`${what}: maslahat kam`);
     const want = table(res);
     if (x.expected !== want) {

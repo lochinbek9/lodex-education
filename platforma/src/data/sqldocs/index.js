@@ -37,6 +37,39 @@ export const SECTIONS = [
       ['bajarilish-tartibi', "So'rovning bajarilish tartibi", "FROM dan LIMIT gacha, taxallus qayerda ishlaydi, so'rovni bosqichma-bosqich yozish", 'lang_select.html'],
     ],
   },
+  {
+    id: 'boglash', title: "Jadvallarni bog'lash", about: "Bir necha jadvaldagi ma'lumotni bitta natijaga yig'ish va bunda sonlarni buzib qo'ymaslik.",
+    topics: [
+      ['boglanish-turlari', "Bog'lanish turlari", "Birga-ko'p, ko'pga-ko'p, birga-bir, JOIN qanday ishlaydi", 'foreignkeys.html'],
+      ['inner-join', 'INNER JOIN', "ON sharti, taxallus, bir xil nomli ustunlar, yo'qolgan qatorlar", 'lang_select.html#determination_of_input_data_from_clause_processing_'],
+      ['left-join', 'LEFT JOIN', "Jufti yo'q qatorlar, ON va WHERE farqi, nol bilan hisobot", 'lang_select.html#determination_of_input_data_from_clause_processing_'],
+      ['kop-jadval', "Uch va undan ko'p jadval", "Zanjir, bosqichma-bosqich yozish, chekdan hisobotgacha", 'lang_select.html#determination_of_input_data_from_clause_processing_'],
+      ['self-join', "Jadvalni o'ziga bog'lash", "Xodim va boshliq, juftliklar, CROSS JOIN", 'lang_select.html#determination_of_input_data_from_clause_processing_'],
+      ['ikki-marta', "Ikki marta sanalgan yig'indi", "JOIN qatorni ko'paytirganda SUM nega xato va uni qanday tuzatish", 'lang_aggfunc.html'],
+      ['union', 'UNION, INTERSECT, EXCEPT', "Natijalarni ustma-ust qo'yish, umumiy va farqli qatorlar", 'lang_select.html#compound_select_statements'],
+    ],
+  },
+  {
+    id: 'murakkab', title: "Murakkab so'rovlar", about: "So'rov ichida so'rov, bosqichlarga ajratish, reyting va davrlarni solishtirish.",
+    topics: [
+      ['ichki-sorov', "Ichki so'rov", "Bitta qiymat, ro'yxat, jadval o'rnida so'rov, bog'langan ichki so'rov", 'lang_expr.html#subquery_expressions'],
+      ['exists', 'EXISTS va NOT EXISTS', "Bor-yo'qligini tekshirish, NOT IN tuzog'i", 'lang_expr.html#the_exists_operator'],
+      ['with', "WITH: so'rovni bosqichlarga ajratish", "Nomlangan so'rovlar, bir necha bosqich, o'qiladigan kod", 'lang_with.html'],
+      ['rekursiv', "Rekursiv so'rov", "Sanalar ro'yxati, bo'sh kunlarni to'ldirish, bo'ysunuvchilar daraxti", 'lang_with.html#recursive_common_table_expressions'],
+      ['reyting', 'Reyting: oynali funksiyalar', "OVER, PARTITION BY, ROW_NUMBER, RANK, har guruhdan eng yaxshisi", 'windowfunctions.html'],
+      ['lag-lead', 'Oldingi qator bilan solishtirish', "LAG va LEAD, o'sish foizi, buyurtmalar orasidagi kunlar", 'windowfunctions.html#built_in_window_functions'],
+      ['osuvchi-yigindi', "O'sib boruvchi yig'indi", "SUM OVER, sirg'aluvchi o'rtacha, ulush, oyna chegarasi", 'windowfunctions.html#frame_specifications'],
+    ],
+  },
+  {
+    id: 'ozgartirish', title: "Ma'lumotni o'zgartirish", about: "Qator qo'shish, tuzatish va o'chirish: bazani buzmasdan.",
+    topics: [
+      ['insert', "INSERT: qator qo'shish", "Bir va bir necha qator, so'rovdan ko'chirish, RETURNING, cheklov xatolari", 'lang_insert.html'],
+      ['update-delete', 'Xavfsiz UPDATE va DELETE', "Avval SELECT, WHERE unutilganda, boshqa jadval bo'yicha tuzatish", 'lang_update.html'],
+      ['upsert', "Bor bo'lsa yangilash: UPSERT", "ON CONFLICT DO UPDATE, DO NOTHING, qayta yuklash", 'lang_upsert.html'],
+      ['tranzaksiya', 'Tranzaksiya', "BEGIN, COMMIT, ROLLBACK, ACID, bir vaqtda ishlash", 'lang_transaction.html'],
+    ],
+  },
 ].map(s => ({ ...s, topics: s.topics.map(([slug, title, about, source]) => ({ slug, title, about, source: `https://www.sqlite.org/${source}` })) }));
 
 export const TOPICS = SECTIONS.flatMap(s => s.topics.map(t => ({ ...t, section: s.title, sectionId: s.id, exam: s.exam })));

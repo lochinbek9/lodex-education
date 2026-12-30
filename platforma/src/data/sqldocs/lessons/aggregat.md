@@ -92,7 +92,7 @@ Birinchisi har qatorga teng vazn beradi: 20 ta daftar ham, 1 ta sumka ham bitta 
 
 ## O'rtacha aldaydi
 
-To'qqiz kishi 5 million, bittasi 100 million oladi. O'rtachasi 14,5 million, lekin bunday maoshli odam **yo'q**. Bir necha katta qiymat o'rtachani tortib ketadi. Shuning uchun tahlilda **mediana** ham qaraladi: tartiblanganda o'rtada turgan qiymat. PostgreSQL'da `PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY summa)`. SQLite'da buni 2-bosqichdagi vositalar bilan yozasiz.
+To'qqiz kishi 5 million, bittasi 100 million oladi. O'rtachasi 14,5 million, lekin bunday maoshli odam **yo'q**. Bir necha katta qiymat o'rtachani tortib ketadi. Shuning uchun tahlilda **mediana** ham qaraladi: tartiblanganda o'rtada turgan qiymat. PostgreSQL'da `PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY summa)`. SQLite'da buni [ROW_NUMBER](/sql/reyting) bilan yozish mumkin.
 
 ## Oddiy ustun bilan aralashtirish
 

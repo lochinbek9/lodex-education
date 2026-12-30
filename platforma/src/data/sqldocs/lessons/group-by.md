@@ -73,7 +73,7 @@ ORDER BY jami DESC, mijoz_id
 LIMIT 3;
 ```
 
-Bu andozani yodlab oling: saralash, guruhlash, tartiblash, kesish. Rahbarlarning yarim savoli shu shaklda. Ism o'rniga raqam chiqyapti: ismni `mijozlar` jadvalidan olish 2-bosqichdagi `JOIN` ning ishi.
+Bu andozani yodlab oling: saralash, guruhlash, tartiblash, kesish. Rahbarlarning yarim savoli shu shaklda. Ism o'rniga raqam chiqyapti: ismni `mijozlar` jadvalidan olish [JOIN](/sql/inner-join) ning ishi.
 
 ## NULL ham guruh
 
@@ -99,7 +99,7 @@ FROM mahsulotlar
 GROUP BY turkum;
 ```
 
-Qavs ichidagi so'rov umumiy sonni bitta marta hisoblaydi. Ichki so'rovlar 2-bosqichda batafsil bo'ladi. Tekshirish: foizlar yig'indisi 100 ga yaqin chiqishi kerak.
+Qavs ichidagi so'rov umumiy sonni bitta marta hisoblaydi. Bunday so'rovlar haqida batafsil: [ichki so'rov](/sql/ichki-sorov). Tekshirish: foizlar yig'indisi 100 ga yaqin chiqishi kerak.
 
 ## O'zini tekshirish
 

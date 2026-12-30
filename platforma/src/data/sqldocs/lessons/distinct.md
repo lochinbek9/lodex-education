@@ -49,7 +49,7 @@ SELECT DISTINCT x FROM (
 );
 ```
 
-Odam uchun bitta shahar, baza uchun uchta. Avval tozalang: `SELECT DISTINCT LOWER(TRIM(shahar))`. `UNION ALL` natijalarni ustma-ust qo'yadi, u bilan 2-bosqichda tanishasiz.
+Odam uchun bitta shahar, baza uchun uchta. Avval tozalang: `SELECT DISTINCT LOWER(TRIM(shahar))`. Ikki so'rov natijasini takrorsiz birlashtirish esa [UNION](/sql/union) ning ishi.
 
 ## DISTINCT qachon xatoni yashiradi
 

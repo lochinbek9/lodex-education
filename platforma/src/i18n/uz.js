@@ -145,7 +145,7 @@ export default {
       python: {
         who: "Python'ni o'rganmoqchiman", want: 'Noldan ishga tayyorgarlikkacha', heading: "Python: noldan ishga tayyorgarlikkacha",
         goal: "Oxirida mustaqil dastur yozasiz, algoritm, SQL va API bilan ishlaysiz hamda ish suhbati savollariga tayyorlanasiz.",
-        steps: ["59 mavzu, tekshiriladigan mashqlar bilan: til asoslari, algoritmlar, SQL, API, testlash va ishga tayyorgarlik. Oxirida uch loyiha, imtihon va sertifikat. Hisobsiz ochiladi.", "Bazadan ma'lumot olish: saralash, hisoblash va guruhlash. 18 mavzu ochiq, jadvallarni bog'lash va baza qurish qismlari tayyorlanmoqda. Hisobsiz ochiladi."],
+        steps: ["59 mavzu, tekshiriladigan mashqlar bilan: til asoslari, algoritmlar, SQL, API, testlash va ishga tayyorgarlik. Oxirida uch loyiha, imtihon va sertifikat. Hisobsiz ochiladi.", "Bazadan ma'lumot olish va uni o'zgartirish: saralash, guruhlash, jadvallarni bog'lash, reyting va hisobotlar. 36 mavzu ochiq, baza qurish va loyihalar qismi tayyorlanmoqda. Hisobsiz ochiladi."],
         next: "Ma'lumot va modellar qiziqtirsa, «AI: noldan amaliyotgacha».",
       },
       web: {
@@ -366,9 +366,9 @@ export default {
     credit: "Asoslar va Yuqori daraja mavzulari tartibi ochiq manbali saytdan olingan, matn va mashqlar o'zbek tilida qaytadan yozilgan. Manba:",
   },
   sqldocs: {
-    title: 'SQL kursi', level: 'Noldan', cardText: "Ma'lumotlar bazasidan javob olish: saralash, hisoblash va guruhlash. So'rovni sahifada yozasiz, natija jadval bo'lib chiqadi.",
-    homeText: "Ma'lumotlar bazasi bilan ishlash noldan: jadval va kalit, saralash, NULL, matn va sana, guruhlash va hisobot. Hammasi bitta do'kon bazasida, so'rov shu sahifaning o'zida bajariladi. 18 mavzu ochiq, jadvallarni bog'lash va baza qurish qismlari tayyorlanmoqda. Hisob ochish shart emas.",
-    intro: "Ma'lumot bilan ishlaydigan kattalar uchun kurs: bo'lajak dasturchi, tahlilchi, buxgalter va menejerlar uchun. Dasturlashni bilish shart emas. So'rovlar brauzerning o'zida, kichik do'kon bazasida bajariladi, mashqlar esa natijaga qarab tekshiriladi. Hozir so'rov yozish asoslari ochiq: 18 mavzu. Jadvallarni bog'lash, baza qurish va loyihalar qismlari tayyorlanmoqda.",
+    title: 'SQL kursi', level: 'Noldan', cardText: "Ma'lumotlar bazasidan javob olish: saralash, guruhlash, jadvallarni bog'lash va hisobot. So'rovni sahifada yozasiz, natija jadval bo'lib chiqadi.",
+    homeText: "Ma'lumotlar bazasi bilan ishlash noldan: jadval va kalit, saralash, NULL, matn va sana, guruhlash, JOIN, oynali funksiyalar va tranzaksiya. Hammasi bitta do'kon bazasida, so'rov shu sahifaning o'zida bajariladi. 36 mavzu ochiq, baza qurish va loyihalar qismi tayyorlanmoqda. Hisob ochish shart emas.",
+    intro: "Ma'lumot bilan ishlaydigan kattalar uchun kurs: bo'lajak dasturchi, tahlilchi, buxgalter va menejerlar uchun. Dasturlashni bilish shart emas. So'rovlar brauzerning o'zida, kichik do'kon bazasida bajariladi, mashqlar esa natijaga qarab tekshiriladi. Hozir 36 mavzu ochiq: so'rov yozish asoslari, jadvallarni bog'lash, murakkab so'rovlar va ma'lumotni o'zgartirish. Baza qurish, ish amaliyoti va loyihalar qismi tayyorlanmoqda.",
     editor: 'SQL muharriri', original: 'Shu mavzu ingliz tilida, batafsil:',
     credit: "Matn, misol va mashqlar shu sayt uchun yozilgan. Qoidalar SQLite hujjatlari bilan solishtirilgan:",
     expr: 'Hisob', db: "Namuna baza: jadvalni ko'rish uchun nomini bosing", rows: ({ n }) => `${n} ta qator`, cut: ({ n }) => `Faqat birinchi ${n} ta qator ko'rsatildi.`, ok: 'bajarildi', changed: ({ n }) => `${n} ta qator o'zgardi`,
@@ -480,7 +480,7 @@ export default {
     whatTitle: 'Platformada nimalar bor',
     what: [
       "AI: ma'lumot tayyorlashdan til modellarigacha to'liq kurs, ikki yakuniy loyiha bilan",
-      "Dasturlash: kasbga yo'naltirilgan 59 mavzuli Python kursi, 70 mavzuli, to'rt loyihali HTML va CSS kursi, 175 mavzuli JavaScript darslik va 18 mavzusi ochilgan SQL kursi",
+      "Dasturlash: kasbga yo'naltirilgan 59 mavzuli Python kursi, 70 mavzuli, to'rt loyihali HTML va CSS kursi, 175 mavzuli JavaScript darslik va 36 mavzusi ochilgan SQL kursi",
       'Robototexnika: 3D simulyator, EV3 va Arduino kurslari',
       "Mentorlar uchun har yo'nalish bo'yicha o'qituvchi qo'llanmalari",
     ],

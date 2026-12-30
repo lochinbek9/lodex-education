@@ -74,7 +74,7 @@ SELECT SUM(summa) FROM (SELECT summa FROM buyurtmalar ORDER BY id LIMIT 5); -- �
 
 ## Baza aslida nima qiladi
 
-Bu tartib — **mantiqiy**: natija xuddi shunday bajarilgandek chiqishi kafolatlanadi. Ichkarida baza tezroq yo'lni tanlashi mumkin: indeks tayyor tartibda bo'lsa, qayta tartiblamaydi, `LIMIT 3` da hammasini o'qib o'tirmaydi. Bu ishni **optimizator** qiladi, u bilan 3-bosqichda tanishasiz.
+Bu tartib — **mantiqiy**: natija xuddi shunday bajarilgandek chiqishi kafolatlanadi. Ichkarida baza tezroq yo'lni tanlashi mumkin: indeks tayyor tartibda bo'lsa, qayta tartiblamaydi, `LIMIT 3` da hammasini o'qib o'tirmaydi. Bu ishni **optimizator** qiladi, uning ishini tushunish sekin so'rovlarni tezlashtirishda kerak bo'ladi.
 
 ## Murakkab so'rovni yozish
 
@@ -95,9 +95,9 @@ FROM buyurtmalar
 WHERE mijoz_id = 3;
 ```
 
-## 1-bosqich tugadi
+## Bitta jadval tugadi
 
-Endi bitta jadvaldan deyarli istalgan savolga javob ola olasiz: saralash, hisoblash, guruhlash. Lekin mijozning raqami bor, **ismi** boshqa jadvalda. Keyingi bosqich shundan boshlanadi: jadvallarni bog'lash.
+Endi bitta jadvaldan deyarli istalgan savolga javob ola olasiz: saralash, hisoblash, guruhlash. Lekin mijozning raqami bor, **ismi** boshqa jadvalda. Keyingi bo'lim shundan boshlanadi: [jadvallarni bog'lash](/sql/boglanish-turlari).
 
 ## Xulosa
 
