@@ -151,7 +151,7 @@ export default {
       web: {
         who: "Sayt yasamoqchiman", want: 'Birinchi sahifadan jonli saytgacha', heading: "Sayt yasash: HTML'dan JavaScript'gacha",
         goal: "Oxirida to'g'ri tuzilgan, telefonda ham, klaviatura bilan ham ishlaydigan sahifa yozasiz va uni JavaScript bilan jonlantirasiz.",
-        steps: ["Sahifa tuzilishi, matn, rasm va formalar, keyin CSS: ranglar, joylashuv, flexbox, grid, telefonga moslash, animatsiya va saytni internetga joylash. 70 mavzu, har birida tekshiriladigan mashq, oxirida to'rt loyiha, imtihon va sertifikat. Hisobsiz ochiladi.", "Tildan boshlab sahifani boshqarish, hodisalar, tarmoq va animatsiyagacha: 175 mavzu. Hisobsiz ochiladi.", "Kod tarixini saqlash, xatodan orqaga qaytish, branch, konflikt, GitHub va pull request: har dasturchining kundalik quroli. 40 mavzu, to'rt loyiha, imtihon va sertifikat. Hisobsiz ochiladi."],
+        steps: ["Sahifa tuzilishi, matn, rasm va formalar, keyin CSS: ranglar, joylashuv, flexbox, grid, telefonga moslash, animatsiya va saytni internetga joylash. 70 mavzu, har birida tekshiriladigan mashq, oxirida to'rt loyiha, imtihon va sertifikat. Hisobsiz ochiladi.", "Tildan boshlab sahifani boshqarish, hodisalar, tarmoq va animatsiyagacha: 179 mavzu, to'rt loyiha, imtihon va sertifikat. Hisobsiz ochiladi.", "Kod tarixini saqlash, xatodan orqaga qaytish, branch, konflikt, GitHub va pull request: har dasturchining kundalik quroli. 40 mavzu, to'rt loyiha, imtihon va sertifikat. Hisobsiz ochiladi."],
         next: "Server va ma'lumotlar bazasi qiziqtirsa, Python kursi.",
       },
       ai: {
@@ -405,8 +405,8 @@ export default {
   },
   jsdocs: {
     title: 'JavaScript darslik', level: 'Noldan yuqorigacha', cardText: "Til asoslaridan brauzer, tarmoq so'rovlari, animatsiya va regulyar ifodalargacha. Kod sahifaning o'zida ishlaydi.",
-    homeText: "Veb-dasturlash tili noldan: 175 ta mavzuda til asoslari, funksiyalar, klasslar, async/await, keyin brauzer: DOM, formalar, tarmoq so'rovlari, ma'lumot saqlash, animatsiya, veb-komponentlar va regulyar ifodalar. Kod shu sahifaning o'zida ishlaydi, mashqlar avtomatik tekshiriladi, har bo'lim oxirida test bor. Hisob ochish shart emas.",
-    intro: "Talabalar, o'qituvchilar va dasturlashni jiddiy o'rganmoqchi bo'lganlar uchun JavaScript qo'llanmasi. Har mavzuda to'liq tushuntirish, shu sahifaning o'zida ishlaydigan misollar va avtomatik tekshiriladigan mashqlar bor. Ro'yxatdan o'tish shart emas. Avval tilning o'zi o'rganiladi: asoslardan klasslar, async/await va modullargacha. Keyin brauzer: DOM, hodisalar, formalar, sahifa yuklanishi. Oxirida tarmoq so'rovlari, ma'lumot saqlash, animatsiya, veb-komponentlar va regulyar ifodalar.",
+    homeText: "Veb-dasturlash tili noldan: 179 ta mavzuda til asoslari, funksiyalar, klasslar, async/await, keyin brauzer: DOM, formalar, tarmoq so'rovlari, ma'lumot saqlash, animatsiya, veb-komponentlar va regulyar ifodalar. Kod shu sahifaning o'zida ishlaydi, mashqlar avtomatik tekshiriladi, har bo'lim oxirida test bor. Kurs to'rt yakuniy loyiha, imtihon va sertifikat bilan tugaydi. Hisob ochish shart emas.",
+    intro: "Talabalar, o'qituvchilar va dasturlashni jiddiy o'rganmoqchi bo'lganlar uchun JavaScript qo'llanmasi. Har mavzuda to'liq tushuntirish, shu sahifaning o'zida ishlaydigan misollar va avtomatik tekshiriladigan mashqlar bor. Ro'yxatdan o'tish shart emas. Avval tilning o'zi o'rganiladi: asoslardan klasslar, async/await va modullargacha. Keyin brauzer: DOM, hodisalar, formalar, sahifa yuklanishi. Oxirida tarmoq so'rovlari, ma'lumot saqlash, animatsiya, veb-komponentlar va regulyar ifodalar. Kurs to'rt yakuniy loyiha bilan tugaydi, hammasini bajarganlar imtihon topshirib, sertifikat oladi.",
     editor: 'JavaScript kod muharriri', page: 'Kod natijasi: sahifa', original: 'Shu mavzu ingliz tilida, batafsil:',
     noOutput: "Dastur hech narsa chiqarmadi. Natijani ko'rish uchun console.log() ishlating.",
     timeout: "Dastur 10 soniyada tugamadi va to'xtatildi. Cheksiz sikl bormi? Shartini tekshiring.",
@@ -499,7 +499,7 @@ export default {
     whatTitle: 'Platformada nimalar bor',
     what: [
       "AI: ma'lumot tayyorlashdan til modellarigacha to'liq kurs, ikki yakuniy loyiha bilan",
-      "Dasturlash: kasbga yo'naltirilgan 59 mavzuli Python kursi, 70 mavzuli, to'rt loyihali HTML va CSS kursi, 175 mavzuli JavaScript darslik, 50 mavzuli, to'rt loyihali SQL kursi va 40 mavzuli, to'rt loyihali Git kursi",
+      "Dasturlash: kasbga yo'naltirilgan 59 mavzuli Python kursi, 70 mavzuli, to'rt loyihali HTML va CSS kursi, 179 mavzuli, to'rt loyihali JavaScript darslik, 50 mavzuli, to'rt loyihali SQL kursi va 40 mavzuli, to'rt loyihali Git kursi",
       'Robototexnika: 3D simulyator, EV3 va Arduino kurslari',
       "Mentorlar uchun har yo'nalish bo'yicha o'qituvchi qo'llanmalari",
     ],

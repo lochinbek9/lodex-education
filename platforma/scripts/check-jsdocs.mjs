@@ -50,7 +50,7 @@ if (!isMainThread) {
 
 const args = process.argv.slice(2), write = args.includes('--write'), only = args.filter(a => !a.startsWith('-'));
 const sections = fs.readFileSync(path.join(dir, 'index.js'), 'utf8').split(/^ {4}id: '/m).slice(1)
-  .map(s => ({ id: s.slice(0, s.indexOf("'")), slugs: [...s.matchAll(/^ {6}\['([\w-]+)'/gm)].map(m => m[1]) }));
+  .map(s => ({ id: s.slice(0, s.indexOf("'")), exam: /exam: true/.test(s), slugs: [...s.matchAll(/^ {6}\['([\w-]+)'/gm)].map(m => m[1]) }));
 const slugs = sections.flatMap(s => s.slugs);
 const files = fs.readdirSync(path.join(dir, 'lessons')).filter(f => f.endsWith('.md')).map(f => f.slice(0, -3));
 const problems = [], jobs = [], pageJobs = [];
@@ -59,6 +59,8 @@ if (new Set(slugs).size !== slugs.length) problems.push('index.js: takror slug')
 if (!only.length) {
   for (const s of slugs) if (!files.includes(s)) problems.push(`${s}: dars fayli yo'q`);
   for (const f of files) if (!slugs.includes(f)) problems.push(`${f}: index.js da yo'q`);
+  const card = Number(fs.readFileSync(path.join(root, 'src/data/tracks.js'), 'utf8').match(/ns: 'jsdocs', topics: (\d+)/)?.[1]);
+  if (card !== slugs.length) problems.push(`tracks.js: kartochkada ${card} mavzu yozilgan, aslida ${slugs.length}`);
 }
 // Sahifa ishlari Chrome'da bajariladi. Misoldan keyingi «<!-- sinov: b.click() -->» izohi foydalanuvchi amallarini takrorlaydi
 const addPage = (what, code, lang, height, checks, check) => pageJobs.push({ id: pageJobs.length, what, code, lang, height, checks, check });
@@ -130,9 +132,13 @@ if (!only.length) for (const s of sections) {
   if (!fs.existsSync(path.join(dir, 'quiz', `${s.id}.md`))) { problems.push(`${s.id}: bo'lim testi yo'q`); continue; }
   const qs = parseQuiz(read(`quiz/${s.id}.md`)).map((q, i) => ({ ...q, name: `test ${s.id} #${i + 1}` }));
   questions += qs.length;
-  for (const x of s.slugs) if (!qs.some(q => q.slug === x)) problems.push(`test ${s.id}: "${x}" bo'yicha savol yo'q`);
+  // Yakuniy imtihon butun kursdan so'raydi: har bo'limdan savol bo'lishi kerak, soni matnda aytilgan
+  if (s.exam) {
+    for (const o of sections) if (!o.exam && !qs.some(q => o.slugs.includes(q.slug))) problems.push(`imtihon: "${o.id}" bo'limidan savol yo'q`);
+    if (qs.length !== 30) problems.push(`imtihonda 30 savol bo'lishi kerak, hozir ${qs.length}`);
+  } else for (const x of s.slugs) if (!qs.some(q => q.slug === x)) problems.push(`test ${s.id}: "${x}" bo'yicha savol yo'q`);
   for (const q of qs) {
-    if (!s.slugs.includes(q.slug)) problems.push(`${q.name}: "${q.slug}" bu bo'limda yo'q`);
+    if (!(s.exam ? slugs : s.slugs).includes(q.slug)) problems.push(`${q.name}: "${q.slug}" bu bo'limda yo'q`);
     if (!q.question || !q.why) problems.push(`${q.name}: savol matni yoki izoh yo'q`);
     if (q.correct.length !== 1 || new Set([...q.correct, ...q.wrong]).size !== 4) problems.push(`${q.name}: 1 ta to'g'ri va 3 ta har xil noto'g'ri variant kerak`);
     if (q.code) add(q.name, q.code, {}, r => {

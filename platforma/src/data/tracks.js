@@ -10,7 +10,7 @@ export const TRACKS = [
     // topics — mavzular soni: test:docs, test:html, test:jsdocs, test:sql va test:git ro'yxatga mosligini tekshiradi
     { to: '/python', ns: 'docs', topics: 59, icon: 'code', color: 'from-sky-600 to-emerald-500' },
     { to: '/html-css', ns: 'htmldocs', topics: 70, icon: 'layers', color: 'from-rose-500 to-indigo-600' },
-    { to: '/javascript', ns: 'jsdocs', topics: 175, icon: 'code', color: 'from-amber-500 to-orange-600' },
+    { to: '/javascript', ns: 'jsdocs', topics: 179, icon: 'code', color: 'from-amber-500 to-orange-600' },
     { to: '/sql', ns: 'sqldocs', topics: 50, icon: 'layers', color: 'from-teal-600 to-blue-600' },
     { to: '/git', ns: 'gitdocs', topics: 40, icon: 'network', color: 'from-orange-500 to-rose-600' },
   ] },

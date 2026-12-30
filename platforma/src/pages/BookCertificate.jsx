@@ -1,7 +1,7 @@
 import { Navigate } from 'react-router-dom';
 import { useTitle } from '../components/ui.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
-import { HTML_BOOK, PY_BOOK, SQL_BOOK, GIT_BOOK } from '../data/books.js';
+import { HTML_BOOK, JS_BOOK, PY_BOOK, SQL_BOOK, GIT_BOOK } from '../data/books.js';
 import { useI18n } from '../i18n/index.jsx';
 import CertificateSheet from '../components/CertificateSheet.jsx';
 
@@ -19,4 +19,5 @@ export default function BookCertificate({ book = PY_BOOK }) {
 
 export const HtmlCertificate = () => <BookCertificate book={HTML_BOOK} />;
 export const SqlCertificate = () => <BookCertificate book={SQL_BOOK} />;
+export const JsCertificate = () => <BookCertificate book={JS_BOOK} />;
 export const GitCertificate = () => <BookCertificate book={GIT_BOOK} />;

@@ -49,7 +49,7 @@ export default function Dashboard() {
   // Mavzulardan iborat kurslar va yopilgan kursda olingan sertifikatlar
   const books = TRACKS.flatMap(x => x.books || []).map(b => ({ ...b, done: Math.min(docsStore(b.ns).doneTopics().length, b.topics), tasks: docsStore(b.ns).exercisesDone(), cert: docsStore(b.ns).savedCert() })).filter(b => b.done + b.tasks > 0);
   const moreCerts = [
-    ...[['docs', '/python'], ['htmldocs', '/html-css'], ['sqldocs', '/sql'], ['gitdocs', '/git']].map(([ns, base]) => ({ to: `${base}/sertifikat`, title: t(`${ns}.title`), at: docsStore(ns).savedCert() })).filter(c => c.at),
+    ...[['docs', '/python'], ['htmldocs', '/html-css'], ['jsdocs', '/javascript'], ['sqldocs', '/sql'], ['gitdocs', '/git']].map(([ns, base]) => ({ to: `${base}/sertifikat`, title: t(`${ns}.title`), at: docsStore(ns).savedCert() })).filter(c => c.at),
     ...ARCHIVE.map(c => ({ to: `/sertifikat/${c.slug}`, title: c.title[lang], at: archivedDate(user.id, c.slug) })).filter(c => c.at),
   ];
   const certList = [...certs.map(({ course, p }) => ({ to: `/sertifikat/${course.slug}`, title: course.title, at: p.completedAt })), ...moreCerts];

@@ -20,6 +20,7 @@
     { "source": "/python/sertifikat", "destination": "/app.html" },
     { "source": "/html-css/sertifikat", "destination": "/app.html" },
     { "source": "/sql/sertifikat", "destination": "/app.html" },
+    { "source": "/javascript/sertifikat", "destination": "/app.html" },
     { "source": "/git/sertifikat", "destination": "/app.html" }
   ]
 }

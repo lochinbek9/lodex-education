@@ -314,9 +314,19 @@ export const SECTIONS = [
       ['regex-metodlari', 'RegExp va satr metodlari', "exec, test, split, replace funksiya bilan", 'regexp-methods'],
     ],
   },
+  {
+    // exam: bu bo'limning testi butun kurs bo'yicha yakuniy imtihon
+    id: 'js-loyihalar', title: 'Yakuniy loyihalar', about: "O'tilganlarni birlashtiradigan to'rtta ish va butun kurs bo'yicha imtihon.", exam: true,
+    topics: [
+      ['loyiha-vazifalar', 'Loyiha 1: vazifalar daftari', "Holat va chizishni ajratish, filtr, fokus, xotirada saqlash", 'event-delegation'],
+      ['loyiha-qidiruv', 'Loyiha 2: jonli qidiruv', "Kutish, eskirgan javob, xato, qayta urinish va kesh", 'fetch-abort'],
+      ['loyiha-savat', "Loyiha 3: do'kon savati", "Pul hisobi, maxfiy maydonlar, orqaga qaytarish, kuzatuvchilar", 'private-protected-properties-methods'],
+      ['loyiha-suhbat', 'Loyiha 4: JavaScript suhbati', "Ko'p so'raladigan savollar, parallel ishlar, chuqur tenglik", 'event-loop'],
+    ],
+  },
 ].map(s => ({ ...s, topics: s.topics.map(([slug, title, about, source]) => ({ slug, title, about, source: `https://javascript.info/${source}` })) }));
 
-export const TOPICS = SECTIONS.flatMap(s => s.topics.map(t => ({ ...t, section: s.title, sectionId: s.id })));
+export const TOPICS = SECTIONS.flatMap(s => s.topics.map(t => ({ ...t, section: s.title, sectionId: s.id, exam: s.exam })));
 
 const files = import.meta.glob('./lessons/*.md', { query: '?raw', import: 'default' });
 export const loadTopic = textLoader(slug => files[`./lessons/${slug}.md`]());
