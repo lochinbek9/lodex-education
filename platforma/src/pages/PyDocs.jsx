@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { ProgressBar, useTitle } from '../components/ui.jsx';
 import { GIT_BOOK, HTML_BOOK, JS_BOOK, PY_BOOK, SQL_BOOK } from '../data/books.js';
@@ -43,10 +43,13 @@ export default function PyDocs({ book = PY_BOOK }) {
   const { t } = useI18n();
   useTitle(t(`${ns}.title`));
   const { user } = useAuth();
+  const { hash } = useLocation();
   if (book.ns === 'docs' && user) importOldProjects(user.id, book.store);
   const done = doneTopics();
   const count = TOPICS.filter(x => done.includes(x.slug)).length;
   const next = TOPICS.find(x => !done.includes(x.slug)) || TOPICS[0];
+  // Kabinetdagi «Davom ettirish»: keyingi mavzuga, hammasi o'qilgan bo'lsa sertifikat shartlariga olib boradi
+  if (hash === '#davom') return <Navigate to={count < TOPICS.length ? `${base}/${next.slug}` : `${base}${book.cert ? '#sertifikat' : ''}`} replace />;
 
   return (
     <>

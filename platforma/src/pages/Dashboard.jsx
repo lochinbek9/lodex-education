@@ -47,15 +47,15 @@ export default function Dashboard() {
   const started = open.filter(x => x.p.done > 0);
   const certs = open.filter(x => x.p.completedAt);
   // Mavzulardan iborat kurslar va yopilgan kursda olingan sertifikatlar
-  const books = TRACKS.flatMap(x => x.books || []).map(b => ({ ...b, done: Math.min(docsStore(b.ns).doneTopics().length, b.topics) })).filter(b => b.done > 0);
+  const books = TRACKS.flatMap(x => x.books || []).map(b => ({ ...b, done: Math.min(docsStore(b.ns).doneTopics().length, b.topics), tasks: docsStore(b.ns).exercisesDone(), cert: docsStore(b.ns).savedCert() })).filter(b => b.done + b.tasks > 0);
   const moreCerts = [
     ...[['docs', '/python'], ['htmldocs', '/html-css'], ['sqldocs', '/sql'], ['gitdocs', '/git']].map(([ns, base]) => ({ to: `${base}/sertifikat`, title: t(`${ns}.title`), at: docsStore(ns).savedCert() })).filter(c => c.at),
     ...ARCHIVE.map(c => ({ to: `/sertifikat/${c.slug}`, title: c.title[lang], at: archivedDate(user.id, c.slug) })).filter(c => c.at),
   ];
   const certList = [...certs.map(({ course, p }) => ({ to: `/sertifikat/${course.slug}`, title: course.title, at: p.completedAt })), ...moreCerts];
   const hasStarted = started.length + books.length > 0;
-  const totalDone = open.reduce((s, x) => s + x.p.done, 0);
-  const tasks = open.reduce((s, x) => s + x.course.modules.flatMap(m => m.lessons).filter(l => ['sim', 'code', 'lab', 'arduino'].includes(l.type) && x.p.isDone(l.id)).length, 0);
+  const totalDone = open.reduce((s, x) => s + x.p.done, 0) + books.reduce((s, b) => s + b.done, 0);
+  const tasks = open.reduce((s, x) => s + x.course.modules.flatMap(m => m.lessons).filter(l => ['sim', 'code', 'lab', 'arduino'].includes(l.type) && x.p.isDone(l.id)).length, 0) + books.reduce((s, b) => s + b.tasks, 0);
 
   return (
     <div className="container-lx py-10">
@@ -86,7 +86,9 @@ export default function Dashboard() {
                     <Link to={b.to} className="font-semibold hover:text-brand-700">{t(`${b.ns}.title`)}</Link>
                     <div className="mt-2 flex items-center gap-3"><ProgressBar percent={Math.round((b.done / b.topics) * 100)} className="max-w-xs" /><span className="text-xs font-medium text-ink-mute">{b.done}/{b.topics}</span></div>
                   </div>
-                  <Link to={b.to} className="btn-primary">{t('dash.continueBtn')}<Icon name="arrowRight" className="h-4 w-4" /></Link>
+                  {b.cert
+                    ? <Link to={`${b.to}/sertifikat`} className="btn-secondary"><Icon name="award" className="h-4 w-4" />{t('dash.cert')}</Link>
+                    : <Link to={`${b.to}#davom`} className="btn-primary">{t('dash.continueBtn')}<Icon name="arrowRight" className="h-4 w-4" /></Link>}
                 </div>
               ))}
               {!hasStarted && <EmptyState icon="book" title={t('dash.noCourses')} action={<Link to="/kurslar" className="btn-primary">{t('dash.pickCourse')}<Icon name="arrowRight" className="h-4 w-4" /></Link>}>{t('dash.noCoursesText')}</EmptyState>}

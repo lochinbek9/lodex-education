@@ -159,6 +159,11 @@ export default {
         goal: "Oxirida ma'lumotni tozalaysiz, modelni qurib halol baholaysiz va uni ishlaydigan xizmatga aylantirasiz.",
         steps: ["AI kursi uchun Python asoslari kerak. Ro'yxat, sikl va funksiyani bilsangiz, «Asoslar» bo'limidan keyin davom eting.", "Regressiyadan neyron tarmoq va til modellarigacha: algoritmni o'zingiz yozasiz, oxirida ikki loyiha va imtihon."],
       },
+      ofis: {
+        who: "Word'ni o'rganmoqchiman", want: "Ish va o'qish hujjatlarini to'g'ri tayyorlash", heading: "Ofis: birinchi arizadan kurs ishi va shartnomagacha",
+        goal: "Oxirida ariza, rasmiy xat, bayonnoma, rezyume va kurs ishini talab bo'yicha rasmiylashtirasiz va .docx faylga saqlaysiz.",
+        steps: ["Word'ga o'xshash mashq oynasi: ustoz kerakli tugmani ko'rsatadi, siz takrorlaysiz, natija tekshiriladi. Oxirida vaqt belgilangan imtihon. Mashqlar uchun kompyuter kerak: telefonda tugmalar sig'maydi."],
+      },
       mentor: {
         who: "O'qituvchi yoki mentorman", want: 'Guruhda dars o\'tish', heading: "O'qituvchi va mentor uchun",
         goal: "Dars rejasi, ko'p uchraydigan xatolar va baholash mezonlari tayyor. Mentor hisobi ochsangiz, kurslarning hamma darsi ochiladi.",

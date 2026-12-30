@@ -152,7 +152,7 @@ function Help({ topic, paint, rich }) {
 function Exercise({ topic, slug, index, total, passed, active, setActive, onDone }) {
   const { t } = useI18n();
   const book = useBook();
-  const key = `${book.store.id}:code:${slug}${index ? `:${index}` : ''}`;
+  const key = book.store.at(`code:${slug}${index ? `:${index}` : ''}`);
   const id = index ? `mashq-${index + 1}` : 'mashq';
   const [code, setCode] = useState(() => read(key, null) ?? topic.starter);
   const [frame, setFrame] = useState(null);       // HTML mashq sahifasi: { code, n, check }
@@ -200,7 +200,7 @@ function Exercise({ topic, slug, index, total, passed, active, setActive, onDone
 function GitExercise({ topic, slug, index, total, passed, onDone }) {
   const { t } = useI18n();
   const book = useBook();
-  const key = `${book.store.id}:code:${slug}${index ? `:${index}` : ''}`;
+  const key = book.store.at(`code:${slug}${index ? `:${index}` : ''}`);
   const id = index ? `mashq-${index + 1}` : 'mashq';
   const setup = useMemo(() => { const p = parseSteps(topic.setup); return [...p.setup, ...p.steps]; }, [topic]);
   const term = useTerminal({ setup, clean: topic.clean != null, log: read(key, null), onLog: log => (log.length ? write(key, log) : remove(key)) });

@@ -17,5 +17,6 @@ export const PATHS = [
   { id: 'python', icon: 'code', steps: [PY, SQL, GIT] },
   { id: 'web', icon: 'layers', steps: [WEB, JS, GIT] },
   { id: 'ai', icon: 'layers', steps: [PY, 'ai-noldan'] },
+  { id: 'ofis', icon: 'doc', steps: ['word-noldan'] },
   { id: 'mentor', icon: 'book', steps: [{ to: '/mentorlar', key: 'mentors' }, { to: '/bolalar', key: 'kids' }, { href: LINKS.mentorGuide, key: 'robotGuide' }] },
 ];
