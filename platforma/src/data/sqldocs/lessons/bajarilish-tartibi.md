@@ -74,7 +74,7 @@ SELECT SUM(summa) FROM (SELECT summa FROM buyurtmalar ORDER BY id LIMIT 5); -- �
 
 ## Baza aslida nima qiladi
 
-Bu tartib — **mantiqiy**: natija xuddi shunday bajarilgandek chiqishi kafolatlanadi. Ichkarida baza tezroq yo'lni tanlashi mumkin: indeks tayyor tartibda bo'lsa, qayta tartiblamaydi, `LIMIT 3` da hammasini o'qib o'tirmaydi. Bu ishni **optimizator** qiladi, uning ishini tushunish sekin so'rovlarni tezlashtirishda kerak bo'ladi.
+Bu tartib — **mantiqiy**: natija xuddi shunday bajarilgandek chiqishi kafolatlanadi. Ichkarida baza tezroq yo'lni tanlashi mumkin: indeks tayyor tartibda bo'lsa, qayta tartiblamaydi, `LIMIT 3` da hammasini o'qib o'tirmaydi. Bu ishni **optimizator** qiladi, uning ishini [sekin so'rovni topish](/sql/sekin-sorov) mavzusida ko'ramiz.
 
 ## Murakkab so'rovni yozish
 

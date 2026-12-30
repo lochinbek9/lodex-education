@@ -90,7 +90,7 @@ Katta fayldan yuklash uchun `INSERT` emas, maxsus buyruq ishlatiladi: PostgreSQL
 
 ## Dasturdan yozganda
 
-Python yoki PHP kodida qiymatni so'rov matniga **ulab yozmang**: `"VALUES ('" + ism + "')"`. Ism `O'tkir` bo'lsa, so'rov buziladi, yovuz foydalanuvchi esa shu teshikdan butun bazani o'chirib yuborishi mumkin. Qiymatlar alohida, **parametr** bilan uzatiladi: `VALUES (?, ?)`.
+Python yoki PHP kodida qiymatni so'rov matniga **ulab yozmang**: `"VALUES ('" + ism + "')"`. Ism `O'tkir` bo'lsa, so'rov buziladi, yovuz foydalanuvchi esa shu teshikdan butun bazani o'chirib yuborishi mumkin. Qiymatlar alohida, **parametr** bilan uzatiladi: `VALUES (?, ?)`. Batafsil: [SQL inyeksiyadan himoya](/sql/inyeksiya).
 
 ## Xulosa
 

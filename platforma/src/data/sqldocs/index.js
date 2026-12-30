@@ -70,6 +70,36 @@ export const SECTIONS = [
       ['tranzaksiya', 'Tranzaksiya', "BEGIN, COMMIT, ROLLBACK, ACID, bir vaqtda ishlash", 'lang_transaction.html'],
     ],
   },
+  {
+    id: 'loyihalash', title: 'Bazani loyihalash', about: "Jadvallarni noldan qurish: noto'g'ri ma'lumot kira olmaydigan va keyin og'riqsiz o'zgaradigan qilib.",
+    topics: [
+      ['jadval-yaratish', 'CREATE TABLE: jadval yaratish', "Ustun turlari, pul va sana, nomlash, sukut qiymati, DROP", 'lang_createtable.html'],
+      ['cheklovlar', 'Cheklovlar', "NOT NULL, UNIQUE, CHECK, tashqi kalit, ON DELETE", 'lang_createtable.html#sql_data_constraints'],
+      ['normallashtirish', 'Normallashtirish', "Takrorlangan ma'lumot xavfi, 1NF, 2NF, 3NF, katta jadvalni bo'lish", 'foreignkeys.html'],
+      ['kopdan-kopga', "Ko'pdan-ko'pga bog'lanish", "Bog'lovchi jadval, qo'shma kalit, tarixli bog'lanish", 'foreignkeys.html#fk_composite'],
+      ['bazani-ozgartirish', "Bazani o'zgartirish: ALTER TABLE", "Ustun qo'shish, nomini o'zgartirish, migratsiya, jadvalni qayta qurish", 'lang_altertable.html'],
+    ],
+  },
+  {
+    id: 'amaliyot', title: 'Ish amaliyoti', about: "Haqiqiy loyihada kerak bo'ladigani: tezlik, xavfsizlik va katta bazaga o'tish.",
+    topics: [
+      ['indeks', 'Indeks', "Nega tezlashtiradi, qo'shma indeks, qachon ishlamaydi, narxi", 'queryplanner.html'],
+      ['sekin-sorov', "Sekin so'rovni topish", "EXPLAIN QUERY PLAN, SCAN va SEARCH, tekshirish tartibi", 'eqp.html'],
+      ['view', "VIEW: saqlangan so'rov", "Murakkab so'rovga nom berish, ruxsat, materiallashtirilgan ko'rinish", 'lang_createview.html'],
+      ['inyeksiya', 'SQL inyeksiyadan himoya', "Hujum qanday ishlaydi, parametrli so'rov, oq ro'yxat, huquqlar", 'lang_expr.html#parameters'],
+      ['postgresql', "PostgreSQL'ga o'tish", "Turlar, sana funksiyalari, qattiq qoidalar, o'rnatish va psql", 'quirks.html'],
+    ],
+  },
+  {
+    // exam: bu bo'limning testi butun kurs bo'yicha yakuniy imtihon
+    id: 'loyihalar', title: 'Yakuniy loyihalar', about: "O'tilganlarni birlashtiradigan to'rtta ish va butun kurs bo'yicha imtihon.", exam: true,
+    topics: [
+      ['loyiha-dokon', "Loyiha 1: do'kon hisoboti", "Oylik ko'rsatkichlar, to'lov turlari, ombor, tayyor ko'rinish", 'lang_select.html'],
+      ['loyiha-maktab', 'Loyiha 2: maktab bazasi', "Talabdan sxemagacha: jadvallar, cheklovlar, baholar hisoboti", 'lang_createtable.html'],
+      ['loyiha-mijozlar', 'Loyiha 3: mijozlar tahlili', "RFM, qaytish darajasi, kogorta, yo'qolayotgan mijozlar", 'windowfunctions.html'],
+      ['loyiha-suhbat', 'Loyiha 4: suhbat masalalari', "Takrorlar, ketma-ket kunlar, eng yaxshi N, savolga yondashuv", 'windowfunctions.html'],
+    ],
+  },
 ].map(s => ({ ...s, topics: s.topics.map(([slug, title, about, source]) => ({ slug, title, about, source: `https://www.sqlite.org/${source}` })) }));
 
 export const TOPICS = SECTIONS.flatMap(s => s.topics.map(t => ({ ...t, section: s.title, sectionId: s.id, exam: s.exam })));

@@ -1,11 +1,11 @@
 import { Navigate } from 'react-router-dom';
 import { useTitle } from '../components/ui.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
-import { HTML_BOOK, PY_BOOK } from '../data/books.js';
+import { HTML_BOOK, PY_BOOK, SQL_BOOK } from '../data/books.js';
 import { useI18n } from '../i18n/index.jsx';
 import CertificateSheet from '../components/CertificateSheet.jsx';
 
-// Python va HTML/CSS kurslari sertifikati: hamma bo'lim testi, loyihalar va yakuniy imtihon topshirilgach ochiladi
+// Python, HTML/CSS va SQL kurslari sertifikati: hamma bo'lim testi, loyihalar va yakuniy imtihon topshirilgach ochiladi
 export default function BookCertificate({ book = PY_BOOK }) {
   const { t } = useI18n();
   const { user } = useAuth();
@@ -18,3 +18,4 @@ export default function BookCertificate({ book = PY_BOOK }) {
 }
 
 export const HtmlCertificate = () => <BookCertificate book={HTML_BOOK} />;
+export const SqlCertificate = () => <BookCertificate book={SQL_BOOK} />;

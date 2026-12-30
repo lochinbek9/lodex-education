@@ -28,6 +28,6 @@ export const HTML_BOOK = {
   ...html, store: docsStore('htmldocs'), run: runJs, stop: stopJs, paint: highlightHtml, editor: () => ({ paintCode: highlightHtml, opens: /<[a-z][\w-]*(\s[^<>]*)?>\s*$|\{\s*$/i, tab: '  ' }),
 };
 export const SQL_BOOK = {
-  lang: 'sql', base: '/sql', ns: 'sqldocs', source: { name: 'sqlite.org', href: 'https://www.sqlite.org/lang.html' },
+  lang: 'sql', base: '/sql', ns: 'sqldocs', cert: true, source: { name: 'sqlite.org', href: 'https://www.sqlite.org/lang.html' },
   ...sql, store: docsStore('sqldocs'), run: runSqlCode, stop: stopSql, paint: highlightSql, editor: () => ({ paintCode: highlightSql, opens: /\(\s*$/, tab: '  ' }),
 };

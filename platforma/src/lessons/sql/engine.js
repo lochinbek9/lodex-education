@@ -12,6 +12,12 @@ function schema(db) {
   return out;
 }
 
+// EXPLAIN QUERY PLAN: ichki raqamlar o'rniga bitta ustun, ichma-ich qadamlar surilib turadi
+function plan(rows) {
+  const depth = new Map([[0, -1]]);
+  return { columns: ['reja'], rows: rows.map(([id, parent, , detail]) => { const d = (depth.get(parent) ?? -1) + 1; depth.set(id, d); return [`${'· '.repeat(d)}${detail}`]; }), total: rows.length };
+}
+
 // Hamma buyruqni ketma-ket bajaradi. Natija: { tables: [{ columns, rows, total }], error }
 function execute(db, src) {
   const tables = [];
@@ -21,15 +27,15 @@ function execute(db, src) {
     for (;;) {
       const { value: st, done } = it.next();
       if (done) break;
-      const columns = st.getColumnNames();
+      const word = st.getSQL().replace(/^(\s|--[^\n]*\n|\/\*[\s\S]*?\*\/)+/, '').match(/^\w+/)?.[0].toUpperCase();
+      const columns = word === 'ALTER' ? [] : st.getColumnNames(); // ALTER … ADD CHECK ichki tekshiruv ustunini qaytaradi, u natija emas
       if (columns.length) {
         const rows = [];
         let total = 0;
         while (st.step()) { total++; if (rows.length < MAX_ROWS) rows.push(st.get()); }
-        tables.push({ columns, rows, total });
+        tables.push(columns.join() === 'id,parent,notused,detail' ? plan(rows) : { columns, rows, total });
       } else {
-        st.step();
-        const word = st.getSQL().replace(/^(\s|--[^\n]*\n|\/\*[\s\S]*?\*\/)+/, '').match(/^\w+/)?.[0].toUpperCase();
+        while (st.step());
         tables.push({ command: word, changed: /^(INSERT|UPDATE|DELETE|REPLACE)$/.test(word) ? db.getRowsModified() : null });
       }
       start = src.length - it.getRemainingSQL().length;
@@ -68,12 +74,15 @@ const line = r => `(${r.map(show).join(', ')})`;
 //   tartib             — qatorlar tartibi ham mos bo'lsin
 //   nomlar             — ustun nomlari ham mos bo'lsin
 //   keyin <SELECT …>   — natija o'rniga kod bajarilgandan keyingi baza holati solishtiriladi (INSERT, UPDATE, DELETE mashqlari)
+//   rad <SQL> :: xabar       — kod bajarilgandan keyin bu buyruqni baza cheklov xatosi bilan rad etsin (jadval yaratish mashqlari);   qabul <SQL> :: xabar — xatosiz bajarsin
 //   kerak <regex> :: xabar    — kodda shu yozuv bo'lsin;   mumkinemas <regex> :: xabar — bo'lmasin
 export function parseChecks(text) {
-  const o = { must: [] };
+  const o = { must: [], trials: [] };
   for (const l of text.split('\n').map(x => x.trim()).filter(Boolean)) {
     const m = l.match(/^(kerak|mumkinemas) (.+?) :: (.+)$/);
-    if (m) o.must.push({ re: new RegExp(m[2], 'i'), want: m[1] === 'kerak', msg: m[3] });
+    const tr = l.match(/^(rad|qabul) (.+) :: (.+)$/);
+    if (tr) o.trials.push({ sql: tr[2], ok: tr[1] === 'qabul', msg: tr[3] });
+    else if (m) o.must.push({ re: new RegExp(m[2], 'i'), want: m[1] === 'kerak', msg: m[3] });
     else if (l.startsWith('keyin ')) o.keyin = l.slice(6);
     else if (l === 'tartib' || l === 'nomlar') o[l] = true;
     else throw new Error(`tushunarsiz tekshiruv: ${l}`);
@@ -99,7 +108,7 @@ export function runSql(SQL, { src, solution, checks = '' }) {
   // after — kod bajarilgandan keyin shu bazaning o'zida ishlaydigan SELECT: natijasi oxirgi jadval bo'lib qo'shiladi
   const on = (code, more, after) => {
     const db = open(more);
-    try { const r = execute(db, code); if (after && !r.error) r.tables.push(...execute(db, after).tables); return r; } finally { db.close(); }
+    try { const r = execute(db, code); if (after && !r.error) { const a = execute(db, after), t = a.tables.filter(x => x.columns).at(-1); if (t) r.tables.push(t); else if (a.error) r.error = { ...a.error, line: null }; } return r; } finally { db.close(); }
   };
   const db = open();
   const names = new Set(Object.entries(schema(db)).flat(2).map(x => x.toLowerCase()));
@@ -117,6 +126,10 @@ export function runSql(SQL, { src, solution, checks = '' }) {
     const bad = mine.error ? mine.error.msg : compare(mine.tables.filter(t => t.columns).at(-1), want, o);
     if (bad) return fail(more ? `Hozirgi ma'lumotda to'g'ri, lekin bazaga yangi qatorlar qo'shilganda natija xato chiqadi. Javobni qo'lda yozib qo'ymang, shartni to'liq yozing. ${bad}` : bad);
     if (!more) { const code = bare(src).replace(/\s+/g, ' '); for (const m of o.must) if (m.re.test(code) !== m.want) return fail(m.msg); }
+  }
+  for (const x of o.trials) {
+    const { error } = on(`${src}\n;${x.sql}`);
+    if (x.ok ? error : !/constraint failed|cannot store/.test(error?.msg)) return fail(x.ok ? `${x.msg} (${error.hint || error.msg})` : x.msg);
   }
   return { ...res, passed: true, message: '' };
 }

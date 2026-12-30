@@ -49,9 +49,22 @@ export function explain(msg, { tables, src }) {
   if (/^cannot (commit|rollback) - no transaction is active/.test(msg)) return "Ochiq tranzaksiya yo'q: oldin BEGIN yozilmagan.";
   if (/^circular reference/.test(msg)) return "So'rov o'ziga ishora qilyapti. Rekursiya kerak bo'lsa, WITH RECURSIVE va UNION ALL yozing.";
   if (/^ON CONFLICT clause does not match/.test(msg)) return "ON CONFLICT dagi ustun kalit yoki UNIQUE bo'lishi kerak.";
+  if ((m = msg.match(/^(table|view|index|trigger) (.+?) already exists/)) || (m = msg.match(/^there is already (?:a|an) (\w+) named (.+)$/))) return `«${last(m[2])}» allaqachon bor. Boshqa nom tanlang yoki avval eskisini DROP bilan o'chiring.`;
+  if ((m = msg.match(/^duplicate column name: (.+)$/))) return `«${m[1]}» ustuni ikki marta yozilgan yoki jadvalda allaqachon bor.`;
+  if (/^Cannot add a NOT NULL column with default value NULL/i.test(msg)) return "Jadvaldagi eski qatorlarda bu ustun bo'sh qolardi. NOT NULL ustunga DEFAULT qiymat bering.";
+  if (/^Cannot add a (UNIQUE|PRIMARY KEY) column/i.test(msg)) return "SQLite tayyor jadvalga bunday ustun qo'shmaydi. Oddiy ustun qo'shib, keyin CREATE UNIQUE INDEX yozing.";
+  if ((m = msg.match(/^cannot drop (?:column "(.+?)": )?(.+)$/i)) && /column|KEY|UNIQUE/i.test(msg)) return "Bu ustunni o'chirib bo'lmaydi: u kalit, UNIQUE yoki yagona ustun.";
+  if ((m = msg.match(/^error in (view|index|trigger|table) (\S+)/))) return `Bu ustun yoki jadvaldan «${m[2]}» foydalanadi. Avval o'shani o'zgartiring yoki o'chiring.`;
+  if ((m = msg.match(/^cannot modify (\S+) because it is a view/))) return `«${m[1]}» — ko'rinish (VIEW), unga yozib bo'lmaydi. O'zgarishni asl jadvalda qiling.`;
+  if (/^foreign key mismatch/.test(msg)) return "Tashqi kalit ishora qilayotgan ustun PRIMARY KEY yoki UNIQUE bo'lishi kerak.";
+  if ((m = msg.match(/^unknown column "(.+?)" in foreign key definition/))) return `Tashqi kalitda yozilgan «${m[1]}» ustuni bu jadvalda yo'q.`;
+  if ((m = msg.match(/^cannot store (\w+) value in (\w+) column (\S+)/))) return `${last(m[3])} ustuni ${m[2]} turida, siz ${m[1]} yozdingiz. STRICT jadval noto'g'ri turni qabul qilmaydi.`;
+  if ((m = msg.match(/^no such (index|view|trigger): (.+)$/))) return `«${last(m[2])}» topilmadi. Nomini tekshiring yoki IF EXISTS qo'shing.`;
+  if ((m = msg.match(/^use DROP (\w+) to delete (\w+) (.+)$/))) return `«${m[3]}» — ${m[2]}, uni DROP ${m[1]} bilan o'chiring.`;
   if (/^UNIQUE constraint failed/.test(msg)) return "Bunday qiymatli qator allaqachon bor, takrorlab bo'lmaydi.";
   if ((m = msg.match(/^NOT NULL constraint failed: (.+)$/))) return `${last(m[1])} bo'sh qolishi mumkin emas.`;
   if (/^FOREIGN KEY constraint failed/.test(msg)) return "Bog'langan jadvalda bunday qator yo'q yoki unga boshqa qatorlar bog'langan.";
   if (/^CHECK constraint failed/.test(msg)) return "Qiymat jadvalda belgilangan shartga to'g'ri kelmadi.";
+  if (/^constraint failed$/.test(msg)) return "Jadvalda bu cheklovga mos kelmaydigan eski qatorlar bor. Avval ularni toping va tuzating.";
   return null;
 }
