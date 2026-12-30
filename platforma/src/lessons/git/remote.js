@@ -1,7 +1,7 @@
 // Sahifa ichidagi server: clone, remote, fetch, pull, push va branch. Server — vm.servers dagi yalang'och (bare) repozitoriy.
 import { cmp } from './objects.js';
 import { mkdirs, resolve } from './shell.js';
-import { branchOf, cfg, commitish, die, filesAt, headOid, history, log, make, opts, plural, rev, short, subject, toTree, upstream } from './git.js';
+import { peel, branchOf, cfg, commitish, die, filesAt, headOid, history, log, make, opts, plural, rev, short, subject, toTree, upstream } from './git.js';
 import { contains, mergeInto, rebaseOnto } from './merge.js';
 
 const pathOf = url => url.match(/^(?:https:\/\/github\.com\/|git@github\.com:)([\w.-]+\/[\w.-]+?)(?:\.git)?\/?$/)?.[1];
@@ -19,9 +19,21 @@ function connect(vm, r, name) {
 // Commit va u tayangan hamma obyektlar ko'chiriladi
 function send(from, to, oid) {
   const queue = [oid];
-  while (queue.length) { const o = queue.pop(); if (!o || to.objects.has(o)) continue; const x = from.objects.get(o); to.objects.set(o, x); if (x.type === 'commit') queue.push(x.tree, ...x.parents); else if (x.type === 'tree') queue.push(...x.entries.map(e => e.oid)); }
+  while (queue.length) { const o = queue.pop(); if (!o || to.objects.has(o)) continue; const x = from.objects.get(o); to.objects.set(o, x); if (x.type === 'commit') queue.push(x.tree, ...x.parents); else if (x.type === 'tag') queue.push(x.object); else if (x.type === 'tree') queue.push(...x.entries.map(e => e.oid)); }
+}
+// push'dagi teg: v1.0, refs/tags/v1.0, :v1.0. Boshqa narsa bo'lsa null
+function pushTag(r, s, spec, del, force) {
+  const [x, y = x] = spec.replace(/^\+/, '').split(':'), name = (y || x).replace(/^(refs\/)?tags\//, ''), k = `refs/tags/${name}`, own = !del && x ? r.refs.get(`refs/tags/${x.replace(/^(refs\/)?tags\//, '')}`) : null, old = s.refs.get(k);
+  if (del || !x) { if (!old || (s.refs.has(`refs/heads/${name}`) && !/tags\//.test(spec))) return /tags\//.test(spec) ? { none: name } : null; s.refs.delete(k); return { ok: [' - [deleted]        ', name] }; }
+  if (!own || (r.refs.has(`refs/heads/${x}`) && !/tags\//.test(x))) return null;
+  if (old === own) return {};
+  if (old && !force) return { bad: ['already exists', name, name] };
+  send(r, s, own); s.refs.set(k, own);
+  return { ok: [old ? ` + ${`${short(old)}...${short(own)}`.padEnd(17)}` : ` * ${'[new tag]'.padEnd(17)}`, `${name} -> ${name}${old ? ' (forced update)' : ''}`] };
 }
 const heads = s => [...s.refs].filter(([k]) => k.startsWith('refs/heads/')).map(([k, v]) => [k.slice(11), v]).sort((a, b) => cmp(a[0], b[0]));
+
+const marks = s => [...s.refs].filter(([k]) => k.startsWith('refs/tags/')).map(([k, v]) => [k.slice(10), v]).sort((a, b) => cmp(a[0], b[0]));
 
 export function counts(r, a, b) { const A = history(r, a), B = history(r, b), sa = new Set(A), sb = new Set(B); return [A.filter(o => !sb.has(o)).length, B.filter(o => !sa.has(o)).length]; }
 export function tracking(r, b, how) {
@@ -38,8 +50,9 @@ export function tracking(r, b, how) {
 }
 
 // Serverdagi branch'lar origin/… nomlari bilan ko'chiriladi. only — faqat shu branch
-function fetch(vm, r, name, { only, prune, how = 'fetch' } = {}) {
+function fetch(vm, r, name, { only, prune, tags, how = 'fetch' } = {}) {
   const [s, url] = connect(vm, r, name), rows = [], all = heads(s);
+  if (only && s.refs.has(`refs/tags/${only}`) && !all.some(([b]) => b === only)) { send(s, r, s.refs.get(`refs/tags/${only}`)); return `From ${bare(url)}\n * ${'tag'.padEnd(17)} ${only.padEnd(10)} -> FETCH_HEAD\n`; }
   if (only && !all.some(([b]) => b === only)) die(`fatal: couldn't find remote ref ${only}`);
   if (prune) for (const k of [...r.refs.keys()]) { const m = k.match(/^refs\/remotes\/([^/]+)\/(.+)$/); if (m && m[1] === name && m[2] !== 'HEAD' && !all.some(([b]) => b === m[2])) { r.refs.delete(k); r.logs.delete(k); rows.push([' - [deleted]        ', '(none)', `${name}/${m[2]}`, '']); } }
   for (const [b, oid] of all) {
@@ -53,9 +66,13 @@ function fetch(vm, r, name, { only, prune, how = 'fetch' } = {}) {
     rows.push([!old ? ` * ${'[new branch]'.padEnd(17)}` : `${ff ? '  ' : ' +'} ${`${short(old)}${ff ? '..' : '...'}${short(oid)}`.padEnd(17)}`, b, `${name}/${b}`, ff ? '' : '  (forced update)']);
   }
   if (!r.refs.has(`refs/remotes/${name}/HEAD`) && !only && r.remoteHead == null && r.refs.has(`refs/remotes/${name}/${s.head.slice(11)}`) && how !== 'clone') r.refs.set(`refs/remotes/${name}/HEAD`, r.refs.get(`refs/remotes/${name}/${s.head.slice(11)}`));
+  // Yuklangan commit'larga qo'yilgan teglar ham birga keladi
+  for (const [t, oid] of marks(s)) if (!r.refs.has(`refs/tags/${t}`) && (tags || (r.objects.has(peel(s, oid)) && !only))) { send(s, r, oid); r.refs.set(`refs/tags/${t}`, oid); rows.push([` * ${'[new tag]'.padEnd(17)}`, t, t, '']); }
   followHead(r, s, name);
   const w = Math.max(10, ...rows.map(x => x[1].length));
-  return rows.length ? `From ${bare(url)}\n${rows.map(([a, b, c, d]) => `${a} ${b.padEnd(w)} -> ${c}${d}\n`).join('')}` : '';
+  const clash = tags ? marks(s).filter(([t, oid]) => r.refs.get(`refs/tags/${t}`) !== oid) : [];
+  vm.clash = clash.length > 0;
+  return rows.length || clash.length ? `From ${bare(url)}\n${rows.map(([a, b, c, d]) => `${a} ${b.padEnd(w)} -> ${c}${d}\n`).join('')}${clash.map(([t]) => ` ! [rejected] ${t.padEnd(w)} -> ${t}  (would clobber existing tag)\n`).join('')}` : '';
 }
 const followHead = (r, s, name) => { const h = `refs/remotes/${name}/HEAD`, to = r.refs.get(`refs/remotes/${name}/${s.head.slice(11)}`); if (r.refs.has(h) && to) r.refs.set(h, to); };
 const DIVERGE = 'hint: You have divergent branches and need to specify how to reconcile them.\nhint: You can do so by running one of the following commands sometime before\nhint: your next pull:\nhint:\nhint:   git config pull.rebase false  # merge\nhint:   git config pull.rebase true   # rebase\nhint:   git config pull.ff only       # fast-forward only\nhint:\nhint: You can replace "git config" with "git config --global" to set a default\nhint: preference for all repositories. You can also pass --rebase, --no-rebase,\nhint: or --ff-only on the command line to override the configured default per\nhint: invocation.\n';
@@ -71,6 +88,7 @@ export const REMOTE = {
     mkdirs(vm, root); vm.repos.set(root, r);
     r.config.set('remote.origin.url', url); r.config.set('remote.origin.fetch', '+refs/heads/*:refs/remotes/origin/*');
     for (const [b, oid] of heads(s)) { send(s, r, oid); r.refs.set(`refs/remotes/origin/${b}`, oid); }
+    for (const [t, oid] of marks(s)) { send(s, r, oid); r.refs.set(`refs/tags/${t}`, oid); }
     const b = s.head.slice(11), oid = s.refs.get(s.head);
     r.config.set(`branch.${b}.remote`, 'origin'); r.config.set(`branch.${b}.merge`, s.head);
     if (oid) { r.refs.set('refs/remotes/origin/HEAD', oid); toTree(vm, r, filesAt(r, oid)); r.refs.set(s.head, oid); log(vm, r, 'HEAD', oid, `clone: from ${url}`); log(vm, r, s.head, oid, `clone: from ${url}`); }
@@ -91,11 +109,11 @@ export const REMOTE = {
     return die(`UNKNOWN git remote: ${sub} degan amal bu terminalda yo'q. Bori: add, remove, rename, set-url, -v`, 129);
   },
   fetch(vm, r, args) {
-    const [f, [name, only]] = opts('fetch', args, 'p prune all'), prune = f.p || f.prune, all = [...r.config.keys()].map(k => k.match(/^remote\.(.+)\.url$/)?.[1]).filter(Boolean);
+    const [f, [name, only]] = opts('fetch', args, 'p prune all tags t'), prune = f.p || f.prune, all = [...r.config.keys()].map(k => k.match(/^remote\.(.+)\.url$/)?.[1]).filter(Boolean);
     if (f.all) return { text: all.length > 1 ? all.map(n => `Fetching ${n}\n`).join('') : '', err: all.map(n => fetch(vm, r, n, { prune })).join('') };
     const n = name ?? r.config.get(`branch.${branchOf(r)}.remote`) ?? (all.length === 1 ? all[0] : 'origin');
     if (!name && !all.length) return {};
-    return { err: fetch(vm, r, n, { only, prune, how: name ? `fetch ${[name, only].filter(Boolean).join(' ')}` : 'fetch' }) };
+    return { err: fetch(vm, r, n, { only, prune, tags: f.tags || f.t, how: name ? `fetch ${[name, only].filter(Boolean).join(' ')}` : 'fetch' }), code: (f.tags || f.t) && vm.clash ? 1 : 0 };
   },
   pull(vm, r, args) {
     const [f, [name, only]] = opts('pull', args, 'rebase no-rebase ff-only no-ff ff no-edit p prune'), b = branchOf(r), u = upstream(r, b), typed = ['pull', ...args].join(' ');
@@ -114,15 +132,18 @@ export const REMOTE = {
     return { ...res, pre: err };
   },
   push(vm, r, args) {
-    const [f, rest] = opts('push', args, 'u set-upstream f force force-with-lease d delete all'), b = branchOf(r), up = f.u || f['set-upstream'], u = upstream(r, b), name = rest[0] ?? u?.remote ?? r.config.get(`branch.${b}.remote`) ?? 'origin', del = f.d || f.delete;
+    const [f, rest] = opts('push', args, 'u set-upstream f force force-with-lease d delete all tags follow-tags'), b = branchOf(r), up = f.u || f['set-upstream'], u = upstream(r, b), name = rest[0] ?? u?.remote ?? r.config.get(`branch.${b}.remote`) ?? 'origin', del = f.d || f.delete;
     if (!rest.length && ![...r.config.keys()].some(k => /^remote\./.test(k))) die("fatal: No configured push destination.\nEither specify the URL from the command-line or configure a remote repository using\n\n    git remote add <name> <url>\n\nand then push using the remote name\n\n    git push <name>\n\n");
-    if (rest.length < 2 && !b) die(`fatal: You are not currently on a branch.\nTo push the history leading to the current (detached HEAD)\nstate now, use\n\n    git push ${name} HEAD:<name-of-remote-branch>\n`);
+    if (rest.length < 2 && !b && !f.tags) die(`fatal: You are not currently on a branch.\nTo push the history leading to the current (detached HEAD)\nstate now, use\n\n    git push ${name} HEAD:<name-of-remote-branch>\n`);
     const [s, url] = connect(vm, r, name);
-    if (rest.length < 2 && !f.all && !up && !u) die(`fatal: The current branch ${b} has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream ${name} ${b}\n\nTo have this happen automatically for branches without a tracking\nupstream, see 'push.autoSetupRemote' in 'git help config'.\n\n`);
-    if (rest.length < 2 && !f.all && u && u.name !== b && !up) die(`fatal: The upstream branch of your current branch does not match\nthe name of your current branch.  To push to the upstream branch\non the remote, use\n\n    git push ${name} HEAD:${u.name}\n\nTo push to the branch of the same name on the remote, use\n\n    git push ${name} HEAD\n\nTo choose either option permanently, see push.default in 'git help config'.\n\nTo avoid automatically configuring an upstream branch when its name\nwon't match the local branch, see option 'simple' of branch.autoSetupMerge\nin 'git help config'.\n\n`);
-    const specs = f.all ? heads(r).map(x => x[0]) : rest.length > 1 ? rest.slice(1) : [b], ok = [], bad = [];
+    if (rest.length < 2 && !f.all && !up && !u && !f.tags) die(`fatal: The current branch ${b} has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream ${name} ${b}\n\nTo have this happen automatically for branches without a tracking\nupstream, see 'push.autoSetupRemote' in 'git help config'.\n\n`);
+    if (rest.length < 2 && !f.all && !f.tags && u && u.name !== b && !up) die(`fatal: The upstream branch of your current branch does not match\nthe name of your current branch.  To push to the upstream branch\non the remote, use\n\n    git push ${name} HEAD:${u.name}\n\nTo push to the branch of the same name on the remote, use\n\n    git push ${name} HEAD\n\nTo choose either option permanently, see push.default in 'git help config'.\n\nTo avoid automatically configuring an upstream branch when its name\nwon't match the local branch, see option 'simple' of branch.autoSetupMerge\nin 'git help config'.\n\n`);
+    const mineTags = f.tags ? marks(r).map(x => `refs/tags/${x[0]}`) : f['follow-tags'] ? marks(r).filter(([, o]) => r.objects.get(o).type === 'tag' && contains(r, headOid(r), peel(r, o)) && !s.refs.has(`refs/tags/${marks(r).find(x => x[1] === o)[0]}`)).map(x => `refs/tags/${x[0]}`) : [];
+    const specs = [...(f.all ? heads(r).map(x => x[0]) : rest.length > 1 ? rest.slice(1) : f.tags ? [] : [b]), ...mineTags], ok = [], bad = [];
     let text = '', stale = false, tip = '';
     for (const spec of specs) {
+      const tag = pushTag(r, s, spec, del, f.f || f.force || spec[0] === '+');
+      if (tag) { if (tag.none) die(`error: unable to delete '${tag.none}': remote ref does not exist\nerror: failed to push some refs to '${anon(url)}'`, 1); if (tag.ok) ok.push(tag.ok); if (tag.bad) bad.push(tag.bad); continue; }
       const [x, y] = del ? ['', spec] : spec.includes(':') ? spec.replace(/^\+/, '').split(':') : [spec, spec === 'HEAD' ? b : spec.replace(/^\+/, '')], src = x === 'HEAD' ? b : x, ref = `refs/heads/${y}`, old = s.refs.get(ref), far = `refs/remotes/${name}/${y}`;
       if (!src) { if (!old) die(`error: unable to delete '${y}': remote ref does not exist\nerror: failed to push some refs to '${anon(url)}'`, 1); s.refs.delete(ref); r.refs.delete(far); r.logs.delete(far); ok.push([' - [deleted]        ', y]); continue; }
       const oid = r.refs.get(`refs/heads/${src}`) ?? rev(r, src, true) ?? die(`error: src refspec ${src} does not match any\nerror: failed to push some refs to '${anon(url)}'`, 1);
@@ -139,9 +160,14 @@ export const REMOTE = {
     let err = `To ${anon(url)}\n${ok.map(([a, c]) => `${a.trimEnd().padEnd(a.startsWith(' - ') ? 20 : 20)} ${c}\n`).join('')}${bad.map(([w, a, c]) => ` ! ${'[rejected]'.padEnd(17)} ${a} -> ${c} (${w})\n`).join('')}`;
     if (bad.length) {
       err += `error: failed to push some refs to '${anon(url)}'\n`;
-      if (bad[0][0] !== 'stale info') err += stale ? tip ? "hint: Updates were rejected because the tip of your current branch is behind\nhint: its remote counterpart. If you want to integrate the remote changes,\nhint: use 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.\n" : 'hint: Updates were rejected because a pushed branch tip is behind its remote\nhint: counterpart. If you want to integrate the remote changes, use \'git pull\'\nhint: before pushing again.\nhint: See the \'Note about fast-forwards\' in \'git push --help\' for details.\n' : "hint: Updates were rejected because the remote contains work that you do not\nhint: have locally. This is usually caused by another repository pushing to\nhint: the same ref. If you want to integrate the remote changes, use\nhint: 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.\n";
+      if (bad[0][0] === 'already exists') err += 'hint: Updates were rejected because the tag already exists in the remote.\n'; else if (bad[0][0] !== 'stale info') err += stale ? tip ? "hint: Updates were rejected because the tip of your current branch is behind\nhint: its remote counterpart. If you want to integrate the remote changes,\nhint: use 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.\n" : 'hint: Updates were rejected because a pushed branch tip is behind its remote\nhint: counterpart. If you want to integrate the remote changes, use \'git pull\'\nhint: before pushing again.\nhint: See the \'Note about fast-forwards\' in \'git push --help\' for details.\n' : "hint: Updates were rejected because the remote contains work that you do not\nhint: have locally. This is usually caused by another repository pushing to\nhint: the same ref. If you want to integrate the remote changes, use\nhint: 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.\n";
     }
     return bad.length ? { err, post: text, code: 1 } : { pre: err, text };
+  },
+  'ls-remote'(vm, r, args) {
+    const [f, [name]] = opts('ls-remote', args, 'heads h branches b tags t'), n = name ?? r.config.get(`branch.${branchOf(r)}.remote`) ?? 'origin', [s, url] = connect(vm, r, n), H = f.heads || f.h || f.branches || f.b, T = f.tags || f.t;
+    const rows = [...(!H && !T && s.refs.has(s.head) ? [['HEAD', s.refs.get(s.head)]] : []), ...(T && !H ? [] : heads(s).map(([b, o]) => [`refs/heads/${b}`, o])), ...(H && !T ? [] : marks(s).flatMap(([t, o]) => [[`refs/tags/${t}`, o], ...(peel(s, o) !== o ? [[`refs/tags/${t}^{}`, peel(s, o)]] : [])]))];
+    return { pre: name ? '' : `From ${url}\n`, text: rows.map(([k, o]) => `${o}\t${k}\n`).join('') };
   },
   branch(vm, r, args) {
     const [f, rest] = opts('branch', args, 'd D m M list l a all r remotes v vv show-current merged no-merged u: set-upstream-to: unset-upstream delete move'), cur = branchOf(r), H = heads(r).map(x => x[0]), vv = args.some(x => x === '-vv');
@@ -175,7 +201,7 @@ export const REMOTE = {
     if (rest.length && !f.list && !f.l && !only) return make(vm, r, rest[0], rest[1] ?? 'HEAD');
     const tip = only ? commitish(r, rest[0] ?? 'HEAD') : null, pass = oid => !only || contains(r, tip, oid) === !!f.merged;
     const far = f.a || f.all || f.r || f.remotes ? [...r.refs].filter(([k]) => k.startsWith('refs/remotes/')).map(([k, v]) => [k.slice(13), v]).sort((a, b) => cmp(a[0], b[0])) : [], pre = f.r || f.remotes ? '' : 'remotes/';
-    const lone = !cur && !pre.startsWith('x') && !(f.r || f.remotes) ? r.state?.type === 'rebase' ? `(no branch, rebasing ${r.state.branch})` : `(HEAD detached ${r.from && r.from !== r.head ? `from ${short(r.from)}` : `at ${short(r.head)}`})` : null;
+    const lone = !cur && !pre.startsWith('x') && !(f.r || f.remotes) ? r.state?.type === 'rebase' ? `(no branch, rebasing ${r.state.branch})` : r.bisect ? `(no branch, bisect started on ${r.bisect.start})` : `(HEAD detached ${r.from && r.from !== r.head ? `from ${short(r.from)}` : `at ${short(r.head)}`})` : null;
     const rows = [...(lone ? [['*', lone, headOid(r)]] : []), ...(f.r || f.remotes ? [] : H.map(b => [b === cur ? '*' : ' ', b, r.refs.get(`refs/heads/${b}`)])), ...far.map(([b, o]) => [' ', pre + b, o])].filter(x => pass(x[2]));
     const w = Math.max(0, ...rows.map(x => x[1].length)), link = b => (/(^|\/)HEAD$/.test(b) ? ` -> ${b.replace(/^remotes\//, '').replace(/HEAD$/, '')}${[...r.refs].filter(([k, v]) => k.startsWith('refs/remotes/') && !k.endsWith('/HEAD') && v === r.refs.get(`refs/remotes/${b.replace(/^remotes\//, '')}`)).map(([k]) => k.split('/').slice(3).join('/')).sort((a, z) => (z === 'main') - (a === 'main'))[0]}` : '');
     return { text: rows.map(([m, b, o]) => { const l = link(b), t = H.includes(b) ? tracking(r, b, vv ? 'vv' : 'v') : '', n = !vv && t.includes(': ') ? t.split(': ')[1] : vv ? t : ''; return `${m} ${f.v || vv ? `${b.padEnd(w)}${l ? `${l}` : ` ${short(o)}${n ? ` [${n}]` : ''} ${subject(r.objects.get(o))}`}` : b + l}\n`; }).join('') };

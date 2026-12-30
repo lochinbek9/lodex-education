@@ -35,6 +35,6 @@ export const SQL_BOOK = {
 };
 // Git kursida kod oynasi o'rniga terminal ochiladi (lessons/git/GitTerminal.jsx)
 export const GIT_BOOK = {
-  lang: 'git', base: '/git', ns: 'gitdocs', source: { name: 'git-scm.com', href: 'https://git-scm.com/docs' },
+  lang: 'git', base: '/git', ns: 'gitdocs', cert: true, source: { name: 'git-scm.com', href: 'https://git-scm.com/docs' },
   ...git, store: docsStore('gitdocs'), run: null, stop: () => {}, paint: highlightGit, editor: () => null,
 };

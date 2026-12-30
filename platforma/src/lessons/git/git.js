@@ -4,18 +4,21 @@ import { cmp, commitText, put, readTree, writeTree } from './objects.js';
 import { changes, combined, count, hunks, lines, merge3 } from './diff.js';
 import { drawGraph, topo } from './graph.js';
 import { MERGE } from './merge.js';
+import { EMPTY, PRO, tagText } from './pro.js';
 import { REMOTE, tracking } from './remote.js';
 
 const ZERO = '0'.repeat(40);
 export const die = (m, code = 128) => { throw new Fail(m, code); };
 export const short = oid => oid.slice(0, 7);
 export const subject = c => c.message.split('\n\n')[0].trim().replace(/\n/g, ' ');
-const date = t => { const d = new Date((t + 5 * 3600) * 1000).toUTCString().match(/^(\w+), 0?(\d+) (\w+) (\d+) (\S+)/); return `${d[1]} ${d[3]} ${d[2]} ${d[5]} ${d[4]} +0500`; };
+export const date = t => { const d = new Date((t + 5 * 3600) * 1000).toUTCString().match(/^(\w+), 0?(\d+) (\w+) (\d+) (\S+)/); return `${d[1]} ${d[3]} ${d[2]} ${d[5]} ${d[4]} +0500`; };
 export const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 // --- Holat -----------------------------------------------------------------
 export const branchOf = r => (r.head.startsWith('refs/heads/') ? r.head.slice(11) : null);
 export const headOid = r => (r.head.startsWith('refs/') ? r.refs.get(r.head) : r.head) ?? null;
+// Izohli teg o'zi ham obyekt: u ko'rsatgan commit kerak bo'ladi
+export const peel = (r, oid) => { while (r.objects.get(oid)?.type === 'tag') oid = r.objects.get(oid).object; return oid; };
 export const filesAt = (r, oid) => (oid ? readTree(r.objects, r.objects.get(oid).tree) : new Map());
 export function workFiles(vm, r) {
   const out = new Map(), nested = [...vm.repos.keys()].filter(d => d !== r.root && under(r.root, d));
@@ -119,9 +122,14 @@ export function treeStatus(vm, r) {
 }
 
 // --- Commit topish -----------------------------------------------------------------
-export function rev(r, s, quiet) {
+export const rev = (r, s, quiet) => peel(r, objectOf(r, s, quiet));
+export function objectOf(r, s, quiet) {
+  const inside = s.match(/^([^:]+):(.*)$/);                // HEAD:css — commit ichidagi fayl yoki papka
+  if (inside) { let o = rev(r, inside[1], quiet), t = o && r.objects.get(o).tree; for (const p of inside[2].split('/').filter(Boolean)) t = r.objects.get(t)?.entries?.find(e => e.name === p)?.oid; return t ?? (quiet ? null : die(`fatal: path '${inside[2]}' does not exist in '${inside[1]}'`)); }
   const fail = () => (quiet ? null : die(`fatal: ambiguous argument '${s}': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'`));
   s = s.replace(/^([^@~^]*)@\{(?:u|upstream)\}/, (_, b) => upstream(r, b || branchOf(r))?.short ?? '\0');
+  const bare = s.endsWith('^{}') || s.endsWith('^{commit}');
+  s = s.replace(/\^\{(commit)?\}$/, '');
   const m = s.match(/^([^~^]*?)(@\{(\d+)\})?((?:~\d*|\^\d*)*)$/);
   if (!m) return fail();
   const name = m[1] || (m[2] || s === '' ? (m[2] ? 'HEAD' : '') : '');
@@ -136,6 +144,7 @@ export function rev(r, s, quiet) {
   else if (name === 'stash') oid = r.refs.get('refs/stash');
   else oid = r.refs.get(name) ?? r.refs.get(`refs/tags/${name}`) ?? r.refs.get(`refs/heads/${name}`) ?? r.refs.get(`refs/remotes/${name}`) ?? r.refs.get(`refs/remotes/${name}/HEAD`) ?? (/^[0-9a-f]{4,40}$/.test(name) ? [...r.objects].find(([k]) => k.startsWith(name))?.[0] : null);
   if (!oid) return fail();
+  if (m[4] || bare) oid = peel(r, oid);
   for (const [, k, n] of m[4].matchAll(/([~^])(\d*)/g)) {
     const times = k === '~' ? Number(n || 1) : 1, pick = k === '^' ? Number(n || 1) - 1 : 0;
     for (let i = 0; i < times; i++) { oid = r.objects.get(oid)?.parents?.[pick]; if (!oid) return fail(); }
@@ -144,7 +153,7 @@ export function rev(r, s, quiet) {
 }
 export const commitish = (r, s) => { const o = rev(r, s); return r.objects.get(o).type === 'commit' ? o : die(`fatal: bad object ${s}`); };
 export function history(r, from) {
-  const seen = new Set(), queue = [].concat(from).filter(Boolean), out = [];
+  const seen = new Set(), queue = [].concat(from).filter(Boolean).map(o => peel(r, o)), out = [];
   while (queue.length) {
     let k = 0;
     for (let i = 1; i < queue.length; i++) if (r.objects.get(queue[i]).committer.time > r.objects.get(queue[k]).committer.time) k = i;
@@ -154,8 +163,14 @@ export function history(r, from) {
   }
   return out;
 }
+// Biror ref, reflog yoki index orqali yetib boriladigan obyektlar
+export function kept(r) {
+  const seen = new Set(), queue = [...r.refs.values(), headOid(r), ...[...r.logs.values()].flat().map(e => e.oid), ...(r.stash ?? []).map(e => e.oid), ...r.index.values()];
+  while (queue.length) { const o = queue.pop(), x = o && r.objects.get(o); if (!x || seen.has(o)) continue; seen.add(o); if (x.type === 'commit') queue.push(x.tree, ...x.parents); else if (x.type === 'tree') queue.push(...x.entries.map(e => e.oid)); else if (x.type === 'tag') queue.push(x.object); }
+  return [...seen];
+}
 export function labels(r, oid) {
-  const at = p => [...r.refs].filter(([k, v]) => k.startsWith(p) && v === oid).map(([k]) => k.slice(p.length)).sort();
+  const at = p => [...r.refs].filter(([k, v]) => k.startsWith(p) && peel(r, v) === oid).map(([k]) => k.slice(p.length)).sort();
   const cur = branchOf(r), here = headOid(r) === oid;
   return [...(here ? [cur && r.refs.has(r.head) ? `HEAD -> ${cur}` : 'HEAD'] : []), ...at('refs/tags/').reverse().map(x => `tag: ${x}`), ...(r.refs.get('refs/stash') === oid ? ['refs/stash'] : []), ...at('refs/remotes/').reverse(), ...at('refs/heads/').filter(x => !(here && x === cur)).reverse()];
 }
@@ -230,7 +245,7 @@ export function opts(cmd, args, spec) {
   return [f, rest, paths];
 }
 const relTo = (vm, r, p) => { const a = r.root.split('/').concat(p.split('/')), b = vm.cwd.split('/'); let i = 0; while (i < b.length && i < a.length - 1 && a[i] === b[i]) i++; return '../'.repeat(b.length - i) + a.slice(i).join('/'); };
-const inRepo = (vm, r, p) => { const at = resolve(vm, p); if (at !== r.root && !under(r.root, at)) die(`fatal: ${p}: '${p}' is outside repository at '${r.root}'`); return at === r.root ? '' : at.slice(r.root.length + 1); };
+export const inRepo = (vm, r, p) => { const at = resolve(vm, p); if (at !== r.root && !under(r.root, at)) die(`fatal: ${p}: '${p}' is outside repository at '${r.root}'`); return at === r.root ? '' : at.slice(r.root.length + 1); };
 const glob = p => new RegExp(`^${p.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.')}$`);
 const picks = (p, x) => p === '' || x === p || x.startsWith(`${p}/`) || (/[*?]/.test(p) && glob(p).test(x));
 function limit(vm, r, paths) { const ps = paths?.length ? paths.map(p => inRepo(vm, r, p)) : null; return ps ? x => ps.some(p => picks(p, x)) : () => true; }
@@ -246,15 +261,17 @@ export function status(vm, r, f = {}) {
     for (const p of s.unmerged) rows.set(p, [...XY(r.conflicts.get(p))[0]]);
     return `${f.b ? `## ${born ? b ? `${b}${tracking(r, b, 'short')}` : 'HEAD (no branch)' : `No commits yet on ${b}`}\n` : ''}${[...rows].sort((x, y) => cmp(x[0], y[0])).map(([p, [i, w, from]]) => `${i}${w} ${from ? `${P(from)} -> ` : ''}${P(p)}\n`).join('')}${s.untracked.map(p => `?? ${P(p)}\n`).join('')}`;
   }
-  const rb = r.state?.type === 'rebase' ? r.state : null, one = o => `   pick ${short(o)} # ${subject(r.objects.get(o))}\n`;
+  const rb = r.state?.type === 'rebase' ? r.state : null, one = x => `   ${(x.raw ?? `${x.a} ${short(x.oid)} ${x.tail ?? `# ${subject(r.objects.get(x.oid))}`}`).trimEnd()}\n`;
   let t = b ? `On branch ${b}\n${born ? tracking(r, b, 'long') : ''}` : rb ? `interactive rebase in progress; onto ${short(rb.onto)}\n` : `HEAD detached ${detached(r)}\n`;
-  if (rb) t += `Last command${rb.done.length > 1 ? 's' : ''} done (${plural(rb.done.length, 'command')} done):\n${rb.done.slice(-2).map(one).join('')}${rb.done.length > 2 ? '  (see more in file .git/rebase-merge/done)\n' : ''}${rb.todo.length ? `Next command${rb.todo.length > 1 ? 's' : ''} to do (${plural(rb.todo.length, 'remaining command')}):\n${rb.todo.slice(0, 2).map(one).join('')}  (use "git rebase --edit-todo" to view and edit)\n` : 'No commands remaining.\n'}You are currently rebasing${rb.branch ? ` branch '${rb.branch}'` : ''} on '${short(rb.onto)}'.\n${s.unmerged.length ? '  (fix conflicts and then run "git rebase --continue")\n  (use "git rebase --skip" to skip this patch)\n  (use "git rebase --abort" to check out the original branch)\n' : '  (all conflicts fixed: run "git rebase --continue")\n'}\n`;
+  if (rb) t += `${rb.done.length ? `Last command${rb.done.length > 1 ? 's' : ''} done (${plural(rb.done.length, 'command')} done):\n` : 'No commands done.\n'}${rb.done.slice(-2).map(one).join('')}${rb.done.length > 2 ? '  (see more in file .git/rebase-merge/done)\n' : ''}${rb.todo.length ? `Next command${rb.todo.length > 1 ? 's' : ''} to do (${plural(rb.todo.length, 'remaining command')}):\n${rb.todo.slice(0, 2).map(one).join('')}  (use "git rebase --edit-todo" to view and edit)\n` : 'No commands remaining.\n'}You are currently ${rb.cur ? 'rebasing' : 'editing a commit while rebasing'}${rb.branch ? ` branch '${rb.branch}'` : ''} on '${short(rb.onto)}'.\n${!rb.cur ? '  (use "git commit --amend" to amend the current commit)\n  (use "git rebase --continue" once you are satisfied with your changes)\n' : s.unmerged.length ? '  (fix conflicts and then run "git rebase --continue")\n  (use "git rebase --skip" to skip this patch)\n  (use "git rebase --abort" to check out the original branch)\n' : '  (all conflicts fixed: run "git rebase --continue")\n'}\n`;
   if (r.state?.type === 'merge') t += s.unmerged.length ? 'You have unmerged paths.\n  (fix conflicts and run "git commit")\n  (use "git merge --abort" to abort the merge)\n\n' : 'All conflicts fixed but you are still merging.\n  (use "git commit" to conclude merge)\n\n';
   if (r.state?.type === 'revert') t += `You are currently reverting commit ${short(r.state.oid)}.\n${s.unmerged.length ? '  (fix conflicts and run "git revert --continue")\n' : '  (all conflicts fixed: run "git revert --continue")\n'}  (use "git revert --skip" to skip this patch)\n  (use "git revert --abort" to cancel the revert operation)\n\n`;
+  if (r.state?.type === 'cherry') t += r.state.oid ? `You are currently cherry-picking commit ${short(r.state.oid)}.\n${s.unmerged.length ? '  (fix conflicts and run "git cherry-pick --continue")\n' : '  (all conflicts fixed: run "git cherry-pick --continue")\n'}  (use "git cherry-pick --skip" to skip this patch)\n  (use "git cherry-pick --abort" to cancel the cherry-pick operation)\n\n` : 'Cherry-pick currently in progress.\n  (run "git cherry-pick --continue" to continue)\n  (use "git cherry-pick --skip" to skip this patch)\n  (use "git cherry-pick --abort" to cancel the cherry-pick operation)\n\n';
+  if (r.bisect) t += `You are currently bisecting, started from branch '${r.bisect.start}'.\n  (use "git bisect reset" to get back to the original branch)\n\n`;
   if (!born) t += '\nNo commits yet\n\n';
   const word = { A: 'new file:   ', M: 'modified:   ', D: 'deleted:    ', R: 'renamed:    ' }, unstage = born ? '  (use "git restore --staged <file>..." to unstage)\n' : '  (use "git rm --cached <file>..." to unstage)\n';
-  if (s.staged.length) t += `Changes to be committed:\n${r.state?.type === 'merge' ? '' : unstage}${s.staged.map(x => `\t${word[x.kind]}${x.from ? `${P(x.from)} -> ` : ''}${P(x.path)}\n`).join('')}\n`;
-  if (s.unmerged.length) { const k = s.unmerged.map(p => XY(r.conflicts.get(p))), del = k.some(x => /D/.test(x[0])); t += `Unmerged paths:\n${r.state?.type === 'merge' ? '' : unstage}  (use "git add${del ? '/rm' : ''} <file>..."${del ? ' as appropriate' : ''} to mark resolution)\n${s.unmerged.map((p, i) => `\t${k[i][1]}${P(p)}\n`).join('')}\n`; }
+  if (s.staged.length) t += `Changes to be committed:\n${/^(merge|cherry)$/.test(r.state?.type) ? '' : unstage}${s.staged.map(x => `\t${word[x.kind]}${x.from ? `${P(x.from)} -> ` : ''}${P(x.path)}\n`).join('')}\n`;
+  if (s.unmerged.length) { const k = s.unmerged.map(p => XY(r.conflicts.get(p))), del = k.some(x => /D/.test(x[0])); t += `Unmerged paths:\n${/^(merge|cherry)$/.test(r.state?.type) ? '' : unstage}  (use "git add${del ? '/rm' : ''} <file>..."${del ? ' as appropriate' : ''} to mark resolution)\n${s.unmerged.map((p, i) => `\t${k[i][1]}${P(p)}\n`).join('')}\n`; }
   if (s.changed.length) t += `Changes not staged for commit:\n  (use "git add${s.changed.some(x => x.kind === 'D') ? '/rm' : ''} <file>..." to update what will be committed)\n  (use "git restore <file>..." to discard changes in working directory)\n${s.changed.map(x => `\t${word[x.kind]}${P(x.path)}\n`).join('')}\n`;
   if (s.untracked.length) t += `Untracked files:\n  (use "git add <file>..." to include in what will be committed)\n${s.untracked.map(p => `\t${P(p)}\n`).join('')}\n`;
   if (s.staged.length) return t;
@@ -263,7 +280,7 @@ export function status(vm, r, f = {}) {
   return `${t}${born ? 'nothing to commit, working tree clean' : 'nothing to commit (create/copy files and use "git add" to track)'}\n`;
 }
 
-const summary = (vm, r, oid, c, list, extra = '', amend) => `[${branchOf(r) ?? 'detached HEAD'}${c.parents.length || amend ? '' : ' (root-commit)'} ${short(oid)}] ${subject(c)}\n${extra}${list.length ? totals(r, list) + modes(list) : ''}`;
+export const summary = (vm, r, oid, c, list, extra = '', amend) => `[${branchOf(r) ?? 'detached HEAD'}${c.parents.length || amend ? '' : ' (root-commit)'} ${short(oid)}] ${subject(c)}\n${extra}${list.length ? totals(r, list) + modes(list) : ''}`;
 const parentFiles = (r, c) => filesAt(r, c.parents[0]);
 export const changesOf = (r, c) => compare(r, parentFiles(r, c), readTree(r.objects, c.tree));
 export const clean = m => { const t = m.replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim(); return t ? `${t}\n` : ''; };
@@ -275,14 +292,18 @@ function commitHead(r, oid, f) {
   return `commit ${oid}${deco(r, oid)}\n${c.parents.length > 1 ? `Merge: ${c.parents.map(short).join(' ')}\n` : ''}Author: ${c.author.name} <${c.author.email}>\nDate:   ${date(c.author.time)}\n\n${c.message.trimEnd().split('\n').map(l => `    ${l.replace(/[^\t]*\t/g, x => x.slice(0, -1).padEnd((Math.floor((x.length - 1) / 8) + 1) * 8))}`).join('\n')}\n`.replace(/^ {4}$/gm, '    ');
 }
 
-const NAMES = ['add', 'branch', 'cat-file', 'check-ignore', 'checkout', 'clean', 'clone', 'commit', 'config', 'diff', 'fetch', 'init', 'log', 'ls-files', 'merge', 'mv', 'pull', 'push', 'rebase', 'reflog', 'remote', 'reset', 'restore', 'rev-parse', 'revert', 'rm', 'show', 'stash', 'status', 'switch'];
-const LATER = ['tag', 'cherry-pick', 'bisect', 'blame', 'worktree', 'help'];
+// commit sarlavhasi (bezaksiz): bisect natijasida
+export const cut = (r, oid) => { const c = r.objects.get(oid); return `commit ${oid}${deco(r, oid)}\n${c.parents.length > 1 ? `Merge: ${c.parents.map(short).join(' ')}\n` : ''}Author: ${c.author.name} <${c.author.email}>\nDate:   ${date(c.author.time)}\n\n${c.message.trimEnd().split('\n').map(l => `    ${l.replace(/[^\t]*\t/g, x => x.slice(0, -1).padEnd((Math.floor((x.length - 1) / 8) + 1) * 8))}`).join('\n')}\n`; };
+
+const NAMES = ['add', 'bisect', 'blame', 'branch', 'cat-file', 'check-ignore', 'checkout', 'cherry-pick', 'clean', 'clone', 'commit', 'config', 'describe', 'diff', 'fetch', 'hash-object', 'init', 'log', 'ls-files', 'ls-remote', 'ls-tree', 'merge', 'mv', 'pull', 'push', 'rebase', 'reflog', 'remote', 'reset', 'restore', 'rev-parse', 'revert', 'rm', 'shortlog', 'show', 'stash', 'status', 'switch', 'tag'];
+const LATER = ['worktree', 'help', 'gc', 'fsck', 'archive', 'submodule', 'notes'];
 
 const MASTER = ["Using 'master' as the name for the initial branch. This default branch name", 'will change to "main" in Git 3.0. To configure the initial branch name', 'to use in all of your new repositories, which will suppress this warning,', 'call:', '', '\tgit config --global init.defaultBranch <name>', '', "Names commonly chosen instead of 'master' are 'main', 'trunk' and", "'development'. The just-created branch can be renamed via this command:", '', '\tgit branch -m <name>', '', 'Disable this message with "git config set advice.defaultBranchName false"'].map(l => `hint:${l ? ` ${l}` : ''}\n`).join('');
 
 const COMMANDS = {
   ...MERGE,
   ...REMOTE,
+  ...PRO,
   init(vm, _r, args) {
     const [f, [dir = '.']] = opts('init', args, 'b: initial-branch: q');
     const root = resolve(vm, dir), old = vm.repos.has(root), b = f.b ?? f['initial-branch'] ?? vm.config.get('init.defaultbranch') ?? 'master';
@@ -324,27 +345,29 @@ const COMMANDS = {
     return {};
   },
   commit(vm, r, args) {
-    const [f, rest, more] = opts('commit', args, 'm: a all amend no-edit allow-empty q edit e');
+    const [f, rest, more] = opts('commit', args, 'm: a all amend no-edit allow-empty q edit e fixup: squash:');
     if (rest.length || more?.length) die('UNKNOWN git commit <fayl>', 129);
     const old = headOid(r), prev = old && r.objects.get(old);
+    for (const k of ['fixup', 'squash']) if (f[k]) { const o = rev(r, f[k], true) ?? die(`fatal: could not lookup commit '${f[k]}'`); f.m = [`${k}! ${subject(r.objects.get(o))}`, ...(f.m ?? [])]; }
+    if (f.amend && /^(merge|cherry)$/.test(r.state?.type)) die(`fatal: You are in the middle of a ${r.state.type === 'merge' ? 'merge' : 'cherry-pick'} -- cannot amend.`);
     if (f.amend && !old) die('fatal: You have nothing to amend.');
     const all = f.a || f.all, open = new Map(r.conflicts), saved = new Map(r.index);
     if (all) { const w = workFiles(vm, r); for (const p of open.keys()) if (w.has(p)) r.index.set(p, blob(r, w.get(p))); r.conflicts.clear(); sortIndex(r); }
     if (r.conflicts.size) throw Object.assign(new Fail(`error: Committing is not possible because you have unmerged files.\nhint: Fix them up in the work tree, and then use 'git add/rm <file>'\nhint: as appropriate to mark resolution and make a commit.\nfatal: Exiting because of an unresolved conflict.`, 128), { out: [...r.conflicts.keys()].map(p => `U\t${p}\n`).join('') });
     if (all) { const w = workFiles(vm, r); for (const p of [...r.index.keys()]) if (w.has(p)) r.index.set(p, blob(r, w.get(p))); else r.index.delete(p); }
-    const merging = r.state?.type === 'merge' && !f.amend, tree = writeTree(r.objects, r.index), parents = f.amend ? prev.parents : old ? [old, ...(merging ? r.state.heads : [])] : [], base = filesAt(r, parents[0]);
-    if (!f.amend && !merging && !f['allow-empty'] && !compare(r, base, r.index).length) { who(vm, r); throw Object.assign(new Fail('', 1), { out: status(vm, r).replace('\nNo commits yet\n', '\nInitial commit\n').replace('  (use "git pull" if you want to integrate the remote branch with yours)\n', '') }); }
+    const merging = r.state?.type === 'merge' && !f.amend, cherry = r.state?.type === 'cherry' && r.state.oid ? r.state : null, tree = writeTree(r.objects, r.index), parents = f.amend ? prev.parents : old ? [old, ...(merging ? r.state.heads : [])] : [], base = filesAt(r, parents[0]);
+    if (!f.amend && !merging && !f['allow-empty'] && !compare(r, base, r.index).length) { who(vm, r); throw Object.assign(new Fail(cherry ? EMPTY.trimEnd() : '', 1), { out: status(vm, r).replace('\nNo commits yet\n', '\nInitial commit\n').replace('  (use "git pull" if you want to integrate the remote branch with yours)\n', '') }); }
     const me = who(vm, r), ready = f.m ? clean(f.m.join('\n\n')) : f.amend && f['no-edit'] ? prev.message : f['no-edit'] ? r.state?.full ?? r.state?.message ?? '' : null;
     if (ready == null) { r.index = saved; r.conflicts = open; vm.edit = { commit: args.filter(x => x !== '--edit' && x !== '-e'), name: 'COMMIT_EDITMSG', text: f.amend ? prev.message : r.state?.message ?? '' }; return { text: '' }; }
     if (!ready) { r.index = saved; r.conflicts = open; die('Aborting commit due to empty commit message.', 1); }
-    const c = { type: 'commit', tree, parents, author: f.amend ? prev.author : me, committer: me, message: ready }, oid = put(r.objects, c);
-    moveHead(vm, r, oid, `commit${f.amend ? ' (amend)' : merging ? ' (merge)' : r.state?.type === 'revert' ? '' : parents.length ? '' : ' (initial)'}: ${subject(c)}`);
-    if (r.state?.type !== 'rebase') r.state = null;
+    const c = { type: 'commit', tree, parents, author: f.amend ? prev.author : cherry?.author ?? me, committer: me, message: ready }, oid = put(r.objects, c);
+    moveHead(vm, r, oid, `commit${f.amend ? ' (amend)' : merging ? ' (merge)' : cherry ? ' (cherry-pick)' : r.state?.type === 'revert' ? '' : parents.length ? '' : ' (initial)'}: ${subject(c)}`);
+    if (cherry?.todo.length) r.state = { ...cherry, oid: null }; else if (r.state?.type !== 'rebase') r.state = null;
     r.squash = null;
-    return { text: f.q ? '' : summary(vm, r, oid, c, c.parents.length > 1 ? [] : changesOf(r, c), f.amend ? `${c.author.email !== c.committer.email ? ` Author: ${c.author.name} <${c.author.email}>\n` : ''} Date: ${date(c.author.time)}\n` : '', f.amend) };
+    return { text: f.q ? '' : summary(vm, r, oid, c, c.parents.length > 1 ? [] : changesOf(r, c), f.amend || cherry ? `${c.author.email !== c.committer.email ? ` Author: ${c.author.name} <${c.author.email}>\n` : ''} Date: ${date(c.author.time)}\n` : '', f.amend) };
   },
   log(vm, r, args) {
-    const [f, rest, more] = opts('log', args, 'oneline n: N p patch stat name-only name-status graph all reverse author: grep: S: format: pretty: i decorate max-count: follow no-merges merges first-parent');
+    const [f, rest, more] = opts('log', args, 'oneline n: N p patch stat name-only name-status graph all reverse author: grep: S: format: pretty: i decorate max-count: follow no-merges merges first-parent diff-filter:');
     if (f.pretty === 'oneline') { f.oneline = f.full = true; f.pretty = undefined; }
     const revs = [], pos = [], minus = [];
     for (const x of rest) {
@@ -358,7 +381,7 @@ const COMMANDS = {
     if (!revs.length) revs.push(headOid(r) ?? die(`fatal: your current branch '${branchOf(r)}' does not have any commits yet`));
     const on = limit(vm, r, paths), hide = new Set(history(r, minus)), re = (s, k) => new RegExp(s, k || f.i ? 'i' : '');
     let list = history(r, revs).filter(o => !hide.has(o));
-    if (f.graph) list = topo(r.objects, revs, list);
+    if (f.graph) list = topo(r.objects, revs.map(o => peel(r, o)), list);
     list = list.filter(o => {
       const c = r.objects.get(o);
       if (f.author && !re(f.author).test(`${c.author.name} <${c.author.email}>`)) return false;
@@ -366,6 +389,7 @@ const COMMANDS = {
       if ((f['no-merges'] && c.parents.length > 1) || (f.merges && c.parents.length < 2)) return false;
       if (c.parents.length > 1 && (f.S != null || (paths.length && c.parents.some(q => !compare(r, filesAt(r, q), readTree(r.objects, c.tree)).some(x => on(x.path)))))) return false;
       if (paths.length && !changesOf(r, c).some(x => on(x.path) || (x.from && on(x.from)))) return false;
+      if (f['diff-filter'] && (c.parents.length > 1 || !changesOf(r, c).some(x => f['diff-filter'].includes(x.kind[0]) && on(x.path)))) return false;
       if (f.S != null && !compare(r, parentFiles(r, c), readTree(r.objects, c.tree), false).some(x => on(x.path) && data(r, x.old).split(f.S).length !== data(r, x.now).split(f.S).length)) return false;
       return true;
     });
@@ -388,11 +412,11 @@ const COMMANDS = {
         return data(r, oid);
       }
       if (!headOid(r) && x === 'HEAD') die(`fatal: your current branch '${branchOf(r)}' does not have any commits yet`);
-      const o = rev(r, x), c = r.objects.get(o);
+      const raw = objectOf(r, x), tag = r.objects.get(raw).type === 'tag' ? r.objects.get(raw) : null, o = peel(r, raw), c = r.objects.get(o), top = tag ? `tag ${tag.tag}\nTagger: ${tag.tagger.name} <${tag.tagger.email}>\nDate:   ${date(tag.tagger.time)}\n\n${tag.message}\n` : '';
       if (c.type === 'blob') return c.data;
       if (c.type === 'tree') return `tree ${x}\n\n${c.entries.map(e => `${e.name}${e.mode === '40000' ? '/' : ''}\n`).join('')}`;
       const d = f.s || f['no-patch'] ? '' : c.parents.length > 1 && !f.stat && !f['name-only'] && !f['name-status'] ? showMerge(r, c) : show(r, changesOf(r, c).filter(y => limit(vm, r, more)(y.path)), f);
-      return `${commitHead(r, o, f)}${!d && c.parents.length > 1 && !(f.s || f['no-patch'] || f.oneline || f.format || f.pretty) ? '\n' : ''}${d ? `${f.oneline || f.format || f.pretty ? '' : '\n'}${d}` : ''}`;
+      return `${top}${commitHead(r, o, f)}${!d && c.parents.length > 1 && !(f.s || f['no-patch'] || f.oneline || f.format || f.pretty) ? '\n' : ''}${d ? `${f.oneline || f.format || f.pretty ? '' : '\n'}${d}` : ''}`;
     }).join('\n') };
   },
   diff(vm, r, args) {
@@ -449,7 +473,7 @@ const COMMANDS = {
     sortIndex(r);
     return {};
   },
-  'ls-files': (vm, r, args) => { const [, rest, more] = opts('ls-files', args, 'cached'), on = limit(vm, r, [...rest, ...(more ?? [])]); return { text: [...r.index.keys()].filter(p => under(vm.cwd, `${r.root}/${p}`) && on(p)).map(p => `${relTo(vm, r, p)}\n`).join('') }; },
+  'ls-files': (vm, r, args) => { const [f, rest, more] = opts('ls-files', args, 'cached s stage'), on = limit(vm, r, [...rest, ...(more ?? [])]); return { text: [...r.index.keys()].filter(p => under(vm.cwd, `${r.root}/${p}`) && on(p)).map(p => `${f.s || f.stage ? `100644 ${r.index.get(p)} 0\t` : ''}${relTo(vm, r, p)}\n`).join('') }; },
   'check-ignore'(vm, r, args) {
     const [f, rest] = opts('check-ignore', args, 'v verbose'), hit = rest.flatMap(p => { const at = inRepo(vm, r, p), h = r.index.has(at) ? null : ignoredBy(vm, r, at); return h && (f.v || f.verbose || !h.no) ? [`${f.v || f.verbose ? `${h.file}:${h.line}:${h.text}\t` : ''}${p}\n`] : []; });
     if (!hit.length) throw new Fail('', 1);
@@ -477,7 +501,7 @@ const COMMANDS = {
     function moveTo() {
       if (mode === 'soft' && r.conflicts.size) die('fatal: Cannot do a soft reset in the middle of a merge.');
       if (mode === 'hard') toTree(vm, r, filesAt(r, oid)); else if (mode === 'mixed') r.index = filesAt(r, oid);
-      r.conflicts.clear(); if (mode !== 'soft') r.state = null; sortIndex(r);
+      r.conflicts.clear(); if (mode !== 'soft' && r.state?.type !== 'rebase') r.state = null; sortIndex(r);
       r.orig = headOid(r); moveHead(vm, r, oid, `reset: moving to ${target}`);
       return true;
     }
@@ -529,16 +553,17 @@ const COMMANDS = {
   },
   switch(vm, r, args) {
     const [f, rest] = opts('switch', args, 'c: create: C: detach d t track no-track'), fresh = f.c ?? f.create;
+    if (r.state && r.state.type !== 'rebase') die(`fatal: cannot switch branch while ${{ merge: 'merging', revert: 'reverting', cherry: 'cherry-picking' }[r.state.type]}\nConsider "git ${r.state.type === 'cherry' ? 'cherry-pick' : r.state.type} --quit" or "git worktree add".`);
+    if (r.state) die('fatal: cannot switch branch while rebasing\nConsider "git rebase --quit" or "git worktree add".');
     if (fresh) return goto(vm, r, fresh, { fresh: true, start: rest[0] });
+    if (!rest.length && (f.detach || f.d)) rest.push('HEAD');
     if (!rest.length) die('fatal: missing branch or commit argument');
     if (rest[0] === '-') rest[0] = r.last ?? die("fatal: invalid reference: @{-1}");
     if (f.detach || f.d) return goto(vm, r, rest[0], { detach: true, brief: true });
-    if (r.state && r.state.type !== 'rebase') die(`fatal: cannot switch branch while ${{ merge: 'merging', revert: 'reverting' }[r.state.type]}\nConsider "git ${r.state.type} --quit" or "git worktree add".`);
-    if (r.state) die('fatal: cannot switch branch while rebasing\nConsider "git rebase --quit" or "git worktree add".');
     if (r.conflicts.size) die(`${[...r.conflicts.keys()].map(p => `${p}: needs merge\n`).join('')}error: you need to resolve your current index first`, 1);
     const far = f.t || f.track ? rest[0].match(/^([^/]+)\/(.+)$/) : r.refs.has(`refs/heads/${rest[0]}`) ? null : [...r.refs.keys()].map(k => k.match(/^refs\/remotes\/([^/]+)\/(.+)$/)).find(m => m && m[2] === rest[0] && m[2] !== 'HEAD');
     if (far && !r.refs.has(`refs/heads/${rest[0]}`)) return goto(vm, r, far.at(-1), { fresh: true, start: `${far.at(-2)}/${far.at(-1)}` });
-    if (!r.refs.has(`refs/heads/${rest[0]}`)) { if (rev(r, rest[0], true)) die(`fatal: a branch is expected, got ${/^[0-9a-f]{4,40}$|HEAD|[~^@]/.test(rest[0]) ? 'commit ' : ''}'${rest[0]}'\nhint: If you want to detach HEAD at the commit, try again with the --detach option.`); die(`fatal: invalid reference: ${rest[0]}`); }
+    if (!r.refs.has(`refs/heads/${rest[0]}`)) { if (rev(r, rest[0], true)) die(`fatal: a branch is expected, got ${r.refs.has(`refs/tags/${rest[0]}`) ? 'tag ' : /^[0-9a-f]{4,40}$|HEAD|[~^@]/.test(rest[0]) ? 'commit ' : ''}'${rest[0]}'\nhint: If you want to detach HEAD at the commit, try again with the --detach option.`); die(`fatal: invalid reference: ${rest[0]}`); }
     return goto(vm, r, rest[0], {});
   },
   checkout(vm, r, args) {
@@ -557,14 +582,14 @@ const COMMANDS = {
     if (rest[0] === '-') rest[0] = r.last ?? die("error: pathspec '-' did not match any file(s) known to git", 1);
     return goto(vm, r, rest[0], { detach: f.detach || !r.refs.has(`refs/heads/${rest[0]}`) });
   },
-  'rev-parse'(vm, r, args) { const [f, rest] = opts('rev-parse', args, 'short abbrev-ref show-toplevel'); if (f['show-toplevel']) return { text: `${r.root}\n` }; return { text: rest.map(x => `${f['abbrev-ref'] ? branchOf(r) ?? 'HEAD' : f.short ? short(rev(r, x)) : rev(r, x)}\n`).join('') }; },
+  'rev-parse'(vm, r, args) { const [f, rest] = opts('rev-parse', args, 'short abbrev-ref show-toplevel'); if (f['show-toplevel']) return { text: `${r.root}\n` }; return { text: rest.map(x => `${f['abbrev-ref'] ? branchOf(r) ?? 'HEAD' : f.short ? short(objectOf(r, x)) : objectOf(r, x.replace(/\^\{tree\}$/, '')).replace(/^.*$/, o => (x.endsWith('^{tree}') ? r.objects.get(peel(r, o)).tree : o))}\n`).join('') }; },
   'cat-file'(vm, r, args) {
-    const [f, [x = '']] = opts('cat-file', args, 't p s'), path = x.match(/^([^:]*):(.*)$/), oid = path ? filesAt(r, commitish(r, path[1])).get(path[2]) : rev(r, x.replace(/\^\{tree\}$/, ''), true), found = oid && x.endsWith('^{tree}') ? r.objects.get(oid).tree : oid;
+    const [f, [x = '']] = opts('cat-file', args, 't p s'), path = x.match(/^([^:]*):(.*)$/), oid = path ? filesAt(r, commitish(r, path[1])).get(path[2]) : objectOf(r, x.replace(/\^\{tree\}$/, ''), true), found = oid && x.endsWith('^{tree}') ? r.objects.get(peel(r, oid)).tree : oid;
     if (!found) die(`fatal: Not a valid object name ${x}`);
     const o = r.objects.get(found);
     if (f.t) return { text: `${o.type}\n` };
     if (f.s) return { text: `${o.size}\n` };
-    return { text: o.type === 'blob' ? o.data : o.type === 'commit' ? commitText(o) : o.entries.map(e => `${e.mode.padStart(6, '0')} ${r.objects.get(e.oid).type} ${e.oid}\t${e.name}\n`).join('') };
+    return { text: o.type === 'blob' ? o.data : o.type === 'commit' ? commitText(o) : o.type === 'tag' ? tagText(o) : o.entries.map(e => `${e.mode.padStart(6, '0')} ${r.objects.get(e.oid).type} ${e.oid}\t${e.name}\n`).join('') };
   },
 };
 
@@ -594,6 +619,7 @@ export function goto(vm, r, to, { fresh, start, detach, brief }) {
   const from = branchOf(r) ?? headOid(r), was = branchOf(r) ? null : headOid(r);
   if (fresh) { if (!headOid(r) && !start) { r.head = `refs/heads/${to}`; return { err: `Switched to a new branch '${to}'\n` }; } track = make(vm, r, to, start ?? 'HEAD').text ?? ''; }
   const oid = fresh ? r.refs.get(`refs/heads/${to}`) : detach ? commitish(r, to) : r.refs.get(`refs/heads/${to}`);
+  if (!fresh && !detach && to === branchOf(r)) log(vm, r, 'HEAD', oid, `checkout: moving from ${to} to ${to}`);
   if (!fresh && !detach && to === branchOf(r)) return { post: tracking(r, to, 'long').trimEnd() && `${tracking(r, to, 'long').trimEnd()}\n`, err: `Already on '${to}'\n` };
   if (!fresh || start) { try { toTree(vm, r, filesAt(r, oid), true); } catch (e) { if (fresh) { r.refs.delete(`refs/heads/${to}`); r.logs.delete(`refs/heads/${to}`); } throw e; } }
   const old = was && was !== oid ? leave(r, was, oid) : '';

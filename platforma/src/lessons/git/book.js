@@ -57,12 +57,13 @@ bobur git commit -m "Menyu qo'shildi"
 bobur git push -u origin main`,
 };
 
-// "@ buyruq" — ko'rinmasdan oldindan bajariladi, "@nom" — tayyor repozitoriy, "| matn" — oldingi nano yoki git commit'ga yoziladigan matn
+// "@ buyruq" — ko'rinmasdan oldindan bajariladi, "@nom" — tayyor repozitoriy, "| matn" — oldingi nano, git commit yoki rebase -i ga yoziladigan matn, "|---" — o'sha buyruq ochadigan keyingi muharrir
 export function parseSteps(src = '') {
   const setup = [], steps = [];
   let list = steps;
   for (const line of src.split('\n')) {
-    if (line.startsWith('|')) { const s = list.at(-1); s.text = `${s.text ?? ''}${line.replace(/^\| ?/, '')}\n`; continue; }
+    if (line === '|---') { list.at(-1).texts.push(''); continue; }
+    if (line.startsWith('|')) { const t = (list.at(-1).texts ??= ['']); t[t.length - 1] += `${line.replace(/^\| ?/, '')}\n`; continue; }
     if (!line.trim()) continue;
     const name = line.match(/^@(\w+)$/)?.[1];
     if (name) { if (!PRESETS[name]) throw new Error(`tayyor repozitoriy yo'q: ${name}`); const p = parseSteps(PRESETS[name]); setup.push(...p.setup, ...p.steps); list = setup; continue; }
@@ -72,7 +73,11 @@ export function parseSteps(src = '') {
   }
   return { setup, steps };
 }
-export function runStep(vm, s) { const r = exec(vm, s.cmd); return s.text != null && vm.edit ? { ...saveEdit(vm, { text: s.text }), cmd: s.cmd } : { ...r, cmd: s.cmd }; }
+export function runStep(vm, s) {
+  let r = exec(vm, s.cmd);
+  for (const text of s.texts ?? []) if (vm.edit) { const x = saveEdit(vm, { text }); r = { ...x, out: [...r.out, ...x.out] }; }
+  return { ...r, cmd: s.cmd };
+}
 
 // Boshlang'ich holat. log — o'quvchining avval yozgan buyruqlari
 export function start(setup, { clean, log = [] } = {}) {
@@ -93,6 +98,7 @@ export const typed = vm => vm.log.slice(vm.base);
 //   bitta 3 (oxirgi 3 commit'da bittadan fayl) | harxil 3 (xabarlari har xil) | hash fayl REV (faylda shu commit hash'i)
 //   server BRANCH bor (yoki yoq) | serverda BRANCH yo'l … | yuborilgan BRANCH (serverda ham xuddi shu commit) | butun BRANCH (serverdagi eski commit'lar joyida)
 //   ichida REV REV (birinchisi ikkinchisining tarixida) | otalar REV =2 | birlashish =0 (tarixdagi merge commit'lar) | kuzatadi BRANCH origin/x | manzil origin ~ ifoda | stash =1 | muallif REV = email | belgi origin/x yoq
+//   teg v1.0 bor (yoq, izohli) | serverteg v1.0 bor | tarix REV yoq ifoda (hech bir commit'ning faylida yo'q) | bisect yoq (qidiruv tugatilgan)
 //   REV o'rnida BOSH — mashq boshidagi HEAD, BOSH:nom — o'sha paytdagi branch, server:nom — serverdagi branch
 //   xabar REV ~ ifoda | branch nom (turgan joyi) | bor nom (shunday branch bor) | branchlar a,b (faqat shular bor) | sozlama kalit ~ ifoda | yozdi ifoda (shunday buyruq yozilgan) | teng REV REV
 export function check(vm, src) {
@@ -111,7 +117,7 @@ export function check(vm, src) {
     kuzatadi: ([b, u]) => !!r && upstream(r, b)?.short === u,
     manzil: ([n, how, ...w]) => text(r?.config.get(`remote.${n}.url`) ?? null, how, w.join(' ')),
     stash: ([w]) => !!r && num(r.stash?.length ?? 0, w),
-    toza: () => { if (!r || !head) return false; const s = treeStatus(vm, r); return !r.state && !s.staged.length && !s.changed.length && !s.untracked.length && !s.unmerged.length; },
+    toza: () => { if (!r || !head) return false; const s = treeStatus(vm, r); return !r.state && !r.bisect && !s.staged.length && !s.changed.length && !s.untracked.length && !s.unmerged.length; },
     repo: ([p]) => vm.repos.has(resolve({ cwd: HOME }, p)),
     papka: ([p]) => vm.dirs.has(resolve({ cwd: HOME }, p)),
     joy: ([p]) => vm.cwd === resolve({ cwd: HOME }, p),
@@ -124,6 +130,11 @@ export function check(vm, src) {
     commit: ([x, p, how, ...w]) => { const o = at(x); return !!o && text(blob(filesAt(r, o), p), how, w.join(' ')); },
     xabar: ([x, how, ...w]) => { const o = at(x); return !!o && text(r.objects.get(o).message, how, w.join(' ')); },
     muallif: ([x, how, ...w]) => { const o = at(x); return !!o && text(r.objects.get(o).author.email, how, w.join(' ')); },
+    teg: ([x, how]) => { const o = r?.refs.get(`refs/tags/${x}`); return how === 'izohli' ? !!o && r.objects.get(o).type === 'tag' : !!o === (how === 'bor'); },
+    serverteg: ([x, how]) => !!far && far.refs.has(`refs/tags/${x}`) === (how === 'bor'),
+    // tarix REV yoq ifoda — shu joydan ko'rinadigan birorta commit faylida bunday matn yo'q
+    tarix: ([x, how, ...w]) => { const from = x.startsWith('server:') ? far : r, o = at(x), re = new RegExp(w.join(' ')); return !!o && history(from, o).some(c => [...filesAt(from, c)].some(([p, b]) => re.test(p) || re.test(from.objects.get(b).data))) === (how === 'bor'); },
+    bisect: ([how]) => !!r && !!r.bisect === (how === 'bor'),
     belgi: ([x, how]) => !!r && r.refs.has(`refs/remotes/${x}`) === (how === 'bor'),
     teng: ([a, b]) => !!at(a) && at(a) === at(b),
     bor: ([b]) => !!r?.refs.has(`refs/heads/${b}`),

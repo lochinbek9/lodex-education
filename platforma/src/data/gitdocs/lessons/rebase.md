@@ -126,7 +126,7 @@ git log --oneline --graph --all -4
 - **Konfliktdan keyin `git commit`.** Odatda zarar qilmaydi, lekin rebase tugamagan bo'ladi. `git status` ga qarang va `--continue` yozing.
 - **Uzun branch'ni rebase qilib, bitta joyda o'n marta konflikt yechish.** `--abort` qilib, oddiy merge ishlating.
 
-`git rebase -i` (commit'larni birlashtirish, tartibini almashtirish) kursning keyingi qismida, «commit'larni tartibga solish» mavzusida bo'ladi.
+Commit'larni birlashtirish va tartibini almashtirish uchun `git rebase -i` bor, u [alohida mavzuda](/git/rebase-i).
 
 ## Xulosa
 

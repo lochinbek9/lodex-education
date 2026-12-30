@@ -60,7 +60,7 @@ Bu qoida tarixni qayta yozadigan **hamma** buyruqqa tegishli: `amend`, `reset`, 
 
 ## Faqat oxirgisi
 
-`--amend` faqat **oxirgi** commit bilan ishlaydi. Undan oldingilarini tuzatish uchun `git rebase -i` kerak, u kursning keyingi qismida. Ungacha eng oddiy yo'l — yangi commit qo'shish: tarixda bitta ortiqcha satr hech kimga zarar qilmaydi.
+`--amend` faqat **oxirgi** commit bilan ishlaydi. Undan oldingilarini tuzatish uchun [`git rebase -i`](/git/rebase-i) kerak. Eng oddiy yo'l esa — yangi commit qo'shish: tarixda bitta ortiqcha satr hech kimga zarar qilmaydi.
 
 ## Muallifni tuzatish
 

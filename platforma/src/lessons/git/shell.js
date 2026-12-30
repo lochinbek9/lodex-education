@@ -1,5 +1,5 @@
 // Kichik terminal: papka va fayllar xotirada turadi. git buyrug'i git.js da.
-import { git } from './git.js';
+import { git, kept } from './git.js';
 import { hint } from './hints.js';
 import { newServer } from './remote.js';
 
@@ -78,6 +78,15 @@ function gitFile(vm, at) {
   if (m[2] === 'HEAD') return `${r.head.startsWith('refs/') ? `ref: ${r.head}` : r.head}\n`;
   return r.refs.has(m[2]) ? `${r.refs.get(m[2])}\n` : null;
 }
+// .git/refs va .git/objects papkalari ro'yxati (obyektlar 2 + 38 belgili nom bilan turadi)
+function gitList(vm, at) {
+  const m = at.match(/^(.*)\/\.git\/((?:refs|objects)(?:\/.+)?)$/), r = m && vm.repos.get(m[1]);
+  if (!r) return null;
+  if (m[2].startsWith('objects')) { const all = kept(r), d = m[2].slice(8); return !d ? [...new Set(all.map(o => o.slice(0, 2)))].sort().concat('info', 'pack') : /^(info|pack)$/.test(d) ? [] : (l => (l.length ? l.sort() : null))(all.filter(o => o.startsWith(d)).map(o => o.slice(2))); }
+  const names = new Set(m[2] === 'refs' ? ['heads', 'tags', ...(r.stash?.length ? ['stash'] : [])] : []);
+  for (const k of r.refs.keys()) if (k.startsWith(`${m[2]}/`) && !k.startsWith('refs/bisect')) names.add(k.slice(m[2].length + 1).split('/')[0]);
+  return names.size || /^refs\/(heads|tags)$/.test(m[2]) ? [...names].sort() : null;
+}
 const gitDir = r => [...(r.logs.size ? ['COMMIT_EDITMSG'] : []), 'HEAD', 'config', 'description', 'hooks', ...(r.index.size || r.logs.size ? ['index'] : []), 'info', ...(r.logs.size ? ['logs'] : []), 'objects', 'refs'];
 const text = (vm, cmd, args, input) => (args.length ? args.map(p => need(vm, cmd, p)).join('') : input ?? '');
 const split = s => s.match(/[^\n]*\n|[^\n]+$/g) || [];
@@ -100,8 +109,10 @@ const CMDS = {
     return (rest.length ? rest : ['.']).map((p, i, all) => {
       const at = resolve(vm, p);
       if (vm.files.has(at)) return `${p}\n`;
-      if (!isDir(vm, at)) throw new Fail(`ls: ${p}: No such file or directory`);
-      const names = at.endsWith('/.git') ? gitDir(vm.repos.get(at.slice(0, -5))) : children(vm, at).filter(x => f.a || f.A || x[0] !== '.');
+      const inner = gitList(vm, at);
+      if (!inner && gitFile(vm, at) != null) return `${p}\n`;
+      if (!inner && !isDir(vm, at)) throw new Fail(`ls: ${p}: No such file or directory`);
+      const names = inner ?? (at.endsWith('/.git') ? gitDir(vm.repos.get(at.slice(0, -5))) : children(vm, at).filter(x => f.a || f.A || x[0] !== '.'));
       return `${all.length > 1 ? `${i ? '\n' : ''}${p}:\n` : ''}${[...(f.a ? ['.', '..'] : []), ...names].map(x => `${x}\n`).join('')}`;
     }).join('');
   },
@@ -118,10 +129,11 @@ const CMDS = {
   tail: (vm, args, input) => { const [n, rest] = num(args); return split(text(vm, 'tail', rest, input)).slice(-n).join(''); },
   wc(vm, args, input) { const [, rest] = flags(args, 'l', 'wc'); return `${String(split(text(vm, 'wc', rest, input)).length).padStart(8)}${rest.length ? ` ${rest[0]}` : ''}\n`; },
   grep(vm, args, input) {
-    const [f, [pat, ...rest]] = flags(args, 'inv', 'grep'), re = new RegExp(pat, f.i ? 'i' : '');
+    const [f, [pat, ...rest]] = flags(args, 'invqc', 'grep'), re = new RegExp(pat, f.i ? 'i' : '');
     const out = (rest.length ? rest : [null]).flatMap(p => split(p == null ? input ?? '' : need(vm, 'grep', p)).flatMap((l, i) => (re.test(l) !== !!f.v ? [`${rest.length > 1 ? `${p}:` : ''}${f.n ? `${i + 1}:` : ''}${l.endsWith('\n') ? l : `${l}\n`}`] : [])));
+    if (f.c && rest.length < 2) { if (!out.length) throw Object.assign(new Fail('', 1), { out: '0\n' }); return `${out.length}\n`; }
     if (!out.length) throw new Fail('', 1);
-    return out.join('');
+    return f.q ? '' : out.join('');
   },
   rm(vm, args) {
     const [f, rest] = flags(args, 'rfR', 'rm');
@@ -190,7 +202,7 @@ export function exec(vm, line, { quiet } = {}) {
         if (!name) { if (cmd.length || g.after) throw new Fail('REDIRECT', 2); continue; }
         let text = '', late = '', tail = ''; code = 0;
         try {
-          if (name === 'git') { const r = git(vm, rest); text = r.text; if (r.pre) out.push({ text: r.pre, err: true }); if (r.err) late = r.err; tail = r.post; code = r.code || 0; if (code) failed ||= `${r.err || r.pre || ''}${r.text ?? ''}`; }
+          if (name === 'git') { vm.input = input; const r = git(vm, rest); text = r.text; if (r.pre) out.push({ text: r.pre, err: true }); if (r.err) late = r.err; tail = r.post; code = r.code || 0; if (code) failed ||= `${r.err || r.pre || ''}${r.text ?? ''}`; }
           else if (Object.hasOwn(CMDS, name)) text = CMDS[name](vm, rest, input);
           else throw new Fail(`${name}: command not found`, 127);
         } catch (e) {
@@ -224,14 +236,30 @@ function mate(vm, line, quiet) {
   if (vm.log.at(-1) === (rest || 'pwd')) vm.log[vm.log.length - 1] = line;
   return r;
 }
+// git bisect run uchun: bitta buyruqni bajarib, natija va chiqish kodini qaytaradi
+export function runArgs(vm, [name, ...rest]) {
+  try {
+    if (name === 'git') { const r = git(vm, rest); return { text: r.text, err: r.err ?? '', code: r.code || 0 }; }
+    if (!Object.hasOwn(CMDS, name)) throw new Fail(`${name}: command not found`, 127);
+    return { text: CMDS[name](vm, rest), err: '', code: 0 };
+  } catch (e) { if (!(e instanceof Fail)) throw e; if (/^UNKNOWN/.test(e.message)) throw e; return { text: '', err: e.message ? `${e.message}\n` : '', code: e.code }; }
+}
 // Muharrirda saqlangan matn: fayl yoki commit xabari. Qayta tiklashda ham shu yozuv ishlatiladi
 export function saveEdit(vm, { path = vm.edit?.path, text }) {
+  if (vm.edit?.go) {                                       // rebase -i ro'yxati yoki uning ichidagi commit xabari
+    const { go } = vm.edit, out = [];
+    let r = {};
+    vm.edit = null; vm.log.push({ go: true, text });
+    try { r = go(text); } catch (e) { if (!(e instanceof Fail)) throw e; r = { err: /^UNKNOWN/.test(e.message) ? '' : `${e.message}\n`, code: e.code, note: e.message }; }
+    for (const [t, err] of [[r.pre, true], [r.text], [r.err, true], [r.post]]) if (t) out.push({ text: t, err });
+    return { out, code: r.code || 0, note: hint(vm, 'git rebase', r.code ? r.note ?? `${r.err ?? ''}${r.text ?? ''}` : '', r.code) };
+  }
   if (vm.edit?.commit) {
     const m = text.split('\n').filter(l => l[0] !== '#').join('\n').trim(), args = vm.edit.commit.map(a => (/^[\w=./-]+$/.test(a) ? a : `'${a}'`));
-    return exec(vm, `git commit ${[...args, '-m'].join(' ')} "${m.replace(/["\\$`]/g, '\\$&')}"`);
+    return exec(vm, `git ${vm.edit.cmd ?? 'commit'} ${[...args, '-m'].join(' ')} "${m.replace(/["\\$`]/g, '\\$&')}"`);
   }
   writeFile(vm, path, text && !text.endsWith('\n') ? `${text}\n` : text);
   vm.log.push({ path, text }); vm.edit = null;
   return { out: [], code: 0 };
 }
-export const replay = (vm, log) => { for (const x of log) if (typeof x === 'string') exec(vm, x, { quiet: true }); else { vm.edit = null; saveEdit(vm, x); } return vm; };
+export const replay = (vm, log) => { for (const x of log) if (typeof x === 'string') exec(vm, x, { quiet: true }); else { if (!x.go) vm.edit = null; if (!x.go || vm.edit?.go) saveEdit(vm, x); } return vm; };

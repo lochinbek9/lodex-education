@@ -27,7 +27,7 @@ export const commitText = c => `tree ${c.tree}\n${c.parents.map(p => `parent ${p
 
 // Obyektlar ombori: Map(oid → obyekt). Hammasi yozilgandan keyin o'zgarmaydi
 export function put(objects, o) {
-  const body = o.type === 'blob' ? bytes(o.data) : o.type === 'commit' ? bytes(commitText(o))
+  const body = o.type === 'blob' ? bytes(o.data) : o.type === 'commit' ? bytes(commitText(o)) : o.type === 'tag' ? bytes(`object ${o.object}\ntype commit\ntag ${o.tag}\ntagger ${stamp(o.tagger)}\n\n${o.message}`)
     : join(o.entries.flatMap(e => [bytes(`${e.mode} ${e.name}\0`), Uint8Array.from(e.oid.match(/../g), x => parseInt(x, 16))]));
   const oid = hash(o.type, body);
   if (!objects.has(oid)) objects.set(oid, { ...o, size: body.length });

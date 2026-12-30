@@ -1,9 +1,10 @@
 // Git va terminal xabarlarining o'zbekcha izohi. Birinchi mos kelgani ko'rsatiladi.
 const RULES = [
   [/^UNKNOWN & /, "Bitta & bu terminalda ishlamaydi. Buyruqlarni ketma-ket bajarish uchun && yozing."],
-  [/^UNKNOWN git (tag|cherry-pick|bisect|blame|worktree)$/, m => `git ${m[1]} haqiqiy Git'da bor, lekin bu terminal uni hali bajarmaydi.`],
+  [/^UNKNOWN git (worktree|help|gc|fsck|archive|submodule|notes)$/, m => `git ${m[1]} haqiqiy Git'da bor, lekin bu terminal uni bajarmaydi.`],
   [/^UNKNOWN git add -p/, "git add -p savol-javob bilan ishlaydi, bu terminalda u yo'q. O'z kompyuteringizda sinab ko'ring."],
-  [/^UNKNOWN git rebase -i/, "git rebase -i muharrirda commit'lar ro'yxatini ochadi, bu terminalda u hali yo'q."],
+  [/^UNKNOWN git rebase --root/, "Bu terminal birinchi commit'ni qayta yozmaydi. Haqiqiy Git'da git rebase -i --root bor."],
+  [/^UNKNOWN git cherry-pick -m/, "Merge commit'ni ko'chirish bu terminalda yo'q. Kerakli commit'larni birma-bir ko'chiring."],
   [/^UNKNOWN git ([\w-]+) (--?[\w-]+)$/, m => `Bu terminal git ${m[1]} ning ${m[2]} belgisini bilmaydi. Haqiqiy Git'da u bo'lishi mumkin: git ${m[1]} -h bilan tekshiriladi.`],
   [/^UNKNOWN git commit <fayl>/, "Xabar qo'shtirnoqqa olinganmi? Masalan: git commit -m \"Menyu qo'shildi\". Qo'shtirnoqsiz ikkinchi so'z fayl nomi deb tushuniladi."],
   [/^UNKNOWN (\w+) (-\w)$/, m => `Bu terminalda ${m[1]} buyrug'ining ${m[2]} belgisi yo'q.`],
@@ -16,6 +17,33 @@ const RULES = [
   [/Please tell me who you are/, "Git commit'ga kim yozilishini bilmaydi. Ism va emailni git config bilan bir marta sozlang."],
   [/would be overwritten by (checkout|merge|revert)/, "Saqlanmagan o'zgarishingiz bor va bu buyruq uni o'chirib yuborardi, shuning uchun Git to'xtadi. Avval commit qiling yoki git stash bilan olib qo'ying."],
   [/CONFLICT \(modify\/delete\)/, "Bir tomon faylni o'chirgan, ikkinchisi o'zgartirgan. Kerak bo'lsa git add fayl, kerak bo'lmasa git rm fayl, keyin git commit."],
+  [/is a merge but no -m option/, "Bu merge commit: uning ikki otasi bor, Git qaysi tomonning farqini olishni bilmaydi. Branch ichidagi oddiy commit'larni ko'chiring."],
+  [/hint: "git cherry-pick --continue"/, "Ko'chirilayotgan o'zgarish shu yerdagi matn bilan to'qnashdi. Faylni to'g'rilang, git add qiling, keyin git cherry-pick --continue. Voz kechish: git cherry-pick --abort."],
+  [/previous cherry-pick is now empty/, "Bu o'zgarish shu branch'da allaqachon bor, ko'chiradigan narsa qolmadi. git cherry-pick --skip bilan o'tkazib yuboring."],
+  [/no cherry-pick (or revert )?in progress/, "Hozir tugallanmagan cherry-pick yo'q."],
+  [/cherry-pick or revert is already in progress/, "Oldingi cherry-pick tugamagan: git cherry-pick --continue yoki --abort."],
+  [/overwritten by cherry-pick/, "Index'da saqlanmagan o'zgarish bor. Avval commit qiling yoki git stash bilan olib qo'ying."],
+  [/bad revision '(.+)'/, m => `«${m[1]}» degan commit topilmadi. Hash'ni git log --oneline --all dan ko'chiring.`],
+  [/tag '(.+)' already exists/, m => `«${m[1]}» tegi bor. Nashr etilgan tegni ko'chirmang: tuzatish uchun yangi raqam qo'ying.`],
+  [/tag already exists in the remote/, "Serverda shu nomli teg bor va u boshqa commit'ni ko'rsatadi. Nashr etilgan tegni almashtirmang, yangi versiya raqamini qo'ying."],
+  [/would clobber existing tag/, "Sizdagi teg serverdagidan farq qiladi. Kimdir nashr etilgan tegni ko'chirgan."],
+  [/tag '(.+)' not found/, m => `«${m[1]}» tegi yo'q. git tag bilan ro'yxatni ko'ring.`],
+  [/not a valid tag name/, "Teg nomida bo'sh joy bo'lmaydi. Masalan: v1.2.0"],
+  [/Failed to resolve '(.+)' as a valid ref/, m => (m[1] === 'HEAD' ? "Tarix hali bo'sh, teg qo'yadigan commit yo'q." : `«${m[1]}» degan commit topilmadi.`)],
+  [/No names found|No (annotated )?tags can describe/, "Bu commit'dan oldin teg qo'yilmagan. Yengil teglar ham hisobga olinsin desangiz, --tags qo'shing."],
+  [/need to start by "git bisect start"/, "Qidiruv boshlanmagan. Avval git bisect start yozing."],
+  [/We are not bisecting/, "Qidiruv ketmayapti. git bisect start bilan boshlanadi."],
+  [/good revs are not ancestors/, "Tartib teskari: avval yomon (yangi), keyin yaxshi (eski) commit yoziladi."],
+  [/at least one good and one bad/, "Avval bitta yaxshi va bitta yomon commit'ni ko'rsating, shundan keyin run ishlaydi."],
+  [/no such path '(.+)' in/, m => `«${m[1]}» fayli bu commit'da yo'q.`],
+  [/has only \d+ line/, "Faylda bunday satr yo'q. Satrlar sonini git blame fayl bilan ko'ring."],
+  [/invalid command '(.+)'/, m => `Ro'yxatda «${m[1]}» degan amal yo'q. git rebase --edit-todo bilan to'g'rilang yoki git rebase --abort qiling. Bor amallar: pick, reword, edit, squash, fixup, drop.`],
+  [/could not parse '(.+)'/, m => `«${m[1]}» degan commit yo'q. git rebase --edit-todo bilan to'g'rilang yoki git rebase --abort qiling.`],
+  [/cannot '(\w+)' without a previous commit/, m => `${m[1]} yuqoridagi satrga qo'shiladi, birinchi satrda esa yuqorida hech narsa yo'q. git rebase --edit-todo bilan tuzating yoki --abort qiling.`],
+  [/please fix this using/, "Ro'yxatda xato bor: git rebase --edit-todo bilan oching."],
+  [/^error: nothing to do/m, "Ro'yxat bo'sh qoldi, rebase boshlanmadi. Tarix o'zgarmadi."],
+  [/in the middle of a (merge|cherry-pick) -- cannot amend/, m => `Avval ${m[1]} ni tugating yoki --abort bilan voz keching.`],
+  [/could not lookup commit '(.+)'/, m => `«${m[1]}» degan commit topilmadi.`],
   [/could not apply/, "Shu commit'ni ko'chirishda konflikt chiqdi. Faylni to'g'rilang, git add qiling, keyin git rebase --continue. Voz kechish: git rebase --abort."],
   [/Automatic merge failed/, "Ikki tomon bir joyni har xil o'zgartirgan. Faylni oching, belgilarni olib tashlab, to'g'ri matnni qoldiring, keyin git add va git commit. Voz kechish: git merge --abort."],
   [/not something we can merge/, "Bunday branch yo'q. git branch -a bilan nomini tekshiring. Serverdagi branch bo'lsa, oldiga origin/ yoziladi."],
@@ -88,7 +116,7 @@ const RULES = [
 export function hint(vm, line, msg, code) {
   if (vm.silent) {
     const what = vm.silent; vm.silent = null;
-    return what === 'rebase' ? "Haqiqiy Git bu yerda xabarni tahrirlash uchun muharrir ochadi. Hech narsani o'zgartirmay saqlab yopsangiz, natija shu bo'ladi." : "Haqiqiy Git bu yerda xabarni tahrirlash uchun muharrir ochadi. Bu terminal tayyor xabarni qabul qildi, --no-edit ham shuni qiladi.";
+    return what === 'rebase' || what === 'cherry-pick' ? "Haqiqiy Git bu yerda xabarni tahrirlash uchun muharrir ochadi. Hech narsani o'zgartirmay saqlab yopsangiz, natija shu bo'ladi." : "Haqiqiy Git bu yerda xabarni tahrirlash uchun muharrir ochadi. Bu terminal tayyor xabarni qabul qildi, --no-edit ham shuni qiladi.";
   }
   if (!code && /^\s*git\s+add\s*$/.test(line)) return "Nima qo'shilishini yozing: fayl nomi yoki hammasi uchun nuqta.";
   if (!code || !msg) return null;

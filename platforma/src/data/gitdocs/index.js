@@ -62,6 +62,29 @@ export const SECTIONS = [
       ['issue-fork', 'Issue va fork', "Yaxshi issue, vazifani yopish, fork, upstream, ochiq loyihaga birinchi hissa", 'https://docs.github.com/en/pull-requests/reference/forks'],
     ],
   },
+  {
+    id: 'professional', title: 'Professional ish', about: "Jamoa tartibi, toza tarix, versiyalar, xatoni qidirish, maxfiy kalit va avtomatik tekshiruv.",
+    topics: [
+      ['jamoa-tartibi', 'Jamoa tartibi (workflow)', "GitHub Flow, Git Flow, trunk-based, qisqa branch, shoshilinch tuzatish, yozma kelishuv", 'https://docs.github.com/en/get-started/using-github/github-flow'],
+      ['rebase-i', "git rebase -i: commit'larni tartibga solish", "reword, squash, fixup, drop, edit, tartibni almashtirish, commit --fixup va --autosquash", 'docs/git-rebase#_interactive_mode'],
+      ['cherry-pick', "git cherry-pick: bitta commit'ni ko'chirish", "Kerakli commit'ni olish, oraliq, -x, adashib boshqa branch'da qilingan commit, konflikt", 'docs/git-cherry-pick'],
+      ['teg', 'Teg va versiyalar: git tag', "Izohli va yengil teg, semantik versiyalash, serverga yuborish, git describe, GitHub Releases", 'docs/git-tag'],
+      ['bisect', 'Xatoni topish: git bisect va git blame', "Ikkiga bo'lib qidirish, bisect run, qaysi satrni kim yozgan, git log -S", 'docs/git-bisect'],
+      ['sirqqan-kalit', 'Sirqib chiqqan kalit', "Kalitni bekor qilish, tarixni tozalash, git filter-repo, .env va namuna fayl, push protection", 'https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository'],
+      ['github-actions', 'GitHub Actions: avtomatik tekshiruv', "CI nima, workflow fayli, testlarni ishga tushirish, secrets, majburiy tekshiruv, qizil bo'lganda", 'https://docs.github.com/en/actions/get-started/quickstart'],
+      ['ichkaridan', 'Git ichkaridan', ".git papkasi, blob, tree, commit, hash qayerdan keladi, HEAD va refs, yo'qolgan faylni qutqarish", 'book/en/v2/Git-Internals-Git-Objects'],
+    ],
+  },
+  {
+    // exam: bu bo'limning testi butun kurs bo'yicha yakuniy imtihon
+    id: 'loyihalar', title: 'Yakuniy loyihalar', about: "O'tilganlarni birlashtiradigan to'rtta ish va butun kurs bo'yicha imtihon.", exam: true,
+    topics: [
+      ['portfolio', 'Loyiha 1: portfolio va README', "Ko'rsatsa bo'ladigan repozitoriy, README tuzilishi, profil, litsenziya, birinchi nashr", 'https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes'],
+      ['jamoaviy-loyiha', 'Loyiha 2: jamoaviy loyiha', "Issue'dan nashrgacha: konflikt, tarixni tozalash, birlashtirish va versiya", 'https://docs.github.com/en/get-started/using-github/github-flow'],
+      ['tiklash', 'Loyiha 3: buzilgan repozitoriyni tiklash', "To'rtta holat: yo'qolgan commit, branch'siz ish, o'chirilgan fayl, yarim qolgan merge", 'book/en/v2/Git-Internals-Maintenance-and-Data-Recovery'],
+      ['suhbat', 'Loyiha 4: suhbat savollari', "Ko'p so'raladigan savollar, amaliy vazifalar, javob berish tartibi", 'https://git-scm.com/docs/gitfaq'],
+    ],
+  },
 ].map(s => ({ ...s, topics: s.topics.map(([slug, title, about, path]) => ({ slug, title, about, source: path.startsWith('https:') ? path : `https://git-scm.com/${path}` })) }));
 
 export const TOPICS = SECTIONS.flatMap(s => s.topics.map(t => ({ ...t, section: s.title, sectionId: s.id, exam: s.exam })));

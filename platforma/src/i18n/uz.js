@@ -145,13 +145,13 @@ export default {
       python: {
         who: "Python'ni o'rganmoqchiman", want: 'Noldan ishga tayyorgarlikkacha', heading: "Python: noldan ishga tayyorgarlikkacha",
         goal: "Oxirida mustaqil dastur yozasiz, algoritm, SQL va API bilan ishlaysiz hamda ish suhbati savollariga tayyorlanasiz.",
-        steps: ["59 mavzu, tekshiriladigan mashqlar bilan: til asoslari, algoritmlar, SQL, API, testlash va ishga tayyorgarlik. Oxirida uch loyiha, imtihon va sertifikat. Hisobsiz ochiladi.", "Bazadan ma'lumot olish va uni o'zgartirish: saralash, guruhlash, jadvallarni bog'lash, reyting va hisobotlar, keyin o'z bazasini qurish, indeks va himoya. 50 mavzu, to'rt loyiha, imtihon va sertifikat. Hisobsiz ochiladi.", "Kod tarixini saqlash, xatodan orqaga qaytish, branch, konflikt, GitHub va pull request: har dasturchining kundalik quroli. Hozir 28 mavzu ochiq, davomi tayyorlanmoqda. Hisobsiz ochiladi."],
+        steps: ["59 mavzu, tekshiriladigan mashqlar bilan: til asoslari, algoritmlar, SQL, API, testlash va ishga tayyorgarlik. Oxirida uch loyiha, imtihon va sertifikat. Hisobsiz ochiladi.", "Bazadan ma'lumot olish va uni o'zgartirish: saralash, guruhlash, jadvallarni bog'lash, reyting va hisobotlar, keyin o'z bazasini qurish, indeks va himoya. 50 mavzu, to'rt loyiha, imtihon va sertifikat. Hisobsiz ochiladi.", "Kod tarixini saqlash, xatodan orqaga qaytish, branch, konflikt, GitHub va pull request: har dasturchining kundalik quroli. 40 mavzu, to'rt loyiha, imtihon va sertifikat. Hisobsiz ochiladi."],
         next: "Ma'lumot va modellar qiziqtirsa, «AI: noldan amaliyotgacha».",
       },
       web: {
         who: "Sayt yasamoqchiman", want: 'Birinchi sahifadan jonli saytgacha', heading: "Sayt yasash: HTML'dan JavaScript'gacha",
         goal: "Oxirida to'g'ri tuzilgan, telefonda ham, klaviatura bilan ham ishlaydigan sahifa yozasiz va uni JavaScript bilan jonlantirasiz.",
-        steps: ["Sahifa tuzilishi, matn, rasm va formalar, keyin CSS: ranglar, joylashuv, flexbox, grid, telefonga moslash, animatsiya va saytni internetga joylash. 70 mavzu, har birida tekshiriladigan mashq, oxirida to'rt loyiha, imtihon va sertifikat. Hisobsiz ochiladi.", "Tildan boshlab sahifani boshqarish, hodisalar, tarmoq va animatsiyagacha: 175 mavzu. Hisobsiz ochiladi.", "Kod tarixini saqlash, xatodan orqaga qaytish, branch, konflikt, GitHub va pull request: har dasturchining kundalik quroli. Hozir 28 mavzu ochiq, davomi tayyorlanmoqda. Hisobsiz ochiladi."],
+        steps: ["Sahifa tuzilishi, matn, rasm va formalar, keyin CSS: ranglar, joylashuv, flexbox, grid, telefonga moslash, animatsiya va saytni internetga joylash. 70 mavzu, har birida tekshiriladigan mashq, oxirida to'rt loyiha, imtihon va sertifikat. Hisobsiz ochiladi.", "Tildan boshlab sahifani boshqarish, hodisalar, tarmoq va animatsiyagacha: 175 mavzu. Hisobsiz ochiladi.", "Kod tarixini saqlash, xatodan orqaga qaytish, branch, konflikt, GitHub va pull request: har dasturchining kundalik quroli. 40 mavzu, to'rt loyiha, imtihon va sertifikat. Hisobsiz ochiladi."],
         next: "Server va ma'lumotlar bazasi qiziqtirsa, Python kursi.",
       },
       ai: {
@@ -367,15 +367,15 @@ export default {
   },
   gitdocs: {
     title: 'Git va GitHub', level: 'Noldan', cardText: "Kod tarixini saqlash, branch'lar, GitHub va pull request. Buyruqni sahifadagi terminalga yozasiz, commit'lar chizmasi har buyruqdan keyin o'zgaradi.",
-    homeText: "Dasturchining kundalik quroli noldan: repozitoriy, commit, tarix, .gitignore, xatoni ortga qaytarish, branch va konfliktlar, server bilan ishlash, GitHub va pull request. Buyruqlar sahifadagi terminalda bajariladi, commit'lar chizmasi yonida o'zgarib turadi, mashq esa repozitoriy holatiga qarab tekshiriladi. Hozir 28 mavzu ochiq, jamoada ishlash va yakuniy loyihalar tayyorlanmoqda. Hisob ochish shart emas.",
-    intro: "Git'ni ish uchun o'rganmoqchi bo'lgan kattalar uchun kurs. Dasturlashni bilish shart emas. Buyruqlarni sahifadagi terminalga yozasiz, ular brauzerning o'zida bajariladi. Kompyuteringizga hech narsa o'rnatish kerak emas va biror narsani buzib qo'yolmaysiz. Server va hamkasbingizning kompyuteri ham shu sahifa ichida: push, pull va konfliktni hisob ochmasdan sinaysiz. Hozir olti bo'lim, 28 mavzu ochiq: kirish, o'zgarishlarni saqlash, orqaga qaytish, branch, masofadagi repozitoriy va GitHub. Professional ish va yakuniy loyihalar tayyorlanmoqda.",
+    homeText: "Dasturchining kundalik quroli noldan: repozitoriy, commit, tarix, .gitignore, xatoni ortga qaytarish, branch va konfliktlar, server bilan ishlash, GitHub va pull request. Keyin jamoa tartibi, toza tarix, versiyalar, xatoni qidirish va GitHub Actions. Buyruqlar sahifadagi terminalda bajariladi, commit'lar chizmasi yonida o'zgarib turadi, mashq esa repozitoriy holatiga qarab tekshiriladi. 40 mavzu, to'rt yakuniy loyiha, imtihon va sertifikat bor. Hisob ochish shart emas.",
+    intro: "Git'ni ish uchun o'rganmoqchi bo'lgan kattalar uchun kurs. Dasturlashni bilish shart emas. Buyruqlarni sahifadagi terminalga yozasiz, ular brauzerning o'zida bajariladi. Kompyuteringizga hech narsa o'rnatish kerak emas va biror narsani buzib qo'yolmaysiz. Server va hamkasbingizning kompyuteri ham shu sahifa ichida: push, pull va konfliktni hisob ochmasdan sinaysiz. Jami 40 mavzu: asoslar, orqaga qaytish, branch, server bilan ishlash, GitHub, professional ish va to'rt yakuniy loyiha. Hammasini tugatganlar imtihon topshirib, sertifikat oladi.",
     original: 'Shu mavzu ingliz tilida, batafsil:', credit: "Matn, misol va mashqlar shu sayt uchun yozilgan. Misollar natijasi haqiqiy Git bilan solishtirilgan. Rasmiy hujjatlar:",
     screen: 'Terminal', input: 'Buyruq satri', placeholder: 'buyruqni shu yerga yozing', empty: "Buyruqni pastga yozib, Enter bosing. Avvalgi buyruq: ↑, fayl nomini to'ldirish: Tab. Bor buyruqlar ro'yxati: help",
     steps: 'Misoldagi buyruqlar', first: 'Birinchi buyruq', next: 'Keyingi buyruq', all: 'Hammasini bajarish', show: 'Terminalni ochish', hide: 'Terminalni yopish',
     saved: ({ f }) => `(${f} saqlandi)`, save: 'Saqlash', cancel: 'Bekor qilish', message: 'Commit xabari', aborted: 'Aborting commit due to empty commit message.',
     state: 'Repozitoriy holati', noRepo: "Bu papkada repozitoriy yo'q, shuning uchun chizma ham yo'q.",
     work: 'Ishchi papka', workHint: "Hali tanlanmagan o'zgarishlar", workNone: "O'zgarish yo'q", index: 'Index', indexHint: "Keyingi commit'ga kiradi", indexNone: "Hech narsa tanlanmagan",
-    history: 'Tarix', onBranch: ({ b }) => `Siz ${b} branch'idasiz`, detached: "Branch'da emassiz (detached HEAD)", noCommits: "Hali commit yo'q", lost: "branch'siz qolgan", merging: 'Birlashtirish tugallanmagan', rebasing: ({ b }) => `Rebase ketmoqda: ${b}`, stash: ({ n }) => `Stash'da: ${n} ta`,
+    history: 'Tarix', onBranch: ({ b }) => `Siz ${b} branch'idasiz`, detached: "Branch'da emassiz (detached HEAD)", noCommits: "Hali commit yo'q", lost: "branch'siz qolgan", merging: 'Birlashtirish tugallanmagan', picking: 'Cherry-pick tugallanmagan', bisecting: 'Bisect: xato qidirilmoqda', bad: 'yomon', good: 'yaxshi', tags: 'Teglar:', todo: "Rebase ro'yxati", rebasing: ({ b }) => `Rebase ketmoqda: ${b}`, stash: ({ n }) => `Stash'da: ${n} ta`,
     server: 'Server (sahifa ichidagi GitHub)', serverNone: "Serverda hali branch yo'q", unseen: "sizda hali ko'rinmaydi: git fetch", more: ({ n }) => `va yana ${n} ta commit`,
     kind: { A: 'yangi', M: "o'zgargan", D: "o'chirilgan", R: 'nomi almashgan', U: 'konflikt' },
   },
@@ -494,7 +494,7 @@ export default {
     whatTitle: 'Platformada nimalar bor',
     what: [
       "AI: ma'lumot tayyorlashdan til modellarigacha to'liq kurs, ikki yakuniy loyiha bilan",
-      "Dasturlash: kasbga yo'naltirilgan 59 mavzuli Python kursi, 70 mavzuli, to'rt loyihali HTML va CSS kursi, 175 mavzuli JavaScript darslik, 50 mavzuli, to'rt loyihali SQL kursi va Git kursi (28 mavzu ochiq, davomi tayyorlanmoqda)",
+      "Dasturlash: kasbga yo'naltirilgan 59 mavzuli Python kursi, 70 mavzuli, to'rt loyihali HTML va CSS kursi, 175 mavzuli JavaScript darslik, 50 mavzuli, to'rt loyihali SQL kursi va 40 mavzuli, to'rt loyihali Git kursi",
       'Robototexnika: 3D simulyator, EV3 va Arduino kurslari',
       "Mentorlar uchun har yo'nalish bo'yicha o'qituvchi qo'llanmalari",
     ],

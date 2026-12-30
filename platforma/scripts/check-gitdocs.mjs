@@ -25,7 +25,7 @@ if (!only.length) {
   if (card !== slugs.length) problems.push(`tracks.js: kartochkada ${card} mavzu, aslida ${slugs.length}`);
   for (const [name, steps] of Object.entries(SCENARIOS)) jobs.push([`ssenariy ${name}`, steps, name === 'sozlash']);
 }
-const flat = list => list.flatMap(s => (s.text == null ? [s.cmd] : [s.cmd, { text: s.text }]));
+const flat = list => list.flatMap(s => [s.cmd, ...(s.texts ?? []).map(t => ({ text: t }))]);
 const text = r => r.out.map(o => o.text).join('');
 
 for (const slug of files.filter(f => !only.length || only.includes(f))) {

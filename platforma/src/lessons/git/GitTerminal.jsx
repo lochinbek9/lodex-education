@@ -23,15 +23,16 @@ export function useTerminal({ setup, clean, log, onLog }) {
     const at = where(s.vm), edit = s.vm.edit;
     const r = typeof x === 'string' ? exec(s.vm, x) : saveEdit(s.vm, x);
     if (s.vm.cleared) s.lines = [];
-    else s.lines = [...s.lines, { at: typeof x === 'string' ? at : null, cmd: typeof x === 'string' ? x : edit?.commit ? 'git commit' : null, out: r.out, note: r.note, saved: typeof x !== 'string' && !edit?.commit ? (x.path ?? '').split('/').at(-1) : null }];
+    else s.lines = [...s.lines, { at: typeof x === 'string' ? at : null, cmd: typeof x === 'string' ? x : edit?.commit ? 'git commit' : edit?.go ? 'git rebase' : null, out: r.out, note: r.note, saved: typeof x !== 'string' && !edit?.commit && !edit?.go ? (x.path ?? '').split('/').at(-1) : null }];
   };
   const [s, setS] = useState(() => make(log));
   const done = () => { setS({ ...s }); onLog?.(typed(s.vm)); };
   return {
     ...s,
     run: text => { step(s, plain(text)); done(); },
-    save: text => { step(s, { path: s.vm.edit.path, text }); done(); },
-    cancel: () => { if (s.vm.edit.commit) s.lines = [...s.lines, { out: [{ text: `${t('gitdocs.aborted')}\n`, err: true }] }]; s.vm.edit = null; done(); },
+    save: text => { step(s, s.vm.edit.go ? { go: true, text } : { path: s.vm.edit.path, text }); done(); },
+    // rebase -i: ro'yxat bekor qilinsa rebase boshlanmaydi, xabar bekor qilinsa asl matni qoladi
+    cancel: () => { if (s.vm.edit.go) { step(s, { go: true, text: s.vm.edit.keep }); done(); return; } if (s.vm.edit.commit) s.lines = [...s.lines, { out: [{ text: `${t('gitdocs.aborted')}\n`, err: true }] }]; s.vm.edit = null; done(); },
     reset: () => { const n = make(); setS(n); onLog?.([]); },
   };
 }
@@ -91,8 +92,8 @@ function Editor({ edit, onSave, onCancel }) {
   useEffect(() => { area.current?.focus({ preventScroll: true }); }, []);
   return (
     <div className="border-t border-slate-700 bg-slate-800 p-3">
-      <div className="mb-2 text-slate-300">{edit.commit ? t('gitdocs.message') : edit.name}</div>
-      <textarea ref={area} value={text} onChange={e => setText(e.target.value)} rows={Math.min(14, Math.max(5, text.split('\n').length + 1))} spellCheck={false} autoCapitalize="off" autoCorrect="off" aria-label={edit.commit ? t('gitdocs.message') : edit.name}
+      <div className="mb-2 text-slate-300">{edit.commit || edit.message ? t('gitdocs.message') : edit.todo ? t('gitdocs.todo') : edit.name}</div>
+      <textarea ref={area} value={text} onChange={e => setText(e.target.value)} rows={Math.min(14, Math.max(5, text.split('\n').length + 1))} spellCheck={false} autoCapitalize="off" autoCorrect="off" aria-label={edit.commit || edit.message ? t('gitdocs.message') : edit.todo ? t('gitdocs.todo') : edit.name}
         className="block w-full resize-y overflow-auto whitespace-pre rounded-lg bg-slate-900 p-3 text-[16px] leading-6 text-slate-100 caret-white outline-none focus-visible:ring-2 focus-visible:ring-brand-500 sm:text-[13px]" wrap="off" />
       <div className="mt-2 flex gap-2 font-sans">
         <button className="btn-primary !py-1.5" onClick={() => onSave(text)}>{t('gitdocs.save')}</button>
@@ -119,7 +120,7 @@ const ROW = 40, COL = 18;
 const COLORS = ['#2563eb', '#db2777', '#059669', '#d97706', '#7c3aed'];
 function Graph({ r }) {
   const { t } = useI18n();
-  const all = useMemo(() => graph(r), [r, [...r.refs.values()].join(), headOid(r), r.logs.get('HEAD')?.length]);
+  const all = useMemo(() => graph(r), [r, [...r.refs].join(), headOid(r), r.logs.get('HEAD')?.length]);
   const rows = all.slice(0, 12), at = new Map(all.map((x, i) => [x.oid, i])), w = (Math.max(0, ...rows.map(x => x.lane)) + 1) * COL + 8;
   const X = l => l * COL + 11, Y = i => i * ROW + ROW / 2, color = x => (x.lost ? '#94a3b8' : COLORS[x.lane % COLORS.length]);
   if (!rows.length) return <p className="mt-2 text-[13px] text-ink-mute">{t('gitdocs.noCommits')}</p>;
@@ -140,7 +141,8 @@ function Graph({ r }) {
           <li key={x.oid} className={`flex flex-col justify-center overflow-hidden ${x.lost ? 'opacity-60' : ''}`} style={{ height: ROW }}>
             <div className="flex items-center gap-1.5 overflow-hidden text-xs leading-4">
               <code className="shrink-0 font-mono text-ink-mute">{short(x.oid)}</code>
-              {labels(r, x.oid).flatMap(l => l.split(' -> ')).filter(l => !/\/HEAD$/.test(l)).map(l => <span key={l} className={`shrink-0 rounded px-1.5 font-semibold ${l === 'HEAD' ? 'bg-slate-800 text-white' : r.refs.has(`refs/remotes/${l}`) ? 'bg-violet-100 text-violet-800' : 'bg-brand-50 text-brand-800'}`}>{l.replace('tag: ', '')}</span>)}
+              {labels(r, x.oid).flatMap(l => l.split(' -> ')).filter(l => !/\/HEAD$/.test(l)).map(l => <span key={l} className={`shrink-0 rounded px-1.5 font-semibold ${l === 'HEAD' ? 'bg-slate-800 text-white' : r.refs.has(`refs/remotes/${l}`) ? 'bg-violet-100 text-violet-800' : /^tag: /.test(l) ? 'bg-amber-100 text-amber-900' : 'bg-brand-50 text-brand-800'}`}>{l.replace('tag: ', '')}</span>)}
+              {r.bisect && (r.bisect.bad === x.oid ? <span className="shrink-0 font-semibold text-red-700">{t('gitdocs.bad')}</span> : r.bisect.good.includes(x.oid) && <span className="shrink-0 font-semibold text-emerald-700">{t('gitdocs.good')}</span>)}
               {x.lost && <span className="shrink-0 text-ink-mute">{t('gitdocs.lost')}</span>}
             </div>
             <div className="truncate text-[13px] leading-5 text-ink">{subject(r.objects.get(x.oid))}</div>
@@ -157,6 +159,7 @@ function Server({ vm, r }) {
   const { t } = useI18n();
   const s = serverOf(vm, r), url = r.config.get('remote.origin.url'), list = s ? [...s.refs].filter(([k]) => k.startsWith('refs/heads/')).map(([k, o]) => [k.slice(11), o]) : [];
   if (!s) return null;
+  const tags = [...s.refs.keys()].filter(k => k.startsWith('refs/tags/')).map(k => k.slice(10));
   return (
     <div className="min-w-0 sm:col-span-3">
       <div className="text-sm font-semibold text-ink">{t('gitdocs.server')}</div>
@@ -167,6 +170,7 @@ function Server({ vm, r }) {
           <span className="min-w-0 break-words text-ink">{subject(s.objects.get(o))}</span>
           {r.refs.get(`refs/remotes/origin/${b}`) !== o && <span className="text-xs font-semibold text-amber-700">{t('gitdocs.unseen')}</span>}
         </li>))}</ul> : <p className="mt-2 text-[13px] text-ink-mute">{t('gitdocs.serverNone')}</p>}
+      {tags.length > 0 && <p className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-ink-mute">{t('gitdocs.tags')}{tags.map(x => <span key={x} className="rounded bg-amber-100 px-1.5 font-semibold text-amber-900">{x}</span>)}</p>}
     </div>
   );
 }
@@ -185,6 +189,8 @@ export function State({ vm }) {
         <div className="text-sm font-semibold text-ink">{t('gitdocs.history')}</div>
         <div className="text-xs text-ink-mute">{b ? t('gitdocs.onBranch', { b }) : r.state?.type === 'rebase' ? t('gitdocs.rebasing', { b: r.state.branch }) : t('gitdocs.detached')}</div>
         {r.state?.type === 'merge' && <div className="text-xs font-semibold text-amber-700">{t('gitdocs.merging')}</div>}
+        {r.state?.type === 'cherry' && <div className="text-xs font-semibold text-amber-700">{t('gitdocs.picking')}</div>}
+        {r.bisect && <div className="text-xs font-semibold text-amber-700">{t('gitdocs.bisecting')}</div>}
         {r.stash?.length > 0 && <div className="text-xs text-ink-mute">{t('gitdocs.stash', { n: r.stash.length })}</div>}
         <Graph r={r} />
       </div>
@@ -199,7 +205,7 @@ export function GitExample({ setup, steps, clean }) {
   const term = useTerminal({ setup, clean });
   const [n, setN] = useState(0);
   const [open, setOpen] = useState(false);
-  const one = (i, s = steps[i]) => { if (term.vm.edit) term.cancel(); term.run(s.cmd); if (s.text != null) term.save(s.text); };
+  const one = (i, s = steps[i]) => { if (term.vm.edit) term.cancel(); term.run(s.cmd); for (const x of s.texts ?? []) if (term.vm.edit) term.save(x); };
   const next = () => { setOpen(true); one(n); setN(n + 1); };
   const all = () => { setOpen(true); for (let i = n; i < steps.length; i++) one(i); setN(steps.length); };
   const reset = () => { term.reset(); setN(0); };
@@ -209,7 +215,7 @@ export function GitExample({ setup, steps, clean }) {
         {steps.map((s, i) => (
           <li key={i} className={`flex gap-2 px-4 ${i < n ? 'opacity-60' : ''}`}>
             <span className={`w-4 shrink-0 select-none ${i < n ? 'text-emerald-300' : i === n && open ? 'text-amber-300' : 'text-slate-500'}`} aria-hidden="true">{i < n ? '✓' : i === n && open ? '▸' : '$'}</span>
-            <div className="whitespace-pre"><span dangerouslySetInnerHTML={{ __html: highlightGit(s.cmd) }} />{s.text != null && <div className="my-1 border-l-2 border-slate-600 pl-3 text-slate-300">{s.text.replace(/\n$/, '')}</div>}</div>
+            <div className="whitespace-pre"><span dangerouslySetInnerHTML={{ __html: highlightGit(s.cmd) }} />{s.texts?.map((x, k) => <div key={k} className="my-1 border-l-2 border-slate-600 pl-3 text-slate-300">{x.replace(/\n$/, '')}</div>)}</div>
           </li>
         ))}
       </ol>
