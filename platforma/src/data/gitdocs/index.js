@@ -2,7 +2,7 @@ import { textLoader } from '../../text.js';
 
 // "Git va GitHub" kursi (/git): mavzular ro'yxati. Dars matnlari lessons/<slug>.md fayllarida, sahifa ochilganda yuklanadi.
 // Matn, misol va mashqlar o'zimizniki. Har misol haqiqiy Git'da ham bajarilib, natijasi solishtiriladi (test:git).
-// Har mavzu: [slug, nomi, qisqacha mazmuni, git-scm.com dagi manzili]
+// Har mavzu: [slug, nomi, qisqacha mazmuni, git-scm.com dagi yo'li yoki to'liq manzil]
 export const SECTIONS = [
   {
     id: 'kirish', title: 'Kirish', about: "Git nimaga kerak, u qanday o'rnatiladi va birinchi loyiha tarixi qanday boshlanadi.",
@@ -33,7 +33,36 @@ export const SECTIONS = [
       ['reflog', "reflog: yo'qolganni topish", "Reflog nima, o'chgan commit'ni qaytarish, nima qaytmaydi, qaysi buyruqni tanlash", 'docs/git-reflog'],
     ],
   },
-].map(s => ({ ...s, topics: s.topics.map(([slug, title, about, path]) => ({ slug, title, about, source: `https://git-scm.com/${path}` })) }));
+  {
+    id: 'branch', title: 'Branch', about: "Har ishni alohida chiziqda olib borish, birlashtirish va konfliktni hal qilish.",
+    topics: [
+      ['branch-nima', 'git branch: branch nima?', "Commit'ga qo'yilgan nom, HEAD, ikki chiziq, branch nomlash, adashib main'ga qilingan commit", 'book/en/v2/Git-Branching-Branches-in-a-Nutshell'],
+      ['switch', "git switch: branch'lar orasida ishlash", "Yaratib o'tish, saqlanmagan o'zgarish bilan o'tish, o'chirish, nomini almashtirish, detached HEAD, checkout", 'docs/git-switch'],
+      ['merge', 'git merge: birlashtirish', "Fast-forward, merge commit, --no-ff, --squash, birlashtirishni bekor qilish", 'docs/git-merge'],
+      ['konflikt', 'Konfliktni hal qilish', "Konflikt belgilari, to'rt qadam, --ours va --theirs, merge --abort, VS Code", 'book/en/v2/Git-Branching-Basic-Branching-and-Merging'],
+      ['rebase', 'git rebase', "Tarixni bitta chiziq qilish, merge bilan farqi, oltin qoida, rebase paytida konflikt", 'docs/git-rebase'],
+      ['stash', "git stash: ishni vaqtincha olib qo'yish", "Yarim ishni saqlab turish, yangi fayllar, ro'yxat, qaytarishda konflikt", 'docs/git-stash'],
+    ],
+  },
+  {
+    id: 'masofa', title: 'Masofadagi repozitoriy', about: "Kodni serverga yuborish, hamkasb ishini olish va rad etilgan push bilan ishlash.",
+    topics: [
+      ['clone', 'git clone va git remote', "Nusxa olish, origin, manzil turlari, bor loyihani serverga ulash", 'docs/git-clone'],
+      ['push', 'git push: serverga yuborish', "Birinchi push, upstream, ahead va behind, yangi branch yuborish va o'chirish", 'docs/git-push'],
+      ['pull', 'git fetch va git pull', "Serverdagi yangilikni ko'rish va olish, origin/main, merge yoki rebase bilan pull", 'docs/git-pull'],
+      ['rad-etilgan-push', 'Push rad etilganda', "fetch first, non-fast-forward, pull'dagi konflikt, --force-with-lease", 'docs/git-push#_note_about_fast_forwards'],
+    ],
+  },
+  {
+    id: 'github', title: 'GitHub', about: "Hisob va SSH kalit, pull request, kod ko'rib chiqish, issue va begona loyihaga hissa qo'shish.",
+    topics: [
+      ['github-hisob', 'GitHub hisobi va SSH kalit', "Hisobni himoyalash, SSH kalit yaratish va ulash, repozitoriy ochish, ulanish xatolari", 'https://docs.github.com/en/authentication/connecting-to-github-with-ssh'],
+      ['pull-request', 'Pull request', "Branch'dan pull request'gacha, yaxshi tavsif, birlashtirishning uch turi, keyingi tozalash", 'https://docs.github.com/en/pull-requests/reference/pull-requests'],
+      ['code-review', "Kod ko'rib chiqish (code review)", "Nimaga qaraladi, izoh yozish, javob berish, o'zgarish so'ralganda, branch'ni sinab ko'rish", 'https://docs.github.com/en/pull-requests/reference/pull-request-reviews'],
+      ['issue-fork', 'Issue va fork', "Yaxshi issue, vazifani yopish, fork, upstream, ochiq loyihaga birinchi hissa", 'https://docs.github.com/en/pull-requests/reference/forks'],
+    ],
+  },
+].map(s => ({ ...s, topics: s.topics.map(([slug, title, about, path]) => ({ slug, title, about, source: path.startsWith('https:') ? path : `https://git-scm.com/${path}` })) }));
 
 export const TOPICS = SECTIONS.flatMap(s => s.topics.map(t => ({ ...t, section: s.title, sectionId: s.id, exam: s.exam })));
 

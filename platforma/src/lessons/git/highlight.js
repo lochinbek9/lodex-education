@@ -7,17 +7,20 @@ const labels = s => { const m = s.match(/^( ?\()(.*)(\).*)$/s); return m ? esc(m
 export function paintOutput(cmd, text) {
   const sub = cmd.match(/git\s+([\w-]+)/)?.[1];
   if (!sub) return esc(text);
-  let staged = false;
+  let staged = false, two = false;
   return text.split('\n').map(l => {
-    if (sub === 'status' || sub === 'commit') {
+    if (sub === 'status' || sub === 'commit' || (sub === 'stash' && /^(\t|Changes|Unmerged|Untracked)/.test(l))) {
       if (/^Changes to be committed/.test(l)) staged = true; else if (/^(Changes not|Untracked|Unmerged)/.test(l)) staged = false;
       if (/^\t/.test(l)) return span(staged ? GREEN : RED, l);
       const m = l.match(/^([ MADRU?])([ MADRU?]) (?=\S)/);
       return m ? span(m[1] === '?' ? RED : GREEN, m[1]) + span(RED, m[2]) + esc(l.slice(2)) : esc(l);
     }
-    if (/^(diff|show|log)$/.test(sub)) {
-      if (/^(diff --git|index |--- |\+\+\+ |new file|deleted file|similarity|rename )/.test(l)) return span(BOLD, l);
-      if (/^@@/.test(l)) return l.replace(/^(@@.*?@@)(.*)$/, (_, a, b) => span(CYAN, a) + esc(b));
+    if (/^CONFLICT/.test(l)) return span(RED, l);
+    if (/^(diff|show|log|merge|pull|stash)$/.test(sub)) {
+      if (/^diff --/.test(l)) two = /^diff --cc/.test(l);
+      if (two && /^( [+-]|[+-] )/.test(l)) return span(/\+/.test(l.slice(0, 2)) ? GREEN : RED, l);
+      if (/^(diff --\w+|index |--- |\+\+\+ |new file|deleted file|similarity|rename )/.test(l)) return span(BOLD, l);
+      if (/^@@/.test(l)) return l.replace(/^(@@@?.*?@@@?)(.*)$/, (_, a, b) => span(CYAN, a) + esc(b));
       if (l[0] === '+') return span(GREEN, l);
       if (l[0] === '-') return span(RED, l);
       const c = l.match(/^(commit [0-9a-f]{40})(.*)$/);
@@ -25,7 +28,7 @@ export function paintOutput(cmd, text) {
       const s = l.match(/^( .+\| +\d+ )(\+*)(-*)$/);
       if (s) return esc(s[1]) + span(GREEN, s[2]) + span(RED, s[3]);
     }
-    const h = l.match(/^((?:\* )?)([0-9a-f]{7,40})( \(.*?\))?( .*)$/);
+    const h = l.match(/^([*|\\/_ ]*)([0-9a-f]{7,40})( \(.*?\))?( .*)$/);
     if (h && /^(log|reflog|show|branch)$/.test(sub)) return esc(h[1]) + span(YELLOW, h[2]) + (h[3] ? labels(h[3]) : '') + esc(h[4]);
     if (sub === 'branch' && l[0] === '*') return `* ${span(GREEN, l.slice(2))}`;
     return esc(l);

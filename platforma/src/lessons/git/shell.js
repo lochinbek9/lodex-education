@@ -1,6 +1,7 @@
 // Kichik terminal: papka va fayllar xotirada turadi. git buyrug'i git.js da.
 import { git } from './git.js';
 import { hint } from './hints.js';
+import { newServer } from './remote.js';
 
 export const HOME = '/home/aziza';
 const BASE = Date.UTC(2027, 0, 11, 4) / 1000;            // 2027-yil 11-yanvar, 09:00 (Toshkent)
@@ -9,7 +10,7 @@ export class Fail extends Error { constructor(text, code = 1) { super(text); thi
 // clean — Git hali sozlanmagan kompyuter (ism va email yo'q)
 export function createVm({ clean = false } = {}) {
   return {
-    files: new Map(), dirs: new Set(['/', '/home', HOME]), cwd: HOME, repos: new Map(), log: [], n: 0, time: BASE,
+    files: new Map(), dirs: new Set(['/', '/home', HOME]), cwd: HOME, repos: new Map(), servers: new Map(), log: [], n: 0, time: BASE,
     config: clean ? new Map() : new Map([['user.name', 'Aziza Karimova'], ['user.email', 'aziza@misol.uz'], ['init.defaultbranch', 'main']]),
   };
 }
@@ -82,11 +83,13 @@ const text = (vm, cmd, args, input) => (args.length ? args.map(p => need(vm, cmd
 const split = s => s.match(/[^\n]*\n|[^\n]+$/g) || [];
 
 const CMDS = {
+  // GitHub'da bo'sh repozitoriy ochish o'rniga: github aziza/sayt
+  github(vm, [name = '']) { if (!/^[\w.-]+\/[\w.-]+$/.test(name)) throw new Fail('UNKNOWN github: ega va nom kerak, masalan github aziza/sayt', 1); if (vm.servers.has(name)) throw new Fail(`github: ${name}: already exists`); vm.servers.set(name, newServer()); return `https://github.com/${name}.git\n`; },
   pwd: vm => `${vm.cwd}\n`,
   whoami: () => 'aziza\n',
   clear: vm => { vm.cleared = true; return ''; },
   history: vm => vm.log.filter(x => typeof x === 'string').map((x, i) => `${String(i + 1).padStart(5)}  ${x}\n`).join(''),
-  help: () => `Bu terminalda bor buyruqlar:\n  git\n  ${Object.keys(CMDS).filter(x => x !== 'help').join(', ')}\n`,
+  help: () => `Bu terminalda bor buyruqlar:\n  git\n  ${Object.keys(CMDS).filter(x => x !== 'help' && x !== 'github').join(', ')}\n`,
   cd(vm, [p = '~']) {
     const at = resolve(vm, p);
     if (!isDir(vm, at)) throw new Fail(`cd: ${p}: ${vm.files.has(at) ? 'Not a directory' : 'No such file or directory'}`);
@@ -164,6 +167,7 @@ export function move(vm, cmd, args, cut) {
 export function exec(vm, line, { quiet } = {}) {
   vm.edit = null; vm.cleared = false;
   if (!line.trim() || line.trim().startsWith('#')) return { out: [], code: 0 };
+  if (/^\s*bobur(\s|$)/.test(line)) return mate(vm, line, quiet);
   vm.log.push(line); vm.n++; vm.time = BASE + vm.n * 420;
   const out = [];
   let note = null, code = 0, failed = '';
@@ -184,9 +188,9 @@ export function exec(vm, line, { quiet } = {}) {
         for (let i = 0; i < cmd.length; i++) { if (cmd[i].op) { to = { add: cmd[i].op === '>>', path: cmd[++i]?.text }; if (!to.path) throw new Fail('REDIRECT', 2); } else args.push(...expand(vm, cmd[i])); }
         const [name, ...rest] = args;
         if (!name) { if (cmd.length || g.after) throw new Fail('REDIRECT', 2); continue; }
-        let text = '', late = ''; code = 0;
+        let text = '', late = '', tail = ''; code = 0;
         try {
-          if (name === 'git') { const r = git(vm, rest); text = r.text; if (r.err) late = r.err; code = r.code || 0; if (code) failed ||= `${r.err || ''}${r.text}`; }
+          if (name === 'git') { const r = git(vm, rest); text = r.text; if (r.pre) out.push({ text: r.pre, err: true }); if (r.err) late = r.err; tail = r.post; code = r.code || 0; if (code) failed ||= `${r.err || r.pre || ''}${r.text ?? ''}`; }
           else if (Object.hasOwn(CMDS, name)) text = CMDS[name](vm, rest, input);
           else throw new Fail(`${name}: command not found`, 127);
         } catch (e) {
@@ -199,6 +203,7 @@ export function exec(vm, line, { quiet } = {}) {
         if (to) { const at = resolve(vm, to.path); if (isDir(vm, at)) throw new Fail(`${to.path}: Is a directory`); if (!isDir(vm, parent(at))) throw new Fail(`${to.path}: No such file or directory`); writeFile(vm, at, (to.add ? vm.files.get(at) ?? '' : '') + text); text = ''; }
         if (k < g.cmds.length - 1) input = text; else if (text) out.push({ text });
         if (late) out.push({ text: late, err: true });
+        if (tail) out.push({ text: tail });
       }
     }
   } catch (e) {
@@ -208,6 +213,16 @@ export function exec(vm, line, { quiet } = {}) {
   }
   if (!quiet) note = hint(vm, line, failed, code);
   return { out, note, code };
+}
+// "bobur …" — hamkasbning kompyuteri: papkasi, ismi va joyi alohida, server umumiy
+function mate(vm, line, quiet) {
+  const own = { cwd: vm.cwd, config: vm.config }, me = vm.mate ??= { cwd: '/home/bobur', config: new Map([['user.name', 'Bobur Aliyev'], ['user.email', 'bobur@misol.uz'], ['init.defaultbranch', 'main']]) };
+  mkdirs(vm, '/home/bobur');
+  Object.assign(vm, me);
+  const rest = line.replace(/^\s*bobur\s*/, ''), r = exec(vm, rest || 'pwd', { quiet });
+  me.cwd = vm.cwd; me.config = vm.config; Object.assign(vm, own);
+  if (vm.log.at(-1) === (rest || 'pwd')) vm.log[vm.log.length - 1] = line;
+  return r;
 }
 // Muharrirda saqlangan matn: fayl yoki commit xabari. Qayta tiklashda ham shu yozuv ishlatiladi
 export function saveEdit(vm, { path = vm.edit?.path, text }) {

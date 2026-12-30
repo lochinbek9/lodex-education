@@ -12,7 +12,7 @@ export const TRACKS = [
     { to: '/html-css', ns: 'htmldocs', topics: 70, icon: 'layers', color: 'from-rose-500 to-indigo-600' },
     { to: '/javascript', ns: 'jsdocs', topics: 175, icon: 'code', color: 'from-amber-500 to-orange-600' },
     { to: '/sql', ns: 'sqldocs', topics: 50, icon: 'layers', color: 'from-teal-600 to-blue-600' },
-    { to: '/git', ns: 'gitdocs', topics: 14, icon: 'network', color: 'from-orange-500 to-rose-600' },
+    { to: '/git', ns: 'gitdocs', topics: 28, icon: 'network', color: 'from-orange-500 to-rose-600' },
   ] },
   { id: 'ofis', icon: 'doc', color: 'from-blue-700 to-cyan-500' },
   { id: 'robototexnika', icon: 'robot', color: 'from-brand-600 to-indigo-500', extras: [{ href: LINKS.simulator, label: 'tracks.robototexnika.extra' }] },

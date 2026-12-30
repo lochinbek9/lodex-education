@@ -68,7 +68,7 @@ git revert --continue
 git log --oneline -3
 ```
 
-Konfliktlar 2-bosqichda branch'lar bilan birga batafsil o'rganiladi.
+Konfliktlar [alohida darsda](/git/konflikt) batafsil o'rganiladi.
 
 ## Bir nechtasini bekor qilish
 

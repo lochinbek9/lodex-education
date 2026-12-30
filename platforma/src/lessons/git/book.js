@@ -1,6 +1,7 @@
 // Dars va mashq ssenariylari: matndagi buyruqlar ro'yxati, tayyor repozitoriylar va mashq tekshiruvi.
 import { createVm, exec, HOME, repoAt, replay, resolve, saveEdit } from './shell.js';
-import { branchOf, filesAt, headOid, history, rev, treeStatus } from './git.js';
+import { branchOf, filesAt, headOid, history, rev, treeStatus, upstream } from './git.js';
+import { serverOf } from './remote.js';
 
 // Bir necha darsda ishlatiladigan tayyor repozitoriylar. Darsda "@sayt" deb chaqiriladi
 const PRESETS = {
@@ -33,6 +34,27 @@ nano index.html
 | <p>Har kuni 10:00 dan 22:00 gacha</p>
 | <p>Tel: 71 200 00 00</p>
 git commit -am "Telefon raqami qo'shildi"`,
+  // Shu sayt, GitHub'ga ham yuborilgan
+  onlayn: `@sayt
+github aziza/sayt
+git remote add origin https://github.com/aziza/sayt.git
+git push -u origin main`,
+  // Yana hamkasb: Bobur nusxa olgan, uning buyruqlari "bobur" so'zi bilan boshlanadi
+  jamoa: `@onlayn
+bobur git clone https://github.com/aziza/sayt.git
+bobur cd sayt`,
+  // Boshqalarning loyihasi: egasi oshxona, sizda hali nusxa yo'q
+  oshxona: `github oshxona/sayt
+bobur git clone https://github.com/oshxona/sayt.git
+bobur cd sayt
+bobur echo "<h1>Rayhon oshxonasi</h1>" > index.html
+bobur git add .
+bobur git commit -m "Bosh sahifa ochildi"
+bobur echo "Osh 38000" > menyu.txt
+bobur echo "Manti 28000" >> menyu.txt
+bobur git add .
+bobur git commit -m "Menyu qo'shildi"
+bobur git push -u origin main`,
 };
 
 // "@ buyruq" — ko'rinmasdan oldindan bajariladi, "@nom" — tayyor repozitoriy, "| matn" — oldingi nano yoki git commit'ga yoziladigan matn
@@ -43,7 +65,7 @@ export function parseSteps(src = '') {
     if (line.startsWith('|')) { const s = list.at(-1); s.text = `${s.text ?? ''}${line.replace(/^\| ?/, '')}\n`; continue; }
     if (!line.trim()) continue;
     const name = line.match(/^@(\w+)$/)?.[1];
-    if (name) { if (!PRESETS[name]) throw new Error(`tayyor repozitoriy yo'q: ${name}`); setup.push(...parseSteps(PRESETS[name]).steps); list = setup; continue; }
+    if (name) { if (!PRESETS[name]) throw new Error(`tayyor repozitoriy yo'q: ${name}`); const p = parseSteps(PRESETS[name]); setup.push(...p.setup, ...p.steps); list = setup; continue; }
     const hidden = line.startsWith('@ ');
     list = hidden ? setup : steps;
     list.push({ cmd: hidden ? line.slice(2) : line });
@@ -59,6 +81,7 @@ export function start(setup, { clean, log = [] } = {}) {
   vm.base = vm.log.length;
   const r = repoAt(vm);
   vm.first = r ? headOid(r) : null;                      // mashq boshidagi oxirgi commit
+  vm.refs = new Map(r?.refs); vm.far = new Map(serverOf(vm, r)?.refs);
   vm.cleared = false;
   return replay(vm, log);
 }
@@ -68,13 +91,26 @@ export const typed = vm => vm.log.slice(vm.base);
 //   toza | commitlar =3 | yangi =1 (mashq boshidan beri qo'shilgani) | saqlangan (eski tarix joyida)
 //   fayl yo'l … | index yo'l … | head yo'l … | commit REV yo'l …   … o'rnida: bor, yoq, ~ ifoda, !~ ifoda, = matn (\\n — yangi satr)
 //   bitta 3 (oxirgi 3 commit'da bittadan fayl) | harxil 3 (xabarlari har xil) | hash fayl REV (faylda shu commit hash'i)
-//   xabar REV ~ ifoda | branch nom (turgan joyi) | bor nom (shunday branch bor) | sozlama kalit ~ ifoda | yozdi ifoda (shunday buyruq yozilgan) | teng REV REV
+//   server BRANCH bor (yoki yoq) | serverda BRANCH yo'l … | yuborilgan BRANCH (serverda ham xuddi shu commit) | butun BRANCH (serverdagi eski commit'lar joyida)
+//   ichida REV REV (birinchisi ikkinchisining tarixida) | otalar REV =2 | birlashish =0 (tarixdagi merge commit'lar) | kuzatadi BRANCH origin/x | manzil origin ~ ifoda | stash =1 | muallif REV = email | belgi origin/x yoq
+//   REV o'rnida BOSH — mashq boshidagi HEAD, BOSH:nom — o'sha paytdagi branch, server:nom — serverdagi branch
+//   xabar REV ~ ifoda | branch nom (turgan joyi) | bor nom (shunday branch bor) | branchlar a,b (faqat shular bor) | sozlama kalit ~ ifoda | yozdi ifoda (shunday buyruq yozilgan) | teng REV REV
 export function check(vm, src) {
-  const r = repoAt(vm) ?? [...vm.repos.values()][0], head = r && headOid(r), at = x => { try { return r && (x === 'BOSH' ? vm.first : rev(r, x.replace(/^BOSH(?=[~^])/, vm.first ?? ''), true)); } catch { return null; } };
+  const r = repoAt(vm) ?? [...vm.repos.values()].find(x => x.root.startsWith(`${HOME}/`)), far = serverOf(vm, r), head = r && headOid(r), at = x => { try { return r && (x.startsWith('BOSH:') ? vm.refs.get(`refs/heads/${x.slice(5)}`) ?? null : x.startsWith('server:') ? far && rev(far, x.slice(7), true) : x === 'BOSH' ? vm.first : rev(r, x.replace(/^BOSH(?=[~^])/, vm.first ?? ''), true)); } catch { return null; } };
   const num = (n, w) => { const [, op, k] = w.match(/^(>=|<=|=)(\d+)$/); return op === '=' ? n === +k : op === '>=' ? n >= +k : n <= +k; };
   const text = (got, how, want) => (how === 'bor' ? got != null : how === 'yoq' ? got == null : got == null ? false : how === '~' ? new RegExp(want, 'im').test(got) : how === '!~' ? !new RegExp(want, 'im').test(got) : how === '=' ? got.trim() === want.replace(/\\n/g, '\n').trim() : (() => { throw new Error(`tekshiruv: ${how}`); })());
-  const blob = (files, p) => (files.has(p) ? r.objects.get(files.get(p)).data : null);
+  const blob = (files, p, from = r) => (files.has(p) ? from.objects.get(files.get(p)).data : null), within = (from, a, b) => !!a && !!b && from.objects.has(b) && history(from, b).includes(a);
   const rules = {
+    server: ([b, how]) => !!far && far.refs.has(`refs/heads/${b}`) === (how === 'bor'),
+    serverda: ([b, p, how, ...w]) => { const o = at(`server:${b}`); return !!o && text(blob(filesAt(far, o), p, far), how, w.join(' ')); },
+    yuborilgan: ([b]) => !!at(`server:${b}`) && at(`server:${b}`) === r.refs.get(`refs/heads/${b}`),
+    butun: ([b]) => !!far && within(far, vm.far.get(`refs/heads/${b}`), at(`server:${b}`)),
+    ichida: ([a, b]) => { const from = b.startsWith('server:') ? far : r; return !!from && within(from, at(a), at(b)); },
+    otalar: ([x, w]) => { const o = at(x); return !!o && num(r.objects.get(o).parents.length, w); },
+    birlashish: ([w]) => !!head && num(history(r, head).filter(o => r.objects.get(o).parents.length > 1).length, w),
+    kuzatadi: ([b, u]) => !!r && upstream(r, b)?.short === u,
+    manzil: ([n, how, ...w]) => text(r?.config.get(`remote.${n}.url`) ?? null, how, w.join(' ')),
+    stash: ([w]) => !!r && num(r.stash?.length ?? 0, w),
     toza: () => { if (!r || !head) return false; const s = treeStatus(vm, r); return !r.state && !s.staged.length && !s.changed.length && !s.untracked.length && !s.unmerged.length; },
     repo: ([p]) => vm.repos.has(resolve({ cwd: HOME }, p)),
     papka: ([p]) => vm.dirs.has(resolve({ cwd: HOME }, p)),
@@ -87,8 +123,11 @@ export function check(vm, src) {
     head: ([p, how, ...w]) => !!head && text(blob(filesAt(r, head), p), how, w.join(' ')),
     commit: ([x, p, how, ...w]) => { const o = at(x); return !!o && text(blob(filesAt(r, o), p), how, w.join(' ')); },
     xabar: ([x, how, ...w]) => { const o = at(x); return !!o && text(r.objects.get(o).message, how, w.join(' ')); },
+    muallif: ([x, how, ...w]) => { const o = at(x); return !!o && text(r.objects.get(o).author.email, how, w.join(' ')); },
+    belgi: ([x, how]) => !!r && r.refs.has(`refs/remotes/${x}`) === (how === 'bor'),
     teng: ([a, b]) => !!at(a) && at(a) === at(b),
     bor: ([b]) => !!r?.refs.has(`refs/heads/${b}`),
+    branchlar: ([l]) => !!r && [...r.refs.keys()].filter(k => k.startsWith('refs/heads/')).map(k => k.slice(11)).sort().join() === l,
     branch: ([b]) => !!r && branchOf(r) === b,
     sozlama: ([k, how, ...w]) => text(vm.config.get(k) ?? null, how, w.join(' ')),
     bitta: ([n]) => !!head && history(r, head).slice(0, +n).every(o => { const a = filesAt(r, o), b = filesAt(r, r.objects.get(o).parents[0]); return [...new Set([...a.keys(), ...b.keys()])].filter(p => a.get(p) !== b.get(p)).length === 1; }),
@@ -107,7 +146,7 @@ export function check(vm, src) {
 
 // Commit chizmasi: yangisi tepada, har biriga yo'lak. Branch'siz qolganlar (reflog'dagilar) xira ko'rsatiladi
 export function graph(r) {
-  const live = new Set(history(r, [headOid(r), ...r.refs.values()])), lost = (r.logs.get('HEAD') ?? []).map(e => e.oid).filter(o => !live.has(o));
+  const live = new Set(history(r, [headOid(r), ...[...r.refs].filter(([k]) => k !== 'refs/stash').map(x => x[1])])), lost = (r.logs.get('HEAD') ?? []).map(e => e.oid).filter(o => !live.has(o));
   const all = history(r, [...live, ...lost]), lanes = [], rows = [];
   for (const oid of all) {
     let lane = lanes.indexOf(oid);

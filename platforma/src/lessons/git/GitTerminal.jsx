@@ -3,6 +3,7 @@ import Icon from '../../components/Icon.jsx';
 import { useI18n } from '../../i18n/index.jsx';
 import { children, exec, HOME, repoAt, resolve, saveEdit } from './shell.js';
 import { branchOf, headOid, labels, short, subject, treeStatus } from './git.js';
+import { serverOf } from './remote.js';
 import { graph, start, typed } from './book.js';
 import { highlightGit, paintOutput } from './highlight.js';
 
@@ -118,7 +119,7 @@ const ROW = 40, COL = 18;
 const COLORS = ['#2563eb', '#db2777', '#059669', '#d97706', '#7c3aed'];
 function Graph({ r }) {
   const { t } = useI18n();
-  const all = useMemo(() => graph(r), [r, r.refs.size, headOid(r), r.logs.get('HEAD')?.length]);
+  const all = useMemo(() => graph(r), [r, [...r.refs.values()].join(), headOid(r), r.logs.get('HEAD')?.length]);
   const rows = all.slice(0, 12), at = new Map(all.map((x, i) => [x.oid, i])), w = (Math.max(0, ...rows.map(x => x.lane)) + 1) * COL + 8;
   const X = l => l * COL + 11, Y = i => i * ROW + ROW / 2, color = x => (x.lost ? '#94a3b8' : COLORS[x.lane % COLORS.length]);
   if (!rows.length) return <p className="mt-2 text-[13px] text-ink-mute">{t('gitdocs.noCommits')}</p>;
@@ -129,7 +130,8 @@ function Graph({ r }) {
           const j = at.get(p), y = rows[all.indexOf(all[j])];
           if (j == null) return null;
           const x1 = X(x.lane), y1 = Y(i), x2 = X(all[j].lane), y2 = Y(Math.min(j, rows.length));
-          return <path key={x.oid + p} d={x1 === x2 ? `M${x1} ${y1}V${y2}` : `M${x1} ${y1}V${y2 - ROW / 2}Q${x1} ${y2} ${x2} ${y2}`} fill="none" stroke={color(x.lane > all[j].lane || x.lost ? x : y ?? x)} strokeWidth="2" strokeDasharray={x.lost ? '3 3' : undefined} />;
+          // Birlashtirilgan ota darrov o'z yo'liga o'tadi, aks holda chiziq oradagi commit'lar ustidan o'tardi
+          return <path key={x.oid + p} d={x1 === x2 ? `M${x1} ${y1}V${y2}` : p !== x.parents[0] ? `M${x1} ${y1}Q${x2} ${y1} ${x2} ${y1 + ROW / 2}V${y2}` : `M${x1} ${y1}V${y2 - ROW / 2}Q${x1} ${y2} ${x2} ${y2}`} fill="none" stroke={color((x.lane > all[j].lane && p === x.parents[0]) || x.lost ? x : y ?? x)} strokeWidth="2" strokeDasharray={x.lost ? '3 3' : undefined} />;
         }))}
         {rows.map((x, i) => <circle key={x.oid} cx={X(x.lane)} cy={Y(i)} r="5.5" fill={headOid(r) === x.oid ? color(x) : 'white'} stroke={color(x)} strokeWidth="2.5" />)}
       </svg>
@@ -138,7 +140,7 @@ function Graph({ r }) {
           <li key={x.oid} className={`flex flex-col justify-center overflow-hidden ${x.lost ? 'opacity-60' : ''}`} style={{ height: ROW }}>
             <div className="flex items-center gap-1.5 overflow-hidden text-xs leading-4">
               <code className="shrink-0 font-mono text-ink-mute">{short(x.oid)}</code>
-              {labels(r, x.oid).flatMap(l => l.split(' -> ')).map(l => <span key={l} className={`shrink-0 rounded px-1.5 font-semibold ${l === 'HEAD' ? 'bg-slate-800 text-white' : 'bg-brand-50 text-brand-800'}`}>{l.replace('tag: ', '')}</span>)}
+              {labels(r, x.oid).flatMap(l => l.split(' -> ')).filter(l => !/\/HEAD$/.test(l)).map(l => <span key={l} className={`shrink-0 rounded px-1.5 font-semibold ${l === 'HEAD' ? 'bg-slate-800 text-white' : r.refs.has(`refs/remotes/${l}`) ? 'bg-violet-100 text-violet-800' : 'bg-brand-50 text-brand-800'}`}>{l.replace('tag: ', '')}</span>)}
               {x.lost && <span className="shrink-0 text-ink-mute">{t('gitdocs.lost')}</span>}
             </div>
             <div className="truncate text-[13px] leading-5 text-ink">{subject(r.objects.get(x.oid))}</div>
@@ -146,6 +148,25 @@ function Graph({ r }) {
         ))}
       </ol>
       {all.length > rows.length && <p className="text-xs text-ink-mute">{t('gitdocs.more', { n: all.length - rows.length })}</p>}
+    </div>
+  );
+}
+
+// Serverdagi (sahifa ichidagi "GitHub") branch'lar: sizdagi bilan teng yoki yo'qligi ko'rinadi
+function Server({ vm, r }) {
+  const { t } = useI18n();
+  const s = serverOf(vm, r), url = r.config.get('remote.origin.url'), list = s ? [...s.refs].filter(([k]) => k.startsWith('refs/heads/')).map(([k, o]) => [k.slice(11), o]) : [];
+  if (!s) return null;
+  return (
+    <div className="min-w-0 sm:col-span-3">
+      <div className="text-sm font-semibold text-ink">{t('gitdocs.server')}</div>
+      <div className="break-all text-xs text-ink-mute">{url}</div>
+      {list.length ? <ul className="mt-2 space-y-1">{list.map(([b, o]) => (
+        <li key={b} className="flex flex-wrap items-baseline gap-x-2 text-[13px]">
+          <span className="rounded bg-violet-100 px-1.5 text-xs font-semibold text-violet-800">{b}</span><code className="font-mono text-xs text-ink-mute">{short(o)}</code>
+          <span className="min-w-0 break-words text-ink">{subject(s.objects.get(o))}</span>
+          {r.refs.get(`refs/remotes/origin/${b}`) !== o && <span className="text-xs font-semibold text-amber-700">{t('gitdocs.unseen')}</span>}
+        </li>))}</ul> : <p className="mt-2 text-[13px] text-ink-mute">{t('gitdocs.serverNone')}</p>}
     </div>
   );
 }
@@ -162,9 +183,12 @@ export function State({ vm }) {
       <Files title={t('gitdocs.index')} hint={t('gitdocs.indexHint')} none={t('gitdocs.indexNone')} list={s.staged.map(x => [x.kind, x.path])} />
       <div className="min-w-0">
         <div className="text-sm font-semibold text-ink">{t('gitdocs.history')}</div>
-        <div className="text-xs text-ink-mute">{b ? t('gitdocs.onBranch', { b }) : t('gitdocs.detached')}</div>
+        <div className="text-xs text-ink-mute">{b ? t('gitdocs.onBranch', { b }) : r.state?.type === 'rebase' ? t('gitdocs.rebasing', { b: r.state.branch }) : t('gitdocs.detached')}</div>
+        {r.state?.type === 'merge' && <div className="text-xs font-semibold text-amber-700">{t('gitdocs.merging')}</div>}
+        {r.stash?.length > 0 && <div className="text-xs text-ink-mute">{t('gitdocs.stash', { n: r.stash.length })}</div>}
         <Graph r={r} />
       </div>
+      <Server vm={vm} r={r} />
     </div>
   );
 }

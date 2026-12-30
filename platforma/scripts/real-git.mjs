@@ -9,18 +9,46 @@ import { createVm, exec, HOME, saveEdit } from '../src/lessons/git/shell.js';
 import { branchOf, headOid } from '../src/lessons/git/git.js';
 
 const run = promisify(execFile);
+// GitHub o'rniga mahalliy server: https va ssh ulanishlari shu kompyuterdagi bare repozitoriyga buriladi, manzillar esa asl holida qoladi
+const NONE = 'remote: Repository not found.';
+let kit;
+async function helpers() {
+  const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'git-ulanish-'))), core = (await run('git', ['--exec-path'])).stdout.trim();
+  for (const f of fs.readdirSync(core)) if (f !== 'git-remote-https') fs.symlinkSync(path.join(core, f), path.join(dir, f));
+  fs.writeFileSync(path.join(dir, 'git-remote-https'), `#!/bin/sh
+d="$SERVER/\${2#https://github.com/}"
+if [ ! -d "$d" ]; then echo "${NONE}" >&2; echo "fatal: repository '\${2%/}/' not found" >&2; exit 128; fi
+while read c; do case "$c" in capabilities) echo connect; echo;; connect*) echo; exec git \${c#connect git-} "$d";; esac; done
+`, { mode: 0o755 });
+  fs.writeFileSync(path.join(dir, 'ulan'), `#!/bin/sh
+c=\${2%% *}; d=\${2#* }; d=\${d#\\'}; d="$SERVER/\${d%\\'}"
+if [ ! -d "$d" ]; then echo "ERROR: Repository not found." >&2; exit 1; fi
+exec git \${c#git-} "$d"
+`, { mode: 0o755 });
+  process.on('exit', () => fs.rmSync(dir, { recursive: true, force: true }));
+  return dir;
+}
 export async function compare(steps, { clean = false } = {}) {
-  const home = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'git-solishtirish-'))), vm = createVm({ clean }), bad = [];
+  const tmp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'git-solishtirish-'))), home = `${tmp}/aziza`, vm = createVm({ clean }), bad = [];
   const side = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'git-yordamchi-'))), at = path.join(side, 'cwd'), conf = path.join(side, 'gitconfig');
+  for (const d of ['aziza', 'bobur']) fs.mkdirSync(`${tmp}/${d}`);
+  fs.mkdirSync(`${side}/server`);
+  const kitDir = await (kit ??= helpers());
+  let mate = `${tmp}/bobur`;
   if (!clean) fs.writeFileSync(conf, '[user]\n\tname = Aziza Karimova\n\temail = aziza@misol.uz\n[init]\n\tdefaultBranch = main\n');
+  fs.writeFileSync(`${conf}-bobur`, `[user]\n\tname = Bobur Aliyev\n\temail = bobur@misol.uz\n[init]\n\tdefaultBranch = main\n`);
   let cwd = home, last = '';
   const both = async (step, mine, editor = 'true') => {
+    if (/^github /.test(step)) { const d = `${side}/server/${step.slice(7).trim()}.git`; if (!mine.code) await run('git', ['init', '-q', '--bare', '-b', 'main', d], { env: { PATH: process.env.PATH, HOME: home, GIT_CONFIG_NOSYSTEM: '1' } }); return; }
+    const his = /^bobur /.test(step);
+    if (his) step = step.slice(6);
     const date = `${vm.time} +0500`;
-    const env = { PATH: process.env.PATH, HOME: home, LC_ALL: 'C', TZ: 'Asia/Tashkent', GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: conf, GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date, GIT_EDITOR: editor, GIT_PAGER: 'cat', GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'log.decorate', GIT_CONFIG_VALUE_0: 'short', GIT_CEILING_DIRECTORIES: path.dirname(home), ...(clean ? { GIT_AUTHOR_NAME: '', EMAIL: '' } : {}) };
+    const env = { PATH: process.env.PATH, HOME: home, LC_ALL: 'C', TZ: 'Asia/Tashkent', GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: his ? `${conf}-bobur` : conf, GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date, GIT_EDITOR: editor, GIT_PAGER: 'cat', GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'log.decorate', GIT_CONFIG_VALUE_0: 'short', GIT_CEILING_DIRECTORIES: tmp, SERVER: `${side}/server`, GIT_EXEC_PATH: kitDir, GIT_SSH_COMMAND: `${kitDir}/ulan`, GIT_SSH_VARIANT: 'simple', ...(clean ? { GIT_AUTHOR_NAME: '', EMAIL: '' } : {}) };
     if (clean) { delete env.GIT_AUTHOR_NAME; delete env.EMAIL; }
-    const r = await run('/bin/bash', ['-c', `${step.replace("sed -i 's", "sed -i '' 's")}\nk=$?; pwd > ${at}; exit $k`], { cwd, env }).catch(e => e);
-    cwd = fs.readFileSync(at, 'utf8').trim();
-    const norm = s => s.replaceAll(home, HOME).replace(/^\/bin\/bash: (line \d+: )?/gm, '');
+    const r = await run('/bin/bash', ['-c', `${step.replace(/sed -i (?=['"])/g, "sed -i '' ")}\nk=$?; pwd > ${at}; exit $k`], { cwd: his ? mate : cwd, env }).catch(e => e);
+    const now = fs.readFileSync(at, 'utf8').trim();
+    if (his) mate = now; else cwd = now;
+    const norm = s => s.replaceAll(tmp, '/home').replace(/^fatal: remote helper 'https' aborted session\n/gm, '').replace(/Rebasing \(\d+\/\d+\)[\r\n]/g, '').replace(/\r *\r/g, '').replace(/^(Cloning into .*\n(?:warning: .*\n)?)done\.\n/gm, '$1').replace(/^\/bin\/bash: (line \d+: )?/gm, '');
     const want = { out: norm(r.stdout), err: norm(r.stderr), code: r.code ? 1 : 0 }, got = { out: '', err: '', code: mine.code ? 1 : 0 };
     for (const o of mine.out) got[o.err ? 'err' : 'out'] += o.text;
     for (const k of ['out', 'err', 'code']) if (want[k] !== got[k]) bad.push({ step, k, want: want[k], got: got[k], note: mine.note });
@@ -31,16 +59,16 @@ export async function compare(steps, { clean = false } = {}) {
         const mine = saveEdit(vm, step); fs.writeFileSync(path.join(side, 'xabar'), step.text);
         await both(last, mine, `cp ${path.join(side, 'xabar')}`); continue;
       }
-      if (typeof step !== 'string') { step.path ??= vm.edit.path; const p = step.path.startsWith(HOME) ? step.path : `${HOME}/${step.path}`; saveEdit(vm, { path: p, text: step.text }); fs.mkdirSync(path.dirname(home + p.slice(HOME.length)), { recursive: true }); fs.writeFileSync(home + p.slice(HOME.length), step.text); continue; }
+      if (typeof step !== 'string') { step.path ??= vm.edit.path; const p = step.path.startsWith('/home/') ? step.path : `${HOME}/${step.path}`; saveEdit(vm, { path: p, text: step.text }); fs.mkdirSync(path.dirname(tmp + p.slice(5)), { recursive: true }); fs.writeFileSync(tmp + p.slice(5), step.text); continue; }
       const mine = exec(vm, step); last = step;
       if (vm.edit) continue;
       await both(step, mine);
     }
     for (const [root, r] of vm.repos) {
-      const g = async (...a) => (await run('git', a, { cwd: home + root.slice(HOME.length), env: { PATH: process.env.PATH, HOME: home, GIT_CONFIG_NOSYSTEM: '1' } }).catch(() => ({ stdout: '' }))).stdout.trim();
+      const g = async (...a) => (await run('git', a, { cwd: tmp + root.slice(5), env: { PATH: process.env.PATH, HOME: home, GIT_CONFIG_NOSYSTEM: '1' } }).catch(() => ({ stdout: '' }))).stdout.trim();
       const want = [await g('rev-parse', '-q', '--verify', 'HEAD'), await g('branch', '--show-current')].join(' '), got = [headOid(r) ?? '', branchOf(r) ?? ''].join(' ');
       if (want !== got) bad.push({ step: '(oxirgi holat)', k: 'HEAD', want, got });
     }
-  } finally { for (const d of [home, side]) fs.rmSync(d, { recursive: true, force: true }); }
+  } finally { for (const d of [tmp, side]) fs.rmSync(d, { recursive: true, force: true }); }
   return bad;
 }

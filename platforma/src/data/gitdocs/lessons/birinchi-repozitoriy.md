@@ -1,4 +1,4 @@
-**Repozitoriy** (qisqacha *repo*) — tarixi Git'da saqlanadigan papka. Uni ikki yo'l bilan olasiz: o'zingiz yaratasiz (`git init`) yoki tayyorini serverdan ko'chirib olasiz (`git clone`, 2-bosqichda). Bu darsda birinchisi.
+**Repozitoriy** (qisqacha *repo*) — tarixi Git'da saqlanadigan papka. Uni ikki yo'l bilan olasiz: o'zingiz yaratasiz (`git init`) yoki tayyorini serverdan ko'chirib olasiz ([git clone](/git/clone)). Bu darsda birinchisi.
 
 ## Boshidan oxirigacha bir marta
 

@@ -106,33 +106,81 @@ export function hunks(oldText, newText, ctx = 3) {
 }
 export const count = (oldText, newText) => changes(lines(oldText), lines(newText)).reduce((s, c) => ({ add: s.add + c.b1 - c.b0, del: s.del + c.a1 - c.a0 }), { add: 0, del: 0 });
 
-// Uch tomonlama birlashtirish: { text, conflict }
+// Uch tomonlama birlashtirish: { text, conflict }. Konflikt chegaralari Git'niki (xdl_refine_conflicts, xdl_simplify_non_conflicts)
 export function merge3(base, ours, theirs, names) {
-  const o = lines(base), a = lines(ours), b = lines(theirs), ca = changes(o, a), cb = changes(o, b);
-  let out = '', i = 0, x = 0, y = 0, da = 0, db = 0, conflict = false;
+  const o = lines(base), a = lines(ours), b = lines(theirs), ca = changes(o, a), cb = changes(o, b), segs = [];
+  let i = 0, x = 0, y = 0, da = 0, db = 0;
   const nl = s => (s && !s.endsWith('\n') ? `${s}\n` : s);
+  const same = l => { if (!l.length) return; if (segs.at(-1)?.k === 'same') segs.at(-1).l.push(...l); else segs.push({ k: 'same', l: [...l] }); };
   while (x < ca.length || y < cb.length) {
-    let start = Math.min(ca[x]?.a0 ?? Infinity, cb[y]?.a0 ?? Infinity), end = start;
-    const X = x, Y = y;
+    const start = Math.min(ca[x]?.a0 ?? Infinity, cb[y]?.a0 ?? Infinity), X = x, Y = y;
+    let end = start;
     for (let grew = true; grew;) {
       grew = false;
       if (x < ca.length && ca[x].a0 <= end) { end = Math.max(end, ca[x++].a1); grew = true; }
       if (y < cb.length && cb[y].a0 <= end) { end = Math.max(end, cb[y++].a1); grew = true; }
     }
-    out += o.slice(i, start).join('');
+    same(o.slice(i, start));
     const side = (all, list, from, to, shift) => { let d = shift; const s0 = start + d; for (let k = from; k < to; k++) d += (list[k].b1 - list[k].b0) - (list[k].a1 - list[k].a0); return [all.slice(s0, end + d), d]; };
     const [ta, na] = side(a, ca, X, x, da), [tb, nb] = side(b, cb, Y, y, db);
-    da = na; db = nb;
-    if (x === X) out += tb.join('');
-    else if (y === Y || ta.join('') === tb.join('')) out += ta.join('');
-    else {
-      conflict = true;
-      let p = 0, q = 0;                                  // ikkala tomonda bir xil bosh va oxir konfliktga kirmaydi
-      while (p < ta.length && p < tb.length && ta[p] === tb[p]) p++;
-      while (q < ta.length - p && q < tb.length - p && ta.at(-1 - q) === tb.at(-1 - q)) q++;
-      out += `${ta.slice(0, p).join('')}<<<<<<< ${names[0]}\n${nl(ta.slice(p, ta.length - q).join(''))}=======\n${nl(tb.slice(p, tb.length - q).join(''))}>>>>>>> ${names[1]}\n${ta.slice(ta.length - q).join('')}`;
-    }
-    i = end;
+    da = na; db = nb; i = end;
+    if (x === X) segs.push({ k: 'one', l: tb });
+    else if (y === Y || ta.join('') === tb.join('')) segs.push({ k: 'one', l: ta });
+    else if (!ta.length || !tb.length) segs.push({ k: 'both', a: ta, b: tb });
+    else { let p = 0; for (const c of changes(ta, tb)) { same(ta.slice(p, c.a0)); segs.push({ k: 'both', a: ta.slice(c.a0, c.a1), b: tb.slice(c.b0, c.b1) }); p = c.a1; } same(ta.slice(p)); }
   }
-  return { text: out + o.slice(i).join(''), conflict };
+  same(o.slice(i));
+  for (let k = 0; k + 2 < segs.length;) {                 // orasida 3 satrdan kam bo'lgan konfliktlar qo'shiladi
+    const [p, m, n] = segs.slice(k, k + 3);
+    if (p.k === 'both' && m.k === 'same' && n.k === 'both' && m.l.length <= 3) segs.splice(k, 3, { k: 'both', a: [...p.a, ...m.l, ...n.a], b: [...p.b, ...m.l, ...n.b] }); else k++;
+  }
+  return { text: segs.map(s => (s.k === 'both' ? `<<<<<<< ${names[0]}\n${nl(s.a.join(''))}=======\n${nl(s.b.join(''))}>>>>>>> ${names[1]}\n` : s.l.join(''))).join(''), conflict: segs.some(s => s.k === 'both') };
+}
+
+// Ikki ota-ona bilan birdan solishtirish (diff --cc): faqat ikkala tomondan ham farq qiladigan bo'laklar
+export function combined(parents, result) {
+  const res = lines(result), P = parents.map(lines), n = res.length, flag = new Array(n + 1).fill(0), lost = Array.from({ length: n + 1 }, () => []), at = P.map(() => new Array(n + 2).fill(0));
+  P.forEach((p, k) => {
+    const bit = 1 << k, own = Array.from({ length: n + 1 }, () => []);
+    for (const c of changes(p, res)) { for (let j = c.b0; j < c.b1; j++) flag[j] |= bit; own[c.b0].push(...p.slice(c.a0, c.a1)); }
+    let pos = 0;
+    for (let j = 0; j <= n; j++) {
+      at[k][j] = pos; pos += own[j].length; if (j < n && !(flag[j] & bit)) pos++;
+      const l = lost[j]; let q = 0, wait = [];                       // bir xil o'chgan satrlar bitta "--" bo'ladi
+      for (const t of own[j]) { const hit = l.findIndex((z, w) => w >= q && z.t === t && !(z.m & bit)); if (hit < 0) wait.push({ t, m: bit }); else { l.splice(hit, 0, ...wait); l[hit + wait.length].m |= bit; q = hit + wait.length + 1; wait = []; } }
+      l.push(...wait);
+    }
+    at[k][n + 1] = pos;
+  });
+  const all = (1 << P.length) - 1, ctx = 3, mark = Array.from({ length: n + 1 }, (_, j) => flag[j] > 0 || lost[j].length > 0), bare = new Set();
+  const tail = (from, j) => (from + 1 <= j && !flag[j - 1] ? j - 1 : j), next = (j, v) => { while (j <= n && mark[j] !== v) j++; return j; };
+  for (let j = next(0, true); j <= n; j = next(j, true)) {      // faqat bitta tomondan farq qilgan bo'lak ko'rsatilmaydi
+    const begin = j;
+    for (j++; j <= n; j++) if (!mark[j]) { let la = Math.min(tail(begin, j) + ctx, n + 1); while (la && j <= --la && !mark[la]); if (la < j || !mark[la]) break; j = la; }
+    const kinds = new Set();
+    for (let k = begin; k < j; k++) for (const m of [flag[k] ?? 0, ...lost[k].map(l => l.m)]) if (m) kinds.add(m);
+    if (kinds.size === 1 && !kinds.has(all)) mark.fill(false, begin, j);
+  }
+  for (let i = next(0, true); i <= n;) {                        // atrofidagi satrlar
+    for (let j = Math.max(0, i - ctx); j < i; j++) if (!mark[j]) { bare.add(j); mark[j] = true; }
+    for (;;) {
+      let j = next(i, false);
+      if (j > n) { i = n + 1; break; }
+      const k = next(j, true); j = tail(i, j);
+      if (k < j + ctx) { mark.fill(true, j, k); i = k; continue; }
+      mark.fill(true, j, Math.min(j + ctx, n + 1)); i = k; break;
+    }
+  }
+  let out = '', title = null;
+  for (let j = 0; j <= n;) {
+    if (!mark[j]) { if (/^[A-Za-z_$]/.test(res[j] ?? '')) title = res[j]; j++; continue; }
+    const end = next(j, false), bars = '@'.repeat(P.length + 1), name = title?.replace(/\n$/, '').slice(0, 40).trimEnd().slice(0, -1);
+    out += `${bars} ${at.map(l => `-${l[j] + 1},${l[end] - l[j]}`).join(' ')} +${j + 1},${end - j - (end > n ? 1 : 0)} ${bars}${name ? ` ${name}` : ''}\n`; title = null;
+    const line = (sign, t) => { out += `${sign}${t.endsWith('\n') ? t : `${t}\n`}`; };
+    for (; j < end; j++) {
+      if (!bare.has(j)) for (const l of lost[j]) line(P.map((_, z) => (l.m & (1 << z) ? '-' : ' ')).join(''), l.t);
+      if (j < n) line(P.map((_, z) => (flag[j] & (1 << z) ? '+' : ' ')).join(''), res[j]);
+    }
+  }
+  return out;
 }

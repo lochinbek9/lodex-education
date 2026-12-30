@@ -1,8 +1,9 @@
 // Git va terminal xabarlarining o'zbekcha izohi. Birinchi mos kelgani ko'rsatiladi.
 const RULES = [
   [/^UNKNOWN & /, "Bitta & bu terminalda ishlamaydi. Buyruqlarni ketma-ket bajarish uchun && yozing."],
-  [/^UNKNOWN git (merge|rebase|stash|remote|clone|push|pull|fetch|tag|cherry-pick|bisect|blame|worktree)$/, m => `git ${m[1]} haqiqiy Git'da bor, lekin bu terminal uni hali bajarmaydi.`],
+  [/^UNKNOWN git (tag|cherry-pick|bisect|blame|worktree)$/, m => `git ${m[1]} haqiqiy Git'da bor, lekin bu terminal uni hali bajarmaydi.`],
   [/^UNKNOWN git add -p/, "git add -p savol-javob bilan ishlaydi, bu terminalda u yo'q. O'z kompyuteringizda sinab ko'ring."],
+  [/^UNKNOWN git rebase -i/, "git rebase -i muharrirda commit'lar ro'yxatini ochadi, bu terminalda u hali yo'q."],
   [/^UNKNOWN git ([\w-]+) (--?[\w-]+)$/, m => `Bu terminal git ${m[1]} ning ${m[2]} belgisini bilmaydi. Haqiqiy Git'da u bo'lishi mumkin: git ${m[1]} -h bilan tekshiriladi.`],
   [/^UNKNOWN git commit <fayl>/, "Xabar qo'shtirnoqqa olinganmi? Masalan: git commit -m \"Menyu qo'shildi\". Qo'shtirnoqsiz ikkinchi so'z fayl nomi deb tushuniladi."],
   [/^UNKNOWN (\w+) (-\w)$/, m => `Bu terminalda ${m[1]} buyrug'ining ${m[2]} belgisi yo'q.`],
@@ -13,6 +14,43 @@ const RULES = [
   [/not a git repository/, "Bu papkada repozitoriy yo'q. cd bilan loyiha papkasiga kiring yoki git init bilan yangisini oching."],
   [/is not a git command/, "Buyruq nomida xato bor. Git o'xshashini topgan bo'lsa, pastda ko'rsatadi."],
   [/Please tell me who you are/, "Git commit'ga kim yozilishini bilmaydi. Ism va emailni git config bilan bir marta sozlang."],
+  [/would be overwritten by (checkout|merge|revert)/, "Saqlanmagan o'zgarishingiz bor va bu buyruq uni o'chirib yuborardi, shuning uchun Git to'xtadi. Avval commit qiling yoki git stash bilan olib qo'ying."],
+  [/CONFLICT \(modify\/delete\)/, "Bir tomon faylni o'chirgan, ikkinchisi o'zgartirgan. Kerak bo'lsa git add fayl, kerak bo'lmasa git rm fayl, keyin git commit."],
+  [/could not apply/, "Shu commit'ni ko'chirishda konflikt chiqdi. Faylni to'g'rilang, git add qiling, keyin git rebase --continue. Voz kechish: git rebase --abort."],
+  [/Automatic merge failed/, "Ikki tomon bir joyni har xil o'zgartirgan. Faylni oching, belgilarni olib tashlab, to'g'ri matnni qoldiring, keyin git add va git commit. Voz kechish: git merge --abort."],
+  [/not something we can merge/, "Bunday branch yo'q. git branch -a bilan nomini tekshiring. Serverdagi branch bo'lsa, oldiga origin/ yoziladi."],
+  [/no merge to abort|no merge in progress/, "Hozir tugallanmagan birlashtirish yo'q."],
+  [/not concluded your merge/, "Oldingi birlashtirish tugamagan. git commit bilan yakunlang yoki git merge --abort bilan voz keching."],
+  [/unrelated histories/, "Ikki tarixda birorta ham umumiy commit yo'q: ular alohida git init qilingan."],
+  [/Not possible to fast-forward/, "Ikki tomonda ham yangi commit bor, shuning uchun oddiy surish yetmaydi. merge yoki rebase kerak."],
+  [/cannot (pull with )?rebase/, "Saqlanmagan o'zgarish bor. Avval commit qiling yoki git stash bilan olib qo'ying."],
+  [/You must edit all merge conflicts/, "Konflikt hali hal qilinmagan. Faylni to'g'rilab, git add qiling, keyin yana --continue."],
+  [/no rebase in progress/, "Hozir tugallanmagan rebase yo'q."],
+  [/already a rebase-merge directory/, "Oldingi rebase tugamagan: git rebase --continue yoki git rebase --abort."],
+  [/invalid upstream '(.+)'/, m => `«${m[1]}» degan branch yo'q. git branch -a bilan nomini tekshiring.`],
+  [/cannot switch branch while (merging|rebasing|reverting)/, "Avval boshlangan ishni tugating (git commit yoki --continue) yoki undan voz keching (--abort)."],
+  [/resolve your current index first|: needs merge/, "Hal qilinmagan konflikt bor. Faylni to'g'rilab, git add qiling."],
+  [/The stash entry is kept/, "Olib qo'yilgan ish hozirgi fayllarga to'g'ri tushmadi. Stash o'chmadi: konfliktni hal qilgandan keyin uni git stash drop bilan o'zingiz o'chirasiz."],
+  [/No stash entries|stash@\{\d+\} is not a valid/, "Bunday stash yo'q. git stash list bilan ro'yxatni ko'ring."],
+  [/remote (\S+) already exists/, m => `«${m[1]}» nomi band. Manzilni ko'rish: git remote -v, almashtirish: git remote set-url ${m[1]} manzil.`],
+  [/No such remote/, "Bunday nomli server ulanmagan. git remote -v bilan ro'yxatni ko'ring."],
+  [/Repository not found/, "GitHub bunday repozitoriyni topmadi: manzilda xato bor, repozitoriy ochilmagan yoki u yopiq va sizga ruxsat berilmagan."],
+  [/'(\S+)' does not appear to be a git repository/, m => `«${m[1]}» degan server ulanmagan. git remote -v bilan tekshiring, kerak bo'lsa git remote add ${m[1]} manzil.`],
+  [/destination path '(.+)' already exists/, m => `«${m[1]}» papkasi bor va bo'sh emas. Boshqa nom bering: git clone manzil yangi-nom.`],
+  [/has no upstream branch/, "Bu branch serverdagi qaysi branch bilan bog'lanishi aytilmagan. Birinchi marta git push -u origin branch-nomi yoziladi."],
+  [/No configured push destination/, "Repozitoriy hech qaysi serverga ulanmagan. Avval git remote add origin manzil."],
+  [/\(fetch first\)/, "Serverda sizda yo'q commit'lar bor. Avval git pull bilan oling, keyin yana git push."],
+  [/\(stale info\)/, "Serverdagi branch siz oxirgi marta ko'rganingizdan beri o'zgargan. --force-with-lease birovning ishini o'chirib yuborishdan saqladi. Avval git fetch."],
+  [/\(non-fast-forward\)/, "Serverdagi branch sizda yo'q yo'ldan ketgan. Odatda git pull yetadi. Tarixni ataylab qayta yozgan bo'lsangiz va branch faqat sizniki bo'lsa: git push --force-with-lease."],
+  [/src refspec (\S+) does not match/, m => `Sizda «${m[1]}» degan branch yo'q yoki unda hali commit yo'q. git branch bilan tekshiring.`],
+  [/unable to delete '(.+)': remote ref/, m => `Serverda «${m[1]}» degan branch yo'q, balki u allaqachon o'chirilgan.`],
+  [/upstream branch of your current branch does not match/, "Branch'ingiz serverda boshqa nomli branch bilan bog'langan. Qaysi biriga yuborishni aniq yozing: git push origin branch-nomi."],
+  [/not currently on a branch/, "Hozir branch'da emassiz. git switch bilan branch'ga o'ting."],
+  [/divergent branches/, "Sizda ham, serverda ham yangi commit bor. Qanday birlashtirishni tanlang: git pull --no-rebase (merge) yoki git pull --rebase."],
+  [/no tracking information/, "Bu branch serverdagi hech bir branch bilan bog'lanmagan. git branch -u origin/branch-nomi yoki git push -u."],
+  [/couldn't find remote ref (.+)/, m => `Serverda «${m[1]}» degan branch yo'q.`],
+  [/requested upstream branch/, "Serverda bunday branch ko'rinmayapti. Avval git fetch, keyin git branch -r bilan nomini tekshiring."],
+  [/already exists, no checkout/, "Papkada shu nomli fayl bor, stash uning ustidan yozmaydi. Faylni ko'chiring yoki o'chiring, keyin yana git stash pop."],
   [/pathspec '(.+)' did not match any files/, m => `«${m[1]}» degan fayl topilmadi. ls bilan nomini va qaysi papkada ekaningizni tekshiring.`],
   [/pathspec '(.+)' did not match any file\(s\) known to git/, m => `Git «${m[1]}» faylini kuzatmaydi: nomi xato yoki u hali hech qachon add qilinmagan.`],
   [/ignored by one of your \.gitignore/, "Bu fayl .gitignore ro'yxatida, shuning uchun qo'shilmadi. Bu xato emas, qoida ishlayapti."],
@@ -27,7 +65,6 @@ const RULES = [
   [/ambiguous argument '(.+)'/, m => `Git «${m[1]}» degan commit, branch yoki faylni topmadi. Hash'ni git log --oneline dan ko'chiring. HEAD~5 yozib, tarixda 5 ta oldingi commit bo'lmasa ham shu xabar chiqadi.`],
   [/could not revert/, "Shu satrlar keyin yana o'zgargan, Git o'zi hal qila olmadi. Faylni to'g'rilab, git add va git revert --continue qiling yoki git revert --abort bilan voz keching."],
   [/no cherry-pick or revert in progress/, "Hozir tugallanmagan revert yo'q."],
-  [/would be overwritten by (checkout|merge|revert)/, "Saqlanmagan o'zgarishingiz bor va bu buyruq uni o'chirib yuborardi, shuning uchun Git to'xtadi. Avval commit qiling."],
   [/refusing to clean/, "git clean fayllarni butunlay o'chiradi. Avval -n bilan nima o'chishini ko'ring, keyin -f qo'shing."],
   [/not removing '.+' recursively/, "Papkani o'chirish uchun -r kerak."],
   [/has (local modifications|changes staged|staged content)/, "Faylda saqlanmagan o'zgarish bor. Faqat kuzatuvdan chiqarmoqchi bo'lsangiz, --cached qo'shing: fayl diskda qoladi."],
@@ -49,7 +86,10 @@ const RULES = [
 ];
 
 export function hint(vm, line, msg, code) {
-  if (vm.silent === 'revert') { vm.silent = null; return "Haqiqiy Git bu yerda xabarni tahrirlash uchun muharrir ochadi. Bu terminal tayyor xabarni qabul qildi, --no-edit ham shuni qiladi."; }
+  if (vm.silent) {
+    const what = vm.silent; vm.silent = null;
+    return what === 'rebase' ? "Haqiqiy Git bu yerda xabarni tahrirlash uchun muharrir ochadi. Hech narsani o'zgartirmay saqlab yopsangiz, natija shu bo'ladi." : "Haqiqiy Git bu yerda xabarni tahrirlash uchun muharrir ochadi. Bu terminal tayyor xabarni qabul qildi, --no-edit ham shuni qiladi.";
+  }
   if (!code && /^\s*git\s+add\s*$/.test(line)) return "Nima qo'shilishini yozing: fayl nomi yoki hammasi uchun nuqta.";
   if (!code || !msg) return null;
   for (const [re, text] of RULES) { const m = msg.match(re); if (m) return typeof text === 'string' ? text : text(m, line); }

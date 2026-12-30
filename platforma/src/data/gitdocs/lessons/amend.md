@@ -53,14 +53,14 @@ Chizmaga qarang: eski commit yon tomonda, uzuq chiziq bilan turibdi, «branch'si
 | Holat | Amend mumkinmi |
 | --- | --- |
 | Commit faqat sizning kompyuteringizda | Ha, bemalol |
-| Serverga yuborilgan, branch'da faqat siz ishlaysiz | Mumkin, lekin majburiy push kerak (2-bosqichda) |
+| Serverga yuborilgan, branch'da faqat siz ishlaysiz | Mumkin, lekin [majburiy push](/git/rad-etilgan-push) kerak |
 | Umumiy branch'ga (`main`) yuborilgan | Yo'q. Yangi commit yoki [revert](/git/revert) |
 
 Bu qoida tarixni qayta yozadigan **hamma** buyruqqa tegishli: `amend`, `reset`, `rebase`.
 
 ## Faqat oxirgisi
 
-`--amend` faqat **oxirgi** commit bilan ishlaydi. Undan oldingilarini tuzatish uchun `git rebase -i` kerak, u 3-bosqichda. Ungacha eng oddiy yo'l — yangi commit qo'shish: tarixda bitta ortiqcha satr hech kimga zarar qilmaydi.
+`--amend` faqat **oxirgi** commit bilan ishlaydi. Undan oldingilarini tuzatish uchun `git rebase -i` kerak, u kursning keyingi qismida. Ungacha eng oddiy yo'l — yangi commit qo'shish: tarixda bitta ortiqcha satr hech kimga zarar qilmaydi.
 
 ## Muallifni tuzatish
 

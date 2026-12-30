@@ -53,7 +53,7 @@ git log --oneline -2 qutqarilgan
 git log --oneline -2
 ```
 
-Endi commit yana branch'ga ega, xira emas. `main` ga umuman tegilmadi. Branch'lar haqida 2-bosqichda, hozircha «commit'ga qo'yilgan nom» deb biling.
+Endi commit yana branch'ga ega, xira emas. `main` ga umuman tegilmadi. [Branch'lar](/git/branch-nima) haqida keyingi bo'limda, hozircha «commit'ga qo'yilgan nom» deb biling.
 
 Bitta fayl kerak bo'lsa, butun holatni qaytarish shart emas:
 
