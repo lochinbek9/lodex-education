@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState } from 
 import { Link, useParams, useLocation } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { Spinner, useTitle } from '../components/ui.jsx';
-import { HTML_BOOK, JS_BOOK, PY_BOOK } from '../data/books.js';
+import { HTML_BOOK, JS_BOOK, PY_BOOK, SQL_BOOK } from '../data/books.js';
 import { parseTopic } from '../data/pydocs/parse.js';
 import { QUIZ_PASS } from '../api/docs.js';
 import { read, remove, write } from '../api/client.js';
@@ -13,6 +13,7 @@ import AiHelp from '../lessons/python/AiHelp.jsx';
 import PyEditor from '../lessons/python/PyEditor.jsx';
 import RunResult from '../lessons/python/RunResult.jsx';
 import { toHtml } from '../lessons/python/markdown.js';
+import { Baza } from '../lessons/sql/SqlTable.jsx';
 import PageFrame from '../lessons/js/PageFrame.jsx';
 import NotFound from './NotFound.jsx';
 
@@ -71,12 +72,12 @@ function useRunner(id, active, setActive) {
   const [res, setRes] = useState(null);
   const alive = useRef(true);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
-  const run = async ({ src, checks = '', stdin = '' }) => {
+  const run = async ({ src, checks = '', stdin = '', solution }) => {
     if (active) return null;
     setActive(id); setStatus('loading'); setRes(null);
-    const r = await book.run({ src, checks, stdin, onStart: () => alive.current && setStatus('running') });
+    const r = await book.run({ src, checks, stdin, solution, onStart: () => alive.current && setStatus('running') });
     if (!alive.current) return null;
-    setActive(null); setStatus('idle'); setRes({ ...r, check: !!checks, src });
+    setActive(null); setStatus('idle'); setRes({ ...r, check: !!checks || solution != null, src });
     return r;
   };
   return { status, res, setRes, run, mine: status !== 'idle', blocked: !!active };
@@ -131,7 +132,7 @@ function Exercise({ topic, slug, index, total, passed, active, setActive, onDone
   const checked = res => { r.setRes({ ...res, check: true, page: true }); show(false); if (res.passed) onDone(); };
   const go = async check => {
     if (topic.page) { r.setRes(null); show(check); return; }
-    const out = await r.run({ src: code, checks: check ? topic.checks : '', stdin: topic.stdin ?? '' });
+    const out = await r.run({ src: code, checks: check ? topic.checks : '', stdin: topic.stdin ?? '', solution: check && book.lang === 'sql' ? topic.solution : undefined });
     if (check && out?.passed) onDone();
   };
   return (
@@ -141,6 +142,7 @@ function Exercise({ topic, slug, index, total, passed, active, setActive, onDone
         {passed && <span className="text-emerald-600" title={t('docs.done')}><Icon name="checkCircle" /><span className="sr-only">{t('docs.done')}</span></span>}
       </h2>
       <div className="prose-lx mt-3" dangerouslySetInnerHTML={{ __html: toHtml(topic.task) }} />
+      {book.lang === 'sql' && <div className="mt-4"><Baza /></div>}
       <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 shadow-card">
         <PyEditor className="h-72 sm:h-80" value={code} onChange={change} onRun={() => go(false)} label={t(`${book.ns === 'docs' ? 'code' : book.ns}.editor`)} {...book.editor(lang)} />
         <div className="flex flex-wrap items-center gap-2 border-t border-slate-200 bg-slate-50 p-3">
@@ -157,7 +159,7 @@ function Exercise({ topic, slug, index, total, passed, active, setActive, onDone
       {topic.stdin != null && <div className="mt-4"><div className="label">{t('docs.stdin')}</div><pre className="overflow-auto rounded-xl bg-slate-100 p-4 font-mono text-[13.5px] leading-6 text-ink">{topic.stdin}</pre></div>}
       {(topic.expected || !topic.page) && <div className="mt-4">
         <div className="label">{t('docs.expected')}</div>
-        <pre className="max-h-72 overflow-auto rounded-xl border border-dashed border-slate-300 p-4 font-mono text-[13.5px] leading-6 text-ink">{topic.expected}</pre>
+        {book.lang === 'sql' ? <div className="prose-lx" dangerouslySetInnerHTML={{ __html: toHtml(topic.expected) }} /> : <pre className="max-h-72 overflow-auto rounded-xl border border-dashed border-slate-300 p-4 font-mono text-[13.5px] leading-6 text-ink">{topic.expected}</pre>}
       </div>}
       <div className="mt-4 flex flex-wrap gap-2">
         <button className="btn-secondary" onClick={() => setHints(h => h + 1)} disabled={hints >= topic.hints.length}>
@@ -259,6 +261,7 @@ export default function PyDoc({ book = PY_BOOK }) {
           {failed && <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">{t('docs.loadError')} <button className="link" onClick={() => window.location.reload()}>{t('crash.reload')}</button></div>}
           {!topic && !failed && <Spinner />}
           {topic && book.ai && <PyTutor key={`ai-${slug}`} slug={slug} text={text} />}
+          {topic && book.lang === 'sql' && <div className="mb-6"><Baza /></div>}
           {topic && <Body key={slug} topic={topic} slug={slug} onDone={setDone} />}
         </div>
         {meta.source && <p className="mt-12 text-sm text-ink-mute">{t(`${ns}.original`)} <a className="link" href={meta.source} target="_blank" rel="noreferrer">{book.source.name}</a></p>}
@@ -287,3 +290,6 @@ JsDoc.preload = ({ slug }) => JS_BOOK.loadTopic(slug);
 
 export const HtmlDoc = () => <PyDoc book={HTML_BOOK} />;
 HtmlDoc.preload = ({ slug }) => HTML_BOOK.loadTopic(slug);
+
+export const SqlDoc = () => <PyDoc book={SQL_BOOK} />;
+SqlDoc.preload = ({ slug }) => SQL_BOOK.loadTopic(slug);

@@ -150,8 +150,8 @@ export default function Home() {
 
       <section className="pt-16">
         <div className="container-lx">
-          <div className="grid gap-6 lg:grid-cols-3">
-            {[['docs', '/python'], ['htmldocs', '/html-css'], ['jsdocs', '/javascript']].map(([ns, to]) => (
+          <div className="grid gap-6 md:grid-cols-2">
+            {[['docs', '/python'], ['htmldocs', '/html-css'], ['jsdocs', '/javascript'], ['sqldocs', '/sql']].map(([ns, to]) => (
               <div key={ns} className="flex flex-col items-start rounded-2xl bg-slate-900 p-8 text-white">
                 <h2 className="text-2xl font-bold tracking-tight">{t(`${ns}.title`)}</h2>
                 <p className="mb-6 mt-2 leading-7 text-slate-300">{t(`${ns}.homeText`)}</p>

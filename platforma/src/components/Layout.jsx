@@ -145,6 +145,7 @@ function Footer() {
             <li><Link to="/python" className="hover:text-ink">{t('docs.title')}</Link></li>
             <li><Link to="/html-css" className="hover:text-ink">{t('htmldocs.title')}</Link></li>
             <li><Link to="/javascript" className="hover:text-ink">{t('jsdocs.title')}</Link></li>
+            <li><Link to="/sql" className="hover:text-ink">{t('sqldocs.title')}</Link></li>
             <li><a href={LINKS.simulator} className="hover:text-ink">{t('footer.simulator')}</a></li>
             <li><Link to="/mentorlar" className="hover:text-ink">{t('nav.mentors')}</Link></li>
           </ul>

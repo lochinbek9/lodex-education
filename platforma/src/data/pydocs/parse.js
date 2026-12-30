@@ -1,8 +1,8 @@
 // Dars formati: markdown matn, keyin mashq qismlari ("--- task", starter, checks, solution, expected, hints, stdin).
 // Bitta darsda bir nechta mashq bo'lishi mumkin: har bir "--- task" yangisini boshlaydi.
-// Matn ichida ```python run (JavaScript darslikda ```js run, ```js page, ```html run) — ishga tushadigan oyna. Qo'shimcha belgilar:
+// Matn ichida ```python run (JavaScript darslikda ```js run, ```js page, ```html run, SQL kursida ```sql run) — ishga tushadigan oyna. Qo'shimcha belgilar:
 //   error — kod ataylab xato beradi;  bad — HTML ataylab noto'g'ri yozilgan (test:html qoidalarni tekshirmaydi);  stdin=Ali|12 — input() uchun satrlar;  height=200 — sahifa oynasining balandligi;  en — oyna enini o'zgartirib ko'rish mumkin (moslashuvchan dizayn)
-const RUN = /^```(python run|js run|js page|html run)([^\n]*)\n([\s\S]*?)^```$/gm;
+const RUN = /^```(python run|js run|js page|html run|sql run)([^\n]*)\n([\s\S]*?)^```$/gm;
 
 function split(body) {
   const out = [];

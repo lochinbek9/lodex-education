@@ -4,6 +4,7 @@ import { LINKS } from '../config.js';
 
 const WEB = { to: '/html-css', key: 'htmldocs' };
 const JS = { to: '/javascript', key: 'jsdocs' };
+const SQL = { to: '/sql', key: 'sqldocs' };
 const PY = { to: '/python', key: 'docs' };
 
 export const PATHS = [
@@ -12,7 +13,7 @@ export const PATHS = [
   { id: '14-15', icon: 'bulb', steps: ['si-14-15', 'python-bolalar', PY, { to: '/bolalar/loyihalar', key: 'projects' }] },
   { id: '16-18', icon: 'network', steps: ['si-16-18', PY, 'ai-noldan'] },
   { id: 'robot', icon: 'robot', steps: ['virtual-robototexnika', 'python-robototexnika', 'arduino-asoslari'] },
-  { id: 'python', icon: 'code', steps: [PY] },
+  { id: 'python', icon: 'code', steps: [PY, SQL] },
   { id: 'web', icon: 'layers', steps: [WEB, JS] },
   { id: 'ai', icon: 'layers', steps: [PY, 'ai-noldan'] },
   { id: 'mentor', icon: 'book', steps: [{ to: '/mentorlar', key: 'mentors' }, { to: '/bolalar', key: 'kids' }, { href: LINKS.mentorGuide, key: 'robotGuide' }] },

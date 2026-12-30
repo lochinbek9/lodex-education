@@ -38,7 +38,7 @@ export default {
     open: "Yo'nalishni ochish",
     ai: { title: "Sun'iy intellekt", text: "Ma'lumot bilan ishlash, model o'qitish va baholash, keyin neyron tarmoqlar va til modellari." },
     bolalar: { title: "Bolalar uchun sun'iy intellekt darslari", text: "7 yoshdan 18 yoshgacha hikoya, o'yin, tajriba va loyihalar. O'qituvchi qo'llanmasi bilan.", extra: "Kitoblar va qo'llanmalar" },
-    dasturlash: { title: 'Dasturlash', text: "Bolalarga — toshbaqa bilan rasm chizib o'rganiladigan Python. Kattalarga — birinchi print() dan ish suhbatigacha to'liq Python kursi. HTML va CSS: sahifa tuzilishidan flexbox, grid va har ekranga moslashadigan dizayngacha. JavaScript: til asoslaridan brauzer, tarmoq va animatsiyagacha." },
+    dasturlash: { title: 'Dasturlash', text: "Bolalarga — toshbaqa bilan rasm chizib o'rganiladigan Python. Kattalarga — birinchi print() dan ish suhbatigacha to'liq Python kursi. HTML va CSS: sahifa tuzilishidan flexbox, grid va har ekranga moslashadigan dizayngacha. JavaScript: til asoslaridan brauzer, tarmoq va animatsiyagacha. SQL: bazadan so'rov bilan javob olish." },
     ofis: { title: 'Ofis dasturlari', text: "Word'da ariza, xat va jadvallarni to'g'ri rasmiylashtirish: mashq oynasi, qadamma-qadam ko'rsatma va avtomatik tekshiruv." },
     robototexnika: { title: 'Robototexnika', text: "Robotni bloklar va Python bilan boshqarish, datchiklar, musobaqa topshiriqlari va Arduino.", extra: 'Robot simulyatori' },
   },
@@ -69,7 +69,7 @@ export default {
       robototexnika: "1–8-sinflar uchun dars rejalari, mashg'ulot ssenariylari, o'yinlar va WeDo ma'lumotnomasi.",
     },
     robotGuide: "Robototexnika: metodik qo'llanma", aiCourse: "AI kursi va yakuniy loyihalar", books: 'Kurslar va kitoblar (PDF)', projects: '12 ta loyiha kitobi',
-    pyDocs: "Python kursi va bo'lim testlari", htmlDocs: "HTML va CSS darsligi va bo'lim testlari", jsDocs: "JavaScript darslik va bo'lim testlari", robotCourses: 'Robototexnika kurslari', simulator: '3D robot simulyatori',
+    pyDocs: "Python kursi va bo'lim testlari", htmlDocs: "HTML va CSS darsligi va bo'lim testlari", jsDocs: "JavaScript darslik va bo'lim testlari", sqlDocs: "SQL kursi va bo'lim testlari", robotCourses: 'Robototexnika kurslari', simulator: '3D robot simulyatori',
     knowTitle: 'Darsdan oldin bilib oling',
     know: [
       "Qo'llanmalar kirishsiz ochiladi va chop etsa bo'ladi. 15 yoshgacha bo'lganlar kurslari ham hisobsiz ochiladi, qolgan kurslar uchun o'quvchi ro'yxatdan o'tadi. Bir kompyuterda bir necha bola o'qisa, har biriga alohida hisob oching.",
@@ -112,7 +112,7 @@ export default {
     choose: "Yuqoridan bittasini tanlang yoki", all: "hamma kurslarni ko'ring",
     open: 'Ochish', review: "Yana ko'rish", needAccount: 'Bepul hisob kerak', nextTitle: 'Undan keyin:',
     time: ({ h, p, w }) => `Kurslar jami ≈ ${h} soat: haftasiga ${p} soatdan o'qilsa, taxminan ${w} hafta.`,
-    pages: { projects: '12 ta loyiha kitobi', docs: 'Python kursi', htmldocs: 'HTML va CSS kursi', jsdocs: 'JavaScript darslik', mentors: "Kurslar bo'yicha qo'llanmalar", kids: "Bolalar kurslari qo'llanmalari va kitoblari", robotGuide: "Robototexnika: metodik qo'llanma" },
+    pages: { projects: '12 ta loyiha kitobi', docs: 'Python kursi', htmldocs: 'HTML va CSS kursi', jsdocs: 'JavaScript darslik', sqldocs: 'SQL kursi', mentors: "Kurslar bo'yicha qo'llanmalar", kids: "Bolalar kurslari qo'llanmalari va kitoblari", robotGuide: "Robototexnika: metodik qo'llanma" },
     items: {
       '7-10': {
         who: '7–10 yoshli bola', want: "Hikoya va o'yinlar bilan tanishish", heading: "7–10 yosh: hikoyadan birinchi modelgacha",
@@ -145,7 +145,7 @@ export default {
       python: {
         who: "Python'ni o'rganmoqchiman", want: 'Noldan ishga tayyorgarlikkacha', heading: "Python: noldan ishga tayyorgarlikkacha",
         goal: "Oxirida mustaqil dastur yozasiz, algoritm, SQL va API bilan ishlaysiz hamda ish suhbati savollariga tayyorlanasiz.",
-        steps: ["59 mavzu, tekshiriladigan mashqlar bilan: til asoslari, algoritmlar, SQL, API, testlash va ishga tayyorgarlik. Oxirida uch loyiha, imtihon va sertifikat. Hisobsiz ochiladi."],
+        steps: ["59 mavzu, tekshiriladigan mashqlar bilan: til asoslari, algoritmlar, SQL, API, testlash va ishga tayyorgarlik. Oxirida uch loyiha, imtihon va sertifikat. Hisobsiz ochiladi.", "Bazadan ma'lumot olish: saralash, hisoblash va guruhlash. 18 mavzu ochiq, jadvallarni bog'lash va baza qurish qismlari tayyorlanmoqda. Hisobsiz ochiladi."],
         next: "Ma'lumot va modellar qiziqtirsa, «AI: noldan amaliyotgacha».",
       },
       web: {
@@ -365,6 +365,17 @@ export default {
     },
     credit: "Asoslar va Yuqori daraja mavzulari tartibi ochiq manbali saytdan olingan, matn va mashqlar o'zbek tilida qaytadan yozilgan. Manba:",
   },
+  sqldocs: {
+    title: 'SQL kursi', level: 'Noldan', cardText: "Ma'lumotlar bazasidan javob olish: saralash, hisoblash va guruhlash. So'rovni sahifada yozasiz, natija jadval bo'lib chiqadi.",
+    homeText: "Ma'lumotlar bazasi bilan ishlash noldan: jadval va kalit, saralash, NULL, matn va sana, guruhlash va hisobot. Hammasi bitta do'kon bazasida, so'rov shu sahifaning o'zida bajariladi. 18 mavzu ochiq, jadvallarni bog'lash va baza qurish qismlari tayyorlanmoqda. Hisob ochish shart emas.",
+    intro: "Ma'lumot bilan ishlaydigan kattalar uchun kurs: bo'lajak dasturchi, tahlilchi, buxgalter va menejerlar uchun. Dasturlashni bilish shart emas. So'rovlar brauzerning o'zida, kichik do'kon bazasida bajariladi, mashqlar esa natijaga qarab tekshiriladi. Hozir so'rov yozish asoslari ochiq: 18 mavzu. Jadvallarni bog'lash, baza qurish va loyihalar qismlari tayyorlanmoqda.",
+    editor: 'SQL muharriri', original: 'Shu mavzu ingliz tilida, batafsil:',
+    credit: "Matn, misol va mashqlar shu sayt uchun yozilgan. Qoidalar SQLite hujjatlari bilan solishtirilgan:",
+    expr: 'Hisob', db: "Namuna baza: jadvalni ko'rish uchun nomini bosing", rows: ({ n }) => `${n} ta qator`, cut: ({ n }) => `Faqat birinchi ${n} ta qator ko'rsatildi.`, ok: 'bajarildi', changed: ({ n }) => `${n} ta qator o'zgardi`,
+    none: "So'rov yo'q: hech narsa bajarilmadi.",
+    timeout: "So'rov 5 soniyada tugamadi va to'xtatildi. Qatorlar soni cheksiz ko'payib ketmayaptimi?",
+    stopped: "So'rov to'xtatildi.", loadError: "SQL bajaruvchisi yuklanmadi. Internetni tekshirib, qayta urinib ko'ring.",
+  },
   htmldocs: {
     width: { label: 'Oyna eni', phone: 'Telefon', tablet: 'Planshet', desktop: 'Kompyuter' },
     title: 'HTML va CSS', level: 'Noldan', cardText: "Sayt yasashning boshi: sahifa tuzilishi, rasm, jadval va formalar, keyin CSS bilan rang, joylashuv, telefonga moslash va harakat. Kodni o'zgartirsangiz, natija shu zahoti ko'rinadi.",
@@ -469,7 +480,7 @@ export default {
     whatTitle: 'Platformada nimalar bor',
     what: [
       "AI: ma'lumot tayyorlashdan til modellarigacha to'liq kurs, ikki yakuniy loyiha bilan",
-      "Dasturlash: kasbga yo'naltirilgan 59 mavzuli Python kursi, 70 mavzuli, to'rt loyihali HTML va CSS kursi va 175 mavzuli JavaScript darslik",
+      "Dasturlash: kasbga yo'naltirilgan 59 mavzuli Python kursi, 70 mavzuli, to'rt loyihali HTML va CSS kursi, 175 mavzuli JavaScript darslik va 18 mavzusi ochilgan SQL kursi",
       'Robototexnika: 3D simulyator, EV3 va Arduino kurslari',
       "Mentorlar uchun har yo'nalish bo'yicha o'qituvchi qo'llanmalari",
     ],

@@ -19,6 +19,7 @@
     "test:izoh": "node scripts/check-izoh.mjs",
     "test:ai": "node scripts/check-ai.mjs",
     "test:html": "node scripts/check-htmldocs.mjs",
+    "test:sql": "node scripts/check-sqldocs.mjs",
     "test:search": "node scripts/check-search.mjs"
   },
   "dependencies": {
@@ -36,7 +37,8 @@
     "marked": "^14.1.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^7.18.5"
+    "react-router-dom": "^7.18.5",
+    "sql.js": "^1.17.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.7.0",

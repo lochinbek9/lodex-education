@@ -1,11 +1,12 @@
 import { useI18n } from '../../i18n/index.jsx';
 import Icon from '../../components/Icon.jsx';
+import { SqlTables } from '../sql/SqlTable.jsx';
 
 // Kod natijasi: tekshiruv xulosasi, xato tushuntirishi va dastur chiqargan matn
 export default function RunResult({ res, lang }) {
   const { t } = useI18n();
   if (!res) return null;
-  if (res.kind !== 'result') return <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">{t(lang && lang !== 'python' ? `jsdocs.${res.kind}` : `code.${res.kind}`)}</p>;
+  if (res.kind !== 'result') return <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">{t(lang && lang !== 'python' ? `${lang === 'sql' ? 'sqldocs' : 'jsdocs'}.${res.kind}` : `code.${res.kind}`)}</p>;
   return (
     <div className="space-y-3">
       {res.check && !res.error && (
@@ -21,7 +22,8 @@ export default function RunResult({ res, lang }) {
           <code className="mt-1.5 block break-words font-mono text-xs text-red-700">{res.error.name}: {res.error.msg}</code>
         </div>
       )}
-      {!res.page && (res.out || !res.error) && (
+      {res.tables && (res.tables.length > 0 || !res.error) && <SqlTables tables={res.tables} notes={res.notes} />}
+      {!res.page && !res.tables && (res.out || !res.error) && (
         <div>
           <div className="label">{t('code.output')}</div>
           <pre className="max-h-72 overflow-auto rounded-xl bg-slate-100 p-4 font-mono text-[13.5px] leading-6 text-ink">{res.out || <span className="whitespace-normal text-ink-mute">{t(lang === 'js' ? 'jsdocs.noOutput' : 'code.noOutput')}</span>}</pre>

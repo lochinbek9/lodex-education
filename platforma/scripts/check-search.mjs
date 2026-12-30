@@ -13,7 +13,7 @@ const errors = [];
 try {
   const list = await buildSearchIndex(root, load);
   const { COURSES } = await load('/src/data/courses.js');
-  const py = await load('/src/data/pydocs/index.js'), html = await load('/src/data/htmldocs/index.js'), js = await load('/src/data/jsdocs/index.js');
+  const py = await load('/src/data/pydocs/index.js'), html = await load('/src/data/htmldocs/index.js'), js = await load('/src/data/jsdocs/index.js'), sql = await load('/src/data/sqldocs/index.js');
   const urls = new Set();
   for (const e of list) {
     if (!e.u || !e.t) errors.push(`manzili yoki sarlavhasi yo'q: ${JSON.stringify(e).slice(0, 120)}`);
@@ -23,7 +23,7 @@ try {
   }
   const need = [
     ...COURSES.filter(c => c.status === 'open').flatMap(c => [`/kurslar/${c.slug}`, ...c.modules.flatMap(m => m.lessons.map(l => `/kurslar/${c.slug}/dars/${l.id}`))]),
-    ...py.TOPICS.map(x => `/python/${x.slug}`), ...html.TOPICS.map(x => `/html-css/${x.slug}`), ...js.TOPICS.map(x => `/javascript/${x.slug}`),
+    ...py.TOPICS.map(x => `/python/${x.slug}`), ...html.TOPICS.map(x => `/html-css/${x.slug}`), ...js.TOPICS.map(x => `/javascript/${x.slug}`), ...sql.TOPICS.map(x => `/sql/${x.slug}`),
   ];
   for (const u of need) if (!urls.has(u)) errors.push(`ro'yxatda yo'q: ${u}`);
 
@@ -35,6 +35,7 @@ try {
     ['toshbaqa', '/kurslar/python-bolalar', 1], ['kitob', '/kitoblar/11-13.pdf', 10], ['simulyator', '/simulyator/', 1], ['maxfiylik', '/biz-haqimizda#maxfiylik', 1],
     ['arduino', '/kurslar/arduino-asoslari', 1], ['6-sinf', '/qollanma/#/6', 1], ['neyron tarmoq', '/kurslar/si-11-13/dars/c4-5', 3], ['=>', '/javascript/strelkali-funksiyalar', 2], ['__init__', '/python/klasslar', 5],
     ['flexbox', '/html-css/flex-asoslari', 4], ['bem', '/html-css/bem', 1], ['sass', '/html-css/sass-tailwind', 1], ['tailwind', '/html-css/sass-tailwind', 1], ['github pages', '/html-css/github-pages', 1], ['core web vitals', '/html-css/sayt-tezligi', 2], ['portfolio', '/html-css/loyiha-portfolio', 3], ['dashboard', '/html-css/loyiha-panel', 3], ['grid', '/html-css/grid-asoslari', 5], ['tungi rejim', '/html-css/tungi-rejim', 3], ['media query', '/html-css/media-sorovlar', 3], ['container query', '/html-css/konteyner-sorovlari', 3], ['clamp', '/html-css/clamp', 1], ['z-index', '/html-css/qatlamlar', 1], ['selektor', '/html-css/selektorlar', 2], ['box-sizing', '/html-css/quti-modeli', 2],
+    ['sql', '/sql', 2], ['group by', '/sql/group-by', 1], ['having', '/sql/having', 1], ['null', '/sql/null', 2], ['coalesce', '/sql/null', 2], ['order by', '/sql/order-by', 2], ["ma'lumotlar bazasi", '/sql/baza-nima', 3], ['birlamchi kalit', '/sql/jadval-va-kalit', 1], ['count distinct', '/sql/distinct', 3], ['like', '/sql/like', 3],
   ];
   const items = prepare(list);
   for (const [q, u, n] of CASES) {
