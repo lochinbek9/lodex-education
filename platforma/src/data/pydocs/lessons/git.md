@@ -105,6 +105,8 @@ Sizning kodingiz ko'rilganda: izoh — shaxsiy tanqid emas. PR'ni kichik qiling 
 
 ## O'rganish
 
+Bu dars qisqa kirish. Buyruqlarni sahifaning o'zida bajarib, chuqurroq o'rganish uchun [Git va GitHub kursi](/git) bor.
+
 Bitta mashq loyihasida ataylab ziddiyat yarating va hal qiling, commit'ni `revert` qiling, `rebase` ni sinang. [learngitbranching.js.org](https://learngitbranching.js.org) — vizual mashqlar, [git-scm.com/book](https://git-scm.com/book) — to'liq kitob.
 --- task
 Git'ning **uch tomonlama birlashtirishini** yozing. `birlashtir(asos, biz, ular)` — uchalasi ham `{fayl: mazmun}` lug'ati. `(natija, ziddiyatlar)` qaytsin:

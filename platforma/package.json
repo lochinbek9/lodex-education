@@ -20,6 +20,7 @@
     "test:ai": "node scripts/check-ai.mjs",
     "test:html": "node scripts/check-htmldocs.mjs",
     "test:sql": "node scripts/check-sqldocs.mjs",
+    "test:git": "node scripts/check-gitdocs.mjs",
     "test:search": "node scripts/check-search.mjs"
   },
   "dependencies": {

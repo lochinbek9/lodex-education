@@ -1,9 +1,10 @@
 import { Marked } from 'marked';
 import { highlightPython } from './highlight.js';
+import { highlightGit } from '../git/highlight.js';
 import { highlightSql } from '../sql/highlight.js';
 import { highlightCss, highlightHtml, highlightJs } from '../js/highlight.js';
 
-const PAINT = { python: highlightPython, js: highlightJs, html: highlightHtml, css: highlightCss, sql: highlightSql };
+const PAINT = { python: highlightPython, js: highlightJs, html: highlightHtml, css: highlightCss, sql: highlightSql, git: highlightGit };
 // Matn o'zimizniki (data/pydocs), tashqi foydalanuvchi kiritmasi emas
 const md = new Marked({
   gfm: true,

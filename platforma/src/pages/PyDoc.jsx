@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState } from 
 import { Link, useParams, useLocation } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { Spinner, useTitle } from '../components/ui.jsx';
-import { HTML_BOOK, JS_BOOK, PY_BOOK, SQL_BOOK } from '../data/books.js';
+import { GIT_BOOK, HTML_BOOK, JS_BOOK, PY_BOOK, SQL_BOOK } from '../data/books.js';
 import { parseTopic } from '../data/pydocs/parse.js';
 import { QUIZ_PASS } from '../api/docs.js';
 import { read, remove, write } from '../api/client.js';
@@ -12,8 +12,10 @@ import PyTutor from '../lessons/python/PyTutor.jsx';
 import AiHelp from '../lessons/python/AiHelp.jsx';
 import PyEditor from '../lessons/python/PyEditor.jsx';
 import RunResult from '../lessons/python/RunResult.jsx';
-import { toHtml } from '../lessons/python/markdown.js';
+import { toHtml, toInline } from '../lessons/python/markdown.js';
 import { Baza } from '../lessons/sql/SqlTable.jsx';
+import { GitExample, Screen, State, useTerminal } from '../lessons/git/GitTerminal.jsx';
+import { check, parseSteps } from '../lessons/git/book.js';
 import PageFrame from '../lessons/js/PageFrame.jsx';
 import NotFound from './NotFound.jsx';
 
@@ -114,14 +116,45 @@ function Example({ part, slug, id, active, setActive }) {
   );
 }
 
+function ExerciseTitle({ id, index, total, passed }) {
+  const { t } = useI18n();
+  return (
+    <h2 id={id} className="flex items-center gap-2 text-xl font-bold text-ink">
+      {t('docs.exercise')}{total > 1 && ` ${index + 1}`}
+      {passed && <span className="text-emerald-600" title={t('docs.done')}><Icon name="checkCircle" /><span className="sr-only">{t('docs.done')}</span></span>}
+    </h2>
+  );
+}
+
+// Maslahatlar birma-bir ochiladi, yechim alohida tugmada
+function Help({ topic, paint, rich }) {
+  const { t } = useI18n();
+  const [hints, setHints] = useState(0);
+  const [solution, setSolution] = useState(false);
+  return (
+    <>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <button className="btn-secondary" onClick={() => setHints(h => h + 1)} disabled={hints >= topic.hints.length}>
+          <Icon name="bulb" className="h-4 w-4" />{hints === 0 ? t('sim.hintFirst') : hints < topic.hints.length ? t('sim.hintMore') : t('sim.hintNone')}
+        </button>
+        <button className="btn-ghost" onClick={() => setSolution(s => !s)} aria-expanded={solution}>{t(solution ? 'code.solutionHide' : 'code.solutionShow')}</button>
+      </div>
+      {hints > 0 && (
+        <ol className="mt-4 space-y-2">
+          {topic.hints.slice(0, hints).map((h, i) => <li key={i} className="flex gap-3 rounded-xl bg-amber-50 px-4 py-2.5 text-sm text-amber-900"><span className="font-bold">{i + 1}.</span>{rich ? <span className="hint-text" dangerouslySetInnerHTML={{ __html: toInline(h) }} /> : <span>{h}</span>}</li>)}
+        </ol>
+      )}
+      {solution && <div className="prose-lx mt-4"><pre><code dangerouslySetInnerHTML={{ __html: paint(topic.solution) }} /></pre></div>}
+    </>
+  );
+}
+
 function Exercise({ topic, slug, index, total, passed, active, setActive, onDone }) {
   const { t } = useI18n();
   const book = useBook();
   const key = `${book.store.id}:code:${slug}${index ? `:${index}` : ''}`;
   const id = index ? `mashq-${index + 1}` : 'mashq';
   const [code, setCode] = useState(() => read(key, null) ?? topic.starter);
-  const [hints, setHints] = useState(0);
-  const [solution, setSolution] = useState(false);
   const [frame, setFrame] = useState(null);       // HTML mashq sahifasi: { code, n, check }
   const r = useRunner(id, active, setActive);
   const lang = topic.page ? 'html' : undefined;
@@ -137,10 +170,7 @@ function Exercise({ topic, slug, index, total, passed, active, setActive, onDone
   };
   return (
     <section className="mt-12" aria-labelledby={id}>
-      <h2 id={id} className="flex items-center gap-2 text-xl font-bold text-ink">
-        {t('docs.exercise')}{total > 1 && ` ${index + 1}`}
-        {passed && <span className="text-emerald-600" title={t('docs.done')}><Icon name="checkCircle" /><span className="sr-only">{t('docs.done')}</span></span>}
-      </h2>
+      <ExerciseTitle id={id} index={index} total={total} passed={passed} />
       <div className="prose-lx mt-3" dangerouslySetInnerHTML={{ __html: toHtml(topic.task) }} />
       {book.lang === 'sql' && <div className="mt-4"><Baza /></div>}
       <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 shadow-card">
@@ -161,18 +191,35 @@ function Exercise({ topic, slug, index, total, passed, active, setActive, onDone
         <div className="label">{t('docs.expected')}</div>
         {book.lang === 'sql' ? <div className="prose-lx" dangerouslySetInnerHTML={{ __html: toHtml(topic.expected) }} /> : <pre className="max-h-72 overflow-auto rounded-xl border border-dashed border-slate-300 p-4 font-mono text-[13.5px] leading-6 text-ink">{topic.expected}</pre>}
       </div>}
-      <div className="mt-4 flex flex-wrap gap-2">
-        <button className="btn-secondary" onClick={() => setHints(h => h + 1)} disabled={hints >= topic.hints.length}>
-          <Icon name="bulb" className="h-4 w-4" />{hints === 0 ? t('sim.hintFirst') : hints < topic.hints.length ? t('sim.hintMore') : t('sim.hintNone')}
-        </button>
-        <button className="btn-ghost" onClick={() => setSolution(s => !s)} aria-expanded={solution}>{t(solution ? 'code.solutionHide' : 'code.solutionShow')}</button>
+      <Help topic={topic} paint={code => book.paint(code, lang)} />
+    </section>
+  );
+}
+
+// Git mashqi: tayyor repozitoriy, terminal va holat. Buyruqlar emas, repozitoriyning oxirgi holati tekshiriladi
+function GitExercise({ topic, slug, index, total, passed, onDone }) {
+  const { t } = useI18n();
+  const book = useBook();
+  const key = `${book.store.id}:code:${slug}${index ? `:${index}` : ''}`;
+  const id = index ? `mashq-${index + 1}` : 'mashq';
+  const setup = useMemo(() => { const p = parseSteps(topic.setup); return [...p.setup, ...p.steps]; }, [topic]);
+  const term = useTerminal({ setup, clean: topic.clean != null, log: read(key, null), onLog: log => (log.length ? write(key, log) : remove(key)) });
+  const [res, setRes] = useState(null);
+  const go = () => { const r = check(term.vm, topic.checks); setRes({ ...r, n: term.lines.length }); if (r.passed) onDone(); };
+  return (
+    <section className="mt-12" aria-labelledby={id}>
+      <ExerciseTitle id={id} index={index} total={total} passed={passed} />
+      <div className="prose-lx mt-3" dangerouslySetInnerHTML={{ __html: toHtml(topic.task) }} />
+      <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 shadow-card">
+        <Screen term={term} tall />
+        <div className="flex flex-wrap items-center gap-2 border-t border-slate-200 bg-slate-50 p-3">
+          <button className="btn-primary" onClick={go}><Icon name="check" className="h-4 w-4" />{t('code.check')}</button>
+          <button className="btn-ghost sm:ml-auto" onClick={() => { term.reset(); setRes(null); }}><Icon name="refresh" className="h-4 w-4" />{t('code.reset')}</button>
+        </div>
+        <State vm={term.vm} />
       </div>
-      {hints > 0 && (
-        <ol className="mt-4 space-y-2">
-          {topic.hints.slice(0, hints).map((h, i) => <li key={i} className="flex gap-3 rounded-xl bg-amber-50 px-4 py-2.5 text-sm text-amber-900"><span className="font-bold">{i + 1}.</span><span>{h}</span></li>)}
-        </ol>
-      )}
-      {solution && <div className="prose-lx mt-4"><pre><code dangerouslySetInnerHTML={{ __html: book.paint(topic.solution, lang) }} /></pre></div>}
+      <div aria-live="polite">{res && res.n === term.lines.length && <div className="mt-4"><RunResult res={{ ...res, kind: 'result', check: true, page: true }} lang="git" /></div>}</div>
+      <Help topic={topic} paint={book.paint} rich />
     </section>
   );
 }
@@ -201,7 +248,8 @@ function Requires({ meta, done }) {
 }
 
 function Body({ topic, slug, onDone }) {
-  const { store: { passedExercises, markExercise } } = useBook();
+  const book = useBook();
+  const { store: { passedExercises, markExercise } } = book;
   const [active, setActive] = useState(null);
   const [passed, setPassed] = useState(() => passedExercises(slug));
   const total = topic.exercises.length;
@@ -214,9 +262,11 @@ function Body({ topic, slug, onDone }) {
     <>
       {parts.map((p, i) => (p.type === 'md'
         ? <div key={i} className="prose-lx [&_h2]:scroll-mt-20" dangerouslySetInnerHTML={{ __html: p.html }} />
-        : <Example key={i} id={i} part={p} slug={slug} active={active} setActive={setActive} />))}
-      {topic.exercises.map((x, i) => (
-        <Exercise key={i} topic={x} slug={slug} index={i} total={total} passed={passed.includes(i)} active={active} setActive={setActive} onDone={() => pass(i)} />
+        : p.lang === 'git' ? <GitExample key={i} {...parseSteps(p.code)} clean={p.clean} />
+          : <Example key={i} id={i} part={p} slug={slug} active={active} setActive={setActive} />))}
+      {topic.exercises.map((x, i) => (book.lang === 'git'
+        ? <GitExercise key={i} topic={x} slug={slug} index={i} total={total} passed={passed.includes(i)} onDone={() => pass(i)} />
+        : <Exercise key={i} topic={x} slug={slug} index={i} total={total} passed={passed.includes(i)} active={active} setActive={setActive} onDone={() => pass(i)} />
       ))}
     </>
   );
@@ -293,3 +343,6 @@ HtmlDoc.preload = ({ slug }) => HTML_BOOK.loadTopic(slug);
 
 export const SqlDoc = () => <PyDoc book={SQL_BOOK} />;
 SqlDoc.preload = ({ slug }) => SQL_BOOK.loadTopic(slug);
+
+export const GitDoc = () => <PyDoc book={GIT_BOOK} />;
+GitDoc.preload = ({ slug }) => GIT_BOOK.loadTopic(slug);

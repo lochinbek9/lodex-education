@@ -13,7 +13,7 @@ const guide = slug => ({ slug, to: `/mentorlar/qollanma/${slug}` });
 const MATERIALS = {
   ai: { guides: [guide('ai-noldan')], more: [{ key: 'aiCourse', to: '/kurslar/ai-noldan' }] },
   bolalar: { guides: GUIDES.map(slug => ({ slug, to: `/bolalar/qollanma/${slug}` })), more: [{ key: 'projects', to: '/bolalar/loyihalar' }, { key: 'books', to: '/bolalar' }] },
-  dasturlash: { guides: [{ ...guide('python'), title: 'docs.title' }], more: [{ key: 'pyDocs', to: '/python' }, { key: 'htmlDocs', to: '/html-css' }, { key: 'jsDocs', to: '/javascript' }, { key: 'sqlDocs', to: '/sql' }] },
+  dasturlash: { guides: [{ ...guide('python'), title: 'docs.title' }], more: [{ key: 'pyDocs', to: '/python' }, { key: 'htmlDocs', to: '/html-css' }, { key: 'jsDocs', to: '/javascript' }, { key: 'sqlDocs', to: '/sql' }, { key: 'gitDocs', to: '/git' }] },
   robototexnika: { guides: [{ key: 'robotGuide', href: LINKS.mentorGuide }], more: [{ key: 'robotCourses', to: '/kurslar#robototexnika' }, { key: 'simulator', href: LINKS.simulator }] },
 };
 

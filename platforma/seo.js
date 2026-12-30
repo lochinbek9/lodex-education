@@ -26,6 +26,7 @@ export function seo(root) {
         const { SECTIONS: JS } = await server.ssrLoadModule('/src/data/jsdocs/index.js');
         const { SECTIONS: HTML } = await server.ssrLoadModule('/src/data/htmldocs/index.js');
         const { SECTIONS: SQL } = await server.ssrLoadModule('/src/data/sqldocs/index.js');
+        const { SECTIONS: GIT } = await server.ssrLoadModule('/src/data/gitdocs/index.js');
         const { GUIDES } = await server.ssrLoadModule('/src/data/kids/books.js');
         const { BOOK, PROJECTS } = await server.ssrLoadModule('/src/data/kids/loyihalar/index.js');
         const { MENTOR_GUIDES } = await server.ssrLoadModule('/src/data/mentor/index.js');
@@ -47,7 +48,7 @@ export function seo(root) {
           ...PROJECTS.map(p => ({ url: `/bolalar/loyihalar/${p.slug}`, title: `${p.title} — ${BOOK.title}`, text: p.about })),
           { url: '/mentorlar', title: `${uz.nav.mentors} — ${brand}`, text: uz.mentors.intro },
           ...MENTOR_GUIDES.map(g => ({ url: `/mentorlar/qollanma/${g}`, title: `${uz.kids.guidesTitle}: ${mentorTitle(g)} — ${brand}`, text: `${mentorTitle(g)}. ${uz.mentors.guideText}` })),
-          ...[['/python', uz.docs, PY], ['/html-css', uz.htmldocs, HTML], ['/javascript', uz.jsdocs, JS], ['/sql', uz.sqldocs, SQL]].flatMap(([base, book, sections]) => [
+          ...[['/python', uz.docs, PY], ['/html-css', uz.htmldocs, HTML], ['/javascript', uz.jsdocs, JS], ['/sql', uz.sqldocs, SQL], ['/git', uz.gitdocs, GIT]].flatMap(([base, book, sections]) => [
             { url: base, title: `${book.title} — ${brand}`, text: book.intro },
             ...sections.flatMap(s => [
               ...s.topics.map(x => ({ url: `${base}/${x.slug}`, title: `${x.title} — ${book.title} — ${brand}`, text: `${x.about}. O'zbekcha tushuntirish, brauzerda ishlaydigan misollar va mashqlar.` })),

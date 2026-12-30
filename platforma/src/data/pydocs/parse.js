@@ -1,8 +1,8 @@
 // Dars formati: markdown matn, keyin mashq qismlari ("--- task", starter, checks, solution, expected, hints, stdin).
 // Bitta darsda bir nechta mashq bo'lishi mumkin: har bir "--- task" yangisini boshlaydi.
-// Matn ichida ```python run (JavaScript darslikda ```js run, ```js page, ```html run, SQL kursida ```sql run) — ishga tushadigan oyna. Qo'shimcha belgilar:
-//   error — kod ataylab xato beradi;  bad — HTML ataylab noto'g'ri yozilgan (test:html qoidalarni tekshirmaydi);  stdin=Ali|12 — input() uchun satrlar;  height=200 — sahifa oynasining balandligi;  en — oyna enini o'zgartirib ko'rish mumkin (moslashuvchan dizayn)
-const RUN = /^```(python run|js run|js page|html run|sql run)([^\n]*)\n([\s\S]*?)^```$/gm;
+// Matn ichida ```python run (JavaScript darslikda ```js run, ```js page, ```html run, SQL kursida ```sql run, Git kursida ```git run) — ishga tushadigan oyna. Qo'shimcha belgilar:
+//   clean — Git hali sozlanmagan kompyuter;  error — kod ataylab xato beradi;  bad — HTML ataylab noto'g'ri yozilgan (test:html qoidalarni tekshirmaydi);  stdin=Ali|12 — input() uchun satrlar;  height=200 — sahifa oynasining balandligi;  en — oyna enini o'zgartirib ko'rish mumkin (moslashuvchan dizayn)
+const RUN = /^```(python run|js run|js page|html run|sql run|git run)([^\n]*)\n([\s\S]*?)^```$/gm;
 
 function split(body) {
   const out = [];
@@ -10,7 +10,7 @@ function split(body) {
   for (const m of body.matchAll(RUN)) {
     if (body.slice(last, m.index).trim()) out.push({ type: 'md', text: body.slice(last, m.index) });
     const [lang, how] = m[1].split(' '), stdin = m[2].match(/stdin=(\S+)/)?.[1];
-    out.push({ type: 'run', lang, code: m[3].trimEnd(), error: /\berror\b/.test(m[2]), bad: /\bbad\b/.test(m[2]), stdin: stdin ? stdin.split('|').join('\n') : null,
+    out.push({ type: 'run', lang, code: m[3].trimEnd(), error: /\berror\b/.test(m[2]), bad: /\bbad\b/.test(m[2]), clean: /\bclean\b/.test(m[2]), stdin: stdin ? stdin.split('|').join('\n') : null,
       ...(how === 'page' || lang === 'html' ? { page: true, height: Number(m[2].match(/height=(\d+)/)?.[1] || (lang === 'html' ? 140 : 0)), sized: /\ben\b/.test(m[2]) } : null) });
     last = m.index + m[0].length;
   }

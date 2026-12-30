@@ -38,7 +38,7 @@ export default {
     open: "Yo'nalishni ochish",
     ai: { title: "Sun'iy intellekt", text: "Ma'lumot bilan ishlash, model o'qitish va baholash, keyin neyron tarmoqlar va til modellari." },
     bolalar: { title: "Bolalar uchun sun'iy intellekt darslari", text: "7 yoshdan 18 yoshgacha hikoya, o'yin, tajriba va loyihalar. O'qituvchi qo'llanmasi bilan.", extra: "Kitoblar va qo'llanmalar" },
-    dasturlash: { title: 'Dasturlash', text: "Bolalarga — toshbaqa bilan rasm chizib o'rganiladigan Python. Kattalarga — birinchi print() dan ish suhbatigacha to'liq Python kursi. HTML va CSS: sahifa tuzilishidan flexbox, grid va har ekranga moslashadigan dizayngacha. JavaScript: til asoslaridan brauzer, tarmoq va animatsiyagacha. SQL: bazadan so'rov bilan javob olish." },
+    dasturlash: { title: 'Dasturlash', text: "Bolalarga — toshbaqa bilan rasm chizib o'rganiladigan Python. Kattalarga — birinchi print() dan ish suhbatigacha to'liq Python kursi. HTML va CSS: sahifa tuzilishidan flexbox, grid va har ekranga moslashadigan dizayngacha. JavaScript: til asoslaridan brauzer, tarmoq va animatsiyagacha. SQL: bazadan so'rov bilan javob olish. Git: kod tarixi va xatodan orqaga qaytish." },
     ofis: { title: 'Ofis dasturlari', text: "Word'da ariza, xat va jadvallarni to'g'ri rasmiylashtirish: mashq oynasi, qadamma-qadam ko'rsatma va avtomatik tekshiruv." },
     robototexnika: { title: 'Robototexnika', text: "Robotni bloklar va Python bilan boshqarish, datchiklar, musobaqa topshiriqlari va Arduino.", extra: 'Robot simulyatori' },
   },
@@ -69,7 +69,7 @@ export default {
       robototexnika: "1–8-sinflar uchun dars rejalari, mashg'ulot ssenariylari, o'yinlar va WeDo ma'lumotnomasi.",
     },
     robotGuide: "Robototexnika: metodik qo'llanma", aiCourse: "AI kursi va yakuniy loyihalar", books: 'Kurslar va kitoblar (PDF)', projects: '12 ta loyiha kitobi',
-    pyDocs: "Python kursi va bo'lim testlari", htmlDocs: "HTML va CSS darsligi va bo'lim testlari", jsDocs: "JavaScript darslik va bo'lim testlari", sqlDocs: "SQL kursi va bo'lim testlari", robotCourses: 'Robototexnika kurslari', simulator: '3D robot simulyatori',
+    pyDocs: "Python kursi va bo'lim testlari", htmlDocs: "HTML va CSS darsligi va bo'lim testlari", jsDocs: "JavaScript darslik va bo'lim testlari", sqlDocs: "SQL kursi va bo'lim testlari", gitDocs: "Git va GitHub kursi, bo'lim testlari", robotCourses: 'Robototexnika kurslari', simulator: '3D robot simulyatori',
     knowTitle: 'Darsdan oldin bilib oling',
     know: [
       "Qo'llanmalar kirishsiz ochiladi va chop etsa bo'ladi. 15 yoshgacha bo'lganlar kurslari ham hisobsiz ochiladi, qolgan kurslar uchun o'quvchi ro'yxatdan o'tadi. Bir kompyuterda bir necha bola o'qisa, har biriga alohida hisob oching.",
@@ -112,7 +112,7 @@ export default {
     choose: "Yuqoridan bittasini tanlang yoki", all: "hamma kurslarni ko'ring",
     open: 'Ochish', review: "Yana ko'rish", needAccount: 'Bepul hisob kerak', nextTitle: 'Undan keyin:',
     time: ({ h, p, w }) => `Kurslar jami ≈ ${h} soat: haftasiga ${p} soatdan o'qilsa, taxminan ${w} hafta.`,
-    pages: { projects: '12 ta loyiha kitobi', docs: 'Python kursi', htmldocs: 'HTML va CSS kursi', jsdocs: 'JavaScript darslik', sqldocs: 'SQL kursi', mentors: "Kurslar bo'yicha qo'llanmalar", kids: "Bolalar kurslari qo'llanmalari va kitoblari", robotGuide: "Robototexnika: metodik qo'llanma" },
+    pages: { projects: '12 ta loyiha kitobi', docs: 'Python kursi', htmldocs: 'HTML va CSS kursi', jsdocs: 'JavaScript darslik', sqldocs: 'SQL kursi', gitdocs: 'Git va GitHub kursi', mentors: "Kurslar bo'yicha qo'llanmalar", kids: "Bolalar kurslari qo'llanmalari va kitoblari", robotGuide: "Robototexnika: metodik qo'llanma" },
     items: {
       '7-10': {
         who: '7–10 yoshli bola', want: "Hikoya va o'yinlar bilan tanishish", heading: "7–10 yosh: hikoyadan birinchi modelgacha",
@@ -145,13 +145,13 @@ export default {
       python: {
         who: "Python'ni o'rganmoqchiman", want: 'Noldan ishga tayyorgarlikkacha', heading: "Python: noldan ishga tayyorgarlikkacha",
         goal: "Oxirida mustaqil dastur yozasiz, algoritm, SQL va API bilan ishlaysiz hamda ish suhbati savollariga tayyorlanasiz.",
-        steps: ["59 mavzu, tekshiriladigan mashqlar bilan: til asoslari, algoritmlar, SQL, API, testlash va ishga tayyorgarlik. Oxirida uch loyiha, imtihon va sertifikat. Hisobsiz ochiladi.", "Bazadan ma'lumot olish va uni o'zgartirish: saralash, guruhlash, jadvallarni bog'lash, reyting va hisobotlar, keyin o'z bazasini qurish, indeks va himoya. 50 mavzu, to'rt loyiha, imtihon va sertifikat. Hisobsiz ochiladi."],
+        steps: ["59 mavzu, tekshiriladigan mashqlar bilan: til asoslari, algoritmlar, SQL, API, testlash va ishga tayyorgarlik. Oxirida uch loyiha, imtihon va sertifikat. Hisobsiz ochiladi.", "Bazadan ma'lumot olish va uni o'zgartirish: saralash, guruhlash, jadvallarni bog'lash, reyting va hisobotlar, keyin o'z bazasini qurish, indeks va himoya. 50 mavzu, to'rt loyiha, imtihon va sertifikat. Hisobsiz ochiladi.", "Kod tarixini saqlash, xatodan orqaga qaytish: har dasturchining kundalik quroli. Hozir 14 mavzu ochiq, branch va GitHub bo'limlari tayyorlanmoqda. Hisobsiz ochiladi."],
         next: "Ma'lumot va modellar qiziqtirsa, «AI: noldan amaliyotgacha».",
       },
       web: {
         who: "Sayt yasamoqchiman", want: 'Birinchi sahifadan jonli saytgacha', heading: "Sayt yasash: HTML'dan JavaScript'gacha",
         goal: "Oxirida to'g'ri tuzilgan, telefonda ham, klaviatura bilan ham ishlaydigan sahifa yozasiz va uni JavaScript bilan jonlantirasiz.",
-        steps: ["Sahifa tuzilishi, matn, rasm va formalar, keyin CSS: ranglar, joylashuv, flexbox, grid, telefonga moslash, animatsiya va saytni internetga joylash. 70 mavzu, har birida tekshiriladigan mashq, oxirida to'rt loyiha, imtihon va sertifikat. Hisobsiz ochiladi.", "Tildan boshlab sahifani boshqarish, hodisalar, tarmoq va animatsiyagacha: 175 mavzu. Hisobsiz ochiladi."],
+        steps: ["Sahifa tuzilishi, matn, rasm va formalar, keyin CSS: ranglar, joylashuv, flexbox, grid, telefonga moslash, animatsiya va saytni internetga joylash. 70 mavzu, har birida tekshiriladigan mashq, oxirida to'rt loyiha, imtihon va sertifikat. Hisobsiz ochiladi.", "Tildan boshlab sahifani boshqarish, hodisalar, tarmoq va animatsiyagacha: 175 mavzu. Hisobsiz ochiladi.", "Kod tarixini saqlash, xatodan orqaga qaytish: har dasturchining kundalik quroli. Hozir 14 mavzu ochiq, branch va GitHub bo'limlari tayyorlanmoqda. Hisobsiz ochiladi."],
         next: "Server va ma'lumotlar bazasi qiziqtirsa, Python kursi.",
       },
       ai: {
@@ -365,6 +365,19 @@ export default {
     },
     credit: "Asoslar va Yuqori daraja mavzulari tartibi ochiq manbali saytdan olingan, matn va mashqlar o'zbek tilida qaytadan yozilgan. Manba:",
   },
+  gitdocs: {
+    title: 'Git va GitHub', level: 'Noldan', cardText: "Kod tarixini saqlash va xatodan orqaga qaytish. Buyruqni sahifadagi terminalga yozasiz, commit'lar chizmasi har buyruqdan keyin o'zgaradi.",
+    homeText: "Dasturchining kundalik quroli noldan: repozitoriy, commit, tarix, .gitignore va xatoni ortga qaytarishning besh yo'li. Buyruqlar sahifadagi terminalda bajariladi, commit'lar chizmasi yonida o'zgarib turadi, mashq esa repozitoriy holatiga qarab tekshiriladi. Hozir 14 mavzu ochiq, branch, GitHub va jamoada ishlash bo'limlari tayyorlanmoqda. Hisob ochish shart emas.",
+    intro: "Git'ni ish uchun o'rganmoqchi bo'lgan kattalar uchun kurs. Dasturlashni bilish shart emas. Buyruqlarni sahifadagi terminalga yozasiz, ular brauzerning o'zida bajariladi. Kompyuteringizga hech narsa o'rnatish kerak emas va biror narsani buzib qo'yolmaysiz. Hozir uch bo'lim, 14 mavzu ochiq: kirish, o'zgarishlarni saqlash va orqaga qaytish. Keyingi bo'limlar (branch, masofadagi repozitoriy, GitHub va jamoada ishlash) tayyorlanmoqda.",
+    original: 'Shu mavzu ingliz tilida, batafsil:', credit: "Matn, misol va mashqlar shu sayt uchun yozilgan. Misollar natijasi haqiqiy Git bilan solishtirilgan. Rasmiy hujjatlar:",
+    screen: 'Terminal', input: 'Buyruq satri', placeholder: 'buyruqni shu yerga yozing', empty: "Buyruqni pastga yozib, Enter bosing. Avvalgi buyruq: ↑, fayl nomini to'ldirish: Tab. Bor buyruqlar ro'yxati: help",
+    steps: 'Misoldagi buyruqlar', first: 'Birinchi buyruq', next: 'Keyingi buyruq', all: 'Hammasini bajarish', show: 'Terminalni ochish', hide: 'Terminalni yopish',
+    saved: ({ f }) => `(${f} saqlandi)`, save: 'Saqlash', cancel: 'Bekor qilish', message: 'Commit xabari', aborted: 'Aborting commit due to empty commit message.',
+    state: 'Repozitoriy holati', noRepo: "Bu papkada repozitoriy yo'q, shuning uchun chizma ham yo'q.",
+    work: 'Ishchi papka', workHint: "Hali tanlanmagan o'zgarishlar", workNone: "O'zgarish yo'q", index: 'Index', indexHint: "Keyingi commit'ga kiradi", indexNone: "Hech narsa tanlanmagan",
+    history: 'Tarix', onBranch: ({ b }) => `Siz ${b} branch'idasiz`, detached: "Branch'da emassiz (detached HEAD)", noCommits: "Hali commit yo'q", lost: "branch'siz qolgan", more: ({ n }) => `va yana ${n} ta commit`,
+    kind: { A: 'yangi', M: "o'zgargan", D: "o'chirilgan", R: 'nomi almashgan', U: 'konflikt' },
+  },
   sqldocs: {
     title: 'SQL kursi', level: 'Noldan', cardText: "Ma'lumotlar bazasidan javob olish: saralash, guruhlash, jadvallarni bog'lash va hisobot. So'rovni sahifada yozasiz, natija jadval bo'lib chiqadi.",
     homeText: "Ma'lumotlar bazasi bilan ishlash noldan: jadval va kalit, saralash, NULL, matn va sana, guruhlash, JOIN, oynali funksiyalar va tranzaksiya. Keyin bazani loyihalash, indeks, sekin so'rovni tezlatish, inyeksiyadan himoya va PostgreSQL'ga o'tish. So'rov shu sahifaning o'zida, do'kon bazasida bajariladi. 50 mavzu, to'rt yakuniy loyiha, imtihon va sertifikat bor. Hisob ochish shart emas.",
@@ -480,7 +493,7 @@ export default {
     whatTitle: 'Platformada nimalar bor',
     what: [
       "AI: ma'lumot tayyorlashdan til modellarigacha to'liq kurs, ikki yakuniy loyiha bilan",
-      "Dasturlash: kasbga yo'naltirilgan 59 mavzuli Python kursi, 70 mavzuli, to'rt loyihali HTML va CSS kursi, 175 mavzuli JavaScript darslik va 50 mavzuli, to'rt loyihali SQL kursi",
+      "Dasturlash: kasbga yo'naltirilgan 59 mavzuli Python kursi, 70 mavzuli, to'rt loyihali HTML va CSS kursi, 175 mavzuli JavaScript darslik, 50 mavzuli, to'rt loyihali SQL kursi va Git kursi (14 mavzu ochiq, davomi tayyorlanmoqda)",
       'Robototexnika: 3D simulyator, EV3 va Arduino kurslari',
       "Mentorlar uchun har yo'nalish bo'yicha o'qituvchi qo'llanmalari",
     ],
