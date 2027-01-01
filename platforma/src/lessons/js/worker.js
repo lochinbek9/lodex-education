@@ -1,7 +1,7 @@
 // Worker ichidagi boshlang'ich kod: sayt (runner.js) va test:jsdocs (haqiqiy brauzer) uchun bitta.
 export const WORKER_BOOT = `
 self.addEventListener('error', e => { e.preventDefault(); self.__fail(e.error, e.message, e.lineno); });
-self.addEventListener('unhandledrejection', e => { e.preventDefault(); const m = String(e.reason && e.reason.stack || '').match(/blob:[^)\\s]*:(\\d+):\\d+/); self.__fail(e.reason, '', m ? +m[1] : 0); });
+self.addEventListener('unhandledrejection', e => { e.preventDefault(); const m = String(e.reason && e.reason.stack || '').match(/dastur\\.js:(\\d+):\\d+/); self.__fail(e.reason, '', m ? +m[1] : 0); });
 self.__fail = (err, message, line) => {
   if (self.__failed) return; self.__failed = true;
   const d = err === undefined || err === null ? { name: (message.match(/(\\w*Error)/) || ['', 'Error'])[1], msg: message.replace(/^Uncaught /, '').replace(/^\\w*Error: /, '') } : __lodex.describe(err);
