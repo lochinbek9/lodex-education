@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.895
+Dasturdan natijani so'radim. U esa menga qandaydir chek tutqazdi! Natijaning o'zi qani?
+
+2
+00:00:07.600 --> 00:00:12.146
+Salom! Bugun Promise bilan tanishamiz. So'zning ma'nosi va'da degani.
+
+3
+00:00:12.640 --> 00:00:18.303
+Oshxonaga kirdingiz, pul berdingiz. Osh darrov kelmaydi, qo'lingizga chek berishadi.
+
+4
+00:00:18.680 --> 00:00:24.464
+Osh pishguncha siz bemalol gaplashib o'tirasiz. Chek esa va'da: tayyor bo'lsa, chaqiramiz.
+
+5
+00:00:25.040 --> 00:00:30.799
+Kodda ham xuddi shunday. Mana, buyurtma. U 100 millisekunddan keyin tayyor bo'ladi.
+
+6
+00:00:31.200 --> 00:00:36.917
+Avval chekning o'zini chiqaramiz. Keyin «then» deymiz, ya'ni tayyor bo'lsa, mana buni qil.
+
+7
+00:00:37.320 --> 00:00:38.645
+Ishga tushiramiz.
+
+8
+00:00:39.320 --> 00:00:44.575
+Ko'rdingizmi? Birinchi satr chek, ikkinchisi oshning o'zi. Jumboq yechildi!
+
+9
+00:00:45.280 --> 00:00:49.800
+Chekda uch holat bo'ladi. Pishyapti. Tayyor. Yoki afsuski, bo'lmadi.
+
+10
+00:00:50.480 --> 00:00:55.359
+Omadsiz holatni ham sinaymiz. «resolve» o'rniga «reject» yozaman: gaz tugadi.
+
+11
+00:00:55.960 --> 00:00:57.310
+Ishga tushiramiz.
+
+12
+00:00:58.000 --> 00:01:03.753
+Qizil xato! Biz faqat yaxshi xabarni kutgan edik, yomonini hech kim ushlamadi.
+
+13
+00:01:04.360 --> 00:01:08.037
+Oxiriga «catch» qo'shamiz. U yomon xabarni kutib oladi.
+
+14
+00:01:08.720 --> 00:01:10.070
+Ishga tushiramiz.
+
+15
+00:01:10.760 --> 00:01:15.608
+Gaz tugadi, dedi, xolos. Endi dastur yiqilmaydi, sababini tinchgina aytadi.
+
+16
+00:01:16.080 --> 00:01:22.622
+Yana bir savol. Bitta chekka uch marta javob kelsa-chi? Avval birinchi, keyin xato, keyin ikkinchi.
+
+17
+00:01:23.800 --> 00:01:25.150
+Ishga tushiramiz.
+
+18
+00:01:25.840 --> 00:01:30.432
+Faqat birinchisi o'tdi. Va'da bir marta bajariladi, keyin o'zgarmaydi.
+
+19
+00:01:31.040 --> 00:01:35.179
+Endi «finally». Osh kelsa ham, kelmasa ham, stolni artib ketamiz.
+
+20
+00:01:35.560 --> 00:01:36.910
+Ishga tushiramiz.
+
+21
+00:01:37.600 --> 00:01:42.272
+Avval belgi yashirildi, keyin natija chiqdi. «finally» natijaga tegmaydi.
+
+22
+00:01:42.760 --> 00:01:48.226
+Amalda eng ko'p yoziladigan yordamchi mana shu: kut. U shunchaki ma'lum vaqt kutadi.
+
+23
+00:01:48.600 --> 00:01:53.122
+Kutish vaqtini ikki soniya qilaman, ya'ni 2000 millisekund.
+
+24
+00:01:53.720 --> 00:01:55.021
+Ishga tushiramiz.
+
+25
+00:01:55.720 --> 00:02:00.977
+Ikki soniya o'tdi, keyin xabar keldi. Bu kutish paytida sahifa qotib qolmaydi.
+
+26
+00:02:01.480 --> 00:02:07.744
+Internetdan ma'lumot oladigan «fetch» ham aynan shunday chek qaytaradi. Uni yaqinda ko'ramiz.
+
+27
+00:02:08.320 --> 00:02:13.191
+Endi navbat sizga: kutishga chegara qo'ying. Ulgurmasa, vaqt tugadi, desin.
+
+28
+00:02:13.600 --> 00:02:23.067
+Maslahat: yangi Promise ichida taymer ham, eski va'da ham poyga qilsin. Kim birinchi kelsa, o'sha yutadi. Videoni to'xtatib, yechib ko'ring.
+
+29
+00:02:24.560 --> 00:02:31.053
+Eslab qoling: «resolve» ish bitdi, «reject» bo'lmadi. «then» natijani oladi, «catch» esa xatoni ushlaydi.
+
+30
+00:02:31.960 --> 00:02:33.775
+Keyingi darsda ko'rishamiz!

@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.029
+Sonlarni tartibla, dedim. Kompyuter 15 ni 2 dan oldin qo'ydi! U sanashni bilmaydimi?
+
+2
+00:00:07.720 --> 00:00:12.263
+Salom! Bugun ro'yxat bilan ishlaydigan tayyor asboblarni o'rganamiz.
+
+3
+00:00:12.760 --> 00:00:17.059
+Kompot pishiramiz. Avval yaxshi olmalarni tanlaysiz. Bu «filter».
+
+4
+00:00:17.440 --> 00:00:19.782
+Keyin har birini archasiz. Bu «map».
+
+5
+00:00:20.160 --> 00:00:23.569
+Oxirida hammasi bitta qozonga tushadi. Bu «reduce».
+
+6
+00:00:24.040 --> 00:00:26.508
+Mana, uchta xodim: ismi va maoshi bor.
+
+7
+00:00:26.880 --> 00:00:30.525
+«find» bitta odamni topadi. Raqami 2 bo'lgani kim?
+
+8
+00:00:30.920 --> 00:00:36.838
+«filter» esa shartga mos kelganlarning hammasini oladi. Maoshi 8 dan yuqorilar nechta?
+
+9
+00:00:37.640 --> 00:00:38.941
+Ishga tushiramiz.
+
+10
+00:00:39.640 --> 00:00:44.556
+Birinchi qatorda Bobur topildi. Uchinchi qatorda esa 2, ya'ni ikki kishi.
+
+11
+00:00:45.040 --> 00:00:49.682
+Ular kim ekan? Sonini emas, ismlarini so'rayman. Buning uchun «map» kerak.
+
+12
+00:00:50.280 --> 00:00:51.581
+Ishga tushiramiz.
+
+13
+00:00:52.280 --> 00:00:57.009
+Aziza va Kamola. Avval tanladik, keyin har biridan faqat ismini oldik.
+
+14
+00:00:57.480 --> 00:01:03.220
+«map» ni yaqinroqdan ko'ramiz. Ro'yxatda ikkita narx bor, har biriga so'm so'zini qo'shadi.
+
+15
+00:01:03.600 --> 00:01:04.901
+Ishga tushiramiz.
+
+16
+00:01:05.600 --> 00:01:11.877
+Ikkita kirdi, ikkita chiqdi. Pastdagi qator esa mashhur tuzoq, uni darsning o'zida o'qib ko'ring.
+
+17
+00:01:12.360 --> 00:01:17.164
+Endi boshidagi jumboq. «sort» tartiblaydi. Ro'yxat: 1, 15, 2.
+
+18
+00:01:17.560 --> 00:01:18.861
+Ishga tushiramiz.
+
+19
+00:01:19.560 --> 00:01:24.256
+Birinchi qatorda 15 rostdan ham 2 dan oldin turibdi.
+
+20
+00:01:24.840 --> 00:01:32.324
+Chunki «sort» sonlarni so'zdek solishtiradi. Lug'atda ham avval birinchi harfga qaraladi: 1 esa 2 dan oldin.
+
+21
+00:01:32.800 --> 00:01:38.704
+Shuning uchun sonlarga qoida beramiz: «a» minus «b». Shunda kichigidan kattasiga qarab turadi.
+
+22
+00:01:39.200 --> 00:01:40.975
+O'rnini almashtirsam-chi?
+
+23
+00:01:41.760 --> 00:01:43.110
+Ishga tushiramiz.
+
+24
+00:01:43.800 --> 00:01:46.617
+Kattasidan kichigiga: 15, 2, 1.
+
+25
+00:01:47.120 --> 00:01:51.065
+Navbat «reduce» ga. Hamma sonni bitta yig'indiga aylantiradi.
+
+26
+00:01:51.440 --> 00:01:56.074
+Oxiridagi 0 boshlang'ich qiymat, ya'ni bo'sh qozon. Uni doim yozing.
+
+27
+00:01:56.480 --> 00:01:57.781
+Ishga tushiramiz.
+
+28
+00:01:58.480 --> 00:02:01.407
+5, 10 va 20 qo'shildi: 35.
+
+29
+00:02:01.880 --> 00:02:10.285
+Endi hammasini ulaymiz. To'langan buyurtmalarni tanlaymiz, kattasidan kichigiga tartiblaymiz, keyin matnga aylantiramiz.
+
+30
+00:02:10.680 --> 00:02:11.981
+Ishga tushiramiz.
+
+31
+00:02:12.680 --> 00:02:17.551
+Uch qator kod, tayyor hisobot. Bekor qilingan buyurtma esa tushib qoldi.
+
+32
+00:02:18.160 --> 00:02:24.887
+Endi navbat sizga: guruhning o'rtacha bali, eng kuchli talaba va o'tolmaganlar ro'yxatini chiqaring.
+
+33
+00:02:25.280 --> 00:02:31.944
+Maslahat: avval ball bo'yicha tartiblang, qolgani osonlashadi. Videoni to'xtatib, yechib ko'ring.
+
+34
+00:02:33.440 --> 00:02:40.870
+Eslab qoling: «filter» tanlaydi, «map» aylantiradi, «reduce» bittaga yig'adi. «sort» ga esa sonlar uchun qoida bering.
+
+35
+00:02:41.360 --> 00:02:43.175
+Keyingi darsda ko'rishamiz!

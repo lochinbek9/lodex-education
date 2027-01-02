@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.554
+Hisob egasi kim, dedim. Boya aytgan edi, endi esa xato beryapti! Uni shunchaki boshqa nomga oldim, xolos.
+
+2
+00:00:08.240 --> 00:00:11.681
+Salom! Bugun obyektlarga harakat qilishni o'rgatamiz.
+
+3
+00:00:12.160 --> 00:00:18.922
+Obyekt ma'lumot saqlaydi. Lekin uning ichiga funksiya ham qo'ysa bo'ladi. Bunday funksiya metod deyiladi.
+
+4
+00:00:19.320 --> 00:00:22.019
+Chaqirish ham oson: robot, nuqta, salom.
+
+5
+00:00:22.400 --> 00:00:23.750
+Ishga tushiramiz.
+
+6
+00:00:24.440 --> 00:00:27.151
+Robot salom berdi, keyin yurib ham ketdi.
+
+7
+00:00:27.640 --> 00:00:30.638
+Endi eng qiziq so'z: «this». Uni «men» deb tushuning.
+
+8
+00:00:31.120 --> 00:00:36.399
+Aziza «men» desa, bu Aziza. Bobur «men» desa, bu Bobur. So'z bitta, kim aytsa, o'sha.
+
+9
+00:00:37.000 --> 00:00:41.825
+Mana, hisob raqami. Metod ichida «this» egasi, ya'ni mening egam deb turibdi.
+
+10
+00:00:42.200 --> 00:00:43.525
+Ishga tushiramiz.
+
+11
+00:00:44.200 --> 00:00:48.074
+Aziza, 500. Metod o'z obyektidagi ma'lumotni topdi.
+
+12
+00:00:48.560 --> 00:00:51.689
+Qoldiqni o'zgartirsam, metod buni biladimi?
+
+13
+00:00:52.560 --> 00:00:53.885
+Ishga tushiramiz.
+
+14
+00:00:54.560 --> 00:00:59.216
+Biladi, 750. Chunki u har safar obyektning o'ziga qaraydi.
+
+15
+00:00:59.720 --> 00:01:04.783
+Endi bitta funksiyani ikki kishiga beramiz. Ichida «this» ism, ya'ni mening ismim.
+
+16
+00:01:05.160 --> 00:01:08.534
+Chaqirganda nuqtadan oldin kim turganiga qarang.
+
+17
+00:01:09.320 --> 00:01:10.670
+Ishga tushiramiz.
+
+18
+00:01:11.360 --> 00:01:15.336
+Aziza va Bobur. Qoida shu: nuqtadan oldin kim tursa, «this» o'sha.
+
+19
+00:01:15.920 --> 00:01:21.693
+Endi boshidagi jumboq. Metodni «f» degan o'zgaruvchiga oldik va uni nuqtasiz chaqirdik.
+
+20
+00:01:22.880 --> 00:01:24.230
+Ishga tushiramiz.
+
+21
+00:01:24.920 --> 00:01:30.080
+Xato! Nuqta yo'q, demak, «men» deydigan odam ham yo'q. «this» bo'sh qoldi.
+
+22
+00:01:30.760 --> 00:01:34.806
+Tuzatish oson: strelka ichida yana nuqta bilan chaqiramiz.
+
+23
+00:01:35.480 --> 00:01:36.830
+Ishga tushiramiz.
+
+24
+00:01:37.520 --> 00:01:38.685
+Aziza qaytdi!
+
+25
+00:01:39.160 --> 00:01:44.491
+Strelkaning yana bir foydasi bor: uning o'z «this» i yo'q, tashqaridagisini oladi.
+
+26
+00:01:45.000 --> 00:01:49.549
+Shuning uchun ro'yxat ichida ham guruhning nomini bemalol topadi.
+
+27
+00:01:49.920 --> 00:01:51.221
+Ishga tushiramiz.
+
+28
+00:01:51.920 --> 00:01:54.620
+Har bir talabaning yonida guruhi turibdi.
+
+29
+00:01:55.120 --> 00:02:00.339
+Lekin metodning o'zini strelka qilib yozmang, unda «this» obyektni ko'rmaydi.
+
+30
+00:02:00.920 --> 00:02:07.511
+Endi navbat sizga: kalkulyator yasang. U ikki sonni eslab qolsin, yig'indi va ko'paytmasini aytsin.
+
+31
+00:02:07.920 --> 00:02:15.573
+Maslahat: sonlarni «this» ga yozing va kirit metodi oxirida «this» ni qaytaring. Videoni to'xtatib, yechib ko'ring.
+
+32
+00:02:17.080 --> 00:02:24.839
+Eslab qoling: metod obyekt ichidagi funksiya. «this» esa nuqtadan oldingi obyekt. Nuqta yo'qolsa, «this» ham yo'qoladi.
+
+33
+00:02:25.720 --> 00:02:27.535
+Keyingi darsda ko'rishamiz!

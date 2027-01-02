@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.323
+Kompyuterga salom deb yozdim. U esa menga xabar deb javob berdi! Qayerda xato qildim?
+
+2
+00:00:07.000 --> 00:00:10.185
+Salom! Bugun o'zgaruvchilar haqida gaplashamiz.
+
+3
+00:00:10.680 --> 00:00:18.290
+Keling, oshxonadagi idishlarni eslaymiz. Birida shakar, birida tuz. Adashmaslik uchun ustiga nomini yozib qo'yamiz.
+
+4
+00:00:18.680 --> 00:00:26.148
+O'zgaruvchi ham shunday idish: ustida nomi, ichida qiymati bor. Nomini aytsangiz, kompyuter ichidagini beradi.
+
+5
+00:00:26.640 --> 00:00:29.040
+Darsni ochamiz. Mana birinchi misol.
+
+6
+00:00:29.440 --> 00:00:34.134
+Birinchi qatorda «let» bilan idish yaratdik, nomi xabar. Hozircha u bo'sh.
+
+7
+00:00:34.520 --> 00:00:40.345
+Keyin ichiga salom so'zini soldik. Diqqat: bu belgi teng degani emas, ichiga sol degani.
+
+8
+00:00:40.720 --> 00:00:45.781
+Pastda esa ikkala ish bitta qatorda bajarilgan. Ko'pincha shunday yozamiz.
+
+9
+00:00:46.160 --> 00:00:47.461
+Ishga tushiramiz.
+
+10
+00:00:48.160 --> 00:00:50.651
+Nomini aytdik, ichidagi qiymat chiqdi.
+
+11
+00:00:51.160 --> 00:00:54.656
+Xo'sh, endi nega o'zgaruvchi deyilishini ko'ramiz.
+
+12
+00:00:55.040 --> 00:01:01.623
+Holat avval bo'sh. Bo'sh idishdan so'rasangiz, JavaScript «undefined» deydi, ya'ni qiymat berilmagan.
+
+13
+00:01:02.000 --> 00:01:08.458
+Keyin kutilmoqda deb yozdik, undan keyin tayyor deb. Eski qiymat o'chib, o'rniga yangisi tushdi.
+
+14
+00:01:08.840 --> 00:01:10.190
+Ishga tushiramiz.
+
+15
+00:01:10.880 --> 00:01:16.774
+Ko'rdingizmi? Kutilmoqda degan so'z yo'q, chunki oxirida idishda faqat tayyor turgan edi.
+
+16
+00:01:17.280 --> 00:01:23.030
+Ba'zi narsalar esa o'zgarmasligi kerak. Masalan, tug'ilgan kun. Buning uchun «const» bor.
+
+17
+00:01:23.440 --> 00:01:28.099
+Ikkinchi qatorda uni o'zgartirmoqchimiz. Nima bo'ladi deb o'ylaysiz?
+
+18
+00:01:30.080 --> 00:01:31.381
+Ishga tushiramiz.
+
+19
+00:01:32.080 --> 00:01:38.493
+Xato! JavaScript ruxsat bermadi. Bu yaxshi: muhim qiymat bilmasdan o'zgarib ketmaydi.
+
+20
+00:01:39.000 --> 00:01:45.758
+Shuning uchun oddiy qoida: avval «const» yozing. Qiymatni o'zgartirish kerak bo'lib qolsa, «let» qiling.
+
+21
+00:01:46.360 --> 00:01:52.771
+Endi yangi boshlaganlar ko'p qiladigan xatoni ko'rsataman. Nomni qo'shtirnoq ichiga olib qo'yaman.
+
+22
+00:01:53.160 --> 00:01:54.485
+Ishga tushiramiz.
+
+23
+00:01:55.160 --> 00:02:03.530
+Ana, salom o'rniga xabar degan so'zning o'zi chiqdi! Qo'shtirnoq ichidagi narsa oddiy matn, idishning nomi emas.
+
+24
+00:02:04.040 --> 00:02:06.254
+Qo'shtirnoqni olib tashlaymiz.
+
+25
+00:02:06.640 --> 00:02:08.302
+Yana ishga tushiramiz.
+
+26
+00:02:09.000 --> 00:02:10.827
+Mana, salom qaytib keldi.
+
+27
+00:02:11.400 --> 00:02:18.689
+Nom tanlash ham muhim. «a» emas, narx deb yozing. «x» emas, ism deb yozing. Bir oydan keyin o'zingizga rahmat aytasiz.
+
+28
+00:02:19.160 --> 00:02:25.649
+Endi navbat sizga. Ikki o'zgaruvchi bor: birida qahva, birida choy. Ularning ichini almashtiring.
+
+29
+00:02:26.040 --> 00:02:34.975
+Maslahat: ikki stakandagi ichimlikni almashtirish uchun uchinchi, bo'sh stakan kerak bo'ladi. Videoni to'xtatib, yechib ko'ring.
+
+30
+00:02:36.480 --> 00:02:44.328
+Eslab qoling: «let» o'zgaradigan qiymat uchun, «const» o'zgarmaydigani uchun. Tenglik belgisi esa ichiga sol degani.
+
+31
+00:02:44.800 --> 00:02:46.615
+Keyingi darsda ko'rishamiz!

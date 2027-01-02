@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.042
+Salom! Bugun dasturga qaror qabul qilishni o'rgatamiz.
+
+2
+00:00:04.600 --> 00:00:09.239
+Tasavvur qiling, do'konga kirdingiz. Non 4 000 so'm turadi.
+
+3
+00:00:09.600 --> 00:00:12.789
+Pulingiz yetsa, olasiz. Yetmasa, olmaysiz.
+
+4
+00:00:13.360 --> 00:00:19.588
+Siz hozir shart tekshirdingiz. Dasturda ham xuddi shunday, buni «if» degan so'z bajaradi.
+
+5
+00:00:20.360 --> 00:00:24.857
+Platformani ochamiz. JavaScript darsligi, «Shartlar» mavzusi.
+
+6
+00:00:25.240 --> 00:00:26.868
+Mana birinchi misol.
+
+7
+00:00:27.240 --> 00:00:33.468
+Birinchi qatorda harorat degan o'zgaruvchi bor, qiymati 38,2.
+
+8
+00:00:33.920 --> 00:00:39.920
+Pastda esa «if» turibdi. Qavs ichida savol bor: harorat 37,5 dan kattami?
+
+9
+00:00:40.400 --> 00:00:47.850
+Javob «ha» bo'lsa, jingalak qavs ichidagi qatorlar ishlaydi. «Yo'q» bo'lsa, kompyuter ularni tashlab o'tadi.
+
+10
+00:00:48.320 --> 00:00:50.232
+Ishga tushiramiz.
+
+11
+00:00:50.920 --> 00:00:57.745
+Harorat baland, shifokorga murojaat qiling. To'g'ri, chunki 38 rostdan ham kattaroq.
+
+12
+00:00:58.320 --> 00:01:04.208
+Endi bir narsani sinab ko'ramiz. Haroratni 36,6 qilaman.
+
+13
+00:01:04.680 --> 00:01:08.211
+Nima chiqadi deb o'ylaysiz? Bir o'ylab ko'ring.
+
+14
+00:01:10.480 --> 00:01:11.825
+Ishga tushiraman.
+
+15
+00:01:12.600 --> 00:01:19.511
+Hech narsa chiqmadi. Bu xato emas. Shart bajarilmadi, shuning uchun ichidagi qatorlar ishlamadi.
+
+16
+00:01:20.080 --> 00:01:26.649
+Lekin odam sog'ligini ham bilgisi keladi-ku! Buning uchun «else» qo'shamiz. Ma'nosi: aks holda.
+
+17
+00:01:27.000 --> 00:01:29.708
+Ichiga «Harorat joyida» deb yozaman.
+
+18
+00:01:30.360 --> 00:01:32.613
+Yana ishga tushiramiz.
+
+19
+00:01:33.280 --> 00:01:36.981
+Mana, endi dastur ikkala holatda ham javob beradi.
+
+20
+00:01:37.760 --> 00:01:42.171
+Variant ikkitadan ko'p bo'lsa-chi? Masalan, imtihon bahosi.
+
+21
+00:01:42.640 --> 00:01:49.010
+Talaba 74 ball olgan. Birinchi savol: ball 86 yoki undan ko'pmi? Yo'q.
+
+22
+00:01:49.360 --> 00:01:57.804
+Keyingisi, «else if»: 71 yoki undan ko'pmi? Ha. Demak, «yaxshi» chiqadi, qolganlarini kompyuter tekshirmaydi ham.
+
+23
+00:01:58.160 --> 00:01:59.335
+Ko'ramiz.
+
+24
+00:02:00.720 --> 00:02:06.948
+Endi ataylab xato qilaman. Eng past ballni birinchi qo'yaman, bu ko'p uchraydigan xato.
+
+25
+00:02:07.520 --> 00:02:12.414
+Ballni ham 95 qilaman. Bu «a'lo» bo'lishi kerak, to'g'rimi?
+
+26
+00:02:12.880 --> 00:02:16.836
+Ana xolos! 95 ballga «qoniqarli» chiqdi. Nega?
+
+27
+00:02:17.920 --> 00:02:27.556
+Chunki kompyuter tepadan pastga yuradi va birinchi mos kelgan joyda to'xtaydi. 95 soni 56 dan katta, tamom, pastga qaramaydi.
+
+28
+00:02:28.120 --> 00:02:31.651
+Tuzatamiz: eng katta ball doim birinchi turadi.
+
+29
+00:02:32.240 --> 00:02:34.294
+Mana endi «a'lo».
+
+30
+00:02:35.280 --> 00:02:42.247
+Ba'zan shunchaki ikki qiymatdan bittasini tanlash kerak. Buning qisqa yo'li bor: so'roq belgisi.
+
+31
+00:02:42.720 --> 00:02:50.112
+Yosh 7 dan kichikmi? So'roqdan keyin «ha» javobi: bepul. Ikki nuqtadan keyin «yo'q» javobi: 10 000 so'm.
+
+32
+00:02:50.600 --> 00:02:53.478
+Yoshi 20 da, demak, 10 000 so'm.
+
+33
+00:02:54.360 --> 00:03:01.185
+Endi navbat sizga! Musbat songa 1, manfiyga −1, nolga 0 qaytaradigan funksiya yozing.
+
+34
+00:03:01.640 --> 00:03:08.351
+Videoni to'xtating va o'zingiz yozib ko'ring. «Tekshirish» tugmasi javobni darhol tekshiradi.
+
+35
+00:03:09.920 --> 00:03:15.495
+Eslab qoling: «if» — agar, «else» — aks holda. Zanjirda birinchi mos kelgani ishlaydi.
+
+36
+00:03:16.080 --> 00:03:18.447
+Keyingi darsda ko'rishamiz!

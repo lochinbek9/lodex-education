@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.233
+Bitta ro'yxatga yozdim, ikkinchisi ham o'zgarib qoldi! Axir unga tegmagan edim-ku?
+
+2
+00:00:06.920 --> 00:00:10.759
+Salom! Bugun massivlarni, ya'ni ro'yxatlarni o'rganamiz.
+
+3
+00:00:11.240 --> 00:00:16.444
+Poyezdni tasavvur qiling. Vagonlar ketma-ket turadi, har birining raqami bor.
+
+4
+00:00:16.840 --> 00:00:21.277
+Massiv ham shunday. Faqat birinchi vagonning raqami 1 emas, 0.
+
+5
+00:00:21.880 --> 00:00:25.634
+Mana, uchta meva. Ro'yxat kvadrat qavs ichida yoziladi.
+
+6
+00:00:26.040 --> 00:00:29.945
+Nomi va qavs ichida raqami: 0 desak, birinchisi, ya'ni olma.
+
+7
+00:00:30.320 --> 00:00:37.661
+Shu yo'l bilan almashtirsa ham bo'ladi. Raqami 2 bo'lgan joyga nok qo'yamiz, raqami 3 bo'lganiga esa behi.
+
+8
+00:00:38.040 --> 00:00:39.390
+Ishga tushiramiz.
+
+9
+00:00:40.080 --> 00:00:44.839
+Qarang: uzum ketdi, o'rniga nok keldi. Behi esa yangi vagon bo'lib ulandi.
+
+10
+00:00:45.320 --> 00:00:50.033
+Oxirgi elementni «at» bilan olamiz: minus bir, ya'ni oxiridan birinchisi.
+
+11
+00:00:50.440 --> 00:00:53.229
+Oddiy qavsda minus bir yozsam, ishlaydimi?
+
+12
+00:00:54.400 --> 00:00:55.701
+Ishga tushiramiz.
+
+13
+00:00:56.400 --> 00:01:02.367
+Yo'q, «undefined». Bunday raqamli vagon yo'q-da. Demak, oxirgisi uchun «at» yozamiz.
+
+14
+00:01:02.960 --> 00:01:06.647
+Endi navbatni ko'ramiz. Do'konda Ali va Vali turibdi.
+
+15
+00:01:07.040 --> 00:01:10.334
+«push» yangi odamni oxiriga qo'shadi. Salim keldi.
+
+16
+00:01:10.720 --> 00:01:16.403
+«shift» esa boshidagisini olib ketadi. Kim birinchi kelgan bo'lsa, o'sha birinchi ketadi.
+
+17
+00:01:16.800 --> 00:01:18.150
+Ishga tushiramiz.
+
+18
+00:01:18.840 --> 00:01:25.007
+Ali ketdi, Vali va Salim qoldi. Oxirgi qatordagi 3 esa Karim qo'shilgandan keyingi uzunlik.
+
+19
+00:01:25.480 --> 00:01:29.849
+Oxiridan olish kerak bo'lsa, «pop» bor. Uni shu yerda sinab ko'ramiz.
+
+20
+00:01:30.440 --> 00:01:31.790
+Ishga tushiramiz.
+
+21
+00:01:32.480 --> 00:01:38.631
+Endi oxirida kelgan Salim birinchi ketdi. Haqiqiy navbatda janjal chiqardi.
+
+22
+00:01:39.240 --> 00:01:44.084
+Endi boshidagi jumboqqa qaytamiz. «b» ga «a» ni berdik va «b» ga 3 ni qo'shdik.
+
+23
+00:01:44.560 --> 00:01:47.271
+«a» ga hech kim tegmadi. Unda nima chiqadi?
+
+24
+00:01:48.880 --> 00:01:50.181
+Ishga tushiramiz.
+
+25
+00:01:50.880 --> 00:01:52.829
+«a» ham o'zgaribdi!
+
+26
+00:01:53.400 --> 00:01:59.650
+Sababi: tenglik belgisi ro'yxatni ko'chirmaydi. U bitta ro'yxatga ikkinchi nom beradi, xolos.
+
+27
+00:02:00.240 --> 00:02:04.840
+Alohida nusxa kerak bo'lsa, kvadrat qavs ichida uchta nuqta qo'yamiz.
+
+28
+00:02:05.520 --> 00:02:06.845
+Ishga tushiramiz.
+
+29
+00:02:07.520 --> 00:02:09.736
+Ana endi «a» joyida: 1 va 2.
+
+30
+00:02:10.240 --> 00:02:15.365
+Endi navbat sizga: yonma-yon turgan sonlar ichidan eng katta yig'indini toping.
+
+31
+00:02:15.760 --> 00:02:22.972
+Maslahat: yig'indi manfiy bo'lib qolsa, uni tashlab, noldan boshlang. Videoni to'xtatib, yechib ko'ring.
+
+32
+00:02:24.480 --> 00:02:32.133
+Eslab qoling: sanoq noldan boshlanadi. «push» oxiriga qo'shadi, «shift» boshidan oladi. Nusxa uchun esa uchta nuqta.
+
+33
+00:02:32.640 --> 00:02:34.455
+Keyingi darsda ko'rishamiz!

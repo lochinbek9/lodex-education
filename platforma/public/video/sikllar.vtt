@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.014
+Ro'yxatda ikkita narsa bor edi. Kompyuter esa uchtasini chiqardi! Uchinchisi qayerdan keldi?
+
+2
+00:00:07.720 --> 00:00:12.378
+Salom! Bugun kompyuterga bir ishni qayta-qayta qildirishni o'rganamiz.
+
+3
+00:00:12.880 --> 00:00:20.457
+Tasavvur qiling, to'yga 300 ta taklifnoma yozish kerak. Qo'lda yozsangiz, charchaysiz. Kompyuter esa charchamaydi.
+
+4
+00:00:20.840 --> 00:00:26.154
+Unga bir marta aytasiz: mana shu ishni 300 marta takrorla. Bu sikl deyiladi.
+
+5
+00:00:26.640 --> 00:00:30.491
+Eng ko'p ishlatiladigani «for». Qavs ichida uch qism bor.
+
+6
+00:00:30.880 --> 00:00:33.999
+Birinchisi boshlanish: sanoqni 0 dan boshla.
+
+7
+00:00:34.400 --> 00:00:37.801
+Ikkinchisi shart: sanoq 3 dan kichik ekan, davom et.
+
+8
+00:00:38.200 --> 00:00:41.110
+Uchinchisi qadam: har safar bittaga oshir.
+
+9
+00:00:41.480 --> 00:00:42.781
+Ishga tushiramiz.
+
+10
+00:00:43.480 --> 00:00:49.944
+Uch marta ishladi: 0, 1, 2. Dasturchilar sanashni noldan boshlaydi, bunga tez ko'nikasiz.
+
+11
+00:00:50.440 --> 00:00:52.482
+Endi 3 ni 10 qilaman.
+
+12
+00:00:52.960 --> 00:00:54.261
+Ishga tushiramiz.
+
+13
+00:00:54.960 --> 00:01:01.269
+Qarang! Bitta raqamni o'zgartirdik, 10 qator chiqdi. Siklsiz 10 marta yozishga to'g'ri kelardi.
+
+14
+00:01:01.760 --> 00:01:07.806
+Ikkinchi sikl «while», ya'ni toki. Necha marta takrorlashni oldindan bilmasangiz, shu qulay.
+
+15
+00:01:08.200 --> 00:01:12.272
+Bu yerda bitta xavfli joy bor. Mana bu qator sanoqni oshiradi.
+
+16
+00:01:12.680 --> 00:01:19.445
+Uni unutsangiz, sanoq doim 0 bo'lib turadi va sikl hech qachon tugamaydi. Bu cheksiz sikl deyiladi.
+
+17
+00:01:19.920 --> 00:01:21.270
+Ishga tushiramiz.
+
+18
+00:01:21.960 --> 00:01:25.639
+Bizda u joyida, shuning uchun uch qadamdan keyin to'xtadi.
+
+19
+00:01:26.120 --> 00:01:32.012
+Ro'yxat bo'yicha yurish uchun eng qulayi «for of». U har safar navbatdagi shaharni oladi.
+
+20
+00:01:32.400 --> 00:01:33.750
+Ishga tushiramiz.
+
+21
+00:01:34.440 --> 00:01:36.395
+Ro'yxatga Buxoroni qo'shamiz.
+
+22
+00:01:36.880 --> 00:01:38.205
+Ishga tushiramiz.
+
+23
+00:01:38.880 --> 00:01:42.563
+Siklning o'ziga tegmadik, yangi shaharni u o'zi topdi.
+
+24
+00:01:43.160 --> 00:01:48.464
+Endi eng ko'p uchraydigan xato. Ro'yxatda ikki element bor. Nechta qator chiqadi?
+
+25
+00:01:50.240 --> 00:01:51.565
+Ishga tushiramiz.
+
+26
+00:01:52.240 --> 00:02:00.939
+Uchta! Oxirgisi «undefined». Sanoq 0 dan boshlangani uchun elementlar 0 va 1 raqamida turadi. 2 raqamida esa hech narsa yo'q.
+
+27
+00:02:01.440 --> 00:02:03.630
+Tenglik belgisini olib tashlaymiz.
+
+28
+00:02:04.040 --> 00:02:05.365
+Ishga tushiramiz.
+
+29
+00:02:06.040 --> 00:02:08.123
+Mana, roppa-rosa ikkita.
+
+30
+00:02:08.600 --> 00:02:19.569
+Endi navbat sizga. Ish suhbatlarida ko'p beriladigan masala: 1 dan 15 gacha sanang. 3 ga bo'linsa, Fizz, 5 ga bo'linsa, Buzz, ikkalasiga bo'linsa, FizzBuzz chiqaring.
+
+31
+00:02:19.960 --> 00:02:26.076
+Maslahat: ikkalasiga bo'linishini birinchi tekshiring. Videoni to'xtatib, yechib ko'ring.
+
+32
+00:02:27.560 --> 00:02:33.485
+Eslab qoling: «for» soni ma'lum bo'lsa, «while» shart to'g'ri ekan, «for of» esa ro'yxat uchun.
+
+33
+00:02:33.960 --> 00:02:35.775
+Keyingi darsda ko'rishamiz!

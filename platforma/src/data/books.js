@@ -1,6 +1,7 @@
 import * as git from './gitdocs/index.js';
 import * as html from './htmldocs/index.js';
 import * as js from './jsdocs/index.js';
+import { VIDEOS } from './jsdocs/videos.js';
 import * as py from './pydocs/index.js';
 import * as sql from './sqldocs/index.js';
 import { docsStore } from '../api/docs.js';
@@ -22,7 +23,7 @@ export const PY_BOOK = {
 const OPENS = /[{[(]\s*$|=>\s*$/;
 export const JS_BOOK = {
   lang: 'js', base: '/javascript', ns: 'jsdocs', cert: true, source: { name: 'javascript.info', href: 'https://javascript.info/' },
-  ...js, store: docsStore('jsdocs'), run: runJs, stop: stopJs, paint: (code, lang) => (lang === 'html' ? highlightHtml : highlightJs)(code),
+  ...js, videos: VIDEOS, store: docsStore('jsdocs'), run: runJs, stop: stopJs, paint: (code, lang) => (lang === 'html' ? highlightHtml : highlightJs)(code),
   editor: lang => ({ paintCode: lang === 'html' ? highlightHtml : highlightJs, opens: OPENS, tab: '  ' }),
 };
 export const HTML_BOOK = {

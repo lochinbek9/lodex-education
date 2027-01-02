@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.799
+Element ekranda turibdi, o'z ko'zim bilan ko'ryapman! Dastur esa bunday narsa yo'q, deydi. Kimga ishonay?
+
+2
+00:00:08.480 --> 00:00:12.342
+Salom! Bugun sahifadan kerakli narsani topishni o'rganamiz.
+
+3
+00:00:12.840 --> 00:00:18.393
+Sinfga kirib, Aziza, desangiz, bir kishi turadi. Navbatchilar, desangiz, bir necha kishi.
+
+4
+00:00:18.800 --> 00:00:23.318
+Sahifada ham shunday: yagona nomi bilan yoki guruhi bilan chaqiramiz.
+
+5
+00:00:23.920 --> 00:00:28.810
+Mana, xabar. Unga yagona nom, ya'ni «id» berilgan. Shu nom bilan topamiz.
+
+6
+00:00:29.200 --> 00:00:31.584
+Pastda esa yo'q nomni chaqiryapmiz.
+
+7
+00:00:31.960 --> 00:00:33.285
+Ishga tushiramiz.
+
+8
+00:00:33.960 --> 00:00:38.493
+Birinchisi topildi: Salom. Ikkinchisi «null», ya'ni bunday odam yo'q.
+
+9
+00:00:39.080 --> 00:00:43.530
+Lekin eng qulay usul «querySelector». U CSS yozuvini tushunadi.
+
+10
+00:00:43.920 --> 00:00:48.510
+Birinchisi bitta element beradi. Oxirida «All» bo'lsa, hammasini beradi.
+
+11
+00:00:48.880 --> 00:00:51.939
+Bu satr esa menyuning oxirgi bandini topadi.
+
+12
+00:00:52.320 --> 00:00:53.621
+Ishga tushiramiz.
+
+13
+00:00:54.320 --> 00:00:57.214
+Bosh sahifa, uchta band va oxirgisi: Aloqa.
+
+14
+00:00:57.720 --> 00:01:02.779
+Topdikmi, demak, o'zgartira olamiz. Faol bo'lmaganlarini qizil qilaman.
+
+15
+00:01:03.480 --> 00:01:04.781
+Ishga tushiramiz.
+
+16
+00:01:05.480 --> 00:01:08.656
+Ana, ikkitasi qizardi, Kurslar esa o'zicha qoldi.
+
+17
+00:01:09.240 --> 00:01:13.797
+Endi boshidagi jumboq. Faol bandni topmoqchiman va shunday yozdim.
+
+18
+00:01:14.400 --> 00:01:17.613
+Oxirgi izohni ham olib tashlayman, toza tursin.
+
+19
+00:01:18.120 --> 00:01:19.445
+Ishga tushiramiz.
+
+20
+00:01:20.120 --> 00:01:24.472
+Xato! Topilmadi, «null» qaytdi. Lekin u ekranda turibdi-ku?
+
+21
+00:01:25.360 --> 00:01:32.409
+Hamma gap bitta nuqtada. Nuqtasiz yozsak, kompyuter faol degan teg qidiradi. Nuqta qo'ysak, klassni qidiradi.
+
+22
+00:01:33.080 --> 00:01:34.685
+Bitta nuqta qo'shamiz.
+
+23
+00:01:35.360 --> 00:01:36.710
+Ishga tushiramiz.
+
+24
+00:01:37.400 --> 00:01:42.769
+Kurslar topildi! Dastur ham, ko'zimiz ham haq ekan, nuqta aybdor.
+
+25
+00:01:43.440 --> 00:01:48.178
+Ba'zan esa teskarisi kerak: kichik element qaysi katta qutining ichida?
+
+26
+00:01:48.560 --> 00:01:53.679
+«closest» o'zidan boshlab yuqoriga chiqadi, xuddi zinadan ko'tarilgandek.
+
+27
+00:01:54.080 --> 00:01:55.381
+Ishga tushiramiz.
+
+28
+00:01:56.080 --> 00:02:02.220
+Qavat-qavat chiqib, bobni ham, kitobni ham topdi. Sarlavha esa tepada yo'q, shuning uchun «null».
+
+29
+00:02:02.720 --> 00:02:07.805
+Oxirgi nozik joy. Eski usul jonli kamera, «querySelectorAll» esa fotosurat.
+
+30
+00:02:08.200 --> 00:02:11.471
+Ikkalasini olib, keyin yana bitta element qo'shamiz.
+
+31
+00:02:11.880 --> 00:02:13.205
+Ishga tushiramiz.
+
+32
+00:02:13.880 --> 00:02:18.769
+Kamera ikkita ko'ryapti, suratda esa bitta qolgan. Surat o'zgarmaydi-da.
+
+33
+00:02:19.240 --> 00:02:23.945
+Endi navbat sizga: do'kondan sotuvda bor mahsulotlarning narxini toping.
+
+34
+00:02:24.320 --> 00:02:31.061
+Maslahat: tugaganlarini selektorning o'zida chiqarib tashlang. Videoni to'xtatib, yechib ko'ring.
+
+35
+00:02:32.560 --> 00:02:39.757
+Eslab qoling: panjara yagona nom, nuqta klass. «All» hammasini beradi, «closest» esa yuqoriga qarab qidiradi.
+
+36
+00:02:40.640 --> 00:02:42.455
+Keyingi darsda ko'rishamiz!

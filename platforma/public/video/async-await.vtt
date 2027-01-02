@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.550
+Choyga besh daqiqa, tuxumga besh daqiqa. Men esa o'n daqiqa kutdim! Qayerda adashdim?
+
+2
+00:00:07.240 --> 00:00:11.240
+Salom! Bugun kutishni o'rganamiz. To'g'ri kutish ham san'at.
+
+3
+00:00:11.720 --> 00:00:15.216
+O'tgan safar Promise'ni ko'rdik: u va'da, ya'ni chek edi.
+
+4
+00:00:15.600 --> 00:00:20.049
+Funksiya oldiga «async» yozsak, u ham va'da qaytaradigan bo'ladi.
+
+5
+00:00:20.440 --> 00:00:21.790
+Ishga tushiramiz.
+
+6
+00:00:22.480 --> 00:00:27.440
+Tepadagi «true» tasdiqlayapti: ha, bu va'da. Salom esa sal keyinroq yetib keldi.
+
+7
+00:00:27.920 --> 00:00:32.736
+Endi asosiy so'z: «await». Uni shunday o'qing: tayyor bo'lguncha kutib tur.
+
+8
+00:00:33.120 --> 00:00:38.445
+Avval odam keladi, keyin xaridlari. Kod tepadan pastga, oddiy gapdek o'qiladi.
+
+9
+00:00:38.840 --> 00:00:42.484
+Savol: hisobot oldin chiqadimi yoki eng pastdagi satr?
+
+10
+00:00:43.880 --> 00:00:45.205
+Ishga tushiramiz.
+
+11
+00:00:45.880 --> 00:00:52.145
+Pastdagisi birinchi! Chunki faqat hisobot kutib turibdi, dasturning qolgani band emas.
+
+12
+00:00:52.840 --> 00:00:56.588
+Bitta «await» ni unutib qoldirsak-chi? Ataylab o'chiraman.
+
+13
+00:00:57.280 --> 00:00:58.605
+Ishga tushiramiz.
+
+14
+00:00:59.280 --> 00:01:06.086
+Ism o'rnida «undefined». Chunki qo'limizda odam emas, hali chek turibdi. Bu eng ko'p uchraydigan xato.
+
+15
+00:01:06.680 --> 00:01:12.429
+Xatolarni qanday ushlaymiz? Tanish «try» va «catch» bilan, boshqa hech narsa kerak emas.
+
+16
+00:01:12.800 --> 00:01:15.914
+Birinchi yuklash o'tadi, ikkinchisi yiqiladi.
+
+17
+00:01:16.320 --> 00:01:17.670
+Ishga tushiramiz.
+
+18
+00:01:18.360 --> 00:01:21.030
+Tarmoq yo'q, dedi va tinchgina tugatdi.
+
+19
+00:01:21.520 --> 00:01:25.867
+Endi nonushtaga qaytamiz. Choy besh daqiqa, tuxum ham besh daqiqa.
+
+20
+00:01:26.240 --> 00:01:33.283
+Choy qaynashini poylab o'tirib, keyin tuxum qo'ysangiz, o'n daqiqa ketadi. Ikkalasini birga qo'ysangiz, besh!
+
+21
+00:01:33.960 --> 00:01:40.361
+Kodda ham shu. Tepada ikki ish navbat bilan kutiladi, pastda esa «Promise.all» ularni birga boshlaydi.
+
+22
+00:01:40.760 --> 00:01:43.061
+Vaqtni millisekundda ko'rsataylik.
+
+23
+00:01:43.760 --> 00:01:45.110
+Ishga tushiramiz.
+
+24
+00:01:45.800 --> 00:01:49.700
+Qarang, birga kutganda vaqt deyarli ikki barobar kam ketdi!
+
+25
+00:01:50.400 --> 00:01:54.724
+Demak, ishlar bir-biriga bog'liq bo'lmasa, navbatda turg'izmang.
+
+26
+00:01:55.320 --> 00:01:58.129
+Yana bir tuzoq: «forEach» hech kimni kutmaydi.
+
+27
+00:01:58.520 --> 00:02:02.576
+Navbat bilan kutish kerak bo'lsa, mana bu oddiy sikl ishlatiladi.
+
+28
+00:02:02.960 --> 00:02:04.285
+Ishga tushiramiz.
+
+29
+00:02:04.960 --> 00:02:09.578
+Birinchisi kutmadi, deb turibdi. Pastdagi sikl esa har birini kutdi.
+
+30
+00:02:10.080 --> 00:02:15.627
+Endi navbat sizga: sekin hisobotni tezlashtiring. Foydalanuvchilar birga yuklansin.
+
+31
+00:02:16.000 --> 00:02:26.262
+Maslahat: «Promise.all» ichida har bir odam uchun alohida «try» yozing. Shunda bitta xato qolganlariga xalaqit bermaydi. Videoni to'xtatib, yechib ko'ring.
+
+32
+00:02:27.760 --> 00:02:36.168
+Eslab qoling: «async» va'da qaytaradi, «await» kutadi. Xatoni «try» va «catch» ushlaydi. Bog'liq bo'lmagan ishlar birga boshlanadi.
+
+33
+00:02:37.040 --> 00:02:38.855
+Keyingi darsda ko'rishamiz!

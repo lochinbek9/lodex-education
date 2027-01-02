@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.930
+Funksiya javobni topdi, ekranga ham chiqardi. Lekin hisob baribir buzildi! Aybdor bittagina so'z.
+
+2
+00:00:07.600 --> 00:00:10.204
+Salom! Bugun funksiyalarni o'rganamiz.
+
+3
+00:00:10.680 --> 00:00:17.051
+Qahva apparatini ko'rgansiz. Ichiga suv va qahva solasiz, tugmani bosasiz, tayyor qahva chiqadi.
+
+4
+00:00:17.440 --> 00:00:22.777
+Funksiya ham shunday apparat: bir marta yasaysiz, keyin istalgancha ishlatasiz.
+
+5
+00:00:23.280 --> 00:00:29.184
+Mana eng oddiysi. «function» so'zi, keyin nomi, jingalak qavs ichida esa bajaradigan ishi.
+
+6
+00:00:29.560 --> 00:00:35.112
+Bu hali apparatni yasash, xolos. Ishlashi uchun uni chaqirish kerak: nomi va qavslar.
+
+7
+00:00:35.520 --> 00:00:36.845
+Ishga tushiramiz.
+
+8
+00:00:37.520 --> 00:00:40.525
+Ikki marta chaqirdik, ikki marta salom berdi.
+
+9
+00:00:41.000 --> 00:00:43.359
+Chaqiruvlarni o'chirib tashlasam-chi?
+
+10
+00:00:44.360 --> 00:00:45.685
+Ishga tushiramiz.
+
+11
+00:00:46.360 --> 00:00:51.048
+Jimlik. Apparat bor, lekin tugmasini hech kim bosmadi.
+
+12
+00:00:51.640 --> 00:00:57.043
+Endi apparatga narsa solamiz. Qavs ichidagilar parametr deyiladi: kimdan va matn.
+
+13
+00:00:57.440 --> 00:01:02.016
+Chaqirganda ularning o'rniga haqiqiy qiymat beramiz: Aziza va salom.
+
+14
+00:01:02.400 --> 00:01:05.856
+Yana bitta chaqiruv qo'shaman, endi Bobur yozsin.
+
+15
+00:01:06.440 --> 00:01:07.741
+Ishga tushiramiz.
+
+16
+00:01:08.440 --> 00:01:10.686
+Funksiya bitta, natija har xil.
+
+17
+00:01:11.160 --> 00:01:16.302
+Endi eng muhimi: «return», ya'ni qaytar. Apparatdan qahva chiqishi aynan shu.
+
+18
+00:01:16.680 --> 00:01:19.748
+Bu funksiya ikki sondan kattasini qaytaradi.
+
+19
+00:01:20.120 --> 00:01:25.818
+Qaytgan qiymat bilan ishni davom ettirish mumkin. Bu yerda uni 10 ga ko'paytiryapmiz.
+
+20
+00:01:26.200 --> 00:01:27.550
+Ishga tushiramiz.
+
+21
+00:01:28.240 --> 00:01:32.316
+3 va 8 dan kattasi 8. 10 ga ko'paytirsak, 80.
+
+22
+00:01:32.800 --> 00:01:38.631
+Ko'p adashiladigan joy: «return» o'rniga «console.log» yozib qo'yish. Ataylab shunday qilaman.
+
+23
+00:01:39.120 --> 00:01:40.470
+Ishga tushiramiz.
+
+24
+00:01:41.160 --> 00:01:49.378
+Qarang, 8 ko'rindi-yu, hisob buzildi: «NaN», ya'ni son emas. Apparat qahvani ko'rsatdi, lekin qo'limizga bermadi.
+
+25
+00:01:49.960 --> 00:01:51.701
+Joyiga qaytaramiz.
+
+26
+00:01:52.400 --> 00:01:53.750
+Ishga tushiramiz.
+
+27
+00:01:54.440 --> 00:01:58.648
+Yana 80. Esda tuting: ko'rsatish boshqa, qaytarish boshqa.
+
+28
+00:01:59.240 --> 00:02:06.767
+Endi navbat sizga: sonni darajaga ko'taradigan funksiya yozing. Masalan, 3 ning to'rtinchi darajasi 81.
+
+29
+00:02:07.160 --> 00:02:14.170
+Maslahat: natijani 1 dan boshlab, sikl ichida ko'paytirib boring. Videoni to'xtatib, yozib ko'ring.
+
+30
+00:02:15.680 --> 00:02:23.128
+Eslab qoling: «function» apparatni yasaydi, nomi va qavslar uni ishga tushiradi, «return» esa natijani qaytaradi.
+
+31
+00:02:23.600 --> 00:02:25.415
+Keyingi darsda ko'rishamiz!

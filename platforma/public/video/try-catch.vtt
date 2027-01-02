@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.714
+Dastur ma'lumot buzilgan deb turib oldi. Tekshirdim, ma'lumot butun! Unda kim aldayapti?
+
+2
+00:00:07.400 --> 00:00:10.717
+Salom! Bugun xatolar bilan til topishishni o'rganamiz.
+
+3
+00:00:11.200 --> 00:00:16.207
+Dorbozni ko'rganmisiz? U arqon ustida yuradi, pastda esa to'r tortilgan.
+
+4
+00:00:16.600 --> 00:00:21.761
+Yiqilsa ham, to'rga tushadi va tomosha davom etadi. «try» arqon, «catch» esa to'r.
+
+5
+00:00:22.360 --> 00:00:27.563
+Mana, arqon. Ichida yo'q funksiyani chaqiryapmiz, ya'ni ataylab yiqilamiz.
+
+6
+00:00:27.960 --> 00:00:31.871
+Mana bu esa to'r. Xato bo'lsa, kompyuter shu yerga sakraydi.
+
+7
+00:00:32.280 --> 00:00:33.605
+Ishga tushiramiz.
+
+8
+00:00:34.280 --> 00:00:38.048
+Dastur yiqildi, lekin o'lmadi! Xatoni aytdi va davom etdi.
+
+9
+00:00:38.640 --> 00:00:44.373
+E'tibor bering: xatodan keyingi satr ishlamay qoldi. Yiqilgan dorboz arqonga qaytmaydi.
+
+10
+00:00:44.960 --> 00:00:49.973
+Hayotda bu qayerda kerak? Masalan, serverdan JSON keldi, lekin yarmi yo'q.
+
+11
+00:00:50.360 --> 00:00:56.119
+O'qib bo'lmasa, dasturni to'xtatmaymiz. Xabar beramiz va bo'sh qiymat qaytaramiz.
+
+12
+00:00:56.520 --> 00:00:57.821
+Ishga tushiramiz.
+
+13
+00:00:58.520 --> 00:01:02.256
+Foydalanuvchi oq ekran emas, tushunarli xabar ko'radi.
+
+14
+00:01:02.760 --> 00:01:09.371
+Ba'zan esa kompyuter uchun hammasi joyida, biz uchun esa yo'q. Mana, odamning yoshi bor, ismi yo'q.
+
+15
+00:01:09.760 --> 00:01:14.368
+Unda «throw» bilan xatoni o'zimiz e'lon qilamiz. Hakam hushtak chalgandek.
+
+16
+00:01:14.960 --> 00:01:16.285
+Ishga tushiramiz.
+
+17
+00:01:16.960 --> 00:01:20.417
+Hushtak chalindi, to'r ushladi: ism maydoni yo'q.
+
+18
+00:01:20.920 --> 00:01:24.794
+Endi boshidagi jumboq. Aziza haqidagi ma'lumotni o'qiymiz.
+
+19
+00:01:25.400 --> 00:01:26.725
+Ishga tushiramiz.
+
+20
+00:01:27.400 --> 00:01:30.746
+JSON buzilgan, deyapti. Lekin qarang, u butun-ku!
+
+21
+00:01:31.640 --> 00:01:38.504
+Gap shundaki, to'r hamma narsani ushlaydi, bizning o'z xatomizni ham. Keling, xatoning o'zini so'raymiz.
+
+22
+00:01:39.200 --> 00:01:40.525
+Ishga tushiramiz.
+
+23
+00:01:41.200 --> 00:01:46.567
+Mana aybdor! Ikkita «u» yozib qo'yibmiz. Ma'lumotda ayb yo'q ekan.
+
+24
+00:01:47.240 --> 00:01:53.232
+Shuning uchun oltin qoida: o'zingiz kutgan xatoni ushlang, notanishini esa qayta tashlang.
+
+25
+00:01:53.920 --> 00:02:00.690
+Va hech qachon «catch» ichini bo'sh qoldirmang. Unda xato izsiz yo'qoladi, keyin uni kunlab qidirasiz.
+
+26
+00:02:01.280 --> 00:02:06.139
+Oxirgi so'z: «finally». Ish bitsa ham, buzilsa ham, u albatta bajariladi.
+
+27
+00:02:06.520 --> 00:02:09.762
+Masalan, aylanib turgan yuklanish belgisini yashiradi.
+
+28
+00:02:10.160 --> 00:02:11.485
+Ishga tushiramiz.
+
+29
+00:02:12.160 --> 00:02:17.116
+Birida ma'lumot keldi, birida xato. Belgi esa ikkalasida ham yashirildi.
+
+30
+00:02:17.600 --> 00:02:22.107
+Endi navbat sizga: funksiyani xato bersa, yana urinib ko'radigan qiling.
+
+31
+00:02:22.480 --> 00:02:30.421
+Maslahat: «try» ni sikl ichiga qo'ying. Urinishlar tugasa, xatoni qayta tashlang. Videoni to'xtatib, yechib ko'ring.
+
+32
+00:02:31.920 --> 00:02:39.441
+Eslab qoling: «try» ichida xavfli ish, «catch» uni ushlaydi. «throw» xato e'lon qiladi, «finally» esa har doim ishlaydi.
+
+33
+00:02:40.320 --> 00:02:42.135
+Keyingi darsda ko'rishamiz!

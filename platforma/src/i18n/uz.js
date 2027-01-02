@@ -358,7 +358,7 @@ export default {
     search: 'Mavzu qidirish', nothing: "Bunday mavzu topilmadi. Boshqa so'z bilan qidirib ko'ring.",
     listOpen: "Mavzular ro'yxati", listClose: "Ro'yxatni yopish",
     exercise: 'Mashq', expected: 'Kutilgan natija', stdin: "Kirish ma'lumotlari", loadError: "Dars yuklanmadi. Internetni tekshiring.",
-    need: 'Oldindan bilish kerak', later: "Keyin batafsil o'tiladi", needNone: "Oldindan hech narsa bilish shart emas.",
+    video: 'Video dars', need: 'Oldindan bilish kerak', later: "Keyin batafsil o'tiladi", needNone: "Oldindan hech narsa bilish shart emas.",
     quiz: {
       title: "Bo'lim testi", exam: 'Yakuniy imtihon', examText: "Endi butun kurs bo'yicha imtihon: 30 savol, har biriga izoh va qayta o'qiladigan mavzu ko'rsatiladi.", heading: ({ s }) => `${s}: bo'lim testi`, question: ({ n }) => `${n}-savol`,
       intro: ({ n, p }) => `${n} ta savol, o'tish uchun ${p}% kerak. Kodni ishga tushirmasdan, o'zingiz o'ylab javob bering. Urinishlar soni cheklanmagan.`,

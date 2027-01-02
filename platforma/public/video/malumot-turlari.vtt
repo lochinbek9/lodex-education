@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.340
+5 ga 5 ni qo'shdim. Kompyuter esa 55 dedi! Kim haq, men yoki kompyuter?
+
+2
+00:00:07.040 --> 00:00:09.967
+Salom! Bugun ma'lumot turlarini o'rganamiz.
+
+3
+00:00:10.440 --> 00:00:14.509
+Matematikada javob aniq: 10. Bunga hech kim shubha qilmaydi.
+
+4
+00:00:14.880 --> 00:00:21.284
+JavaScript'da esa 55 ham chiqishi mumkin! Bu xato emas. Hammasi qiymatning turiga bog'liq.
+
+5
+00:00:21.760 --> 00:00:24.785
+Darsga o'tamiz va o'z ko'zimiz bilan ko'ramiz.
+
+6
+00:00:25.160 --> 00:00:29.465
+Bu yerda «typeof» degan so'z bor. U qiymatdan so'raydi: turing nima?
+
+7
+00:00:29.840 --> 00:00:31.165
+Ishga tushiramiz.
+
+8
+00:00:31.840 --> 00:00:36.484
+Birinchi safar «string», ya'ni matn. Ikkinchi safar «number», ya'ni son.
+
+9
+00:00:36.960 --> 00:00:43.316
+Xo'sh, endi o'sha savolni tekshiramiz. Qiymatni 5 qilaman va unga yana 5 qo'shib chiqaraman.
+
+10
+00:00:43.720 --> 00:00:45.045
+Ishga tushiramiz.
+
+11
+00:00:45.720 --> 00:00:47.836
+10 chiqdi, hammasi joyida.
+
+12
+00:00:48.320 --> 00:00:51.688
+Endi faqat qo'shtirnoq qo'shaman, boshqa hech narsa.
+
+13
+00:00:52.080 --> 00:00:54.196
+Nima chiqadi deb o'ylaysiz?
+
+14
+00:00:56.000 --> 00:00:57.350
+Ishga tushiramiz.
+
+15
+00:00:58.040 --> 00:01:05.996
+Mana o'sha 55! Qo'shtirnoq ichidagi 5 son emas, matn. Matnga qo'shish esa yopishtirish degani.
+
+16
+00:01:06.480 --> 00:01:14.031
+Bu xato haqiqiy saytlarda ham ko'p uchraydi. Chunki foydalanuvchi maydonga yozgan son odatda matn bo'lib keladi.
+
+17
+00:01:14.520 --> 00:01:21.231
+Matn ichiga qiymat qo'yish ham oson. Teskari tirnoq ichida dollar belgisi va jingalak qavs yozamiz.
+
+18
+00:01:21.640 --> 00:01:22.941
+Ishga tushiramiz.
+
+19
+00:01:23.640 --> 00:01:27.840
+Uchinchi qatorga qarang: ism o'z joyiga tushdi, Salom, Nodira.
+
+20
+00:01:28.320 --> 00:01:33.845
+Keyingi tur: «boolean». Unda faqat ikki qiymat bor: «true», ya'ni ha, va «false», ya'ni yo'q.
+
+21
+00:01:34.240 --> 00:01:36.965
+Yosh 20. U 18 dan kattami?
+
+22
+00:01:37.440 --> 00:01:38.497
+Tekshiramiz.
+
+23
+00:01:39.200 --> 00:01:40.562
+Ha, «true».
+
+24
+00:01:41.040 --> 00:01:47.177
+Endi ikki xil bo'shliq. «undefined»: hali hech narsa berilmagan. «null»: ataylab bo'sh qoldirilgan.
+
+25
+00:01:47.560 --> 00:01:55.428
+Anketani tasavvur qiling. Telefon qatori to'ldirilmagan bo'lsa, «undefined». Telefonim yo'q deb yozilgan bo'lsa, «null».
+
+26
+00:01:56.000 --> 00:02:02.498
+Oxirgisi kulgili. Kompyuter 0,1 ga 0,2 ni qo'shsa, necha chiqaradi?
+
+27
+00:02:04.000 --> 00:02:05.301
+Ishga tushiramiz.
+
+28
+00:02:06.000 --> 00:02:13.522
+Qarang, uzun, g'alati son! Kompyuter kasrlarni taxminiy saqlaydi. Shuning uchun pulni butun sonda hisoblang.
+
+29
+00:02:14.120 --> 00:02:20.618
+Endi navbat sizga. Chek yozadigan funksiya kerak: nomi, soni va jami narxi bitta matnda chiqsin.
+
+30
+00:02:21.000 --> 00:02:27.019
+Maslahat: teskari tirnoq va dollar belgisini eslang. Videoni to'xtatib, yozib ko'ring.
+
+31
+00:02:28.520 --> 00:02:33.948
+Eslab qoling: «number» son, «string» matn, «boolean» ha yoki yo'q, «null» esa ataylab bo'sh.
+
+32
+00:02:34.440 --> 00:02:36.255
+Keyingi darsda ko'rishamiz!

@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useLocation } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
+import LessonVideo from '../components/LessonVideo.jsx';
 import { Spinner, useTitle } from '../components/ui.jsx';
 import { GIT_BOOK, HTML_BOOK, JS_BOOK, PY_BOOK, SQL_BOOK } from '../data/books.js';
 import { parseTopic } from '../data/pydocs/parse.js';
@@ -310,6 +311,7 @@ export default function PyDoc({ book = PY_BOOK }) {
         <div className="mt-6">
           {failed && <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">{t('docs.loadError')} <button className="link" onClick={() => window.location.reload()}>{t('crash.reload')}</button></div>}
           {!topic && !failed && <Spinner />}
+          {topic && <LessonVideo key={`video-${slug}`} slug={slug} seconds={book.videos?.[slug]} />}
           {topic && book.ai && <PyTutor key={`ai-${slug}`} slug={slug} text={text} />}
           {topic && book.lang === 'sql' && <div className="mb-6"><Baza /></div>}
           {topic && <Body key={slug} topic={topic} slug={slug} onDone={setDone} />}

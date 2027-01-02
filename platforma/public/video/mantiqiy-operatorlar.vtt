@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.960
+Bitta belgini adashtirdim, va 10 yoshli bolaga mashina kalitini berib yubordim! Qanday qilib?
+
+2
+00:00:07.640 --> 00:00:11.652
+Salom! Bugun bir nechta shartni birga tekshirishni o'rganamiz.
+
+3
+00:00:12.160 --> 00:00:20.605
+Tasavvur qiling, kinoga keldingiz. Kirish uchun ikki narsa kerak: chipta bo'lsin va vaqtida keling. Bittasi yetmasa, kirolmaysiz.
+
+4
+00:00:21.000 --> 00:00:25.218
+Avtobusda esa boshqacha: naqd yoki karta. Bittasi bo'lsa yetadi.
+
+5
+00:00:25.720 --> 00:00:32.081
+JavaScript'da «va» ikkita «&» belgisi, «yoki» esa ikkita tik chiziq bilan yoziladi.
+
+6
+00:00:32.880 --> 00:00:39.674
+Birinchi misol: ofis yopiqmi? Soat 10 dan kam, yoki 18 dan ko'p, yoki dam olish kuni bo'lsa, yopiq.
+
+7
+00:00:40.080 --> 00:00:43.459
+Soat 9. Birinchi shartning o'ziyoq to'g'ri.
+
+8
+00:00:43.840 --> 00:00:45.190
+Ishga tushiramiz.
+
+9
+00:00:45.880 --> 00:00:47.137
+Ofis yopiq.
+
+10
+00:00:47.640 --> 00:00:52.193
+Endi soatni 12 qilaman, dam olish kunini esa yo'q deb belgilayman.
+
+11
+00:00:52.600 --> 00:00:53.950
+Ishga tushiramiz.
+
+12
+00:00:54.640 --> 00:00:59.901
+Hech narsa chiqmadi. Uch shartning birortasi ham to'g'ri emas, demak, ofis ochiq.
+
+13
+00:01:00.400 --> 00:01:05.620
+Endi «va» belgisini ko'ramiz. Soat 12 va daqiqa 30 bo'lsa, tushlik vaqti.
+
+14
+00:01:06.000 --> 00:01:07.350
+Ishga tushiramiz.
+
+15
+00:01:08.040 --> 00:01:10.325
+Ikkalasi ham to'g'ri, xabar chiqdi.
+
+16
+00:01:10.800 --> 00:01:12.823
+Daqiqani 45 qilsam-chi?
+
+17
+00:01:14.320 --> 00:01:15.670
+Ishga tushiramiz.
+
+18
+00:01:16.360 --> 00:01:19.581
+Jimlik. Bitta shart buzilsa, «va» butunlay yo'q deydi.
+
+19
+00:01:20.080 --> 00:01:27.087
+Endi hayotiy misol: mashinani haydash mumkinmi? Yoshi 18 dan katta, guvohnomasi bor, jarimasi yo'q.
+
+20
+00:01:27.480 --> 00:01:28.830
+Ishga tushiramiz.
+
+21
+00:01:29.520 --> 00:01:31.523
+Hammasi joyida, kalitni oling.
+
+22
+00:01:32.000 --> 00:01:35.347
+Endi ataylab xato qilaman: «va» o'rniga «yoki» yozaman.
+
+23
+00:01:35.720 --> 00:01:39.059
+Yoshni ham 10 qilaman, guvohnomasi yo'q bo'lsin.
+
+24
+00:01:39.440 --> 00:01:40.741
+Ishga tushiramiz.
+
+25
+00:01:41.440 --> 00:01:48.282
+Voy, 10 yoshli bolaga mashina kalitini berib yubordik. Jarimasi yo'qligining o'zi yetib qoldi.
+
+26
+00:01:48.880 --> 00:01:54.591
+Shuning uchun shartni ovoz chiqarib o'qing: hammasi kerakmi yoki bittasi yetadimi?
+
+27
+00:01:55.080 --> 00:01:57.205
+Belgilarni joyiga qaytaramiz.
+
+28
+00:01:57.600 --> 00:01:58.925
+Ishga tushiramiz.
+
+29
+00:01:59.600 --> 00:02:02.148
+Mana endi to'g'ri: kalit berilmadi.
+
+30
+00:02:02.640 --> 00:02:08.021
+Uchinchi belgi undov. U javobni teskari qiladi: ha yo'qqa aylanadi, yo'q esa haga.
+
+31
+00:02:08.400 --> 00:02:09.725
+Ishga tushiramiz.
+
+32
+00:02:10.400 --> 00:02:13.479
+Birinchi qatorda «true» edi, «false» bo'lib chiqdi.
+
+33
+00:02:13.960 --> 00:02:22.208
+Yana bir foydali odat. «Yoki» birinchi to'ldirilgan qiymatni tanlaydi. Taxallus bo'sh, ism bo'sh, demak, pochta manzili chiqadi.
+
+34
+00:02:22.600 --> 00:02:23.925
+Ishga tushiramiz.
+
+35
+00:02:24.600 --> 00:02:26.961
+Xuddi shunday.
+
+36
+00:02:27.440 --> 00:02:35.384
+Endi navbat sizga: saytga kirish tekshiruvini yozing. Login ham, parol ham to'g'ri bo'lsa, xush kelibsiz deb javob bersin.
+
+37
+00:02:35.760 --> 00:02:41.275
+To'liq shartlari mashqning tepasida yozilgan. Videoni to'xtatib, yechib ko'ring.
+
+38
+00:02:42.760 --> 00:02:49.728
+Eslab qoling: «va» hammasini talab qiladi, «yoki» uchun bittasi yetadi, undov esa javobni teskari qiladi.
+
+39
+00:02:50.200 --> 00:02:52.015
+Keyingi darsda ko'rishamiz!

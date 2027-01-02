@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.698
+Olmaning narxi yozilgan, o'zim ko'rib turibman. Kompyuter esa bunday narsa yo'q deydi! Aybdor bitta nuqta.
+
+2
+00:00:08.400 --> 00:00:10.771
+Salom! Bugun obyektlarni o'rganamiz.
+
+3
+00:00:11.280 --> 00:00:16.670
+Pasportni oching. Unda ism, yosh, shahar bor. Har birining yonida javobi yozilgan.
+
+4
+00:00:17.040 --> 00:00:22.164
+Obyekt ham shunday hujjat: chapda nomi, o'ngda qiymati. Nomini kalit deymiz.
+
+5
+00:00:22.760 --> 00:00:27.453
+Mana, kitob obyekti. Jingalak qavs ichida kalit, ikki nuqta va qiymat.
+
+6
+00:00:27.840 --> 00:00:31.035
+O'qish uchun nuqta qo'yamiz: kitob, nuqta, nomi.
+
+7
+00:00:31.440 --> 00:00:32.765
+Ishga tushiramiz.
+
+8
+00:00:33.440 --> 00:00:36.971
+O'tkan kunlar, 1926-yil.
+
+9
+00:00:37.480 --> 00:00:44.582
+Obyektni keyin ham o'zgartirsa bo'ladi. Bu yerda muallif qo'shildi, nomi o'zgardi, keyin muallif o'chirildi.
+
+10
+00:00:44.960 --> 00:00:48.666
+Oxirida o'chirilgan muallifni so'rasak, nima bo'ladi?
+
+11
+00:00:49.960 --> 00:00:51.310
+Ishga tushiramiz.
+
+12
+00:00:52.000 --> 00:00:56.040
+Xato bermadi, shunchaki «undefined» dedi, ya'ni bunday kalit yo'q.
+
+13
+00:00:56.520 --> 00:00:58.949
+O'chirish qatorini olib tashlasam-chi?
+
+14
+00:00:59.640 --> 00:01:00.990
+Ishga tushiramiz.
+
+15
+00:01:01.680 --> 00:01:03.742
+Muallif joyida: Abdulla Qahhor.
+
+16
+00:01:04.240 --> 00:01:11.408
+Endi boshidagi jumboq. Do'konda narxlar bor. Xaridor olmani tanladi, tanlovi alohida o'zgaruvchida turibdi.
+
+17
+00:01:11.800 --> 00:01:16.860
+Ikki xil so'raymiz: biri kvadrat qavs bilan, biri nuqta bilan. Farqi bormi?
+
+18
+00:01:18.160 --> 00:01:19.461
+Ishga tushiramiz.
+
+19
+00:01:20.160 --> 00:01:24.850
+Bor ekan! Qavs bilan narx chiqdi, nuqta bilan esa «undefined».
+
+20
+00:01:25.440 --> 00:01:31.141
+Nuqta so'zni aynan o'qiydi: «tanlangan» degan meva qidiradi. Bunday meva yo'q, albatta.
+
+21
+00:01:31.640 --> 00:01:36.142
+Kvadrat qavs esa o'zgaruvchining ichiga qaraydi va olmani topadi.
+
+22
+00:01:36.640 --> 00:01:39.562
+Tuzatamiz: nuqtani qavsga almashtiramiz.
+
+23
+00:01:40.240 --> 00:01:41.590
+Ishga tushiramiz.
+
+24
+00:01:42.280 --> 00:01:44.167
+Endi ikkalasi ham 12 000.
+
+25
+00:01:44.640 --> 00:01:51.039
+Obyektning hamma kalitini ko'rib chiqish uchun «for in» bor. Bu yerda maoshlarni qo'shib chiqadi.
+
+26
+00:01:51.440 --> 00:01:52.790
+Ishga tushiramiz.
+
+27
+00:01:53.480 --> 00:01:57.111
+Har bir xodim, oxirida esa jami: o'n olti yarim million.
+
+28
+00:01:57.600 --> 00:02:00.262
+Jasurning yoniga yana bir xodim qo'shaman.
+
+29
+00:02:00.840 --> 00:02:02.190
+Ishga tushiramiz.
+
+30
+00:02:02.880 --> 00:02:08.326
+Siklga tegmadim, Layloni o'zi topib, maoshini ham qo'shib qo'ydi.
+
+31
+00:02:08.920 --> 00:02:13.431
+Endi navbat sizga: matnda har bir so'z necha marta uchraganini sanang.
+
+32
+00:02:13.840 --> 00:02:20.754
+Maslahat: so'zning o'zi kalit bo'ladi, demak, kvadrat qavs kerak. Videoni to'xtatib, yechib ko'ring.
+
+33
+00:02:22.240 --> 00:02:30.740
+Eslab qoling: nomi aniq bo'lsa, nuqta. Nomi o'zgaruvchida bo'lsa, kvadrat qavs. O'chirish uchun «delete», aylanish uchun «for in».
+
+34
+00:02:31.240 --> 00:02:33.055
+Keyingi darsda ko'rishamiz!
